@@ -1,0 +1,324 @@
+{
+  "project": "p055",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The app opens",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Contacts",
+          "includes": [
+            "<h1>Contacts</h1>",
+            "id=\"contact-form\"",
+            "maxlength=\"60\"",
+            "google.script.run"
+          ]
+        }
+      ],
+      "explain": "doGet and the template."
+    },
+    {
+      "id": "t2",
+      "name": "The page receives every contact, sorted",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "listContacts",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "id": "C-1",
+                "name": "Ana Silva",
+                "email": "ana.silva@example.com",
+                "phone": "416-555-0101",
+                "company": "Northwind",
+                "tags": "client",
+                "updated": "2 Mar 2026"
+              },
+              {
+                "id": "C-2",
+                "name": "Ben Okafor",
+                "email": "ben@contoso.example",
+                "phone": "",
+                "company": "Contoso",
+                "tags": "supplier",
+                "updated": "20 Feb 2026"
+              },
+              {
+                "id": "C-4",
+                "name": "Dana Roy",
+                "email": "dana.roy@example.com",
+                "phone": "",
+                "company": "",
+                "tags": "partner",
+                "updated": "15 Jan 2026"
+              },
+              {
+                "id": "C-3",
+                "name": "Keiko Tanaka",
+                "email": "keiko.t@example.org",
+                "phone": "647 555 0199",
+                "company": "Fabrikam",
+                "tags": "client, vip",
+                "updated": "10 Mar 2026"
+              }
+            ],
+            "shown": 4,
+            "total": 4
+          }
+        }
+      ],
+      "explain": "Plain items."
+    },
+    {
+      "id": "t3",
+      "name": "Search needs every word",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "listContacts",
+      "args": [
+        "FABRIKAM vip"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "id": "C-3",
+                "name": "Keiko Tanaka",
+                "email": "keiko.t@example.org",
+                "phone": "647 555 0199",
+                "company": "Fabrikam",
+                "tags": "client, vip",
+                "updated": "10 Mar 2026"
+              }
+            ],
+            "shown": 1,
+            "total": 4
+          }
+        }
+      ],
+      "explain": "Across columns."
+    },
+    {
+      "id": "t4",
+      "name": "A new contact is tidied and gets the next ID",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "saveContact",
+      "args": [
+        {
+          "name": "Lee Chen",
+          "email": "LEE@Example.com",
+          "phone": "",
+          "company": "Litware",
+          "tags": "Client, client"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "A6",
+          "value": "C-5"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "B6",
+          "value": "Lee Chen"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "C6",
+          "value": "lee@example.com"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "F6",
+          "value": "client"
+        }
+      ],
+      "explain": "Normalized."
+    },
+    {
+      "id": "t5",
+      "name": "An edit changes only its row",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "saveContact",
+      "args": [
+        {
+          "id": "C-2",
+          "name": "Ben Okafor",
+          "email": "ben@contoso.example",
+          "phone": "416-555-0142",
+          "company": "Contoso",
+          "tags": "supplier"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "D3",
+          "value": "416-555-0142"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "C3",
+          "value": "ben@contoso.example"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Contacts",
+          "rows": 5
+        }
+      ],
+      "explain": "Update by ID."
+    },
+    {
+      "id": "t6",
+      "name": "A used email is refused in any capitals",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "saveContact",
+      "args": [
+        {
+          "name": "A Silva",
+          "email": "Ana.Silva@example.com"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "ana.silva@example.com is already used by C-1 Ana Silva."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Contacts",
+          "rows": 5
+        }
+      ],
+      "explain": "Unique emails."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: rows without an ID or name are skipped",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "listContacts",
+      "args": [
+        "client"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"shown\":3,\"total\":6",
+            "\"name\":\"Zoe Park\""
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": "Unfiled person",
+          "not": true
+        }
+      ],
+      "explain": "Clean list."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: the next ID follows the highest",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "saveContact",
+      "args": [
+        {
+          "name": "Max Weber",
+          "email": "max@example.com"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "Added C-8: Max Weber"
+        }
+      ],
+      "explain": "IDs out of order."
+    },
+    {
+      "id": "t9",
+      "name": "A missing sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "listContacts",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Contacts. Run setupContacts() first."
+        }
+      ],
+      "explain": "The failure handler shows it."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t11",
+      "name": "Setup creates the contacts once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupContacts",
+        "setupContacts"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Contacts",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t12",
+      "name": "Real deployment: search, add and edit",
+      "kind": "manual",
+      "manual": "Install the files, run setupContacts, open Deploy → Test deployments → /dev. Search, add a contact, edit one, and try a used email in capitals. Then open the app in two browser windows and save in both at nearly the same time: both rows get different IDs.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

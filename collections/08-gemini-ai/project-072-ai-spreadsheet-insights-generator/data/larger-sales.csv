@@ -1,0 +1,25 @@
+Month,Region,Product,Units,Revenue
+'2026-01,East,Starter plan,40,2000
+'2026-01,East,Team plan,12,3600
+'2026-01,West,Starter plan,30,1500
+'2026-01,West,Team plan,10,3000
+'2026-01,North,Starter plan,20,1000
+'2026-01,North,Team plan,5,1500
+'2026-02,East,Starter plan,38,1900
+'2026-02,East,Team plan,13,3900
+'2026-02,West,Starter plan,28,1400
+'2026-02,West,Team plan,9,2700
+'2026-02,North,Starter plan,22,1100
+'2026-02,North,Team plan,6,1800
+'2026-03,East,Starter plan,45,2250
+'2026-03,East,Team plan,16,4800
+'2026-03,West,Starter plan,25,1250
+'2026-03,West,Team plan,7,2100
+'2026-03,North,Starter plan,30,1500
+'2026-03,North,Team plan,9,2700
+'2026-04,East,Starter plan,48,2400
+'2026-04,East,Team plan,17,5100
+'2026-04,West,Starter plan,24,1200
+'2026-04,West,Team plan,6,1800
+'2026-04,North,Starter plan,34,1700
+'2026-04,North,Team plan,10,3000

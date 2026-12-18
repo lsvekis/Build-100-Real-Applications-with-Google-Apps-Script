@@ -1,0 +1,147 @@
+{
+  "label": "Larger (Rich Text, HTML, an upper-case .DOCX and a ZIP)",
+  "sheets": {
+    "Conversion Queue": [
+      [
+        "File",
+        "Type",
+        "Converts To",
+        "New Name",
+        "Approve",
+        "Status",
+        "File ID",
+        "Modified"
+      ]
+    ]
+  },
+  "props": {
+    "CONVERT_SOURCE_ID": "virtual-folder-uploads"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-uploads",
+        "name": "Uploads",
+        "created": "2026-01-05T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-converted",
+        "name": "Converted",
+        "parent": "virtual-folder-uploads",
+        "created": "2026-02-01T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-prop",
+        "name": "Proposal.docx",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 45210,
+        "text": "! Proposal for Northwind\n# Scope\n- Website redesign\n- Training",
+        "created": "2026-03-09T15:00:00Z",
+        "updated": "2026-03-09T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-budget",
+        "name": "Budget 2026.xlsx",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "text": "Month,Amount\nJan,1200\nFeb,1350",
+        "created": "2026-03-10T15:00:00Z",
+        "updated": "2026-03-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-notes",
+        "name": "notes.txt",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "text/plain",
+        "text": "Call Lakeside\nSend invoice",
+        "created": "2026-03-11T15:00:00Z",
+        "updated": "2026-03-11T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-prices",
+        "name": "Price list.csv",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "text/csv",
+        "text": "Item,Price\nConsulting hour,120\nWorkshop,950",
+        "created": "2026-03-02T15:00:00Z",
+        "updated": "2026-03-13T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-brochure",
+        "name": "Brochure.pdf",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/pdf",
+        "size": 512000,
+        "created": "2026-02-20T15:00:00Z",
+        "updated": "2026-02-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-logo",
+        "name": "Logo.png",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2026-01-10T15:00:00Z",
+        "updated": "2026-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-agenda",
+        "name": "Agenda.docx",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 12000,
+        "text": "! Agenda\n- Welcome",
+        "created": "2026-02-01T15:00:00Z",
+        "updated": "2026-02-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-agenda-doc",
+        "name": "Agenda",
+        "parent": "virtual-folder-converted",
+        "doc": "! Agenda\n- Welcome",
+        "created": "2026-02-01T15:05:00Z",
+        "updated": "2026-02-01T15:05:00Z"
+      },
+      {
+        "id": "virtual-file-terms",
+        "name": "Terms.rtf",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/rtf",
+        "text": "! Terms\nPayment in 30 days",
+        "created": "2026-03-12T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-page",
+        "name": "Welcome.html",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "text/html",
+        "text": "<h1>Welcome</h1><li>Laptop</li><li>Badge</li>",
+        "created": "2026-03-12T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-scan",
+        "name": "SCAN 0042.DOCX",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "text": "! Scan",
+        "created": "2026-03-12T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-zip",
+        "name": "Photos.zip",
+        "parent": "virtual-folder-uploads",
+        "mimeType": "application/zip",
+        "size": 4000000,
+        "created": "2026-03-12T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      }
+    ]
+  }
+}

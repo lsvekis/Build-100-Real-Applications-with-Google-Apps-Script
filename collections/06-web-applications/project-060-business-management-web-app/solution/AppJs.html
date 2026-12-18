@@ -1,0 +1,49 @@
+<script>
+  // Browser-side JavaScript. It only shows and sends; the server checks the role on every call.
+  var page = document.body.getAttribute("data-page");
+  var msg = document.getElementById("msg");
+
+  function say(text, isError) { msg.textContent = text; msg.className = isError ? "error" : "ok"; }
+  function fail(err) { say(err.message, true); }
+  function list(id, items, text) {
+    var ul = document.getElementById(id); ul.innerHTML = "";
+    items.forEach(function (it) { var li = document.createElement("li"); li.textContent = text(it); ul.appendChild(li); });
+  }
+
+  function loadReport() {
+    google.script.run.withFailureHandler(fail).withSuccessHandler(function (r) {
+      document.getElementById("k-orders").textContent = r.orders;
+      document.getElementById("k-revenue").textContent = r.revenue;
+      list("by-status", r.byStatus, function (s) { return s.label + ": " + s.count + " · " + s.total; });
+      list("by-product", r.byProduct, function (p) { return p.label + ": " + p.total; });
+    }).getReport();
+  }
+
+  function loadOrders() {
+    google.script.run.withFailureHandler(fail).withSuccessHandler(function (orders) {
+      var body = document.getElementById("orders"); body.innerHTML = "";
+      orders.forEach(function (o) {
+        var tr = document.createElement("tr");
+        [o.id, o.date, o.customer, o.product, o.qty, o.total, o.status].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+        body.appendChild(tr);
+      });
+    }).listOrders();
+  }
+
+  function onSubmit(formId, fn, after) {
+    var form = document.getElementById(formId);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var button = form.querySelector("button");
+      button.disabled = true;
+      say("Saving…");
+      google.script.run
+        .withSuccessHandler(function (res) { button.disabled = false; say(typeof res === "string" ? res : res.message); if (after) after(form); })
+        .withFailureHandler(function (err) { button.disabled = false; fail(err); })[fn](form);
+    });
+  }
+
+  if (page === "dashboard") loadReport();
+  if (page === "orders") { loadOrders(); onSubmit("order-form", "createOrder", function (form) { form.reset(); loadOrders(); }); }
+  if (page === "settings") onSubmit("settings-form", "saveSettings");
+</script>

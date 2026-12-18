@@ -1,0 +1,4 @@
+Quote {{Request ID}} for {{Client}}
+Version {{Version}}
+Total: {{Amount}}
+This quote is valid until {{Due Date}}.

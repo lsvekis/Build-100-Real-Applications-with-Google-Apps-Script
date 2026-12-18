@@ -1,0 +1,252 @@
+{
+  "project": "p013",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Ana's certificate has the exact expected text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Certificate - Ana Silva - Apps Script Basics.pdf",
+          "equals": "Certificate of Completion\nThis certifies that\nAna Silva\nhas successfully completed\nApps Script Basics\n(6 hours) on March 13, 2026\nInstructor: Maya Chen\nCertificate ID: ASB-20260313-X2RYY"
+        }
+      ],
+      "explain": "Fields, date and ID."
+    },
+    {
+      "id": "t2",
+      "name": "Certificate ID, Status and PDF URL are recorded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Participants",
+          "range": "G1:I7",
+          "values": [
+            [
+              "Certificate ID",
+              "Status",
+              "PDF URL"
+            ],
+            [
+              "ASB-20260313-X2RYY",
+              "Issued",
+              "virtual://drive/virtual-pdf-0003"
+            ],
+            [
+              "",
+              "Not eligible: attendance 75% < 80%",
+              ""
+            ],
+            [
+              "SFT-20260312-ICLPW",
+              "Issued",
+              "virtual://drive/virtual-pdf-0005"
+            ],
+            [
+              "SFT-20260312-EARLY",
+              "Issued",
+              "virtual://drive/earlier-dev-patel"
+            ],
+            [
+              "",
+              "Skipped: unknown course",
+              ""
+            ],
+            [
+              "ASB-20260313-AFDVI",
+              "Issued",
+              "virtual://drive/virtual-pdf-0007"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Issued 3, not eligible 1, skipped 1, already issued 1"
+        }
+      ],
+      "explain": "Issued, not eligible, skipped and already issued."
+    },
+    {
+      "id": "t3",
+      "name": "One folder per course; existing folders are reused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "state.drive.items.filter(i => i.name === \"Sheets for Teams\" && i.mimeType === \"application/vnd.google-apps.folder\").length === 1",
+          "label": "Sheets for Teams reused"
+        },
+        {
+          "type": "js",
+          "expr": "state.drive.items.filter(i => i.name === \"Apps Script Basics\" && i.mimeType === \"application/vnd.google-apps.folder\").length === 1",
+          "label": "Apps Script Basics created once"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Apps Script Basics",
+          "mime": "pdf",
+          "count": 2
+        }
+      ],
+      "explain": "Get or create."
+    },
+    {
+      "id": "t4",
+      "name": "Paragraphs are centred and the name is 28 pt bold",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "(() => { const d = state.drive.items.find(i => i.name === \"Certificate - Ana Silva - Apps Script Basics\"); if (!d) return false; const ps = d.doc.body.filter(e => e.t === \"p\"); const name = ps.find(e => e.text === \"Ana Silva\"); return ps.every(e => e.align === \"CENTER\") && name && name.attrs && name.attrs.FontSize === 28 && name.attrs.Bold === true; })()",
+          "label": "Certificate styling"
+        }
+      ],
+      "explain": "setAlignment(), setFontSize(), setBold()."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Courses: Instructor"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice issues nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "issueCertificates",
+        "issueCertificates"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Apps Script Basics",
+          "mime": "pdf",
+          "count": 2
+        },
+        {
+          "type": "log",
+          "equals": "Issued 0, not eligible 1, skipped 1, already issued 4"
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t7",
+      "name": "The template is never modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Certificate Template"
+        }
+      ],
+      "explain": "Copy then fill."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: kept ID, missing name, text date and 90% as text",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Issued 4, not eligible 2, skipped 3, already issued 1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "G9",
+          "value": "ASB-20260313-KEEP1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "H11",
+          "value": "Skipped: invalid completion date"
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "H12",
+          "value": "Not eligible: attendance and score must be numbers"
+        }
+      ],
+      "explain": "Validation order and kept IDs."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupCertificates",
+        "setupCertificates"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "docText",
+          "doc": "Certificate Template",
+          "includes": [
+            "{{Name}}",
+            "{{Certificate ID}}"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Participants",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Docs: certificate layout",
+      "kind": "manual",
+      "manual": "Install the script, run setupCertificates and issueCertificates, open Certificates/Apps Script Basics in Drive and open Ana Silva's PDF. Confirm the text is centred, the name is large and bold, and the ID matches the sheet.",
+      "explain": "Fonts and page layout can only be checked in real Google Docs."
+    }
+  ]
+}

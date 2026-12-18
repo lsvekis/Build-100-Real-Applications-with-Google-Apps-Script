@@ -1,0 +1,5 @@
+{"title": "Project 81 — Employee Onboarding Automation System", "stubs": {
+"checkEmployee_": "  // Step 2: return \"missing name\", \"invalid email\", \"missing role\" or \"start date is not a date\" for the first problem found, or \"\" when the row is complete.\n  return \"\";",
+"onboardOne_": "  // Step 3: for each step whose column is empty — folder, welcome document, tasks (addTasks_), welcome email draft — do it and write its result before the next step; then Status Complete. On an error write \"Stopped at <step>: <message>…\" and return false.\n  sh.getRange(row, EC.status + 1).setValue(\"Stopped at folder: not built yet\");\n  return false;",
+"addTasks_": "  // Step 4: read the list's tasks once; for each checklist item whose key \"Onboarding <ID>: <task>\" is not in any task's notes, insert a task with that key as notes and dueDate_() as due. Return how many were added.\n  return 0;"
+}}

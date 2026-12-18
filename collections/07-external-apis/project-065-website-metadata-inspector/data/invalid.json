@@ -1,0 +1,24 @@
+{
+  "label": "Invalid (an address without https://, and a site whose robots.txt answers 503)",
+  "sheets": {
+    "Pages": [
+      [
+        "URL"
+      ],
+      [
+        "www.example.com/contact"
+      ],
+      [
+        "https://down.example.net/"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://down.example.net/robots.txt",
+      "status": 503,
+      "body": "Service Unavailable",
+      "note": "server error"
+    }
+  ]
+}

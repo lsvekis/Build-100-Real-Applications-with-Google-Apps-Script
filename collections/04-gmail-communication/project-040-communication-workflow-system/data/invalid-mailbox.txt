@@ -1,0 +1,31 @@
+=== Thread w-ana
+From: Sam Rivera <learner@example.com>
+To: ana.silva@example.com
+Date: 2026-02-03 15:00 UTC
+Subject: Winter offers for Lakeside Foods
+
+Hi Ana, …
+
+From: Ana Silva <ana.silva@example.com>
+To: learner@example.com
+Date: 2026-02-04 10:00 UTC
+Subject: Re: Winter offers for Lakeside Foods
+
+Yes please, send the price list.
+
+=== Thread w-keiko
+From: learner@example.com
+To: keiko@sato.example
+Date: 2026-02-03 15:05 UTC
+Subject: Winter offers for Sato Design
+
+Hi Keiko, …
+
+=== Thread w-other
+From: farah@cedar.example
+To: learner@example.com
+Date: 2026-02-05 10:00 UTC
+Subject: Winter offers for Cedar Studio?
+
+Did you send something?
+

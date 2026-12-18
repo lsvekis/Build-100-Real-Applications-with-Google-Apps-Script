@@ -1,0 +1,6 @@
+Invoice INV-2026-031
+From: Northwind Office Supplies
+Bill to: Riverside Events
+Printer paper and toner: 1,240.50 dollars
+Total due: 1,240.50 dollars
+Due date: 2026-04-15

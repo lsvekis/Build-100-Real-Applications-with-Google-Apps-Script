@@ -1,0 +1,7 @@
+Message ID,Date,Contact ID,Direction,Subject
+msg-a1,2026-03-02 11:00:00,C-101,In,Proposal questions
+msg-b1,2026-03-09 12:00:00,C-102,In,Pricing for 20 seats
+msg-a2,2026-03-03 10:00:00,C-101,Out,Re: Proposal questions
+msg-b2,2026-03-13 10:00:00,C-102,Out,Re: Pricing for 20 seats
+msg-b3,2026-03-14 11:30:00,C-102,In,Re: Pricing for 20 seats
+msg-f1,2026-03-11 14:00:00,C-105,In,Contract draft

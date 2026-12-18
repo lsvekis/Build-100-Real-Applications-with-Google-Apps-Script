@@ -1,0 +1,114 @@
+[
+  {
+    "label": "Budget Report sheet",
+    "function": "buildBudgetReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "2026-03 {\"expenses\":12,\"otherMonths\":1,\"invalid\":1,\"uncategorized\":1,\"overBudget\":1}"
+    ],
+    "sheet": "Budget Report",
+    "values": [
+      [
+        "Category",
+        "Budget",
+        "Spent",
+        "Remaining",
+        "% Used",
+        "Status"
+      ],
+      [
+        "Groceries",
+        400,
+        218.15,
+        181.85,
+        54.5,
+        "Under"
+      ],
+      [
+        "Dining",
+        150,
+        151.5,
+        -1.5,
+        101,
+        "Over"
+      ],
+      [
+        "Transport",
+        120,
+        113.3,
+        6.7,
+        94.4,
+        "Near limit"
+      ],
+      [
+        "Utilities",
+        200,
+        171.2,
+        28.8,
+        85.6,
+        "Under"
+      ],
+      [
+        "Gifts",
+        "",
+        25,
+        "",
+        "",
+        "No budget"
+      ],
+      [
+        "Uncategorized",
+        "",
+        60,
+        "",
+        "",
+        "Review"
+      ],
+      [
+        "Total",
+        870,
+        739.15,
+        130.85,
+        85,
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Uncategorized sheet",
+    "function": "buildBudgetReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "2026-03 {\"expenses\":12,\"otherMonths\":1,\"invalid\":1,\"uncategorized\":1,\"overBudget\":1}"
+    ],
+    "sheet": "Uncategorized",
+    "values": [
+      [
+        "Date",
+        "Description",
+        "Amount"
+      ],
+      [
+        "2026-03-10T04:00:00.000Z",
+        "Concert tickets",
+        60
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "buildBudgetReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "2026-03 {\"expenses\":12,\"otherMonths\":1,\"invalid\":1,\"uncategorized\":1,\"overBudget\":1}"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

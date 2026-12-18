@@ -1,0 +1,9 @@
+ID,Workflow,Requester,Title,Amount,Details,Status,Step,Approver,Decision,Note
+R-1,Purchase,ana@northwind.example,Laptop stand,80,,Pending,Manager,maya@northwind.example,,Waiting for Manager
+R-2,Purchase,ben@northwind.example,Design software licence,1500,,Pending,Finance,finance@northwind.example,,Waiting for Finance
+R-3,Purchase,keiko@northwind.example,Meeting room chairs,900,,Approved,,,,Approved
+R-4,Leave,luis@northwind.example,Holiday,,,Needs changes,,,,Details is required. Fix it and clear Status to resubmit.
+R-5,Travel,farah@northwind.example,Client visit Montreal,6200,Train and two nights,Needs changes,,,,Amount must be at most 5000. Fix it and clear Status to resubmit.
+R-6,Travel,george@northwind.example,Conference in Berlin,2400,Flights and hotel,Rejected,Director,director@northwind.example,,Rejected at Director
+R-7,Leave,omar@northwind.example,Day off,,20 March,Approved,,,,Approved
+R-8,Purchase,lena@northwind.example,Second monitor,300,,Pending,Manager,maya@northwind.example,,Waiting for Manager

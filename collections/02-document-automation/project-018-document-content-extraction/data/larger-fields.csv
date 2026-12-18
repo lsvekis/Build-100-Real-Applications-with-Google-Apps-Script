@@ -1,0 +1,5 @@
+Field,Label,Type
+Client,Client,text
+Contract Value,Contract value,number
+Start Date,Start date,date
+Account Owner,Account owner,text

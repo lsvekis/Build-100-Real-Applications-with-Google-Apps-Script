@@ -1,0 +1,206 @@
+{
+  "label": "Larger (9 rows: blank row, lower-case number, bad quantity, missing due days)",
+  "sheets": {
+    "Invoices": [
+      [
+        "Invoice #",
+        "Client",
+        "Issue Date",
+        "Due Days",
+        "Total",
+        "Status",
+        "PDF URL"
+      ],
+      [
+        "INV-1001",
+        "Acme Co",
+        "2026-03-02",
+        30,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1002",
+        "Birch Ltd",
+        "2026-03-09",
+        14,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1003",
+        "Cedar Inc",
+        "2026-03-10",
+        30,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1004",
+        "Delta LLC",
+        "2026-03-12",
+        30,
+        1412.5,
+        "PDF created",
+        "virtual://drive/earlier-inv-1004"
+      ],
+      [
+        "INV-1005",
+        "Echo Arts",
+        "2026-03-16",
+        7,
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        " inv-1006 ",
+        "Fjord AS",
+        "2026-03-13",
+        30,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1007",
+        "Gamma Pty",
+        "2026-03-14",
+        30,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1008",
+        "Hotel SA",
+        "2026-03-15",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Line Items": [
+      [
+        "Invoice #",
+        "Description",
+        "Qty",
+        "Unit Price"
+      ],
+      [
+        "INV-1001",
+        "Website design",
+        1,
+        1200
+      ],
+      [
+        "INV-1001",
+        "Hosting (months)",
+        12,
+        15
+      ],
+      [
+        "INV-1002",
+        "Logo refresh",
+        1,
+        450
+      ],
+      [
+        "INV-1002",
+        "Business cards (boxes)",
+        3,
+        39.99
+      ],
+      [
+        "INV-1004",
+        "Consulting (hours)",
+        10,
+        125
+      ],
+      [
+        "INV-1005",
+        "Workshop",
+        1,
+        800
+      ],
+      [
+        "INV-1005",
+        "Travel",
+        1,
+        86.5
+      ],
+      [
+        "INV-1006",
+        "Photography (hours)",
+        4,
+        95
+      ],
+      [
+        "INV-1007",
+        "Printing",
+        "two",
+        20
+      ],
+      [
+        "INV-1008",
+        "Translation (pages)",
+        5,
+        30
+      ]
+    ],
+    "Invoice Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Business Name",
+        "Northwind Studio"
+      ],
+      [
+        "Tax Rate",
+        0.13
+      ],
+      [
+        "Tax Label",
+        "HST"
+      ],
+      [
+        "Currency",
+        "$"
+      ]
+    ]
+  },
+  "props": {
+    "TEMPLATE_ID": "virtual-template-invoice",
+    "INVOICE_FOLDER_ID": "virtual-folder-invoices"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-invoices",
+        "name": "Invoices"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-invoice",
+        "name": "Invoice Template",
+        "doc": "! INVOICE\n{{Business}}\nInvoice number: {{Invoice}}\nBilled to: {{Client}}\nIssue date: {{Issue Date}}\nDue date: {{Due Date}}\n{{ITEMS}}\nSubtotal: {{Subtotal}}\n{{Tax Label}} ({{Tax Rate}}): {{Tax}}\nTotal due: {{Total}}\nThank you for your business."
+      }
+    ]
+  }
+}

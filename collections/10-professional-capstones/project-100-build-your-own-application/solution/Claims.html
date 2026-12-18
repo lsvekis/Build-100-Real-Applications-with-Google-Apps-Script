@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font: 14px Arial, sans-serif; margin: 16px; color: #202124; max-width: 760px; }
+      h1 { font-size: 20px; margin: 0 0 6px; }
+      h2 { font-size: 16px; margin: 18px 0 6px; }
+      .meta { color: #5f6368; font-size: 12px; }
+      label { display: block; margin-top: 6px; }
+      input, select, textarea { width: 100%; box-sizing: border-box; margin: 2px 0 6px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border-bottom: 1px solid #dadce0; padding: 4px 6px; text-align: left; font-size: 13px; }
+      #status.error { color: #d93025; }
+      #status.done { color: #188038; }
+    </style>
+  </head>
+  <body>
+    <h1><?= title ?></h1>
+    <p class="meta">Rules come from the Policy sheet and are checked on the server. Decisions prepare an email draft; nothing is sent automatically.</p>
+    <p id="status" class="meta" role="status">Loading…</p>
+
+    <h2>Submit a claim</h2>
+    <label for="spentOn">Date spent</label>
+    <input id="spentOn" type="date">
+    <label for="category">Category</label>
+    <select id="category"></select>
+    <label for="amount">Amount</label>
+    <input id="amount" type="number" min="0" step="0.01">
+    <label for="description">Description</label>
+    <input id="description" type="text" maxlength="200">
+    <label for="receipt">Receipt link (https://…, needed over the Policy amount)</label>
+    <input id="receipt" type="url">
+    <button id="submit" type="button">Submit claim</button>
+
+    <h2>My claims</h2>
+    <table><thead><tr><th>ID</th><th>Date</th><th>Category</th><th>Amount</th><th>Status</th><th>Note</th></tr></thead><tbody id="mine"></tbody></table>
+
+    <section id="approverPanel" hidden>
+      <h2>Claims to decide</h2>
+      <label for="claim">Claim</label>
+      <select id="claim"></select>
+      <label for="note">Note (needed when rejecting)</label>
+      <input id="note" type="text">
+      <button id="approve" type="button">Approve</button>
+      <button id="reject" type="button">Reject</button>
+    </section>
+
+    <script>
+      // Browser-side JavaScript: shows the person's view, submits claims with a key, and sends decisions.
+      var statusEl = document.getElementById("status");
+      var key = newKey();
+
+      function newKey() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+      function el(id) { return document.getElementById(id); }
+      function fail(err) { statusEl.className = "error"; statusEl.textContent = err.message; busy(false); }
+      function busy(on) { ["submit", "approve", "reject"].forEach(function (id) { el(id).disabled = on; }); }
+      function cell(tr, text) { var td = document.createElement("td"); td.textContent = text; tr.appendChild(td); }
+
+      function load(message) {
+        google.script.run.withSuccessHandler(function (v) {
+          var cat = el("category");
+          if (!cat.options.length) v.categories.forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; cat.appendChild(o); });
+          var body = el("mine");
+          body.replaceChildren();
+          v.mine.forEach(function (c) {
+            var tr = document.createElement("tr");
+            [c.id, c.spentOn, c.category, c.amount, c.status, c.note].forEach(function (t) { cell(tr, t); });
+            body.appendChild(tr);
+          });
+          el("approverPanel").hidden = !v.approver;
+          var sel = el("claim");
+          sel.replaceChildren();
+          v.queue.forEach(function (c) { var o = document.createElement("option"); o.value = c.id; o.textContent = c.id + " · " + c.employee + " · " + c.category + " " + c.amount; sel.appendChild(o); });
+          if (!message) { statusEl.className = "meta"; statusEl.textContent = v.mine.length + " claim(s) of yours" + (v.approver ? ", " + v.queue.length + " to decide." : "."); }
+          busy(false);
+        }).withFailureHandler(fail).myView();
+      }
+
+      el("submit").onclick = function () {
+        busy(true);
+        statusEl.className = "meta"; statusEl.textContent = "Checking the claim…";
+        var form = { key: key, spentOn: el("spentOn").value, category: el("category").value, amount: el("amount").value, description: el("description").value, receipt: el("receipt").value };
+        google.script.run.withSuccessHandler(function (r) {
+          key = newKey();
+          statusEl.className = "done"; statusEl.textContent = r.id + " " + r.status + (r.repeated ? " (already received)" : "");
+          load(true);
+        }).withFailureHandler(fail).submitClaim(form);
+      };
+
+      function decideClick(decision) {
+        busy(true);
+        statusEl.className = "meta"; statusEl.textContent = "Recording the decision…";
+        google.script.run.withSuccessHandler(function (r) {
+          statusEl.className = "done"; statusEl.textContent = r.id + " " + r.status + ". An email draft is ready for you to review and send.";
+          el("note").value = "";
+          load(true);
+        }).withFailureHandler(fail).decide(el("claim").value, decision, el("note").value);
+      }
+      el("approve").onclick = function () { decideClick("Approved"); };
+      el("reject").onclick = function () { decideClick("Rejected"); };
+
+      load(false);
+    </script>
+  </body>
+</html>

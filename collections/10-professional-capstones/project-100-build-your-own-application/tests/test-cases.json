@@ -1,0 +1,358 @@
+{
+  "project": "p100",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Submitting a claim",
+      "kind": "local",
+      "run": "submitClaim",
+      "args": [
+        {
+          "key": "k-lesson-0001",
+          "spentOn": "2026-03-12",
+          "category": "Meals",
+          "amount": "18.50",
+          "description": "Lunch at the Hamilton workshop",
+          "receipt": ""
+        }
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"id\":\"C-6\"",
+            "\"status\":\"Submitted\""
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Claims",
+          "a1": "C7",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "cell",
+          "sheet": "Claims",
+          "a1": "L7",
+          "value": "k-lesson-0001"
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[1] === 'learner@example.com' && l[2] === \"Submit\" && l[3] === \"C-6\" && l[4] === \"Submitted\"; })(vals('Audit Log'))",
+          "label": "Audit Log: Submit C-6",
+          "expected": "learner@example.com | Submit | C-6 | Submitted"
+        }
+      ],
+      "explain": "One row, one audit entry."
+    },
+    {
+      "id": "t2",
+      "name": "The same form twice gives one claim",
+      "kind": "local",
+      "runs": [
+        "submitClaim",
+        "submitClaim"
+      ],
+      "args": [
+        {
+          "key": "k-lesson-0001",
+          "spentOn": "2026-03-12",
+          "category": "Meals",
+          "amount": "18.50",
+          "description": "Lunch at the Hamilton workshop",
+          "receipt": ""
+        }
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Claims",
+          "rows": 7
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 9
+        },
+        {
+          "type": "returnIncludes",
+          "text": "\"repeated\":true"
+        }
+      ],
+      "explain": "The key makes submissions idempotent."
+    },
+    {
+      "id": "t3",
+      "name": "Over the limit is refused",
+      "kind": "local",
+      "run": "submitClaim",
+      "args": [
+        {
+          "key": "k-lesson-0001",
+          "spentOn": "2026-03-12",
+          "category": "Meals",
+          "amount": "75",
+          "description": "Lunch at the Hamilton workshop",
+          "receipt": "https://drive.example/receipts/new.pdf"
+        }
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Not submitted: Meals claims are limited to 60.00."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Claims",
+          "rows": 6
+        }
+      ],
+      "explain": "Limits from the Policy sheet."
+    },
+    {
+      "id": "t4",
+      "name": "A receipt is needed over the receipt amount",
+      "kind": "local",
+      "run": "submitClaim",
+      "args": [
+        {
+          "key": "k-lesson-0001",
+          "spentOn": "2026-03-12",
+          "category": "Meals",
+          "amount": "30",
+          "description": "Lunch at the Hamilton workshop",
+          "receipt": ""
+        }
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Not submitted: a receipt link (https://…) is needed over 25.00."
+        }
+      ],
+      "explain": "Receipt rule per category."
+    },
+    {
+      "id": "t5",
+      "name": "Approving a colleague's claim",
+      "kind": "local",
+      "run": "decide",
+      "args": [
+        "C-1",
+        "Approved",
+        ""
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Claims",
+          "a1": "I2",
+          "value": "Approved"
+        },
+        {
+          "type": "cell",
+          "sheet": "Claims",
+          "a1": "J2",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "noSend"
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[1] === 'learner@example.com' && l[2] === \"Decide\" && l[3] === \"C-1\" && l[4] === \"Approved\"; })(vals('Audit Log'))",
+          "label": "Audit Log: Decide C-1",
+          "expected": "learner@example.com | Decide | C-1 | Approved"
+        }
+      ],
+      "explain": "Decision, reviewer, draft and audit."
+    },
+    {
+      "id": "t6",
+      "name": "Your own claim is refused",
+      "kind": "local",
+      "run": "decide",
+      "args": [
+        "C-4",
+        "Approved",
+        ""
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "You cannot decide your own claim. Another approver must review it."
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "Separation of duties."
+    },
+    {
+      "id": "t7",
+      "name": "A rejection needs a note",
+      "kind": "local",
+      "run": "decide",
+      "args": [
+        "C-2",
+        "Rejected",
+        ""
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Explain a rejection in the note (at least 5 characters)."
+        }
+      ],
+      "explain": "The employee learns why."
+    },
+    {
+      "id": "t8",
+      "name": "Only approvers decide",
+      "kind": "local",
+      "run": "decide",
+      "args": [
+        "C-1",
+        "Approved",
+        ""
+      ],
+      "client": true,
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Approvers",
+          "a1": "A2",
+          "value": ""
+        }
+      ],
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Only approvers can decide claims. Ask an owner to add you to the Approvers sheet."
+        }
+      ],
+      "explain": "Checked on the server."
+    },
+    {
+      "id": "t9",
+      "name": "A decided claim is not changed",
+      "kind": "local",
+      "run": "decide",
+      "args": [
+        "C-3",
+        "Rejected",
+        "Wrong budget code"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "C-3 was already Approved by finance@riverside.example."
+        },
+        {
+          "type": "cell",
+          "sheet": "Claims",
+          "a1": "I4",
+          "value": "Approved"
+        }
+      ],
+      "explain": "Decisions are final; the message names who decided."
+    },
+    {
+      "id": "t10",
+      "name": "My view",
+      "kind": "local",
+      "run": "myView",
+      "args": [],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"approver\":true",
+            "\"id\":\"C-4\"",
+            "\"id\":\"C-5\"",
+            "\"id\":\"C-1\"",
+            "\"id\":\"C-2\""
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "!/\"queue\":\\[[^\\]]*\"C-4\"/.test(JSON.stringify(result.returnValue))",
+          "label": "C-4 is not in my queue",
+          "expected": "Only colleagues' claims to decide"
+        }
+      ],
+      "explain": "Own claims are never in the queue."
+    },
+    {
+      "id": "t11",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 10
+        }
+      ],
+      "explain": "Rules tested without sheets or email."
+    },
+    {
+      "id": "t12",
+      "name": "Setup works on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "run": "setupClaims",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Policy",
+          "a1": "A3",
+          "value": "Meals"
+        },
+        {
+          "type": "cell",
+          "sheet": "Approvers",
+          "a1": "A2",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Audit Log"
+        }
+      ],
+      "explain": "You are the first approver."
+    },
+    {
+      "id": "t13",
+      "name": "The real application",
+      "kind": "manual",
+      "manual": "In a test copy of a Google Sheet with fictional data, run setupClaims, deploy the web app (execute as me, access within your organization) and open the /exec URL. Submit a claim, click Submit again after a failure, ask a colleague in your organization to approve it, read the draft in your Drafts folder and check the Audit Log. Try to approve your own claim. Archive the deployment when you finish."
+    }
+  ]
+}

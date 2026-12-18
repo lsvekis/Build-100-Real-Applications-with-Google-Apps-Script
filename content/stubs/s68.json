@@ -1,0 +1,5 @@
+{"title": "Project 68 — Cached External Data Application", "stubs": {
+"placeFromResponse": "  // Step 2: { lat, lng, tz } from data.results[0], or null when there are no results.\n  return null;",
+"lookupMany_": "  // Step 3: read cache.getAll(keys) first; request only the misses with fetchAll(); put each answer back with the right TTL; never cache a failed request.\n  const results = {}, errors = {};\n  const byKey = {};\n  rows.forEach(r => { byKey[r.key] = r; });\n  const responses = UrlFetchApp.fetchAll(keys.map(k => ({ url: geocodeUrl(byKey[k]), muteHttpExceptions: true })));\n  responses.forEach((res, i) => {\n    const place = res.getResponseCode() === 200 ? placeFromResponse(JSON.parse(res.getContentText())) : null;\n    if (place) results[keys[i]] = { place, source: \"API\" };\n  });\n  return { results, errors, hits: 0, requests: responses.length };",
+"clearPlaceCache": "  // Step 4: remove the cache entries for the current rows (removeAll) and log how many were present.\n  console.log(\"Removed 0 cached place(s).\");\n  return 0;"
+}}

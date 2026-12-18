@@ -1,0 +1,6 @@
+#,Kind,Title,Insight,Evidence,Status
+1,trend,March was the strongest month,"Revenue rose 14.1% from February to March, reaching 14600.","F2, F3",Supported
+2,comparison,East leads every region,"East brought in 18450, 46.1% of all revenue.",F4,Supported
+3,risk,West is shrinking,West revenue fell 25.6% between January and March.,F7,Supported
+4,opportunity,North is growing fastest,"North grew 68% from January to March, the fastest of any region.",F7,Supported
+5,comparison,The Team plan carries the business,"The Team plan earned 65% of revenue, almost twice the Starter plan.",F5,Check: 65 not found in F5

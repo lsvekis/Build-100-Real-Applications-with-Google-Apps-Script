@@ -1,0 +1,386 @@
+{
+  "project": "p088",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The dashboard",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "values": [
+            [
+              "Workflow",
+              "Runs",
+              "Actions",
+              "Failed",
+              "Failure %",
+              "Last run",
+              "Last run failures",
+              "Status"
+            ],
+            [
+              "Onboarding",
+              2,
+              5,
+              2,
+              40,
+              {
+                "__date": "2026-03-16T12:01:00.000Z"
+              },
+              1,
+              "Failing"
+            ],
+            [
+              "Expenses",
+              1,
+              3,
+              2,
+              67,
+              {
+                "__date": "2026-03-10T15:01:00.000Z"
+              },
+              2,
+              "Stale"
+            ],
+            [
+              "CRM",
+              2,
+              4,
+              2,
+              50,
+              {
+                "__date": "2026-03-16T12:45:00.000Z"
+              },
+              0,
+              "OK"
+            ],
+            [
+              "Purchasing",
+              1,
+              3,
+              1,
+              33,
+              {
+                "__date": "2026-03-16T12:31:00.000Z"
+              },
+              1,
+              "Failing"
+            ],
+            [
+              "Support",
+              1,
+              2,
+              0,
+              0,
+              {
+                "__date": "2026-03-16T12:50:00.000Z"
+              },
+              0,
+              "OK"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Dashboard: 5 workflow(s), 17 action(s), 7 failed; 2 failing, 1 stale, 2 OK."
+        }
+      ],
+      "explain": "Five workflows."
+    },
+    {
+      "id": "t2",
+      "name": "Rebuilding gives the same dashboard",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildDashboard",
+        "buildDashboard"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "values": [
+            [
+              "Workflow",
+              "Runs",
+              "Actions",
+              "Failed",
+              "Failure %",
+              "Last run",
+              "Last run failures",
+              "Status"
+            ],
+            [
+              "Onboarding",
+              2,
+              5,
+              2,
+              40,
+              {
+                "__date": "2026-03-16T12:01:00.000Z"
+              },
+              1,
+              "Failing"
+            ],
+            [
+              "Expenses",
+              1,
+              3,
+              2,
+              67,
+              {
+                "__date": "2026-03-10T15:01:00.000Z"
+              },
+              2,
+              "Stale"
+            ],
+            [
+              "CRM",
+              2,
+              4,
+              2,
+              50,
+              {
+                "__date": "2026-03-16T12:45:00.000Z"
+              },
+              0,
+              "OK"
+            ],
+            [
+              "Purchasing",
+              1,
+              3,
+              1,
+              33,
+              {
+                "__date": "2026-03-16T12:31:00.000Z"
+              },
+              1,
+              "Failing"
+            ],
+            [
+              "Support",
+              1,
+              2,
+              0,
+              0,
+              {
+                "__date": "2026-03-16T12:50:00.000Z"
+              },
+              0,
+              "OK"
+            ]
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 18
+        }
+      ],
+      "explain": "The log is only read."
+    },
+    {
+      "id": "t3",
+      "name": "Unresolved records",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "unresolvedRecords",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Unresolved",
+          "values": [
+            [
+              "Workflow",
+              "Record",
+              "Failures",
+              "First failure",
+              "Last failure",
+              "Last message",
+              "Age (h)"
+            ],
+            [
+              "Expenses",
+              "X-2",
+              1,
+              {
+                "__date": "2026-03-10T15:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-10T15:00:00.000Z"
+              },
+              "Receipt not found: 77a",
+              142
+            ],
+            [
+              "Expenses",
+              "X-3",
+              1,
+              {
+                "__date": "2026-03-10T15:01:00.000Z"
+              },
+              {
+                "__date": "2026-03-10T15:01:00.000Z"
+              },
+              "Receipt not found: 91b",
+              141
+            ],
+            [
+              "Onboarding",
+              "E-3",
+              1,
+              {
+                "__date": "2026-03-16T12:01:00.000Z"
+              },
+              {
+                "__date": "2026-03-16T12:01:00.000Z"
+              },
+              "Template not found: 9XyZ",
+              0
+            ],
+            [
+              "Purchasing",
+              "PR-9",
+              1,
+              {
+                "__date": "2026-03-16T12:31:00.000Z"
+              },
+              {
+                "__date": "2026-03-16T12:31:00.000Z"
+              },
+              "Budget center missing: OPS",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Unresolved: 4 record(s); oldest Expenses X-2 (142 h)."
+        }
+      ],
+      "explain": "Oldest first."
+    },
+    {
+      "id": "t4",
+      "name": "Failures by cause",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "failureSummary",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Failures by cause: Receipt not found 2, Task list not found 2, Folder not found 1, Template not found 1, Budget center missing 1."
+        }
+      ],
+      "explain": "Grouped and ranked."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: skipped rows are counted",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildDashboard",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Dashboard: 6 workflow(s), 18 action(s), 7 failed; 2 failing, 2 stale, 2 OK. 2 row(s) skipped: missing workflow or unknown result."
+        },
+        {
+          "type": "cell",
+          "sheet": "Dashboard",
+          "a1": "A7",
+          "value": "Reports"
+        },
+        {
+          "type": "cell",
+          "sheet": "Dashboard",
+          "a1": "H7",
+          "value": "Stale"
+        }
+      ],
+      "explain": "Gaps are visible."
+    },
+    {
+      "id": "t6",
+      "name": "Invalid: nothing is written",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildDashboard",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Stale hours must be a number of hours, for example 72. Fix the Settings sheet; nothing was changed."
+        }
+      ],
+      "explain": "Settings first."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests on plain rows."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupAudit",
+        "onOpen",
+        "buildDashboard"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Audit",
+          "items": [
+            "Build dashboard→buildDashboard",
+            "List unresolved records→unresolvedRecords",
+            "Failures by cause→failureSummary"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Dashboard",
+          "a1": "A2",
+          "value": "Practice"
+        },
+        {
+          "type": "cell",
+          "sheet": "Dashboard",
+          "a1": "H2",
+          "value": "Failing"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Practice rows from logAction_."
+    },
+    {
+      "id": "t9",
+      "name": "The real dashboard",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupAudit, then Build dashboard: Practice is Failing. Call logAction_(\"Practice\", \"run-2\", \"R-2\", \"check\", \"Success\", \"\") from a small function and rebuild: Practice is OK and Unresolved is empty. Add logAction_ calls to one of your own workflows.",
+      "explain": "Checked with a real spreadsheet."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "label": "Missing Contacts sheet",
+  "hidden": true,
+  "sheets": {
+    "People": [
+      [
+        "Name"
+      ],
+      [
+        "Ada"
+      ]
+    ]
+  }
+}

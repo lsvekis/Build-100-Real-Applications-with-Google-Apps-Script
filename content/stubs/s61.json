@@ -1,0 +1,6 @@
+{"title": "Project 61 — External API Data Importer", "stubs": {
+"getPath": "  // Step 2: follow a dotted path such as \"address.city\" through nested objects; return undefined when a part is missing.\n  return undefined;",
+"toTable": "  // Step 2: a header row (the column paths) and one row per record, at most IMPORT.maxRecords, using getPath() and cellValue().\n  return [columns];",
+"fetchJson_": "  // Step 3: use muteHttpExceptions, stop with a clear message when the code is not 200 or the text is not JSON.\n  return JSON.parse(UrlFetchApp.fetch(url).getContentText());",
+"recordsAt": "  // Step 4: when Records Path is set, return the list found at that path; refuse anything that is not a list.\n  return data;"
+}}

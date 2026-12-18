@@ -1,0 +1,63 @@
+[
+  {
+    "label": "Toolkit sheet after insertToolkitExamples",
+    "function": "insertToolkitExamples",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Wrote 5 example formulas to Toolkit."
+    ],
+    "sheet": "Toolkit",
+    "values": [
+      [
+        "Example",
+        "Result",
+        "",
+        "Line totals (spill)"
+      ],
+      [
+        "Line total for Laptop",
+        2160,
+        "",
+        2160
+      ],
+      [
+        "Customer name cleaned",
+        "Ada Lovelace",
+        "",
+        1350
+      ],
+      [
+        "Customer initials",
+        "GH",
+        "",
+        120
+      ],
+      [
+        "Orders with Qty above 2",
+        2,
+        "",
+        189.99
+      ],
+      [
+        "Average price weighted by Qty",
+        372.73,
+        "",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "insertToolkitExamples",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Wrote 5 example formulas to Toolkit."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,13 @@
+Request ID,Type,Client,Email,Amount,Due Date,Status,Reviewer,Version,Document URL,PDF URL,Notes
+R-101,Quote,Northwind Traders,ana@example.com,5445,2026-03-31,,,,,,
+R-102,Letter,Blue Harbor Clinic,ben.example.com,800,2026-03-27,,,,,,
+R-103,Quote,Lakeside Bakery,cara@example.com,1950,2026-03-27,Approved,Maya Chen,1,virtual://docs/virtual-draft-lakeside,,
+R-104,Quote,Summit Legal,dev@example.com,1250,2026-03-20,Approved,,1,virtual://docs/virtual-draft-summit,,
+R-105,Letter,Granite Gym,gus@example.com,300,2026-03-25,Changes requested,Omar Haddad,1,virtual://docs/virtual-draft-granite,,Please add the payment terms
+R-100,Quote,Maple Dental,fay@example.com,2200,2026-03-13,Exported,Maya Chen,1,virtual://docs/earlier-maple,virtual://drive/earlier-maple-pdf,Approved by Maya Chen
+,,,,,,,,,,,
+R-106,Invoice,Harbor Freight Co,eve@example.com,700,2026-03-30,,,,,,
+R-107,Quote,Maple Dental,fay@example.com,TBD,2026-03-30,,,,,,
+R-108,Letter,Ridgeway School,hana@example.com,450,2026-03-10,,,,,,
+R-109,Letter,Blue Harbor Clinic,ben@example.com,800,2026-03-27,Invalid,,,,,email address is not valid
+R-110,Quote,Granite Gym,gus@example.com,900,2026-03-28,In review,,1,virtual://docs/virtual-draft-granite,,

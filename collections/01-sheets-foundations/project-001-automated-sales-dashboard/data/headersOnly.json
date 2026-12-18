@@ -1,0 +1,13 @@
+{
+  "label": "Headers only",
+  "hidden": true,
+  "sheets": {
+    "Sales": [
+      [
+        "Product",
+        "Region",
+        "Sales"
+      ]
+    ]
+  }
+}

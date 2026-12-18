@@ -1,0 +1,300 @@
+{
+  "label": "Sample (five projects, sixteen milestones, last week's report)",
+  "sheets": {
+    "Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Reports Folder ID",
+        "folder-reports"
+      ]
+    ],
+    "Projects": [
+      [
+        "ID",
+        "Project",
+        "Owner",
+        "Due",
+        "Status",
+        "Done %",
+        "Next Milestone",
+        "Next Due",
+        "Overdue",
+        "Health"
+      ],
+      [
+        "P-1",
+        "Website redesign",
+        "Maya Chen",
+        {
+          "__date": "2026-04-30T16:00:00.000Z"
+        },
+        "Active",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P-2",
+        "Office move",
+        "Omar Haddad",
+        {
+          "__date": "2026-03-13T16:00:00.000Z"
+        },
+        "Active",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P-3",
+        "Payroll system upgrade",
+        "Lena Park",
+        {
+          "__date": "2026-05-15T16:00:00.000Z"
+        },
+        "Active",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P-4",
+        "Annual report",
+        "Maya Chen",
+        {
+          "__date": "2026-03-31T16:00:00.000Z"
+        },
+        "Active",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P-5",
+        "Partner portal",
+        "Omar Haddad",
+        {
+          "__date": "2026-06-30T16:00:00.000Z"
+        },
+        "On hold",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Milestones": [
+      [
+        "Project ID",
+        "Milestone",
+        "Due",
+        "Completed",
+        "Owner"
+      ],
+      [
+        "P-1",
+        "Wireframes",
+        {
+          "__date": "2026-03-06T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-05T16:00:00.000Z"
+        },
+        "Maya Chen"
+      ],
+      [
+        "P-1",
+        "Launch",
+        {
+          "__date": "2026-04-30T16:00:00.000Z"
+        },
+        "",
+        "Maya Chen"
+      ],
+      [
+        "P-1",
+        "Visual design",
+        {
+          "__date": "2026-03-20T16:00:00.000Z"
+        },
+        "",
+        "Ana Silva"
+      ],
+      [
+        "P-1",
+        "Content ready",
+        {
+          "__date": "2026-03-27T16:00:00.000Z"
+        },
+        "",
+        "Ben Okafor"
+      ],
+      [
+        "P-1",
+        "Build pages",
+        {
+          "__date": "2026-04-17T16:00:00.000Z"
+        },
+        "",
+        "Ben Okafor"
+      ],
+      [
+        "P-2",
+        "Sign lease",
+        {
+          "__date": "2026-02-27T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-02-26T16:00:00.000Z"
+        },
+        "Omar Haddad"
+      ],
+      [
+        "P-2",
+        "Book movers",
+        {
+          "__date": "2026-03-06T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-09T16:00:00.000Z"
+        },
+        "Omar Haddad"
+      ],
+      [
+        "P-2",
+        "Move day",
+        {
+          "__date": "2026-03-13T16:00:00.000Z"
+        },
+        "",
+        "Omar Haddad"
+      ],
+      [
+        "P-3",
+        "Choose vendor",
+        {
+          "__date": "2026-03-02T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-02T16:00:00.000Z"
+        },
+        "Lena Park"
+      ],
+      [
+        "P-3",
+        "Data migration",
+        {
+          "__date": "2026-03-11T16:00:00.000Z"
+        },
+        "",
+        "Raj Patel"
+      ],
+      [
+        "P-3",
+        "Testing",
+        {
+          "__date": "2026-04-15T16:00:00.000Z"
+        },
+        "",
+        "Lena Park"
+      ],
+      [
+        "P-3",
+        "Go-live",
+        {
+          "__date": "2026-05-15T16:00:00.000Z"
+        },
+        "",
+        "Lena Park"
+      ],
+      [
+        "P-4",
+        "Draft",
+        {
+          "__date": "2026-03-06T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-04T16:00:00.000Z"
+        },
+        "Maya Chen"
+      ],
+      [
+        "P-4",
+        "Review",
+        {
+          "__date": "2026-03-13T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-12T16:00:00.000Z"
+        },
+        "Ana Silva"
+      ],
+      [
+        "P-4",
+        "Print",
+        {
+          "__date": "2026-03-27T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-13T16:00:00.000Z"
+        },
+        "Maya Chen"
+      ],
+      [
+        "P-5",
+        "Requirements",
+        {
+          "__date": "2026-03-10T16:00:00.000Z"
+        },
+        "",
+        "Omar Haddad"
+      ]
+    ],
+    "Report Log": [
+      [
+        "Week",
+        "Document ID",
+        "Created"
+      ],
+      [
+        "2026-03-09",
+        "doc-report-0309",
+        {
+          "__date": "2026-03-09T16:00:00.000Z"
+        }
+      ]
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "folder-reports",
+        "name": "Status reports"
+      },
+      {
+        "id": "folder-shared",
+        "name": "Shared with clients"
+      }
+    ],
+    "files": [
+      {
+        "id": "doc-report-0309",
+        "name": "Status report 2026-03-09",
+        "parent": "folder-reports",
+        "doc": "Status report 2026-03-09\n5 project(s): 2 on track, 1 at risk, 0 overdue, 1 complete, 1 on hold, 0 to check."
+      }
+    ]
+  }
+}

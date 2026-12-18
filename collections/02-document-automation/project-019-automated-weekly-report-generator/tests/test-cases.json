@@ -1,0 +1,238 @@
+{
+  "project": "p019",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The report has the exact expected text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Weekly Report 2026-03-09 to 2026-03-15",
+          "equals": "Weekly Report\nMarch 9 – March 15, 2026 · compared with March 2 – March 8\nSummary\nMetric\tThis week\tLast week\tChange\nOrders\t375\t359\t+4.5% ▲\nRevenue\t$18,632\t$17,836\t+4.5% ▲\nSupport tickets\t96\t95\t+1.1% ▲\nSatisfaction\t4.3\t4.3\t-0.5% ▼\nBy team\nTeam\tOrders\tRevenue\tSupport tickets\tSatisfaction\nNorth\t217\t$10,416\t54\t4.4\nSouth\t158\t$8,216\t42\t4.2\nHighlights\nRevenue improved (+4.5%)\nOrders improved (+4.5%)\nSupport tickets got worse (+1.1%)\nSatisfaction got worse (-0.5%)\nData notes\nAll rows were used."
+        }
+      ],
+      "explain": "Weeks, values, changes, highlights."
+    },
+    {
+      "id": "t2",
+      "name": "Summary table values",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "docTable",
+          "doc": "Weekly Report 2026-03-09 to 2026-03-15",
+          "index": 0,
+          "values": [
+            [
+              "Metric",
+              "This week",
+              "Last week",
+              "Change"
+            ],
+            [
+              "Orders",
+              "375",
+              "359",
+              "+4.5% ▲"
+            ],
+            [
+              "Revenue",
+              "$18,632",
+              "$17,836",
+              "+4.5% ▲"
+            ],
+            [
+              "Support tickets",
+              "96",
+              "95",
+              "+1.1% ▲"
+            ],
+            [
+              "Satisfaction",
+              "4.3",
+              "4.3",
+              "-0.5% ▼"
+            ]
+          ]
+        }
+      ],
+      "explain": "Aggregation and formatting."
+    },
+    {
+      "id": "t3",
+      "name": "Report Log records the week",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Report Log",
+          "values": [
+            [
+              "Week Start",
+              "Week End",
+              "Document URL",
+              "Status"
+            ],
+            [
+              "2026-03-02",
+              "2026-03-08",
+              "virtual://docs/earlier-week",
+              "Created"
+            ],
+            [
+              "2026-03-09",
+              "2026-03-15",
+              "virtual://docs/virtual-doc-0001",
+              "Created"
+            ]
+          ]
+        }
+      ],
+      "explain": "appendRow()."
+    },
+    {
+      "id": "t4",
+      "name": "Log names the week and row counts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created report for 2026-03-09 to 2026-03-15 · 14 rows this week, 14 last week, 0 skipped"
+        },
+        {
+          "type": "return",
+          "value": "created"
+        }
+      ],
+      "explain": "14 rows per week."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Metrics: Higher Is Better"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice creates one report",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateWeeklyReport",
+        "generateWeeklyReport"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Weekly Reports",
+          "count": 1
+        },
+        {
+          "type": "return",
+          "value": "skipped"
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t7",
+      "name": "Table headers are shaded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "(() => { const d = state.drive.items.find(i => i.name === \"Weekly Report 2026-03-09 to 2026-03-15\"); if (!d) return false; const t = d.doc.body.filter(e => e.t === \"table\"); return t.length === 2 && t.every(x => x.rows[0].every(c => c.bg === \"#e8eaed\") && x.rows[1].every(c => !c.bg)); })()",
+          "label": "Both headers #e8eaed"
+        }
+      ],
+      "explain": "TableCell.setBackgroundColor()."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: a new team, a text date, a text value, a blank row",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateWeeklyReport",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created report for 2026-03-09 to 2026-03-15 · 15 rows this week, 14 last week, 2 skipped"
+        },
+        {
+          "type": "docText",
+          "doc": "Weekly Report 2026-03-09 to 2026-03-15",
+          "includes": [
+            "West\t10\t$520\t2\t4.8",
+            "2 row(s) skipped"
+          ]
+        }
+      ],
+      "explain": "Validation and grouping."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates the sheets once and a report can be built from them",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupWeeklyReport",
+        "setupWeeklyReport",
+        "generateWeeklyReport"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Daily Metrics",
+          "rows": 29
+        },
+        {
+          "type": "fileCount",
+          "folder": "Weekly Reports",
+          "count": 1
+        }
+      ],
+      "explain": "Idempotent setup with two full weeks."
+    },
+    {
+      "id": "t11",
+      "name": "Real Apps Script: the Monday trigger",
+      "kind": "manual",
+      "manual": "Install the script, run setupWeeklyReport and generateWeeklyReport once by hand, then run installWeeklyTrigger twice. Open Triggers (clock icon) and confirm there is exactly one weekly trigger for generateWeeklyReport on Monday, 7–8 a.m. After the next Monday, confirm a new report and a new Report Log row.",
+      "explain": "Triggers are not simulated; check them in real Apps Script."
+    }
+  ]
+}

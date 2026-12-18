@@ -1,0 +1,9 @@
+ID,Submitted,Requester,Item,Supplier,Amount,Cost Center,Status,Approver,Decision,Approver Draft,Requester Draft
+PR-1001,2026-03-16 09:00:00,ana.silva@example.com,Standing desk,Deskworks,420,OPS,,,,,
+PR-1002,2026-03-16 09:00:00,ben.okafor@example.com,Conference booth,Expo Partners,2400,MKT,,,,,
+PR-1003,2026-03-15 09:00:00,keiko.sato@example.com,Laptop,TechSource,"1,250",IT,,,,,
+PR-1004,2026-03-10 09:00:00,luis.ortega@example.com,Annual software licences,CloudSoft,6000,IT,Awaiting approval,director@example.com,Approved,r-0040,
+PR-1005,2026-03-11 09:00:00,maya.chen@example.com,Trade show travel,Skyways,1500,MKT,Awaiting approval,finance@example.com,Approved,r-0041,
+PR-1006,2026-03-12 09:00:00,dev.patel@example.com,Printer toner,Inkline,180,OPS,Awaiting approval,lead@example.com,Rejected,r-0042,
+PR-1007,2026-03-09 09:00:00,lena.fischer@example.com,Team offsite venue,Lakeside Lodge,3200,OPS,Awaiting approval,finance@example.com,,r-0043,
+PR-1008,2026-03-14 09:00:00,tom.reid@example.com,Projector,AV Hub,900,OPS,Awaiting approval,finance@example.com,,r-0044,

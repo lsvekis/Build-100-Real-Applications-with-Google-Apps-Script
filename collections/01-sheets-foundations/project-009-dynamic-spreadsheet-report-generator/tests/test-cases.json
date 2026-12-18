@@ -1,0 +1,332 @@
+{
+  "project": "p009",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample settings produce the expected Filtered Report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Filtered Report",
+          "values": [
+            [
+              "Date",
+              "Region",
+              "Category",
+              "Rep",
+              "Amount"
+            ],
+            [
+              "2026-03-02",
+              "East",
+              "Software",
+              "Ana",
+              1200
+            ],
+            [
+              "2026-03-03",
+              "West",
+              "Hardware",
+              "Ben",
+              300
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Software",
+              "Ben",
+              640
+            ],
+            [
+              "2026-03-09",
+              "East",
+              "Services",
+              "Cara",
+              220
+            ],
+            [
+              "2026-03-10",
+              "West",
+              "Hardware",
+              "Ana",
+              150
+            ],
+            [
+              "2026-03-12",
+              "East",
+              "Software",
+              "Ana",
+              500
+            ],
+            [
+              "2026-03-15",
+              "west",
+              "Services",
+              "Ben",
+              410
+            ]
+          ]
+        }
+      ],
+      "explain": "Date range, regions, minimum and sort order."
+    },
+    {
+      "id": "t2",
+      "name": "Summary and criteria log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Report Summary",
+          "values": [
+            [
+              "Rep",
+              "Count",
+              "Total",
+              "Average"
+            ],
+            [
+              "Ana",
+              3,
+              1850,
+              616.67
+            ],
+            [
+              "Ben",
+              3,
+              1350,
+              450
+            ],
+            [
+              "Cara",
+              1,
+              220,
+              220
+            ],
+            [
+              "Total",
+              7,
+              3420,
+              488.57
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "2026-03-01 to 2026-03-15; region east, west; category all; min 100; by Rep → 7 rows"
+        }
+      ],
+      "explain": "Grouping by Rep and the criteria line."
+    },
+    {
+      "id": "t3",
+      "name": "An invalid Group By stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Report Settings: Group By must be one of Region, Category, Rep."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Filtered Report",
+          "not": true
+        }
+      ],
+      "explain": "User-facing validation."
+    },
+    {
+      "id": "t4",
+      "name": "Missing Report Settings sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noSettings",
+      "run": "generateReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Report Settings sheet not found."
+        }
+      ],
+      "explain": "Missing input."
+    },
+    {
+      "id": "t5",
+      "name": "No matching rows: header and Total 0",
+      "kind": "local",
+      "dataset": "noMatches",
+      "run": "generateReport",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Filtered Report",
+          "rows": 1
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Report Summary",
+          "values": [
+            [
+              "Rep",
+              "Count",
+              "Total",
+              "Average"
+            ],
+            [
+              "Total",
+              0,
+              0,
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "includes": "→ 0 rows"
+        }
+      ],
+      "explain": "Boundary condition: no division by zero."
+    },
+    {
+      "id": "t6",
+      "name": "Larger dataset: blank rows, missing amounts and spacing; inputs unchanged",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateReport",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "→ 9 rows"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Report Summary",
+          "range": "A2:D2",
+          "values": [
+            [
+              "Ana",
+              4,
+              1970.5,
+              492.63
+            ]
+          ]
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Sales"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Report Settings"
+        }
+      ],
+      "explain": "\"East \" with a trailing space matches; a blank amount and 99.99 do not."
+    },
+    {
+      "id": "t7",
+      "name": "Running twice gives the same result",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateReport",
+        "generateReport"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Filtered Report",
+          "rows": 8
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Summary",
+          "rows": 5
+        }
+      ],
+      "explain": "Repeated execution."
+    },
+    {
+      "id": "t8",
+      "name": "Changing a setting changes the next run",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateReport",
+        "generateReport"
+      ],
+      "between": [
+        {
+          "op": "setCell",
+          "sheet": "Report Settings",
+          "a1": "B7",
+          "value": "Region"
+        }
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Report Summary",
+          "range": "A1:A3",
+          "values": [
+            [
+              "Region"
+            ],
+            [
+              "East"
+            ],
+            [
+              "West"
+            ]
+          ]
+        }
+      ],
+      "explain": "Old summary rows are cleared."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 6
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup does not overwrite existing sheets",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupReportGenerator",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Report Settings"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t11",
+      "name": "Real Sheets: typed dates and time zone",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, type dates in Report Settings in your locale's format and confirm they are right-aligned (dates). Check File → Settings → Time zone, and confirm a sale on the End Date is included.",
+      "explain": "Date parsing depends on the spreadsheet locale."
+    }
+  ]
+}

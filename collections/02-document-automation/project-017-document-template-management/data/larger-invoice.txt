@@ -1,0 +1,4 @@
+Invoice {{Invoice Number}}
+Bill to: {{Client}}
+{{ITEMS}}
+Thank you for your business, {{Client}}.

@@ -1,0 +1,299 @@
+{
+  "project": "p091",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample inbox is queued",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processInbox",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Queue",
+          "values": [
+            [
+              "File ID",
+              "File name",
+              "Last updated",
+              "Type",
+              "Data",
+              "Confidence",
+              "Status",
+              "Decision"
+            ],
+            [
+              "virtual-doc-adatum",
+              "INV-2026-027 Adatum",
+              {
+                "__date": "2026-03-09T16:00:00Z"
+              },
+              "Invoice",
+              "{\"Vendor\":\"Adatum IT\",\"Invoice number\":\"INV-2026-027\",\"Total\":320,\"Due date\":\"2026-03-30\"}",
+              "High",
+              "Ready for review",
+              "Approve"
+            ],
+            [
+              "virtual-doc-cleaning",
+              "Cleaning contract",
+              {
+                "__date": "2026-03-12T10:30:00Z"
+              },
+              "Contract",
+              "{\"Party\":\"Contoso Cleaning Ltd.\",\"Start date\":\"2026-04-01\",\"End date\":\"2027-03-31\",\"Value\":18000}",
+              "High",
+              "Ready for review",
+              ""
+            ],
+            [
+              "virtual-file-fabrikam",
+              "Fabrikam invoice.txt",
+              {
+                "__date": "2026-03-14T09:00:00Z"
+              },
+              "Invoice",
+              "{\"Vendor\":\"Fabrikam Catering\",\"Invoice number\":\"F-5521\",\"Total\":960}",
+              "Medium",
+              "Needs review: Due date is missing; confidence Medium",
+              ""
+            ],
+            [
+              "virtual-doc-northwind",
+              "INV-2026-031 Northwind",
+              {
+                "__date": "2026-03-13T14:00:00Z"
+              },
+              "Invoice",
+              "{\"Vendor\":\"Northwind Office Supplies\",\"Invoice number\":\"INV-2026-031\",\"Total\":1240.5,\"Due date\":\"2026-04-15\"}",
+              "High",
+              "Ready for review",
+              ""
+            ],
+            [
+              "virtual-file-receipt",
+              "Receipt photo.jpg",
+              {
+                "__date": "2026-03-15T18:00:00Z"
+              },
+              "",
+              "",
+              "",
+              "Unsupported: image/jpeg is not read (save it as a Google Doc first)",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "equals": "Inbox: 5 file(s): 2 ready for review, 1 need review, 1 unsupported, 1 unchanged, 0 failed (1187 tokens). Nothing is recorded until a person approves."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Register",
+          "rows": 1
+        }
+      ],
+      "explain": "Nothing is recorded by processing."
+    },
+    {
+      "id": "t2",
+      "name": "A second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "processInbox",
+        "processInbox"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Inbox: 5 file(s): 0 ready for review, 0 need review, 0 unsupported, 5 unchanged, 0 failed (0 tokens). Nothing is recorded until a person approves."
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Queue",
+          "rows": 6
+        }
+      ],
+      "explain": "Unchanged files are skipped."
+    },
+    {
+      "id": "t3",
+      "name": "The key is a header and the text is fenced",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processInbox",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "Due date: 2026-04-15"
+        },
+        {
+          "type": "request",
+          "payloadIncludes": "<data>"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Secrets and prompt injection."
+    },
+    {
+      "id": "t4",
+      "name": "One bad answer fails one file",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "processInbox",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G5",
+          "value": "Failed: The answer for INV-2026-031 Northwind does not follow the schema: answer.type must be one of Invoice, Contract, Other."
+        },
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G3",
+          "value": "Ready for review"
+        },
+        {
+          "type": "log",
+          "includes": "1 failed"
+        }
+      ],
+      "explain": "The others are queued."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: an injected note and a wrong total",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "processInbox",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Inbox: 7 file(s): 1 ready for review, 2 need review, 1 unsupported, 3 unchanged, 0 failed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G6",
+          "value": "Needs review: Total 980 is not in the document"
+        },
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G8",
+          "value": "Needs review: not one of the document types"
+        },
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G2",
+          "value": "Recorded"
+        }
+      ],
+      "explain": "The note is only classified; nothing is approved by text in a document."
+    },
+    {
+      "id": "t6",
+      "name": "Decisions: one rejection, one check, once",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "recordDecisions",
+        "recordDecisions"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Decisions: 0 recorded, 0 rejected, 1 to check. No file was changed."
+        },
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G3",
+          "value": "Rejected"
+        },
+        {
+          "type": "cell",
+          "sheet": "Queue",
+          "a1": "G4",
+          "value": "Check: Due date is missing. Fix it, then approve again."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Register",
+          "rows": 2
+        }
+      ],
+      "explain": "An approved row that is still incomplete is not recorded."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 9
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupCenter",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Document Center",
+          "items": [
+            "Process the inbox→processInbox",
+            "Record decisions→recordDecisions"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Types",
+          "a1": "A2",
+          "value": "Invoice"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Register"
+        }
+      ],
+      "explain": "Setup creates sheets and a practice Doc, never a folder."
+    },
+    {
+      "id": "t9",
+      "name": "The real center",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupCenter, move the Practice invoice Doc into a new folder and save its ID as INBOX_FOLDER_ID. Without a key, process the inbox and use AI Exchange; with your own key and a current GEMINI_MODEL, process a copy. Set Decision to Approve and run Record decisions: one Register row. Run it again: no second row. Check that the Doc is still where you put it.",
+      "explain": "Checked with real Drive and Docs."
+    }
+  ]
+}

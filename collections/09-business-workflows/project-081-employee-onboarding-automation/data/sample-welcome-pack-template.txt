@@ -1,0 +1,6 @@
+Welcome pack
+Welcome to {{Company}}, {{Name}}!
+Role: {{Role}}
+Manager: {{Manager}}
+First day: {{Start Date}}
+Questions? Contact {{HR Contact}}.

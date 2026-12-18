@@ -1,0 +1,51 @@
+[
+  {
+    "label": "Rate History after recordRates",
+    "function": "recordRates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Recorded 3 new rate(s) for 2026-03-13 (0 already recorded)."
+    ],
+    "sheet": "Rate History",
+    "values": [
+      [
+        "Date",
+        "Base",
+        "Currency",
+        "Rate"
+      ],
+      [
+        "2026-03-13",
+        "CAD",
+        "USD",
+        0.6991
+      ],
+      [
+        "2026-03-13",
+        "CAD",
+        "EUR",
+        0.6428
+      ],
+      [
+        "2026-03-13",
+        "CAD",
+        "GBP",
+        0.5402
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of backfillRates",
+    "function": "backfillRates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Backfilled 15 new rate(s) for 5 day(s) from 2026-03-09 to 2026-03-13 (0 already recorded)."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

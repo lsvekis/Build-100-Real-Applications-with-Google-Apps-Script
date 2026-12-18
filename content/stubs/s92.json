@@ -1,0 +1,7 @@
+{"title": "Project 92 — Intelligent Google Workspace Search Application", "stubs": {
+"searchDrive_": "  // Step 2: search the allowed folder with a Drive query (trashed = false and fullText contains each word, joined with or), read each file's text with textOf_(), and return { kind: \"Drive\", source, title, url, evidence, score } for files whose rank_ is above 0.\n  return [];",
+"searchGmail_": "  // Step 2: search the allowed label (label:<name> {words}), join the plain bodies of each thread, and return { kind: \"Gmail\", source, title, url (getPermalink), evidence, score } for threads whose rank_ is above 0.\n  return [];",
+"rank_": "  // Step 3: a word in the title counts 3, each time a word appears in the text counts 1, and the exact phrase (more than one word) adds 5.\n  return 1;",
+"evidence_": "  // Step 3: return the line of the text with the most search words, copied as it is, cut to SEARCH.snippetChars around the first word.\n  return \"\";",
+"showSearch": "  // Step 4: build the Search.html template with the title and show it as a sidebar titled SEARCH.title.\n  console.log(\"showSearch is not built yet.\");"
+}}

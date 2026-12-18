@@ -1,0 +1,7 @@
+Add?,Received,Customer,Email,Subject,Category,Priority,Order #,Summary,Thread ID
+Yes,2026-03-13 10:20:00,Priya Nair,priya.nair@example.com,Where is my order ORD-20417?,Shipping,Normal,ORD-20417,"Hi, I ordered a tent on 2 March and it has not arrived.",inq-1001
+Yes,2026-03-14 05:05:00,Tom Becker,tom.becker@example.net,Refund for damaged stove,Returns & refunds,High,ORD-20388,The camping stove in order ord-20388 arrived damaged.,inq-1002
+Yes,2026-03-14 14:40:00,Keiko Sato,keiko@sato.example,Question about sizes,Product question,Normal,,Do the hiking boots run small?,inq-1003
+Yes,2026-03-15 09:00:00,accounts@brightpath.example,accounts@brightpath.example,Bulk order quote,Sales,High,,We would like a quote for 40 backpacks for a school trip in May.,inq-1004
+Yes,2026-03-15 18:10:00,Luis Ortega,luis.ortega@example.org,Charged twice,Billing,Urgent,ORD-20455,My card was charged twice for order ORD-20455.,inq-1005
+Review,2026-03-16 03:00:00,promo@deals.example,promo@deals.example,You have won a prize,Other,Normal,,Click here to claim your prize.,inq-1006

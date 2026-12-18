@@ -1,0 +1,196 @@
+{
+  "label": "Larger (four days of history already recorded)",
+  "sheets": {
+    "FX Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Base",
+        "CAD"
+      ],
+      [
+        "Symbols",
+        "USD, EUR, GBP"
+      ],
+      [
+        "Backfill Start",
+        "'2026-03-09"
+      ],
+      [
+        "Backfill End",
+        "'2026-03-13"
+      ]
+    ],
+    "Rate History": [
+      [
+        "Date",
+        "Base",
+        "Currency",
+        "Rate"
+      ],
+      [
+        "'2026-03-09",
+        "CAD",
+        "USD",
+        0.6985
+      ],
+      [
+        "'2026-03-09",
+        "CAD",
+        "EUR",
+        0.6421
+      ],
+      [
+        "'2026-03-09",
+        "CAD",
+        "GBP",
+        0.5398
+      ],
+      [
+        "'2026-03-10",
+        "CAD",
+        "USD",
+        0.7002
+      ],
+      [
+        "'2026-03-10",
+        "CAD",
+        "EUR",
+        0.6433
+      ],
+      [
+        "'2026-03-10",
+        "CAD",
+        "GBP",
+        0.5405
+      ],
+      [
+        "'2026-03-11",
+        "CAD",
+        "USD",
+        0.6978
+      ],
+      [
+        "'2026-03-11",
+        "CAD",
+        "EUR",
+        0.6419
+      ],
+      [
+        "'2026-03-11",
+        "CAD",
+        "GBP",
+        0.5391
+      ],
+      [
+        "'2026-03-12",
+        "CAD",
+        "USD",
+        0.6964
+      ],
+      [
+        "'2026-03-12",
+        "CAD",
+        "EUR",
+        0.641
+      ],
+      [
+        "'2026-03-12",
+        "CAD",
+        "GBP",
+        0.5387
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://api.frankfurter.dev/v1/latest",
+      "query": {
+        "base": "CAD",
+        "symbols": "USD,EUR,GBP,CHF"
+      },
+      "body": {
+        "amount": 1,
+        "base": "CAD",
+        "date": "2026-03-13",
+        "rates": {
+          "CHF": 0.6134,
+          "EUR": 0.6428,
+          "GBP": 0.5402,
+          "USD": 0.6991
+        }
+      },
+      "note": "Frankfurter /latest with CHF (sample rates)"
+    },
+    {
+      "url": "https://api.frankfurter.dev/v1/latest",
+      "query": {
+        "base": "CAD"
+      },
+      "body": {
+        "amount": 1,
+        "base": "CAD",
+        "date": "2026-03-13",
+        "rates": {
+          "EUR": 0.6428,
+          "GBP": 0.5402,
+          "USD": 0.6991
+        }
+      },
+      "note": "Frankfurter /latest (sample rates)"
+    },
+    {
+      "url": "https://api.frankfurter.dev/v1/2026-03-09..2026-03-13",
+      "query": {
+        "base": "CAD"
+      },
+      "body": {
+        "amount": 1,
+        "base": "CAD",
+        "start_date": "2026-03-09",
+        "end_date": "2026-03-13",
+        "rates": {
+          "2026-03-09": {
+            "EUR": 0.6421,
+            "GBP": 0.5398,
+            "USD": 0.6985
+          },
+          "2026-03-10": {
+            "EUR": 0.6433,
+            "GBP": 0.5405,
+            "USD": 0.7002
+          },
+          "2026-03-11": {
+            "EUR": 0.6419,
+            "GBP": 0.5391,
+            "USD": 0.6978
+          },
+          "2026-03-12": {
+            "EUR": 0.641,
+            "GBP": 0.5387,
+            "USD": 0.6964
+          },
+          "2026-03-13": {
+            "EUR": 0.6428,
+            "GBP": 0.5402,
+            "USD": 0.6991
+          }
+        }
+      },
+      "note": "Frankfurter time series (sample rates)"
+    },
+    {
+      "url": "https://api.frankfurter.dev/v1/latest",
+      "query": {
+        "base": "XYZ"
+      },
+      "status": 404,
+      "body": {
+        "message": "not found"
+      },
+      "note": "unknown currency (sample error)"
+    }
+  ]
+}

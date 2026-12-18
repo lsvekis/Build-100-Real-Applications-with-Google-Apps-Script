@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Execution log of runWorkflows",
+    "function": "runWorkflows",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Items: 2 done, 2 stopped, 1 waiting for validation, 1 already finished or stopped."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of validateWorkflows",
+    "function": "validateWorkflows",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Workflows: 1 valid, 2 with problems (4 problem(s)). See the Validation sheet."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

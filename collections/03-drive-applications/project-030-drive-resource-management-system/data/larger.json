@@ -1,0 +1,213 @@
+{
+  "label": "Larger (a client folder, capital letters, a Slides deck)",
+  "sheets": {
+    "Categories": [
+      [
+        "Category",
+        "Type",
+        "Name Contains",
+        "Target Folder"
+      ],
+      [
+        "Invoices",
+        "PDF",
+        "invoice",
+        "Library / Finance / Invoices"
+      ],
+      [
+        "Contracts",
+        "PDF",
+        "contract",
+        "Library / Legal / Contracts"
+      ],
+      [
+        "Reports",
+        "Google Docs",
+        "report",
+        "Library / Reports"
+      ],
+      [
+        "Images",
+        "Image",
+        "",
+        "Library / Images"
+      ],
+      [
+        "Spreadsheets",
+        "Google Sheets",
+        "",
+        "Library / Finance"
+      ]
+    ],
+    "Manager Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Search Text",
+        "northwind"
+      ],
+      [
+        "Category",
+        ""
+      ]
+    ]
+  },
+  "props": {
+    "MANAGER_ROOT_ID": "virtual-folder-workspace"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-workspace",
+        "name": "Shared Workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-inbox",
+        "name": "Inbox",
+        "parent": "virtual-folder-workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-library",
+        "name": "Library",
+        "parent": "virtual-folder-workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance",
+        "parent": "virtual-folder-library",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-clients",
+        "name": "Clients",
+        "parent": "virtual-folder-workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-nw",
+        "name": "Northwind",
+        "parent": "virtual-folder-clients",
+        "created": "2025-01-10T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-inv1",
+        "name": "Invoice Northwind 2026-03-02.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 84275,
+        "created": "2026-03-02T15:00:00Z",
+        "updated": "2026-03-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-inv2",
+        "name": "invoice lakeside feb.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 79012,
+        "created": "2026-02-15T15:00:00Z",
+        "updated": "2026-02-15T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-con",
+        "name": "Northwind contract.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 312480,
+        "created": "2026-01-12T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-q1",
+        "name": "Q1 report",
+        "parent": "virtual-folder-inbox",
+        "doc": "! Q1 report",
+        "created": "2026-03-05T15:00:00Z",
+        "updated": "2026-03-11T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-photo",
+        "name": "Team photo.jpg",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "image/jpeg",
+        "size": 1048576,
+        "created": "2025-09-20T15:00:00Z",
+        "updated": "2025-09-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b26",
+        "name": "Budget 2026",
+        "parent": "virtual-folder-inbox",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ]
+        ],
+        "created": "2025-12-01T15:00:00Z",
+        "updated": "2026-03-09T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b25",
+        "name": "Budget 2025",
+        "parent": "virtual-folder-finance",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ]
+        ],
+        "created": "2024-12-01T15:00:00Z",
+        "updated": "2025-12-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-notes",
+        "name": "Meeting notes",
+        "parent": "virtual-folder-inbox",
+        "doc": "! Notes",
+        "created": "2026-03-10T15:00:00Z",
+        "updated": "2026-03-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-readme",
+        "name": "Readme",
+        "parent": "virtual-folder-workspace",
+        "doc": "! How this folder works",
+        "created": "2025-01-10T15:00:00Z",
+        "updated": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-inv3",
+        "name": "INVOICE 0042.PDF",
+        "parent": "virtual-folder-nw",
+        "mimeType": "application/pdf",
+        "size": 50000,
+        "created": "2026-03-13T15:00:00Z",
+        "updated": "2026-03-13T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-logo",
+        "name": "logo.png",
+        "parent": "virtual-folder-nw",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2025-05-01T15:00:00Z",
+        "updated": "2025-05-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-deck",
+        "name": "Kickoff deck",
+        "parent": "virtual-folder-nw",
+        "mimeType": "application/vnd.google-apps.presentation",
+        "created": "2026-02-01T15:00:00Z",
+        "updated": "2026-02-01T15:00:00Z"
+      }
+    ]
+  }
+}

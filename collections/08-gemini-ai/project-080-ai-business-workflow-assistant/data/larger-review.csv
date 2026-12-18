@@ -1,0 +1,16 @@
+Action ID,Request ID,To,Reply subject,Reply body,Decision,Draft ID,Notes
+A-REQ-0,REQ-0,chris.wu@example.com,Re: Opening hours,"Hi,
+
+Thank you for asking. Yes, we are open on Easter Monday.
+
+The Support Team",Approved,,
+A-REQ-8,REQ-8,ivy.chan@example.com,Re: Discount,"Hi,
+
+We do not offer referral discounts at the moment.
+
+The Support Team",Rejected,,
+A-REQ-9,REQ-9,nora.diaz@example.com,Re: Password,"Hi,
+
+Use Forgot password on the sign-in page.
+
+The Support Team",Approved,r-0042,

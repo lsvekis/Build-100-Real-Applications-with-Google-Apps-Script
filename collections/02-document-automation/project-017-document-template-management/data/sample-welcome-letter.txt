@@ -1,0 +1,3 @@
+Welcome, {{Name}}
+Your first day is {{Date}}.
+Your manager is {{ Manager }}.

@@ -1,0 +1,9 @@
+Deadline ID,Item,Owner,Due,Status,Calendar Event ID,Last Reminder,Notes
+D-101,Submit expense report,dana.kim@example.com,2026-03-13,Open,,,
+D-102,Renew software licence,sam.rivera@example.com,2026-03-18,Open,,,
+D-103,Quarterly tax filing,sam.rivera@example.com,2026-03-31,Open,,,
+D-104,Book venue,keiko@sato.example,2026-03-20,Open,ev-d104@virtual.calendar,,
+D-105,Send newsletter,dana.kim@example.com,2026-03-17,Done,ev-d105@virtual.calendar,,
+D-106,Order supplies,keiko(at)sato.example,2026-03-19,Open,,,
+D-107,Update website,dana.kim@example.com,2026-03-16,Open,,,
+D-108,Prepare slides,keiko@sato.example,,Open,,,

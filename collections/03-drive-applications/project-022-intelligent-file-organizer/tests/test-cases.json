@@ -1,0 +1,311 @@
+{
+  "project": "p022",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The plan is rebuilt with approvals kept",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "planOrganization",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Organization Plan",
+          "values": [
+            [
+              "File",
+              "Type",
+              "Proposed Folder",
+              "Rule",
+              "Approve",
+              "Status",
+              "File ID"
+            ],
+            [
+              "Invoice March - Northwind.pdf",
+              "PDF",
+              "Invoices",
+              "keyword \"invoice\", type PDF",
+              "Yes",
+              "Proposed",
+              "virtual-file-inv-nw"
+            ],
+            [
+              "Meeting notes 2026-03-10",
+              "Google Docs",
+              "Meeting Notes",
+              "keyword \"notes\", type Google Docs",
+              "",
+              "Proposed · new folder",
+              "virtual-file-notes"
+            ],
+            [
+              "Q1 Budget.xlsx",
+              "Excel",
+              "Finance",
+              "keyword \"budget\"",
+              "",
+              "Proposed",
+              "virtual-file-budget"
+            ],
+            [
+              "random.txt",
+              "Text",
+              "",
+              "",
+              "",
+              "No match",
+              "virtual-file-random"
+            ],
+            [
+              "Team photo.jpg",
+              "JPEG image",
+              "Images",
+              "type JPEG image",
+              "Yes",
+              "Proposed",
+              "virtual-file-photo"
+            ]
+          ]
+        }
+      ],
+      "explain": "Approvals are looked up by File ID."
+    },
+    {
+      "id": "t2",
+      "name": "Planning never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "planOrganization",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "folderExists",
+          "folder": "Meeting Notes",
+          "not": true
+        }
+      ],
+      "explain": "Read-only planning."
+    },
+    {
+      "id": "t3",
+      "name": "Only approved files still in the Inbox are moved",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedMoves",
+      "expect": [
+        {
+          "type": "fileIn",
+          "id": "virtual-file-inv-nw",
+          "folder": "Invoices"
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-photo",
+          "folder": "Images"
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-budget",
+          "folder": "Inbox"
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-notes",
+          "folder": "Inbox"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Organization Plan",
+          "range": "F1:F7",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Skipped: no longer in Inbox"
+            ],
+            [
+              "Moved 2026-03-16 09:00"
+            ],
+            [
+              "Proposed · new folder"
+            ],
+            [
+              "Proposed"
+            ],
+            [
+              "No match"
+            ],
+            [
+              "Moved 2026-03-16 09:00"
+            ]
+          ]
+        }
+      ],
+      "explain": "Approval plus a parents check."
+    },
+    {
+      "id": "t4",
+      "name": "Every action is logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedMoves",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Organizer Log",
+          "values": [
+            [
+              "Time",
+              "File",
+              "From",
+              "To",
+              "Result"
+            ],
+            [
+              "2026-03-16 09:00",
+              "Invoice Feb - Lakeside.pdf",
+              "",
+              "Invoices",
+              "skipped: no longer in Inbox"
+            ],
+            [
+              "2026-03-16 09:00",
+              "Invoice March - Northwind.pdf",
+              "Inbox",
+              "Invoices",
+              "moved"
+            ],
+            [
+              "2026-03-16 09:00",
+              "Team photo.jpg",
+              "Inbox",
+              "Images",
+              "moved"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Moved 2, skipped 1, waiting for approval 2"
+        }
+      ],
+      "explain": "Audit trail."
+    },
+    {
+      "id": "t5",
+      "name": "A missing rules column stops planning",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "planOrganization",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Organizer Rules: Target Folder"
+        },
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Applying twice moves nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "applyApprovedMoves",
+        "applyApprovedMoves"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Moved 0, skipped 0, waiting for approval 2"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Organizer Log",
+          "rows": 4
+        }
+      ],
+      "explain": "Closed rows stay closed."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: capitals, a PNG, a Word template and a sheet",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "planOrganization",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Proposed 7 moves, 1 new folder(s), 2 without a rule. Drive was not changed."
+        },
+        {
+          "type": "js",
+          "expr": "vals('Organization Plan').some(r => r[0] === 'INVOICE April - Acme.PDF' && r[2] === 'Invoices') && vals('Organization Plan').some(r => r[0] === 'Invoice template.docx' && r[5] === 'No match') && vals('Organization Plan').some(r => r[0] === 'budget forecast' && r[2] === 'Finance')",
+          "expected": "capitals match; Word is not a PDF; type-free rule matches a sheet"
+        }
+      ],
+      "explain": "Rules combine keyword and type; a target-only rule is ignored."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupOrganizer",
+        "setupOrganizer"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Organizer Inbox",
+          "count": 4
+        },
+        {
+          "type": "folderExists",
+          "folder": "Invoices",
+          "parent": "Organized"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Organizer Rules",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: moves keep sharing",
+      "kind": "manual",
+      "manual": "Install the script and run setupOrganizer, planOrganization, approve two rows and run applyApprovedMoves. In Drive, confirm the files moved, open one and check it kept its version history. Then move a proposed file by hand and confirm the next apply skips it.",
+      "explain": "Real moves can only be checked in Drive."
+    }
+  ]
+}

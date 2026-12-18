@@ -1,0 +1,3 @@
+How we test our software
+By Luis Ortega
+Every release runs our automated tests first. We will explain the three levels of tests here.

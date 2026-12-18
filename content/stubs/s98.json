@@ -1,0 +1,5 @@
+{"title": "Project 98 — Configurable Automation Workflow Builder", "stubs": {
+"workflowProblems_": "  // Step 2: for each step: numbered 1..n without gaps; the action is in ACTIONS (else unknown action) and approved; every parameter in action.needs is filled; field is an Items column; check rules parse; copyTo names an existing sheet. Return [{ step, text }].\n  return [];",
+"ruleProblem_": "  // Step 3: parse the rule; number>0 → a number above 0; email → looks like an email address; max:N → a number not above N; oneOf → one of the options. Return \"\" or the reason (for example Amount 1800 is above 1000).\n  return \"\";",
+"runItem_": "  // Step 4: from the step after Done steps, run each action; a reason stops the item (Status Stopped: step N: reason); after each passed step write Done steps; at the end write Status Done. Return \"done\" or \"stopped\".\n  return \"done\";"
+}}

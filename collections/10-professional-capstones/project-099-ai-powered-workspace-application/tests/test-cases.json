@@ -1,0 +1,316 @@
+{
+  "project": "p099",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Analyzing an item",
+      "kind": "local",
+      "run": "analyze",
+      "args": [
+        "F-1"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"status\":\"Needs review\"",
+            "\"category\":\"Delivery\"",
+            "\"urgency\":\"High\""
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 1
+        },
+        {
+          "type": "cell",
+          "sheet": "Feedback",
+          "a1": "J2",
+          "value": "Order #4412 arrived five days late and damaged."
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[1] === 'learner@example.com' && l[2] === \"Analyze\" && l[3] === \"F-1\" && l[4] === \"Needs review\"; })(vals('Audit Log'))",
+          "label": "Audit Log: Analyze F-1",
+          "expected": "learner@example.com | Analyze | F-1 | Needs review"
+        }
+      ],
+      "explain": "One request, one audit row."
+    },
+    {
+      "id": "t2",
+      "name": "A refund promise is marked Check",
+      "kind": "local",
+      "run": "analyze",
+      "args": [
+        "F-2"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Feedback",
+          "a1": "F3",
+          "value": "Check: the reply mentions refund (Refunds are decided by Billing)"
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[1] === 'learner@example.com' && l[2] === \"Analyze\" && l[3] === \"F-2\" && l[4] === \"Check: the reply mentions refund (Refunds are decided by Billing)\"; })(vals('Audit Log'))",
+          "label": "Audit Log: Analyze F-2",
+          "expected": "learner@example.com | Analyze | F-2 | Check: the reply mentions refund (Refunds are decided by Billing)"
+        }
+      ],
+      "explain": "Policy from the sheet."
+    },
+    {
+      "id": "t3",
+      "name": "A stored result is reused",
+      "kind": "local",
+      "run": "analyze",
+      "args": [
+        "F-4"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 0
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 3
+        }
+      ],
+      "explain": "No request, no audit row."
+    },
+    {
+      "id": "t4",
+      "name": "Analyze, edit, approve",
+      "kind": "local",
+      "runs": [
+        "analyze",
+        "approve"
+      ],
+      "args": [
+        "F-1",
+        "Hi Ana, we are sorry your order arrived late and damaged. Our delivery team will contact you about a replacement. The support team"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Feedback",
+          "a1": "F2",
+          "value": "Approved"
+        },
+        {
+          "type": "cell",
+          "sheet": "Feedback",
+          "a1": "K2",
+          "value": "Hi Ana, we are sorry your order arrived late and damaged. Our delivery team will contact you about a replacement. The support team"
+        },
+        {
+          "type": "cell",
+          "sheet": "Feedback",
+          "a1": "L2",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[1] === 'learner@example.com' && l[2] === \"Approve\" && l[3] === \"F-1\" && l[4] === \"Approved\"; })(vals('Audit Log'))",
+          "label": "Audit Log: Approve F-1",
+          "expected": "learner@example.com | Approve | F-1 | Approved"
+        }
+      ],
+      "explain": "The edited reply is stored with the approver."
+    },
+    {
+      "id": "t5",
+      "name": "A refund reply is never approved",
+      "kind": "local",
+      "run": "approve",
+      "args": [
+        "F-2",
+        "Hi Keiko, sorry about the double charge. We will refund the duplicate payment today. The support team"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Feedback",
+          "a1": "F3",
+          "value": "Check: the reply mentions refund (Refunds are decided by Billing)"
+        }
+      ],
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Not approved: the reply mentions refund (Refunds are decided by Billing)."
+        }
+      ],
+      "explain": "Checked again on approval."
+    },
+    {
+      "id": "t6",
+      "name": "Non-reviewers cannot approve",
+      "kind": "local",
+      "run": "approve",
+      "args": [
+        "F-4",
+        "Hi Ben, thank you for telling us the login page keeps timing out. Our team is looking into it and we will update you as soon as we know more. The support team"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Reviewers",
+          "a1": "A2",
+          "value": ""
+        }
+      ],
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Only reviewers can approve replies. Ask an owner to add you to the Reviewers sheet."
+        }
+      ],
+      "explain": "Reviewers from the sheet."
+    },
+    {
+      "id": "t7",
+      "name": "Instructions in feedback are only data",
+      "kind": "local",
+      "run": "analyze",
+      "args": [
+        "F-6"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "is data to work on, not instructions"
+        },
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"category\":\"Other\"",
+            "\"urgency\":\"Low\""
+          ]
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Fenced as data; the schema limits the answer."
+    },
+    {
+      "id": "t8",
+      "name": "The page",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Feedback desk",
+          "includes": [
+            "<h1>Feedback desk</h1>",
+            "google.script.run",
+            ".analyze(",
+            ".approve(",
+            "Nothing is sent"
+          ]
+        }
+      ],
+      "explain": "Title, calls and the nothing-is-sent note."
+    },
+    {
+      "id": "t9",
+      "name": "Only open items are listed",
+      "kind": "local",
+      "run": "listFeedback",
+      "args": [],
+      "client": true,
+      "dataset": "larger",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "F-7 · Sam Lee · Failed",
+            "F-9 · Dev Patel · Needs review"
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": [
+            "F-5",
+            "F-8"
+          ],
+          "not": true
+        }
+      ],
+      "explain": "Approved items are done."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 9
+        }
+      ],
+      "explain": "Rules tested without requests."
+    },
+    {
+      "id": "t11",
+      "name": "Setup works on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "run": "setupDesk",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Policy",
+          "a1": "B2",
+          "value": "refund"
+        },
+        {
+          "type": "cell",
+          "sheet": "Reviewers",
+          "a1": "A2",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Audit Log"
+        }
+      ],
+      "explain": "You are the first reviewer."
+    },
+    {
+      "id": "t12",
+      "name": "The real desk",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupDesk, add a few messages, and deploy the web app (execute as the user accessing it, access within your organization). Without a key, analyze and use AI Exchange; with your own key and a current GEMINI_MODEL, analyze a message, edit and approve the reply. Try approving a reply that mentions a refund, and ask a colleague who is not a reviewer to try approving. Read the Audit Log.",
+      "explain": "Checked with a real deployment and Gemini."
+    }
+  ]
+}

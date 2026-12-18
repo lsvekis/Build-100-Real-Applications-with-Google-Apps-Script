@@ -1,0 +1,5 @@
+{"title": "Project 52 — Interactive Google Workspace Sidebar", "stubs": {
+"getOpenActions": "  // Step 2: open actions (optionally for one owner), sorted by due date, as plain items with text dates.\n  return { items: [], owners: [], count: 0 };",
+"validateAction": "  // Step 3: check action (required, at most SB.maxLength), owner (required) and an optional yyyy-mm-dd due date that is not in the past.\n  return { errors: [], value: { action: \"\", owner: \"\", due: null } };",
+"completeAction": "  // Step 4: find the row with this ID, refuse unknown or finished actions, then set Status to Done.\n  return id;",
+"showSidebar": "  // Step 5: evaluate the Sidebar template (title and maxLength) and show it with getUi().showSidebar().\n  return;"}}

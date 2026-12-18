@@ -1,0 +1,13 @@
+INVOICE
+Northwind Studio
+Invoice number: INV-1001
+Billed to: Acme Co
+Issue date: March 2, 2026
+Due date: April 1, 2026
+Description	Qty	Unit price	Amount
+Website design	1	$1,200.00	$1,200.00
+Hosting (months)	12	$15.00	$180.00
+Subtotal: $1,380.00
+HST (13%): $179.40
+Total due: $1,559.40
+Thank you for your business.

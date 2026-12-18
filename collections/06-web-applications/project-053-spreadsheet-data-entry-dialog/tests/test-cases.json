@@ -1,0 +1,284 @@
+{
+  "project": "p053",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The dialog opens from the template",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "showEntryDialog",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "dialog",
+          "title": "New expense",
+          "includes": [
+            "<option>Travel</option>",
+            "<option>Training</option>",
+            "max=\"2026-03-16\"",
+            "Amount (at most 5000)",
+            "google.script.host.close()"
+          ]
+        }
+      ],
+      "explain": "Template, size, title."
+    },
+    {
+      "id": "t2",
+      "name": "A good form becomes one clean row",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "submitExpense",
+      "args": [
+        {
+          "date": "2026-03-12",
+          "employee": " Ana  Silva ",
+          "category": "Supplies",
+          "amount": "64.80",
+          "description": "Printer paper and toner"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "B5",
+          "value": "Ana Silva"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "C5",
+          "value": "Supplies"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "D5",
+          "value": 64.8
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "F5",
+          "value": "No"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "G5",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "return",
+          "value": {
+            "row": 5,
+            "message": "Saved row 5: Ana Silva, Supplies, 64.80"
+          }
+        }
+      ],
+      "explain": "Tidied and appended."
+    },
+    {
+      "id": "t3",
+      "name": "The receipt rule is enforced on the server",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "submitExpense",
+      "args": [
+        {
+          "date": "2026-03-12",
+          "employee": " Ana  Silva ",
+          "category": "Supplies",
+          "amount": "120",
+          "description": "Printer paper and toner"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "A receipt is required over 75."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Expenses",
+          "rows": 4
+        }
+      ],
+      "explain": "Dependent rule."
+    },
+    {
+      "id": "t4",
+      "name": "Categories must come from the list",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "submitExpense",
+      "args": [
+        {
+          "date": "2026-03-12",
+          "employee": " Ana  Silva ",
+          "category": "Gifts",
+          "amount": "64.80",
+          "description": "Printer paper and toner"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Choose a category from the list."
+        }
+      ],
+      "explain": "Allowed values."
+    },
+    {
+      "id": "t5",
+      "name": "Duplicates are refused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "submitExpense",
+      "args": [
+        {
+          "date": "2026-03-05",
+          "employee": "Ben Okafor",
+          "category": "Meals",
+          "amount": "38.75",
+          "description": "Team lunch"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "This looks like a duplicate of row 3."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Expenses",
+          "rows": 4
+        }
+      ],
+      "explain": "Same day, employee, amount."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: tidy categories and a lower-case duplicate",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "getCategories"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": [
+            "Travel",
+            "Meals",
+            "Supplies",
+            "Software",
+            "Training",
+            "Books"
+          ]
+        }
+      ],
+      "explain": "Trimmed, no blanks, no repeats."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: \" ben okafor \" still counts as a duplicate",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "submitExpense",
+      "args": [
+        {
+          "date": "2026-02-20",
+          "employee": "Ben Okafor",
+          "category": "Travel",
+          "amount": "412",
+          "description": "Flight",
+          "receipt": "yes"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "This looks like a duplicate of row 5."
+        }
+      ],
+      "explain": "Case and spaces ignored."
+    },
+    {
+      "id": "t8",
+      "name": "A missing Categories sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "showEntryDialog",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Categories. Run setupExpenses() first."
+        },
+        {
+          "type": "noHtml"
+        }
+      ],
+      "explain": "No half-built dialog."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and the menu work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupExpenses",
+        "setupExpenses",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Expenses",
+          "items": [
+            "New expense…→showEntryDialog"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Expenses",
+          "rows": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Categories",
+          "rows": 6
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Sheets: the dialog saves rows",
+      "kind": "manual",
+      "manual": "Install the script with Dialog and DialogCss as HTML files, run setupExpenses, reload, choose Expenses → New expense…. Save an empty form, a claim over 75 without a receipt, a valid claim with Save and add another, and one with Save and close. Check the Expenses sheet.",
+      "explain": "Checked in a real spreadsheet."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "label": "Line Items sheet missing",
+  "sheets": {
+    "Invoices": [
+      [
+        "Invoice #",
+        "Client",
+        "Issue Date",
+        "Due Days",
+        "Total",
+        "Status",
+        "PDF URL"
+      ],
+      [
+        "INV-1001",
+        "Acme Co",
+        "2026-03-02",
+        30,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1002",
+        "Birch Ltd",
+        "2026-03-09",
+        14,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1003",
+        "Cedar Inc",
+        "2026-03-10",
+        30,
+        "",
+        "",
+        ""
+      ],
+      [
+        "INV-1004",
+        "Delta LLC",
+        "2026-03-12",
+        30,
+        1412.5,
+        "PDF created",
+        "virtual://drive/earlier-inv-1004"
+      ],
+      [
+        "INV-1005",
+        "Echo Arts",
+        "2026-03-16",
+        7,
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Invoice Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Business Name",
+        "Northwind Studio"
+      ],
+      [
+        "Tax Rate",
+        0.13
+      ],
+      [
+        "Tax Label",
+        "HST"
+      ],
+      [
+        "Currency",
+        "$"
+      ]
+    ]
+  },
+  "props": {
+    "TEMPLATE_ID": "virtual-template-invoice",
+    "INVOICE_FOLDER_ID": "virtual-folder-invoices"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-invoices",
+        "name": "Invoices"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-invoice",
+        "name": "Invoice Template",
+        "doc": "! INVOICE\n{{Business}}\nInvoice number: {{Invoice}}\nBilled to: {{Client}}\nIssue date: {{Issue Date}}\nDue date: {{Due Date}}\n{{ITEMS}}\nSubtotal: {{Subtotal}}\n{{Tax Label}} ({{Tax Rate}}): {{Tax}}\nTotal due: {{Total}}\nThank you for your business."
+      }
+    ]
+  },
+  "hidden": true
+}

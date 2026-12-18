@@ -1,0 +1,288 @@
+{
+  "project": "p024",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview is rebuilt",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewNames",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Rename Preview",
+          "values": [
+            [
+              "Current Name",
+              "Proposed Name",
+              "Approve",
+              "Status",
+              "File ID"
+            ],
+            [
+              "2026-01-15 Launch Plan.pdf",
+              "2026-01-15 Launch Plan.pdf",
+              "",
+              "Already standard",
+              "virtual-file-launch"
+            ],
+            [
+              "budget   v2 (1).xlsx",
+              "2026-02-20 Budget V2.xlsx",
+              "",
+              "Proposed",
+              "virtual-file-budget"
+            ],
+            [
+              "Company logo.png",
+              "2025-11-12 Company Logo.png",
+              "",
+              "Proposed",
+              "virtual-file-logo"
+            ],
+            [
+              "Copy of meeting_notes_20260310",
+              "2026-03-10 Meeting Notes",
+              "Yes",
+              "Proposed",
+              "virtual-file-notes"
+            ],
+            [
+              "FINAL invoice northwind 2026-03-02.pdf",
+              "2026-03-02 Invoice Northwind.pdf",
+              "Yes",
+              "Proposed",
+              "virtual-file-inv1"
+            ],
+            [
+              "Invoice Northwind 2026-03-02.pdf",
+              "",
+              "",
+              "Conflict: same name as FINAL invoice northwind 2026-03-02.pdf",
+              "virtual-file-inv2"
+            ]
+          ]
+        }
+      ],
+      "explain": "Proposals, standard names, conflicts and kept approvals."
+    },
+    {
+      "id": "t2",
+      "name": "Previewing never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewNames",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "log",
+          "equals": "Proposed 4 renames, 1 already standard, 1 conflict(s). Drive was not changed."
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t3",
+      "name": "Only approved, unchanged files are renamed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedRenames",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Rename Preview",
+          "range": "D1:D7",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Already standard"
+            ],
+            [
+              "Proposed"
+            ],
+            [
+              "Renamed 2026-03-16 09:00"
+            ],
+            [
+              "Renamed 2026-03-16 09:00"
+            ],
+            [
+              "Conflict: same name as FINAL invoice northwind 2026-03-02.pdf"
+            ],
+            [
+              "Skipped: renamed since preview"
+            ]
+          ]
+        },
+        {
+          "type": "docExists",
+          "doc": "2026-03-02 Invoice Northwind.pdf",
+          "folder": "Client Files"
+        },
+        {
+          "type": "docExists",
+          "doc": "budget   v2 (1).xlsx",
+          "folder": "Client Files"
+        }
+      ],
+      "explain": "Approval plus a name check."
+    },
+    {
+      "id": "t4",
+      "name": "Renames are logged with the old name",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedRenames",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Rename Log",
+          "values": [
+            [
+              "Time",
+              "File ID",
+              "Old Name",
+              "New Name"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-notes",
+              "Copy of meeting_notes_20260310",
+              "2026-03-10 Meeting Notes"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-inv1",
+              "FINAL invoice northwind 2026-03-02.pdf",
+              "2026-03-02 Invoice Northwind.pdf"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Renamed 2, skipped 1, waiting for approval 1"
+        }
+      ],
+      "explain": "Undo is possible by hand."
+    },
+    {
+      "id": "t5",
+      "name": "An unknown Case stops the preview",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewNames",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Naming Settings: Case must be Title, Lower or Upper."
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Applying twice renames nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "applyApprovedRenames",
+        "applyApprovedRenames"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Renamed 0, skipped 0, waiting for approval 1"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Rename Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Closed rows stay closed."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: underscores, dotted Google names, impossible dates",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "previewNames",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Rename Preview').some(r => r[0] === 'Scan_2026_02_28 receipt.JPG' && r[1] === '2026-02-28 Scan Receipt.jpg')",
+          "expected": "underscore date found"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Rename Preview').some(r => r[0] === 'Q1.Review notes' && r[1] === '2026-03-05 Q1.review Notes')",
+          "expected": "Google file keeps its dot"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Rename Preview').some(r => r[0] === 'order 20261399.csv' && r[1] === '2026-02-11 Order 20261399.csv')",
+          "expected": "impossible date ignored"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Rename Preview').some(r => r[0] === 'draft - proposal - Lakeside.docx' && r[1] === '2026-03-09 Proposal Lakeside.docx')",
+          "expected": "draft removed, dashes split words"
+        }
+      ],
+      "explain": "Edge cases of the convention."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupNaming",
+        "setupNaming"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Naming Practice",
+          "count": 4
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Naming Settings",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: links survive a rename",
+      "kind": "manual",
+      "manual": "Install the script, run setupNaming and previewNames, approve two rows and run applyApprovedRenames. Copy a renamed file's link from before the rename (from the log's File ID) and confirm it still opens the file.",
+      "explain": "Link behaviour can only be checked in Drive."
+    }
+  ]
+}

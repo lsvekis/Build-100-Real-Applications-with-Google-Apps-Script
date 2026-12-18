@@ -1,0 +1,560 @@
+{
+  "project": "p030",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The inventory and dashboard are built",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildInventory",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Inventory",
+          "values": [
+            [
+              "Name",
+              "Type",
+              "Folder",
+              "Modified",
+              "Size (KB)",
+              "Category",
+              "Target Folder",
+              "In Place",
+              "ID"
+            ],
+            [
+              "Readme",
+              "Google Docs",
+              "Shared Workspace",
+              {
+                "__date": "2025-01-10T15:00:00Z"
+              },
+              0,
+              "Uncategorized",
+              "",
+              "",
+              "virtual-file-readme"
+            ],
+            [
+              "Budget 2026",
+              "Google Sheets",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-09T15:00:00Z"
+              },
+              0,
+              "Spreadsheets",
+              "Library / Finance",
+              "No",
+              "virtual-file-b26"
+            ],
+            [
+              "invoice lakeside feb.pdf",
+              "PDF",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-02-15T15:00:00Z"
+              },
+              77.2,
+              "Invoices",
+              "Library / Finance / Invoices",
+              "No",
+              "virtual-file-inv2"
+            ],
+            [
+              "Invoice Northwind 2026-03-02.pdf",
+              "PDF",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-02T15:00:00Z"
+              },
+              82.3,
+              "Invoices",
+              "Library / Finance / Invoices",
+              "No",
+              "virtual-file-inv1"
+            ],
+            [
+              "Meeting notes",
+              "Google Docs",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-10T15:00:00Z"
+              },
+              0,
+              "Uncategorized",
+              "",
+              "",
+              "virtual-file-notes"
+            ],
+            [
+              "Northwind contract.pdf",
+              "PDF",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-12T15:00:00Z"
+              },
+              305.2,
+              "Contracts",
+              "Library / Legal / Contracts",
+              "No",
+              "virtual-file-con"
+            ],
+            [
+              "Q1 report",
+              "Google Docs",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-11T15:00:00Z"
+              },
+              0,
+              "Reports",
+              "Library / Reports",
+              "No",
+              "virtual-file-q1"
+            ],
+            [
+              "Team photo.jpg",
+              "Image",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2025-09-20T15:00:00Z"
+              },
+              1024,
+              "Images",
+              "Library / Images",
+              "No",
+              "virtual-file-photo"
+            ],
+            [
+              "Budget 2025",
+              "Google Sheets",
+              "Shared Workspace / Library / Finance",
+              {
+                "__date": "2025-12-20T15:00:00Z"
+              },
+              0,
+              "Spreadsheets",
+              "Library / Finance",
+              "Yes",
+              "virtual-file-b25"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "values": [
+            [
+              "Category",
+              "Files",
+              "In Place",
+              "To Move"
+            ],
+            [
+              "Invoices",
+              2,
+              0,
+              2
+            ],
+            [
+              "Contracts",
+              1,
+              0,
+              1
+            ],
+            [
+              "Reports",
+              1,
+              0,
+              1
+            ],
+            [
+              "Images",
+              1,
+              0,
+              1
+            ],
+            [
+              "Spreadsheets",
+              2,
+              1,
+              1
+            ],
+            [
+              "Uncategorized",
+              2,
+              0,
+              0
+            ],
+            [
+              "Total",
+              9,
+              1,
+              6
+            ]
+          ]
+        }
+      ],
+      "explain": "Categories, targets, in place."
+    },
+    {
+      "id": "t2",
+      "name": "Search filters the sheet without changing Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchInventory",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Search Results",
+          "values": [
+            [
+              "Name",
+              "Type",
+              "Folder",
+              "Modified",
+              "Size (KB)",
+              "Category",
+              "Target Folder",
+              "In Place",
+              "ID"
+            ],
+            [
+              "Invoice Northwind 2026-03-02.pdf",
+              "PDF",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-02T15:00:00Z"
+              },
+              82.3,
+              "Invoices",
+              "Library / Finance / Invoices",
+              "No",
+              "virtual-file-inv1"
+            ],
+            [
+              "Northwind contract.pdf",
+              "PDF",
+              "Shared Workspace / Inbox",
+              {
+                "__date": "2026-03-01T15:00:00Z"
+              },
+              305.2,
+              "Contracts",
+              "Library / Legal / Contracts",
+              "No",
+              "virtual-file-con"
+            ]
+          ]
+        },
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "log",
+          "equals": "Search \"northwind\": 2 of 9 files."
+        }
+      ],
+      "explain": "Read-only search."
+    },
+    {
+      "id": "t3",
+      "name": "Planning never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "planOrganization",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Organization Plan",
+          "values": [
+            [
+              "File",
+              "From",
+              "To",
+              "Category",
+              "Approve",
+              "Status",
+              "File ID",
+              "Modified"
+            ],
+            [
+              "Budget 2026",
+              "Inbox",
+              "Library / Finance",
+              "Spreadsheets",
+              "Yes",
+              "Proposed",
+              "virtual-file-b26",
+              {
+                "__date": "2026-03-09T15:00:00Z"
+              }
+            ],
+            [
+              "invoice lakeside feb.pdf",
+              "Inbox",
+              "Library / Finance / Invoices",
+              "Invoices",
+              "Yes",
+              "Proposed",
+              "virtual-file-inv2",
+              {
+                "__date": "2026-02-15T15:00:00Z"
+              }
+            ],
+            [
+              "Invoice Northwind 2026-03-02.pdf",
+              "Inbox",
+              "Library / Finance / Invoices",
+              "Invoices",
+              "Yes",
+              "Proposed",
+              "virtual-file-inv1",
+              {
+                "__date": "2026-03-02T15:00:00Z"
+              }
+            ],
+            [
+              "Northwind contract.pdf",
+              "Inbox",
+              "Library / Legal / Contracts",
+              "Contracts",
+              "",
+              "Proposed",
+              "virtual-file-con",
+              {
+                "__date": "2026-03-12T15:00:00Z"
+              }
+            ],
+            [
+              "Q1 report",
+              "Inbox",
+              "Library / Reports",
+              "Reports",
+              "",
+              "Proposed",
+              "virtual-file-q1",
+              {
+                "__date": "2026-03-11T15:00:00Z"
+              }
+            ],
+            [
+              "Team photo.jpg",
+              "Inbox",
+              "Library / Images",
+              "Images",
+              "",
+              "Proposed",
+              "virtual-file-photo",
+              {
+                "__date": "2025-09-20T15:00:00Z"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Fresh plan, kept approvals."
+    },
+    {
+      "id": "t4",
+      "name": "Only approved, unchanged files are moved and logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedPlan",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Organization Plan",
+          "range": "F1:F7",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Moved 2026-03-16 09:00"
+            ],
+            [
+              "Moved 2026-03-16 09:00"
+            ],
+            [
+              "Moved 2026-03-16 09:00"
+            ],
+            [
+              "Skipped: changed since the plan"
+            ],
+            [
+              "Proposed"
+            ],
+            [
+              "Proposed"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Manager Log",
+          "values": [
+            [
+              "Time",
+              "File ID",
+              "File",
+              "From",
+              "To"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-b26",
+              "Budget 2026",
+              "Inbox",
+              "Library / Finance"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-inv2",
+              "invoice lakeside feb.pdf",
+              "Inbox",
+              "Library / Finance / Invoices"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-inv1",
+              "Invoice Northwind 2026-03-02.pdf",
+              "Inbox",
+              "Library / Finance / Invoices"
+            ]
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "state.drive.items.every(i => !i.trashed)",
+          "expected": "nothing trashed"
+        }
+      ],
+      "explain": "Approval plus a change check."
+    },
+    {
+      "id": "t5",
+      "name": "An invalid category stops the inventory",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildInventory",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Categories row 6: unknown Type \"Spreadsheet\"."
+        }
+      ],
+      "explain": "Fail fast with the row."
+    },
+    {
+      "id": "t6",
+      "name": "Existing folders are reused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedPlan",
+      "expect": [
+        {
+          "type": "folderCount",
+          "parent": "Shared Workspace / Library",
+          "count": 1
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-b26",
+          "folder": "Shared Workspace / Library / Finance"
+        },
+        {
+          "type": "log",
+          "equals": "Moved 3, skipped 1, waiting for approval 2 · created 1 folder(s): Library / Finance / Invoices. Nothing was deleted."
+        }
+      ],
+      "explain": "Create only what is missing."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: client folders, capitals, other types",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "planOrganization",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Organization Plan').some(r => r[0] === 'INVOICE 0042.PDF' && r[1] === 'Clients / Northwind' && r[2] === 'Library / Finance / Invoices')",
+          "expected": "capital invoice proposed from a client folder"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Organization Plan').some(r => r[0] === 'logo.png' && r[3] === 'Images')",
+          "expected": "PNG is an image"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Inventory').some(r => r[0] === 'Kickoff deck' && r[5] === 'Uncategorized')",
+          "expected": "Slides deck uncategorized"
+        }
+      ],
+      "explain": "Edge cases."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupManager",
+        "setupManager",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Drive Manager",
+          "items": [
+            "1. Build inventory→buildInventory",
+            "2. Search inventory→searchInventory",
+            "3. Plan organization (no changes)→planOrganization",
+            "4. Apply approved plan→applyApprovedPlan"
+          ]
+        },
+        {
+          "type": "fileCount",
+          "folder": "Managed Workspace / Inbox",
+          "count": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Categories",
+          "rows": 6
+        }
+      ],
+      "explain": "Idempotent setup and a working menu."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: the full cycle",
+      "kind": "manual",
+      "manual": "Install the script, run setupManager, reload the spreadsheet so the Drive Manager menu appears, and use it: build the inventory, search, plan, approve two rows and apply. Check the new Library folders in Drive and Manager Log.",
+      "explain": "Menus and real moves can only be checked in Google."
+    }
+  ]
+}

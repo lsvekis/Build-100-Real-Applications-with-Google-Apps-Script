@@ -1,0 +1,5 @@
+{"title": "Project 88 — Business Operations Audit Dashboard", "stubs": {
+"summarize_": "  // Step 2: group rows by workflow in first-seen order. For each: runs (distinct run IDs), actions, failed, percent (rounded), lastRun (latest time), lastFailures (failed rows in that run) and status: Stale (older than staleHours), Failing (lastFailures) or OK.\n  return [];",
+"unresolved_": "  // Step 3: walk the rows by time. Per workflow + record, a Success resets the count; a Failed row counts and keeps the first failure time. Return the records whose latest row failed, oldest first failure first.\n  return [];",
+"failureSummary": "  // Step 4: count failed rows by cause_(message), most frequent first (ties in first-seen order), and log \"Failures by cause: <cause> <n>, ….\"\n  console.log(\"The failure summary is not built yet.\");\n  return [];"
+}}

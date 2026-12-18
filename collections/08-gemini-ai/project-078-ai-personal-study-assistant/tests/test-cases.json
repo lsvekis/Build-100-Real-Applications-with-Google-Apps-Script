@@ -1,0 +1,369 @@
+{
+  "project": "p078",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample becomes seven checked questions",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "makeQuestions",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Questions",
+          "values": [
+            [
+              "Topic",
+              "Question",
+              "A",
+              "B",
+              "C",
+              "D",
+              "Correct",
+              "Explanation",
+              "Source",
+              "My answer",
+              "Result"
+            ],
+            [
+              "Photosynthesis",
+              "Where in plant cells does photosynthesis happen?",
+              "In the chloroplasts",
+              "In the mitochondria",
+              "In the nucleus",
+              "In the cell wall",
+              "A",
+              "The notes say photosynthesis happens in the chloroplasts.",
+              "Photosynthesis happens in the chloroplasts of plant cells.",
+              "",
+              ""
+            ],
+            [
+              "Photosynthesis",
+              "Which gas does photosynthesis produce?",
+              "Carbon dioxide",
+              "Oxygen",
+              "Nitrogen",
+              "Hydrogen",
+              "B",
+              "Photosynthesis makes glucose and oxygen.",
+              "It uses light energy, water and carbon dioxide to make glucose and oxygen.",
+              "",
+              ""
+            ],
+            [
+              "Cell respiration",
+              "Where does cell respiration mainly happen?",
+              "In the mitochondria",
+              "In the chloroplasts",
+              "In the cell membrane",
+              "In the nucleus",
+              "A",
+              "The notes say it happens mainly in the mitochondria.",
+              "It happens mainly in the mitochondria.",
+              "",
+              ""
+            ],
+            [
+              "Cell respiration",
+              "What does cell respiration release from glucose?",
+              "Water",
+              "Energy",
+              "Light",
+              "Chlorophyll",
+              "B",
+              "Cell respiration releases energy from glucose.",
+              "Cell respiration releases energy from glucose.",
+              "",
+              ""
+            ],
+            [
+              "The water cycle",
+              "What makes water evaporate from oceans and lakes?",
+              "The sun heating it",
+              "The moon",
+              "Wind only",
+              "Clouds",
+              "A",
+              "Water evaporates when the sun heats it.",
+              "Water evaporates from oceans and lakes when the sun heats it.",
+              "",
+              ""
+            ],
+            [
+              "The water cycle",
+              "What happens when water vapour cools?",
+              "It evaporates",
+              "It condenses into clouds",
+              "It freezes into hail",
+              "It disappears",
+              "B",
+              "Cooling vapour condenses into clouds.",
+              "Water vapour cools and condenses into clouds.",
+              "",
+              ""
+            ],
+            [
+              "The water cycle",
+              "Which of these is a form of precipitation?",
+              "Evaporation",
+              "Condensation",
+              "Snow",
+              "Vapour",
+              "C",
+              "Rain, snow and hail are precipitation.",
+              "Precipitation returns water to the ground as rain, snow or hail.",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Topics",
+          "values": [
+            [
+              "Topic",
+              "Fingerprint",
+              "Questions",
+              "Status"
+            ],
+            [
+              "Photosynthesis",
+              "P48e2e777",
+              2,
+              "2 question(s); rejected: quote not in the notes for \"Why do leaves look green?\""
+            ],
+            [
+              "Cell respiration",
+              "Pa515c03d",
+              2,
+              "2 question(s); rejected: choices repeat in \"What does aerobic respiration produce?\""
+            ],
+            [
+              "The water cycle",
+              "P294bb798",
+              3,
+              "3 question(s)"
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "equals": "Made 7 question(s) for 3 topic(s): 2 rejected, 0 unchanged, 0 changed (1637 tokens)."
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Biology notes"
+        }
+      ],
+      "explain": "Two rejected; the notes are not changed."
+    },
+    {
+      "id": "t2",
+      "name": "A second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "makeQuestions",
+        "makeQuestions"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Made 0 question(s) for 3 topic(s): 0 rejected, 3 unchanged, 0 changed (0 tokens)."
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Questions",
+          "rows": 8
+        }
+      ],
+      "explain": "Fingerprints."
+    },
+    {
+      "id": "t3",
+      "name": "The key is a header, not in the log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "makeQuestions",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "Topic: Photosynthesis"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Secrets."
+    },
+    {
+      "id": "t4",
+      "name": "One bad answer fails one topic",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "makeQuestions",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Topics",
+          "a1": "D2",
+          "value": "Failed: The answer for Photosynthesis does not follow the schema: answer.questions[1].answer is above 3."
+        },
+        {
+          "type": "cell",
+          "sheet": "Topics",
+          "a1": "C4",
+          "value": 3
+        },
+        {
+          "type": "log",
+          "includes": "1 failed"
+        }
+      ],
+      "explain": "Isolation."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: unchanged, changed, new and a duplicate",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "makeQuestions",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Made 4 question(s) for 4 topic(s): 1 rejected, 1 unchanged, 1 changed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Topics",
+          "a1": "D3",
+          "value": "Notes changed: delete this topic's old questions if you want, then clear its Fingerprint to make new ones"
+        },
+        {
+          "type": "cell",
+          "sheet": "Topics",
+          "a1": "D5",
+          "value": "1 question(s); rejected: duplicate question \"Which of these is a form of precipitation?\""
+        },
+        {
+          "type": "requestCount",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Questions",
+          "rows": 9
+        }
+      ],
+      "explain": "Old questions and answers are kept."
+    },
+    {
+      "id": "t6",
+      "name": "Marking and scores",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "scoreQuiz",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Score",
+          "values": [
+            [
+              "Topic",
+              "Answered",
+              "Correct",
+              "Score %"
+            ],
+            [
+              "Cell respiration",
+              1,
+              1,
+              100
+            ],
+            [
+              "Photosynthesis",
+              2,
+              1,
+              50
+            ]
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Questions",
+          "a1": "K5",
+          "value": "Use A, B, C or D"
+        },
+        {
+          "type": "log",
+          "equals": "Answered 3 of 4: 2 correct (67%)."
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "No AI involved."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupStudy",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "AI Study",
+          "items": [
+            "Make questions for new topics→makeQuestions",
+            "Mark my answers→scoreQuiz"
+          ]
+        },
+        {
+          "type": "docExists",
+          "doc": "Practice study notes"
+        }
+      ],
+      "explain": "Setup never stores a key."
+    },
+    {
+      "id": "t9",
+      "name": "Real notes",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupStudy and allow access. Without a key, run makeQuestions and use AI Exchange; with your own key and a current GEMINI_MODEL, run it again on a copy. Check each Source against the Doc, answer a few questions and run scoreQuiz. Open the notes Doc: it is unchanged.",
+      "explain": "Checked with real Docs."
+    }
+  ]
+}

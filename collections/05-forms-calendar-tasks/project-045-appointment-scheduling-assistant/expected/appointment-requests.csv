@@ -1,0 +1,7 @@
+Request ID,Name,Email,Minutes,Earliest,Latest,Preferred,Status,Option 1,Option 2,Option 3,Notes
+R-101,Keiko Sato,keiko@sato.example,30,2026-03-17,2026-03-20,Any,Proposed,2026-03-17 10:30:00,2026-03-19 16:30:00,,
+R-102,Dana Kim,dana.kim@example.com,45,2026-03-17,2026-03-20,Any,Proposed,2026-03-17 11:30:00,2026-03-19 12:00:00,2026-03-20 09:00:00,
+R-103,Luis Ortega,luis.ortega@example.org,60,2026-03-17,2026-03-20,Morning,Proposed,2026-03-20 10:00:00,,,Only 1 option(s) found.
+R-104,Priya Nair,priya.nair@example.com,90,2026-03-19,2026-03-20,Afternoon,Proposed,2026-03-19 13:00:00,,,Only 1 option(s) found.
+R-105,Omar Haddad,omar@cedar.example,30,2026-03-18,2026-03-18,Any,No times available,,,,No free 30-minute time from Wed 18 Mar to Wed 18 Mar.
+R-106,Ivan Petrov,ivan@example.com,300,2026-03-17,2026-03-20,Any,Check request,,,,Minutes must be a whole number from 15 to 240.

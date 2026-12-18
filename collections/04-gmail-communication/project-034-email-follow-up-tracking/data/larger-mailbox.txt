@@ -1,0 +1,100 @@
+=== Thread thread-proposal · labels: Follow-up
+From: Sam Rivera <learner@example.com>
+To: Ana Silva <ana.silva@example.com>
+Date: 2026-03-09 15:00 UTC
+Subject: Proposal for Q2
+
+Here is the proposal.
+
+=== Thread thread-contract · labels: Follow-up
+From: learner@example.com
+To: Ben Okafor <ben@lakeside.example>
+Date: 2026-03-10 14:00 UTC
+Subject: Contract signature
+
+Could you sign?
+
+From: Ben Okafor <ben@lakeside.example>
+To: learner@example.com
+Date: 2026-03-12 16:00 UTC
+Subject: Re: Contract signature
+
+Signed, attached.
+
+=== Thread thread-workshop · labels: Follow-up
+From: learner@example.com
+To: Farah Haddad <farah@cedar.example>
+Date: 2026-03-13 15:00 UTC
+Subject: Workshop dates
+
+Which dates suit you?
+
+=== Thread thread-invoice · labels: Follow-up
+From: george.li@lilogistics.example
+To: learner@example.com
+Date: 2026-03-10 14:00 UTC
+Subject: Invoice 0042
+
+Invoice attached.
+
+From: learner@example.com
+To: george.li@lilogistics.example
+Date: 2026-03-11 14:00 UTC
+Subject: Re: Invoice 0042
+
+Paid today; can you confirm?
+
+=== Thread thread-catalog · labels: Follow-up
+From: learner@example.com
+To: Emma Wong <emma@harborfoods.example>
+Date: 2026-03-02 15:00 UTC
+Subject: Catalog request
+
+Catalog attached.
+
+=== Thread thread-partner · labels: Follow-up
+From: learner@example.com
+To: Lena Berg <lena@harbor.example>
+Date: 2026-03-13 16:00 UTC
+Subject: Partnership idea
+
+Shall we talk?
+
+=== Thread thread-news
+From: news@shop.example
+To: learner@example.com
+Date: 2026-03-15 11:00 UTC
+Subject: Weekly deals
+
+Sale
+
+=== Thread thread-quote · labels: Follow-up
+From: learner@example.com
+To: "Murphy, Jo" <jo@murphy.example>
+Date: 2026-03-06 02:30 UTC
+Subject: Quote for the fit-out
+
+Quote attached.
+
+=== Thread thread-visit · labels: Follow-up, Clients
+From: learner@example.com
+To: ops@cedar.example
+Date: 2026-03-12 14:00 UTC
+Subject: Site visit
+
+Does Friday work?
+
+From: ops@cedar.example
+To: learner@example.com
+Date: 2026-03-12 15:00 UTC
+Subject: Re: Site visit
+
+Friday is fine.
+
+From: learner@example.com
+To: ops@cedar.example
+Date: 2026-03-12 16:00 UTC
+Subject: Re: Site visit
+
+Booked, see you then.
+

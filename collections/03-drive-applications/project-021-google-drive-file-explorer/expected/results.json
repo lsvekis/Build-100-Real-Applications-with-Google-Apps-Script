@@ -1,0 +1,160 @@
+[
+  {
+    "label": "Drive Explorer after a run",
+    "function": "exploreDrive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Listed 6 files and 3 folders · 5 file types · 1 folder(s) below the depth limit not opened"
+    ],
+    "sheet": "Drive Explorer",
+    "values": [
+      [
+        "Path",
+        "Name",
+        "Type",
+        "Size (KB)",
+        "Modified",
+        "Owner",
+        "ID"
+      ],
+      [
+        "Team Drive Practice",
+        "Budget 2026.xlsx",
+        "Excel",
+        48,
+        "2026-02-20 09:10",
+        "learner@example.com",
+        "virtual-file-budget"
+      ],
+      [
+        "Team Drive Practice",
+        "logo.png",
+        "PNG image",
+        20,
+        "2025-11-12 11:45",
+        "learner@example.com",
+        "virtual-file-logo"
+      ],
+      [
+        "Team Drive Practice",
+        "Team Handbook",
+        "Google Docs",
+        0,
+        "2026-03-02 10:30",
+        "learner@example.com",
+        "virtual-file-handbook"
+      ],
+      [
+        "Team Drive Practice",
+        "Projects",
+        "Folder",
+        "",
+        "2026-03-10 11:00",
+        "learner@example.com",
+        "virtual-folder-projects"
+      ],
+      [
+        "Team Drive Practice / Projects",
+        "Launch Plan.pdf",
+        "PDF",
+        150,
+        "2026-01-15 15:00",
+        "learner@example.com",
+        "virtual-file-launch"
+      ],
+      [
+        "Team Drive Practice / Projects",
+        "Website Brief",
+        "Google Docs",
+        0,
+        "2026-03-10 09:20",
+        "learner@example.com",
+        "virtual-file-brief"
+      ],
+      [
+        "Team Drive Practice / Projects",
+        "Archive 2025",
+        "Folder",
+        "",
+        "2025-12-19 12:00",
+        "learner@example.com",
+        "virtual-folder-archive"
+      ],
+      [
+        "Team Drive Practice",
+        "Shared with clients",
+        "Folder",
+        "",
+        "2026-03-12 14:00",
+        "ana@example.com",
+        "virtual-folder-clients"
+      ],
+      [
+        "Team Drive Practice / Shared with clients",
+        "Price List.csv",
+        "CSV",
+        2,
+        "2026-03-12 14:00",
+        "ana@example.com",
+        "virtual-file-prices"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "File Types",
+    "function": "exploreDrive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Listed 6 files and 3 folders · 5 file types · 1 folder(s) below the depth limit not opened"
+    ],
+    "sheet": "File Types",
+    "values": [
+      [
+        "Type",
+        "Files",
+        "Size (KB)"
+      ],
+      [
+        "Google Docs",
+        2,
+        0
+      ],
+      [
+        "CSV",
+        1,
+        2
+      ],
+      [
+        "Excel",
+        1,
+        48
+      ],
+      [
+        "PDF",
+        1,
+        150
+      ],
+      [
+        "PNG image",
+        1,
+        20
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "exploreDrive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Listed 6 files and 3 folders · 5 file types · 1 folder(s) below the depth limit not opened"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

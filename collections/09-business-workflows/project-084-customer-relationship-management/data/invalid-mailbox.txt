@@ -1,0 +1,69 @@
+=== Thread thread-birch
+From: Ana Silva <ana.silva@example.com>
+To: maya@northwind.example
+Date: 2026-03-02 16:00 UTC
+Subject: Proposal questions
+
+…
+
+From: Maya Chen <maya@northwind.example>
+To: ana.silva@example.com
+Date: 2026-03-03 15:00 UTC
+Subject: Re: Proposal questions
+
+…
+
+=== Thread thread-lakeside
+From: Ben Okafor <ben@lakeside.example>
+To: sales@northwind.example
+Date: 2026-03-09 16:00 UTC
+Subject: Pricing for 20 seats
+
+…
+
+From: Maya Chen <maya@northwind.example>
+To: ben@lakeside.example
+Date: 2026-03-13 14:00 UTC
+Subject: Re: Pricing for 20 seats
+
+…
+
+From: Ben Okafor <ben@lakeside.example>
+To: maya@northwind.example
+Date: 2026-03-14 15:30 UTC
+Subject: Re: Pricing for 20 seats
+
+…
+
+=== Thread thread-cedar
+From: Farah Haddad <farah@cedar.example>
+To: maya@northwind.example
+Date: 2026-03-11 18:00 UTC
+Subject: Contract draft
+
+…
+
+=== Thread thread-news
+From: News <news@tools.example>
+To: maya@northwind.example
+Date: 2026-03-12 12:00 UTC
+Subject: March product news
+
+…
+
+=== Thread thread-ortega
+From: Luis Ortega <luis@ortega.example>
+To: maya@northwind.example
+Date: 2026-01-10 16:00 UTC
+Subject: Thanks for the project
+
+…
+
+=== Thread thread-diaz
+From: Nora Diaz <nora@diaz.example>
+To: maya@northwind.example
+Date: 2026-03-10 16:00 UTC
+Subject: We chose another supplier
+
+…
+

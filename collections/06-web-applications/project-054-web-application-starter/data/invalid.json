@@ -1,0 +1,49 @@
+{
+  "label": "Invalid (the sheet is called Sessions)",
+  "sheets": {
+    "Sessions": [
+      [
+        "Date",
+        "Time",
+        "Session",
+        "Room",
+        "Host"
+      ],
+      [
+        "2026-03-12",
+        "'14:00",
+        "Planning kickoff",
+        "Room 1",
+        "Ana"
+      ],
+      [
+        "2026-03-17",
+        "'10:00",
+        "Design review",
+        "Room 2",
+        "Ben"
+      ],
+      [
+        "2026-03-16",
+        "'15:30",
+        "Weekly stand-up",
+        "Room 1",
+        "Keiko"
+      ],
+      [
+        "2026-03-24",
+        "'09:30",
+        "Customer interviews",
+        "Online",
+        "Ana"
+      ],
+      [
+        "2026-03-19",
+        "'13:00",
+        "Accessibility workshop",
+        "",
+        "Dana"
+      ]
+    ]
+  }
+}

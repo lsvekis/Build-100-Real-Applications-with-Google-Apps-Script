@@ -1,0 +1,269 @@
+{
+  "project": "p092",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "parental leave: ranked results with evidence",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "search",
+      "args": [
+        "parental leave"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "terms": [
+              "parental",
+              "leave"
+            ],
+            "results": [
+              {
+                "kind": "Drive",
+                "source": "HR policies",
+                "title": "Leave policy",
+                "url": "virtual://docs/virtual-doc-leave",
+                "evidence": "Parental leave: up to 18 weeks of paid parental leave for each parent.",
+                "score": 14
+              },
+              {
+                "kind": "Gmail",
+                "source": "Client email",
+                "title": "Contoso account cover during parental leave",
+                "url": "https://mail.google.com/mail/u/0/#all/th-cover",
+                "evidence": "While I am on parental leave from April, Priya covers the Contoso account.",
+                "score": 13
+              },
+              {
+                "kind": "Drive",
+                "source": "HR policies",
+                "title": "Parental benefits overview.pdf",
+                "url": "virtual://drive/virtual-file-benefits",
+                "evidence": "",
+                "score": 3
+              },
+              {
+                "kind": "Drive",
+                "source": "HR policies",
+                "title": "Remote work policy",
+                "url": "virtual://docs/virtual-doc-remote",
+                "evidence": "Days on leave do not count as remote days.",
+                "score": 1
+              }
+            ],
+            "searched": [
+              "HR policies",
+              "Client email"
+            ],
+            "notAllowed": 2
+          }
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Search Log",
+          "values": [
+            [
+              "Time",
+              "User",
+              "Words",
+              "Results"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "learner@example.com",
+              "parental leave",
+              4
+            ]
+          ]
+        }
+      ],
+      "explain": "Leave policy first."
+    },
+    {
+      "id": "t2",
+      "name": "Sources marked No are never searched",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "search",
+      "args": [
+        "parental leave"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Salary bands",
+            "Leave plans"
+          ],
+          "not": true
+        }
+      ],
+      "explain": "Both contain the words."
+    },
+    {
+      "id": "t3",
+      "name": "A short query is refused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "search",
+      "args": [
+        "is it"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Type at least one word of three or more letters."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Search Log",
+          "rows": 1
+        }
+      ],
+      "explain": "Nothing is searched or logged."
+    },
+    {
+      "id": "t4",
+      "name": "A wrong kind stops the search",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "search",
+      "args": [
+        "parental leave"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Sources: \"Shared drive\" is not a kind."
+        }
+      ],
+      "explain": "No guessing."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: Finance allowed and a second thread",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "search",
+      "args": [
+        "leave"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Salary bands",
+            "Handover checklist",
+            "\"notAllowed\":1"
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": "Leave plans",
+          "not": true
+        }
+      ],
+      "explain": "Allowed sources only."
+    },
+    {
+      "id": "t6",
+      "name": "Searching changes nothing in Drive or Gmail",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "search",
+      "args": [
+        "home office"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "gmailUnchanged"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Search Log",
+          "values": [
+            [
+              "Time",
+              "User",
+              "Words",
+              "Results"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "learner@example.com",
+              "home office",
+              2
+            ]
+          ]
+        }
+      ],
+      "explain": "Read only."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without Drive or Gmail."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSearch",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Search",
+          "items": [
+            "Open Workspace search→showSearch"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Sources",
+          "a1": "A1",
+          "value": "Kind"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Search Log"
+        }
+      ],
+      "explain": "Setup adds no source until you choose one."
+    },
+    {
+      "id": "t9",
+      "name": "The real search",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupSearch, add a Drive folder you own and a Gmail label to Sources with Allowed Yes, and one folder with Allowed No. Open the sidebar and search a word that is in files of both folders: only the allowed folder's files appear, each with a line of evidence. Check the Search Log.",
+      "explain": "Checked with real Drive and Gmail."
+    }
+  ]
+}

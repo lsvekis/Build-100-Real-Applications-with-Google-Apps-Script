@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Execution log of generateDrafts",
+    "function": "generateDrafts",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Drafts: 1 ready for review, 2 to check, 0 waiting, 0 failed (1407 tokens). Nothing reaches learners until a reviewer approves."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of applyReviews",
+    "function": "applyReviews",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Reviews: 1 approved, 1 sent back, 0 to check (Revise needs a reviewer note). Nothing was shared or published."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

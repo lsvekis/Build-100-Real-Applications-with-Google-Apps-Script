@@ -1,0 +1,111 @@
+[
+  {
+    "label": "Projects after updateHealth",
+    "function": "updateHealth",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Health updated for 5 project(s): 1 on track, 1 at risk, 1 overdue, 1 complete, 1 on hold, 0 to check."
+    ],
+    "sheet": "Projects",
+    "values": [
+      [
+        "ID",
+        "Project",
+        "Owner",
+        "Due",
+        "Status",
+        "Done %",
+        "Next Milestone",
+        "Next Due",
+        "Overdue",
+        "Health"
+      ],
+      [
+        "P-1",
+        "Website redesign",
+        "Maya Chen",
+        "2026-04-30T16:00:00.000Z",
+        "Active",
+        20,
+        "Visual design",
+        "2026-03-20T16:00:00.000Z",
+        0,
+        "On track"
+      ],
+      [
+        "P-2",
+        "Office move",
+        "Omar Haddad",
+        "2026-03-13T16:00:00.000Z",
+        "Active",
+        67,
+        "Move day",
+        "2026-03-13T16:00:00.000Z",
+        1,
+        "Overdue"
+      ],
+      [
+        "P-3",
+        "Payroll system upgrade",
+        "Lena Park",
+        "2026-05-15T16:00:00.000Z",
+        "Active",
+        25,
+        "Data migration",
+        "2026-03-11T16:00:00.000Z",
+        1,
+        "At risk"
+      ],
+      [
+        "P-4",
+        "Annual report",
+        "Maya Chen",
+        "2026-03-31T16:00:00.000Z",
+        "Active",
+        100,
+        "",
+        "",
+        0,
+        "Complete"
+      ],
+      [
+        "P-5",
+        "Partner portal",
+        "Omar Haddad",
+        "2026-06-30T16:00:00.000Z",
+        "On hold",
+        0,
+        "Requirements",
+        "2026-03-10T16:00:00.000Z",
+        1,
+        "On hold"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of weeklyReport",
+    "function": "weeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created Status report 2026-03-16: 5 project(s), 2 overdue milestone(s), 1 due in the next 7 days. Nothing was shared or sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "The new report (simulated document)",
+    "function": "weeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created Status report 2026-03-16: 5 project(s), 2 overdue milestone(s), 1 due in the next 7 days. Nothing was shared or sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,398 @@
+{
+  "project": "p070",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample run is reported correctly",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runPlatform",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Platform Report",
+          "values": [
+            [
+              "Source",
+              "Result",
+              "From",
+              "Records",
+              "Problems",
+              "Target",
+              "Details"
+            ],
+            [
+              "Users",
+              "OK",
+              "API",
+              5,
+              0,
+              "Users",
+              ""
+            ],
+            [
+              "Todos",
+              "OK",
+              "API",
+              8,
+              0,
+              "Todos",
+              ""
+            ],
+            [
+              "Places",
+              "Skipped",
+              "",
+              0,
+              0,
+              "Places",
+              "Disabled"
+            ],
+            [
+              "Orders",
+              "Partial",
+              "API",
+              2,
+              1,
+              "Orders",
+              "Record 3: total should be number but is text"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Platform run: 3 source(s) run, 1 skipped; 15 record(s) written, 1 problem(s); 3 request(s), 0 from cache."
+        }
+      ],
+      "explain": "Every source reported."
+    },
+    {
+      "id": "t2",
+      "name": "A second run uses the cache",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "runPlatform",
+        "runPlatform"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Platform run: 3 source(s) run, 1 skipped; 15 record(s) written, 1 problem(s); 1 request(s), 2 from cache."
+        },
+        {
+          "type": "cacheHas",
+          "key": "src:Users"
+        },
+        {
+          "type": "cacheHas",
+          "key": "src:Orders",
+          "not": true
+        }
+      ],
+      "explain": "Per-source cache lifetime."
+    },
+    {
+      "id": "t3",
+      "name": "Target sheets hold the mapped records",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runPlatform",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Users",
+          "values": [
+            [
+              "ID",
+              "Name",
+              "City"
+            ],
+            [
+              1,
+              "Ana Silva",
+              "Toronto"
+            ],
+            [
+              2,
+              "Ben Okafor",
+              "Ottawa"
+            ],
+            [
+              3,
+              "Keiko Tanaka",
+              "Montreal"
+            ],
+            [
+              4,
+              "Dana Roy",
+              "Halifax"
+            ],
+            [
+              5,
+              "Omar Haddad",
+              "Calgary"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Todos",
+          "values": [
+            [
+              "ID",
+              "Task",
+              "Done"
+            ],
+            [
+              1,
+              "Order printer paper",
+              false
+            ],
+            [
+              2,
+              "Book the training room",
+              true
+            ],
+            [
+              3,
+              "Send the March invoice",
+              true
+            ],
+            [
+              4,
+              "Update the price list",
+              false
+            ],
+            [
+              5,
+              "Review the lab safety sheet",
+              true
+            ],
+            [
+              6,
+              "Archive last year's reports",
+              false
+            ],
+            [
+              7,
+              "Plan the team lunch",
+              false
+            ],
+            [
+              8,
+              "Check the stock count",
+              true
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Orders",
+          "values": [
+            [
+              "Order",
+              "Customer",
+              "Total"
+            ],
+            [
+              101,
+              "Ana Silva",
+              42.5
+            ],
+            [
+              102,
+              "Ben Okafor",
+              18
+            ]
+          ]
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Places",
+          "not": true
+        }
+      ],
+      "explain": "Mapping and skipping."
+    },
+    {
+      "id": "t4",
+      "name": "The key is sent as a header and never logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runPlatform",
+      "expect": [
+        {
+          "type": "request",
+          "method": "GET",
+          "urlIncludes": "api.example.com",
+          "header": "X-Api-Key"
+        },
+        {
+          "type": "request",
+          "urlIncludes": "/users",
+          "noHeader": "X-Api-Key"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-key-not-real"
+        }
+      ],
+      "explain": "Secrets stay secret."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: one failing API does not stop the others",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "runPlatform",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Platform Report",
+          "a1": "B3",
+          "value": "Failed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Platform Report",
+          "a1": "G3",
+          "value": "HTTP 503. Nothing was written."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Users",
+          "rows": 9
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Places",
+          "rows": 4
+        }
+      ],
+      "explain": "Failure isolation."
+    },
+    {
+      "id": "t6",
+      "name": "A missing key skips the source without a request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "runPlatform",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Platform Report",
+          "a1": "G5",
+          "value": "Missing Script Property API_KEY_ORDERS"
+        },
+        {
+          "type": "requestCount",
+          "count": 0,
+          "urlIncludes": "api.example.com"
+        }
+      ],
+      "explain": "No key, no request."
+    },
+    {
+      "id": "t7",
+      "name": "Clearing the cache sends fresh requests",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "runPlatform",
+        "clearPlatformCache",
+        "runPlatform"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "includes": "3 request(s), 0 from cache"
+        },
+        {
+          "type": "requestCount",
+          "count": 6
+        }
+      ],
+      "explain": "A way to force fresh data."
+    },
+    {
+      "id": "t8",
+      "name": "One daily trigger, removed again",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "installDailyRun",
+        "installDailyRun",
+        "removeDailyRun"
+      ],
+      "expect": [
+        {
+          "type": "triggerCount",
+          "count": 0
+        },
+        {
+          "type": "log",
+          "equals": "Removed 1 trigger(s)."
+        }
+      ],
+      "explain": "Install once, remove cleanly."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupPlatform",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Integrations",
+          "items": [
+            "Run all sources→runPlatform",
+            "Clear cached responses→clearPlatformCache",
+            "Install daily run→installDailyRun",
+            "Remove daily run→removeDailyRun"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Sources",
+          "a1": "A5",
+          "value": "Orders"
+        },
+        {
+          "type": "cell",
+          "sheet": "Sources",
+          "a1": "B5",
+          "value": false
+        }
+      ],
+      "explain": "Setup never enables the fictional source."
+    },
+    {
+      "id": "t11",
+      "name": "Real APIs and a real trigger",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupPlatform, then runPlatform, and allow access: Users has 10 rows and Todos 200, Orders stays Skipped (it is disabled and fictional). Run it again: the Run Log shows 0 requests. Enable Places and run once more. Install the daily run, check the Triggers page shows one daily trigger, then remove it.",
+      "explain": "Checked with the real APIs and trigger."
+    }
+  ]
+}

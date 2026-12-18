@@ -1,0 +1,6 @@
+{"title": "Project 65 — Public Website Metadata Inspector", "stubs": {
+"extractMeta": "  // Step 2: title, description (meta name=description), canonical (link rel=canonical), h1Count and lang from the HTML text.\n  return { title: \"\", description: \"\", canonical: \"\", h1Count: 0, lang: \"\" };",
+"parseRobots": "  // Step 3: Allow and Disallow lines from the User-agent: * group, as { allow, path }.\n  return [];",
+"isAllowed": "  // Step 3: the longest matching rule wins, Allow wins a tie, no match means allowed.\n  return true;",
+"findIssues": "  // Step 4: No title / Title longer than …, No meta description / Description longer than …, No H1 heading / N H1 headings.\n  return [];"
+}}

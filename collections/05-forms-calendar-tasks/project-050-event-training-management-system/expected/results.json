@@ -1,0 +1,44 @@
+[
+  {
+    "label": "Keiko's confirmation draft",
+    "function": "runEventSystem",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "7 new sign-up(s): 3 Confirmed, 1 Full, 1 Duplicate, 1 Session not open, 1 Invalid email.",
+      "Calendar: 1 created, 1 updated, 1 marked cancelled, 0 unchanged. No invitations were sent and nothing was deleted.",
+      "Session packs: 2 brief(s) created (1 new folder(s), 1 reused), 0 unchanged. Nothing was shared or deleted.",
+      "Prepared 4 draft(s): 3 confirmation, 1 session full. Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "The Sheets Basics brief (simulated Google Doc)",
+    "function": "runEventSystem",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "7 new sign-up(s): 3 Confirmed, 1 Full, 1 Duplicate, 1 Session not open, 1 Invalid email.",
+      "Calendar: 1 created, 1 updated, 1 marked cancelled, 0 unchanged. No invitations were sent and nothing was deleted.",
+      "Session packs: 2 brief(s) created (1 new folder(s), 1 reused), 0 unchanged. Nothing was shared or deleted.",
+      "Prepared 4 draft(s): 3 confirmation, 1 session full. Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of scheduleSessions",
+    "function": "scheduleSessions",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Calendar: 1 created, 1 updated, 1 marked cancelled, 0 unchanged. No invitations were sent and nothing was deleted."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,3 @@
+Message ID,Received,Order,Customer,Amount,Status
+msg-o1,2026-03-15 10:00:00,#1040,Ana Silva <ana@birch.example>,59.9,New
+msg-o2,2026-03-15 12:30:00,#1041,Ben Okafor <ben@lakeside.example>,24,New

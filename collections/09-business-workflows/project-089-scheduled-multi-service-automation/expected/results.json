@@ -1,0 +1,95 @@
+[
+  {
+    "label": "Runs after one run",
+    "function": "runJob",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "run-20260316-0900 finished: collect, summarize, digest."
+    ],
+    "sheet": "Runs",
+    "values": [
+      [
+        "Time",
+        "Run ID",
+        "Step",
+        "Result",
+        "Attempts",
+        "Detail"
+      ],
+      [
+        "2026-03-16T12:00:00.000Z",
+        "run-20260316-0800",
+        "collect",
+        "Success",
+        1,
+        "0 new order email(s)"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "run-20260316-0900",
+        "collect",
+        "Success",
+        1,
+        "4 new order email(s); 1 left for the next run"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "run-20260316-0900",
+        "summarize",
+        "Success",
+        1,
+        "2 day(s) summarized"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "run-20260316-0900",
+        "digest",
+        "Success",
+        1,
+        "digest draft for 2026-03-15 prepared"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Summary after one run",
+    "function": "runJob",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "run-20260316-0900 finished: collect, summarize, digest."
+    ],
+    "sheet": "Summary",
+    "values": [
+      [
+        "Day",
+        "Orders",
+        "Total"
+      ],
+      [
+        "2026-03-15T04:00:00.000Z",
+        4,
+        1424.15
+      ],
+      [
+        "2026-03-16T04:00:00.000Z",
+        1,
+        15
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of runJob",
+    "function": "runJob",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "run-20260316-0900 finished: collect, summarize, digest."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

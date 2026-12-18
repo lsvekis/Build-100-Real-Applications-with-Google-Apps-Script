@@ -1,0 +1,6 @@
+Workflow,Role,Condition
+Purchase,Manager,always
+Purchase,Finance,amount>1000
+Leave,Manager,always
+Travel,Manager,always
+Travel,Director,amount>2000

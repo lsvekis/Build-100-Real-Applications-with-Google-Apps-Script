@@ -1,0 +1,47 @@
+{
+  "label": "Invalid data (text, blanks, missing region)",
+  "sheets": {
+    "Sales": [
+      [
+        "Product",
+        "Region",
+        "Sales"
+      ],
+      [
+        "Laptop",
+        "East",
+        1200
+      ],
+      [
+        "Monitor",
+        "West",
+        "Unknown"
+      ],
+      [
+        "Keyboard",
+        "East",
+        150
+      ],
+      [
+        "",
+        "West",
+        75
+      ],
+      [
+        "Headset",
+        "",
+        200
+      ],
+      [
+        "Mouse",
+        "East",
+        ""
+      ],
+      [
+        "Dock",
+        "West",
+        260
+      ]
+    ]
+  }
+}

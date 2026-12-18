@@ -1,0 +1,5 @@
+{"title": "Project 69 — Scheduled Data Synchronization Application", "stubs": {
+"planSync": "  // Step 2: match rows by id: add new records, update changed ones in place, mark missing ones Removed (once); count each kind.\n  const header = SYNC.columns.concat([\"Status\", \"Last changed\"]);\n  const rows = values.length > 1 ? values.slice(1) : [];\n  records.forEach(rec => rows.push(SYNC.columns.map(c => rec[c]).concat([\"Active\", now])));\n  return { table: [header].concat(rows), counts: { added: records.length, updated: 0, unchanged: 0, removed: 0 } };",
+"fetchWithRetry_": "  // Step 3: retry 429 and 5xx up to SYNC.maxAttempts times, sleeping retryDelay(); stop at once on other codes.\n  const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });\n  if (res.getResponseCode() !== 200) throw new Error(\"The source answered \" + res.getResponseCode() + \" after 1 attempt(s). Nothing was changed.\");\n  return { data: JSON.parse(res.getContentText()), attempts: 1 };",
+"installHourlySync": "  // Step 4: if no trigger runs syncNow yet, create one: timeBased().everyHours(SYNC.triggerHours).\n  return 0;"
+}}

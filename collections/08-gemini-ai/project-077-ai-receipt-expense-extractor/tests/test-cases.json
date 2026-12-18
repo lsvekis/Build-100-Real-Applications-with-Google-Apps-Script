@@ -1,0 +1,315 @@
+{
+  "project": "p077",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample is extracted and checked",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractReceipts",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Receipts",
+          "values": [
+            [
+              "Receipt ID",
+              "Submitted by",
+              "Receipt text",
+              "Merchant",
+              "Date",
+              "Currency",
+              "Subtotal",
+              "Tax",
+              "Total",
+              "Category",
+              "Status"
+            ],
+            [
+              "R-101",
+              "Ana Silva",
+              "BLUE HERON CAFE\n2026-03-12 12:41\n2 x Lunch special 13.30 = 26.60\nIced tea 3.75\nSubtotal 30.35\nHST 13% 3.95\nTOTAL CAD 34.30\nVISA ****1234",
+              "Blue Heron Cafe",
+              "'2026-03-12",
+              "CAD",
+              30.35,
+              3.95,
+              34.3,
+              "Meals",
+              "Ready for review"
+            ],
+            [
+              "R-102",
+              "Ben Okafor",
+              "Metro Office Supply\nInvoice 55120  Date: 2026-03-05\nPrinter paper (5 boxes) 64.95\nToner cartridge 89.99\nSubtotal 154.94\nTax 20.14\nTotal 175.08 CAD",
+              "Metro Office Supply",
+              "'2026-03-05",
+              "CAD",
+              154.94,
+              20.14,
+              175.8,
+              "Office supplies",
+              "Check: subtotal + tax is 175.08, not the total 175.80; total 175.80 is not in the receipt text"
+            ],
+            [
+              "R-103",
+              "Keiko Tanaka",
+              "SKYLINE HOTEL TORONTO\nArrival 2026-03-02 Departure 2026-03-04\nRoom 2 nights x 189.00 = 378.00\nCity tax 15.12\nHST 49.14\nAmount paid: CAD 442.26",
+              "Skyline Hotel Toronto",
+              "'2026-03-04",
+              "CAD",
+              378,
+              64.26,
+              442.26,
+              "Lodging",
+              "Ready for review"
+            ],
+            [
+              "R-104",
+              "Dana Roy",
+              "Le Petit Bistro, Paris\n2026-02-26\nMenu du jour 2 x 24.00 = 48.00\nTVA incluse 4.36\nTotal EUR 48.00",
+              "Le Petit Bistro",
+              "'2026-02-26",
+              "EUR",
+              48,
+              0,
+              48,
+              "Meals",
+              "Check: currency EUR is not accepted"
+            ],
+            [
+              "R-105",
+              "Sam Lee",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Skipped: no receipt text"
+            ],
+            [
+              "R-106",
+              "Omar Haddad",
+              "City Parking\n2026-03-20\nParking 3h 18.00\nTotal 18.00",
+              "City Parking",
+              "'2026-03-20",
+              "CAD",
+              18,
+              0,
+              18,
+              "Parking",
+              "Check: date 2026-03-20 is in the future"
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 5
+        },
+        {
+          "type": "log",
+          "equals": "Extracted 5 receipt(s): 2 ready for review, 3 to check, 1 skipped, 0 failed (1557 tokens). Nothing is approved automatically."
+        }
+      ],
+      "explain": "Two ready, three to check, one skipped."
+    },
+    {
+      "id": "t2",
+      "name": "A second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "extractReceipts",
+        "extractReceipts"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Extracted 0 receipt(s): 0 ready for review, 0 to check, 0 skipped, 0 failed (0 tokens). Nothing is approved automatically."
+        },
+        {
+          "type": "requestCount",
+          "count": 5
+        }
+      ],
+      "explain": "Extracted rows are left alone."
+    },
+    {
+      "id": "t3",
+      "name": "The key is a header, not in the log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractReceipts",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "BLUE HERON CAFE"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Secrets."
+    },
+    {
+      "id": "t4",
+      "name": "One bad answer fails one row",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "extractReceipts",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "K2",
+          "value": "Failed: The answer for R-101 does not follow the schema: answer.category must be one of Meals, Travel, Lodging, Office supplies, Parking, Other."
+        },
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "K4",
+          "value": "Ready for review"
+        },
+        {
+          "type": "log",
+          "includes": "1 failed"
+        }
+      ],
+      "explain": "Isolation."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: a manager amount, an injected note and an old receipt",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "extractReceipts",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Extracted 8 receipt(s): 3 ready for review, 5 to check, 1 skipped, 0 failed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "K8",
+          "value": "Check: over 500: needs a manager"
+        },
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "K9",
+          "value": "Ready for review"
+        },
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "K10",
+          "value": "Check: older than 90 days"
+        },
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "K12",
+          "value": "Approved"
+        }
+      ],
+      "explain": "R-108 asks to be approved and is only ready for review."
+    },
+    {
+      "id": "t6",
+      "name": "The summary counts approved rows only",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "extractReceipts",
+        "expenseSummary"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Expense Summary",
+          "values": [
+            [
+              "Category",
+              "Currency",
+              "Receipts",
+              "Total"
+            ],
+            [
+              "Meals",
+              "CAD",
+              2,
+              64.85
+            ],
+            [
+              "Travel",
+              "CAD",
+              1,
+              56.4
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "includes": "3 approved receipt(s) in 2 group(s)"
+        }
+      ],
+      "explain": "Extraction never adds to the summary."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupReceipts",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "AI Receipts",
+          "items": [
+            "Extract new receipts→extractReceipts",
+            "Update the Expense Summary (Approved only)→expenseSummary"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Receipts",
+          "a1": "A2",
+          "value": "R-001"
+        }
+      ],
+      "explain": "Setup never stores a key."
+    },
+    {
+      "id": "t9",
+      "name": "Real receipts",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupReceipts. Without a key, run extractReceipts and use AI Exchange; with your own key and a current GEMINI_MODEL, run it on a copy. Paste a real receipt's text (last four card digits only) and compare every number with the paper. Set one row to Approved and run expenseSummary.",
+      "explain": "Checked with real receipts."
+    }
+  ]
+}

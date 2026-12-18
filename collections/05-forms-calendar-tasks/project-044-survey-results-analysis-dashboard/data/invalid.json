@@ -1,0 +1,246 @@
+{
+  "label": "Invalid (a Question Map row has no category)",
+  "sheets": {
+    "Survey Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Survey Name",
+        "Spreadsheet Skills Workshop feedback"
+      ],
+      [
+        "Minimum Responses",
+        3
+      ],
+      [
+        "Form ID",
+        "form-workshop-feedback"
+      ]
+    ],
+    "Question Map": [
+      [
+        "Question",
+        "Category"
+      ],
+      [
+        "The content was relevant to my work",
+        "Content"
+      ],
+      [
+        "The examples were clear",
+        "Content"
+      ],
+      [
+        "The pace was right",
+        ""
+      ],
+      [
+        "Questions were answered well",
+        "Delivery"
+      ],
+      [
+        "The room and equipment worked",
+        "Venue"
+      ],
+      [
+        "Would you recommend this workshop?",
+        "Overall"
+      ],
+      [
+        "Topics for the next session",
+        "Next steps"
+      ]
+    ]
+  },
+  "forms": [
+    {
+      "id": "form-workshop-feedback",
+      "title": "Spreadsheet Skills Workshop feedback",
+      "accepting": true,
+      "items": [
+        {
+          "type": "SCALE",
+          "title": "The content was relevant to my work",
+          "lower": 1,
+          "upper": 5,
+          "required": true
+        },
+        {
+          "type": "SCALE",
+          "title": "The examples were clear",
+          "lower": 1,
+          "upper": 5,
+          "required": true
+        },
+        {
+          "type": "SCALE",
+          "title": "The pace was right",
+          "lower": 1,
+          "upper": 5,
+          "required": true
+        },
+        {
+          "type": "SCALE",
+          "title": "Questions were answered well",
+          "lower": 1,
+          "upper": 5,
+          "required": true
+        },
+        {
+          "type": "SCALE",
+          "title": "The room and equipment worked",
+          "lower": 1,
+          "upper": 5,
+          "required": false
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Would you recommend this workshop?",
+          "choices": [
+            "Yes",
+            "Maybe",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "type": "CHECKBOX",
+          "title": "Topics for the next session",
+          "choices": [
+            "Formulas",
+            "Apps Script",
+            "Charts",
+            "Pivot tables"
+          ]
+        },
+        {
+          "type": "PARAGRAPH_TEXT",
+          "title": "Other comments"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp-0001",
+          "timestamp": "2026-03-12T14:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 5,
+            "The examples were clear": 4,
+            "The pace was right": 3,
+            "Questions were answered well": 5,
+            "Would you recommend this workshop?": "Yes",
+            "Topics for the next session": [
+              "Formulas",
+              "Apps Script"
+            ],
+            "Other comments": "More breaks, please."
+          }
+        },
+        {
+          "id": "resp-0002",
+          "timestamp": "2026-03-12T15:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 4,
+            "The examples were clear": 4,
+            "The pace was right": 2,
+            "Questions were answered well": 4,
+            "Would you recommend this workshop?": "Yes",
+            "Topics for the next session": [
+              "Apps Script"
+            ]
+          }
+        },
+        {
+          "id": "resp-0003",
+          "timestamp": "2026-03-12T17:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 5,
+            "The examples were clear": 5,
+            "The pace was right": 4,
+            "Questions were answered well": 5,
+            "Would you recommend this workshop?": "Yes",
+            "The room and equipment worked": 3,
+            "Topics for the next session": [
+              "Charts",
+              "Apps Script"
+            ],
+            "Other comments": "Great examples."
+          }
+        },
+        {
+          "id": "resp-0004",
+          "timestamp": "2026-03-12T19:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 3,
+            "The examples were clear": 2,
+            "The pace was right": 2,
+            "Questions were answered well": 3,
+            "Would you recommend this workshop?": "Maybe",
+            "Topics for the next session": [
+              "Formulas"
+            ],
+            "Other comments": "Too fast after lunch."
+          }
+        },
+        {
+          "id": "resp-0005",
+          "timestamp": "2026-03-13T13:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 4,
+            "The examples were clear": 5,
+            "The pace was right": 3,
+            "Questions were answered well": 4,
+            "Would you recommend this workshop?": "Yes",
+            "Topics for the next session": [
+              "Apps Script",
+              "Pivot tables"
+            ]
+          }
+        },
+        {
+          "id": "resp-0006",
+          "timestamp": "2026-03-13T14:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 2,
+            "The examples were clear": 3,
+            "The pace was right": 1,
+            "Questions were answered well": 3,
+            "Would you recommend this workshop?": "No",
+            "The room and equipment worked": 2,
+            "Other comments": "The projector kept failing."
+          }
+        },
+        {
+          "id": "resp-0007",
+          "timestamp": "2026-03-13T18:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 5,
+            "The examples were clear": 4,
+            "The pace was right": 4,
+            "Questions were answered well": 5,
+            "Would you recommend this workshop?": "Yes",
+            "Topics for the next session": [
+              "Charts"
+            ]
+          }
+        },
+        {
+          "id": "resp-0008",
+          "timestamp": "2026-03-14T13:00:00Z",
+          "answers": {
+            "The content was relevant to my work": 4,
+            "The examples were clear": 4,
+            "The pace was right": 3,
+            "Questions were answered well": 4,
+            "Would you recommend this workshop?": "Yes",
+            "Topics for the next session": [
+              "Apps Script",
+              "Formulas"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

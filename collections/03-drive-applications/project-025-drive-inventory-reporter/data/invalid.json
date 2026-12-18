@@ -1,0 +1,149 @@
+{
+  "label": "Invalid Inventory Search (Type is Spreadsheet)",
+  "sheets": {
+    "Inventory Search": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Name Contains",
+        ""
+      ],
+      [
+        "Type",
+        "Spreadsheet"
+      ],
+      [
+        "Modified After",
+        ""
+      ],
+      [
+        "Folder ID",
+        ""
+      ],
+      [
+        "Stale After Days",
+        180
+      ]
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-clients",
+        "name": "Clients",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-nw",
+        "name": "Northwind",
+        "parent": "virtual-folder-clients",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-lake",
+        "name": "Lakeside",
+        "parent": "virtual-folder-clients",
+        "created": "2025-04-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-fin",
+        "name": "Finance",
+        "created": "2024-11-01T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-inv",
+        "name": "Invoice Northwind 2026-03-02.pdf",
+        "parent": "virtual-folder-nw",
+        "mimeType": "application/pdf",
+        "size": 84275,
+        "created": "2026-03-02T15:00:00Z",
+        "updated": "2026-03-02T15:30:00Z"
+      },
+      {
+        "id": "virtual-file-contract",
+        "name": "Northwind contract 2025.pdf",
+        "parent": "virtual-folder-nw",
+        "mimeType": "application/pdf",
+        "size": 312480,
+        "created": "2025-01-12T15:00:00Z",
+        "updated": "2025-02-03T16:00:00Z"
+      },
+      {
+        "id": "virtual-file-notes",
+        "name": "Northwind meeting notes",
+        "parent": "virtual-folder-nw",
+        "doc": "! Notes\nKickoff agenda",
+        "created": "2026-02-10T15:00:00Z",
+        "updated": "2026-03-12T14:20:00Z"
+      },
+      {
+        "id": "virtual-file-prop",
+        "name": "Lakeside's proposal.docx",
+        "parent": "virtual-folder-lake",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 45210,
+        "created": "2025-04-02T15:00:00Z",
+        "updated": "2025-06-20T13:00:00Z"
+      },
+      {
+        "id": "virtual-file-inv2",
+        "name": "Invoice Lakeside 2026-02-15.pdf",
+        "parent": "virtual-folder-lake",
+        "mimeType": "application/pdf",
+        "size": 79012,
+        "created": "2026-02-15T15:00:00Z",
+        "updated": "2026-02-15T15:10:00Z"
+      },
+      {
+        "id": "virtual-file-budget",
+        "name": "Budget 2026",
+        "parent": "virtual-folder-fin",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ],
+          [
+            "Jan",
+            1200
+          ]
+        ],
+        "created": "2025-12-01T15:00:00Z",
+        "updated": "2026-03-09T18:00:00Z"
+      },
+      {
+        "id": "virtual-file-exp",
+        "name": "Expenses 2025.xlsx",
+        "parent": "virtual-folder-fin",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2025-01-05T15:00:00Z",
+        "updated": "2025-08-30T15:00:00Z",
+        "owner": null
+      },
+      {
+        "id": "virtual-file-logo",
+        "name": "Logo.png",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2024-10-01T15:00:00Z",
+        "updated": "2024-10-01T15:00:00Z",
+        "owner": "design@example.com"
+      },
+      {
+        "id": "virtual-file-old",
+        "name": "Invoice Northwind 2024-12-01.pdf",
+        "parent": "virtual-folder-nw",
+        "mimeType": "application/pdf",
+        "size": 80100,
+        "created": "2024-12-01T15:00:00Z",
+        "updated": "2024-12-01T15:00:00Z",
+        "trashed": true
+      }
+    ]
+  }
+}

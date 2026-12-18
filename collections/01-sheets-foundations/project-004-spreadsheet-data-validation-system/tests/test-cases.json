@@ -1,0 +1,305 @@
+{
+  "project": "p004",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Validation Report",
+          "values": [
+            [
+              "Row",
+              "Field",
+              "Value",
+              "Problem"
+            ],
+            [
+              3,
+              "Email",
+              "grace@example",
+              "Not a valid email address"
+            ],
+            [
+              3,
+              "Category",
+              "wholesale",
+              "Inconsistent category: use Wholesale"
+            ],
+            [
+              4,
+              "Name",
+              "",
+              "Required value is missing"
+            ],
+            [
+              4,
+              "Amount",
+              "n/a",
+              "Not a number"
+            ],
+            [
+              5,
+              "Amount",
+              -50,
+              "Below minimum 0"
+            ],
+            [
+              5,
+              "ID",
+              "C001",
+              "Duplicate of row 2"
+            ],
+            [
+              6,
+              "Category",
+              "Partner",
+              "Unknown category"
+            ]
+          ]
+        }
+      ],
+      "explain": "All seven problems are found, in row order."
+    },
+    {
+      "id": "t2",
+      "name": "Log summarizes checked, valid and issues",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"checked\":5,\"validRows\":1,\"issues\":7}"
+        }
+      ],
+      "explain": "Distinct rows with problems are counted once."
+    },
+    {
+      "id": "t3",
+      "name": "Valid data produces an empty report",
+      "kind": "local",
+      "dataset": "clean",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Validation Report",
+          "values": [
+            [
+              "Row",
+              "Field",
+              "Value",
+              "Problem"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"checked\":3,\"validRows\":3,\"issues\":0}"
+        }
+      ],
+      "explain": "No false positives, including an Amount of 0."
+    },
+    {
+      "id": "t4",
+      "name": "Missing Email column stops with a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing columns: Email"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Validation Report",
+          "not": true
+        }
+      ],
+      "explain": "Structural problems fail early."
+    },
+    {
+      "id": "t5",
+      "name": "Missing Customers sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noSheet",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Customers sheet not found."
+        }
+      ],
+      "explain": "Missing input."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice gives the same report",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "validateData",
+        "validateData"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Validation Report",
+          "rows": 8
+        }
+      ],
+      "explain": "Repeated execution."
+    },
+    {
+      "id": "t7",
+      "name": "Larger dataset: 11 issues and Customers unchanged",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"checked\":12,\"validRows\":5,\"issues\":11}"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Customers"
+        },
+        {
+          "type": "cell",
+          "sheet": "Validation Report",
+          "a1": "D11",
+          "value": "Duplicate of row 7"
+        }
+      ],
+      "explain": "Spaces around Online are trimmed, ONLINE is inconsistent, a second duplicate is found."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 6
+        }
+      ],
+      "explain": "Unit tests for findIssues()."
+    },
+    {
+      "id": "t9",
+      "name": "Validation never changes the Customers sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "validateData",
+      "expect": [
+        {
+          "type": "unchanged",
+          "sheet": "Customers"
+        }
+      ],
+      "explain": "Safe resource handling."
+    },
+    {
+      "id": "t10",
+      "name": "Setup does not overwrite an existing Customers sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupCustomersSheet",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Customers"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t11",
+      "name": "Setup then validate produces the expected report",
+      "kind": "local",
+      "dataset": "noSheet",
+      "runs": [
+        "setupCustomersSheet",
+        "validateData"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Validation Report",
+          "values": [
+            [
+              "Row",
+              "Field",
+              "Value",
+              "Problem"
+            ],
+            [
+              3,
+              "Email",
+              "grace@example",
+              "Not a valid email address"
+            ],
+            [
+              3,
+              "Category",
+              "wholesale",
+              "Inconsistent category: use Wholesale"
+            ],
+            [
+              4,
+              "Name",
+              "",
+              "Required value is missing"
+            ],
+            [
+              4,
+              "Amount",
+              "n/a",
+              "Not a number"
+            ],
+            [
+              5,
+              "Amount",
+              -50,
+              "Below minimum 0"
+            ],
+            [
+              5,
+              "ID",
+              "C001",
+              "Duplicate of row 2"
+            ],
+            [
+              6,
+              "Category",
+              "Partner",
+              "Unknown category"
+            ]
+          ]
+        }
+      ],
+      "explain": "The setup data contains the same seven problems."
+    },
+    {
+      "id": "t12",
+      "name": "Real Sheets: number and text cells",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, paste the sample, type 450 with a leading apostrophe ('450) in one Amount cell, run validateData and confirm it is reported as Not a number. Confirm -50 pasted as a number is reported as Below minimum 0.",
+      "explain": "How Sheets stores typed and pasted values is platform behavior."
+    }
+  ]
+}

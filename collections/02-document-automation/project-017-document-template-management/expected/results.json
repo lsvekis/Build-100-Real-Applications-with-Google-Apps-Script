@@ -1,0 +1,90 @@
+[
+  {
+    "label": "Template Library after the audit",
+    "function": "auditTemplates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Checked 4, with issues 3, retired 1, unregistered 1"
+    ],
+    "sheet": "Template Library",
+    "values": [
+      [
+        "Name",
+        "Category",
+        "Document ID",
+        "Status",
+        "Placeholders",
+        "Issues",
+        "Last Checked"
+      ],
+      [
+        "Welcome Letter",
+        "Letters",
+        "virtual-template-welcome",
+        "Active",
+        "Name, Date, Manager",
+        "OK",
+        "2026-03-16T04:00:00.000Z"
+      ],
+      [
+        "Invoice",
+        "Invoices",
+        "virtual-template-invoice",
+        "Active",
+        "Invoice Number, Client, ITEMS",
+        "missing {{Total}}",
+        "2026-03-16T04:00:00.000Z"
+      ],
+      [
+        "Proposal - Standard",
+        "Proposals",
+        "virtual-template-proposal",
+        "Active",
+        "SERVICES, PRICING",
+        "missing {{Client}}; unbalanced braces",
+        "2026-03-16T04:00:00.000Z"
+      ],
+      [
+        "Old Letter 2024",
+        "Letters",
+        "virtual-template-old",
+        "Retired",
+        "Name",
+        "OK",
+        "2025-11-03T05:00:00.000Z"
+      ],
+      [
+        "Certificate",
+        "Certificates",
+        "virtual-template-deleted",
+        "Active",
+        "",
+        "document not found",
+        "2026-03-16T04:00:00.000Z"
+      ],
+      [
+        "Meeting Notes Template",
+        "",
+        "virtual-template-notes",
+        "Needs review",
+        "Meeting, Date",
+        "not registered",
+        "2026-03-16T04:00:00.000Z"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "auditTemplates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Checked 4, with issues 3, retired 1, unregistered 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

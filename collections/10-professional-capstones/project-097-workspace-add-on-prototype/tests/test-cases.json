@@ -1,0 +1,371 @@
+{
+  "project": "p097",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The homepage card",
+      "kind": "local",
+      "run": "onHomepage",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB"
+          }
+        }
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"name\":\"home\"",
+            "\"text\":\"3\"",
+            "1 high priority",
+            "R-4 · Low",
+            "R-3 · Normal",
+            "R-2 · High"
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": "R-1 ·",
+          "not": true
+        }
+      ],
+      "explain": "Open requests only, newest first."
+    },
+    {
+      "id": "t2",
+      "name": "An untracked email gets the form",
+      "kind": "local",
+      "run": "onGmailMessage",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB"
+          },
+          "gmail": {
+            "messageId": "msg-2001",
+            "threadId": "thr-2001",
+            "accessToken": "virtual-access-token"
+          }
+        }
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"title\":\"Projector in room B is broken\"",
+            "\"value\":\"Projector in room B is broken\"",
+            "\"inputType\":\"DROPDOWN\"",
+            "{\"text\":\"Normal\",\"value\":\"Normal\",\"selected\":true}",
+            "\"style\":\"FILLED\""
+          ]
+        }
+      ],
+      "explain": "Subject prefilled, Normal selected."
+    },
+    {
+      "id": "t3",
+      "name": "Adding an email",
+      "kind": "local",
+      "run": "addRequest",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB",
+            "formInputs": {
+              "summary": {
+                "stringInputs": {
+                  "value": [
+                    "Projector in room B shows no picture"
+                  ]
+                }
+              },
+              "priority": {
+                "stringInputs": {
+                  "value": [
+                    "High"
+                  ]
+                }
+              }
+            }
+          },
+          "gmail": {
+            "messageId": "msg-2001",
+            "threadId": "thr-2001",
+            "accessToken": "virtual-access-token"
+          }
+        }
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"text\":\"Added R-6.\"",
+            "\"op\":\"updateCard\"",
+            "R-6 · Open"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Requests",
+          "rows": 7
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "B7",
+          "value": "msg-2001"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F7",
+          "value": "High"
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "One row; the mailbox is untouched."
+    },
+    {
+      "id": "t4",
+      "name": "A tracked email shows its status",
+      "kind": "local",
+      "run": "onGmailMessage",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB"
+          },
+          "gmail": {
+            "messageId": "msg-1002",
+            "threadId": "thr-1002",
+            "accessToken": "virtual-access-token"
+          }
+        }
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Already tracked",
+            "R-2 · Open",
+            "\"functionName\":\"markDone\""
+          ]
+        }
+      ],
+      "explain": "Mark done while open."
+    },
+    {
+      "id": "t5",
+      "name": "Mark done once",
+      "kind": "local",
+      "runs": [
+        "markDone",
+        "markDone"
+      ],
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB",
+            "parameters": {
+              "requestId": "R-2"
+            }
+          },
+          "gmail": {
+            "messageId": "msg-1002",
+            "threadId": "thr-1002",
+            "accessToken": "virtual-access-token"
+          }
+        }
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "G3",
+          "value": "Done"
+        },
+        {
+          "type": "returnIncludes",
+          "text": "R-2 was already Done."
+        }
+      ],
+      "explain": "The second press changes nothing."
+    },
+    {
+      "id": "t6",
+      "name": "Bad inputs are refused",
+      "kind": "local",
+      "run": "addRequest",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB",
+            "formInputs": {
+              "summary": {
+                "stringInputs": {
+                  "value": [
+                    "Hi"
+                  ]
+                }
+              },
+              "priority": {
+                "stringInputs": {
+                  "value": [
+                    "Normal"
+                  ]
+                }
+              }
+            }
+          },
+          "gmail": {
+            "messageId": "msg-2002",
+            "threadId": "thr-2002",
+            "accessToken": "virtual-access-token"
+          }
+        }
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "Summary must be 3 to 120 characters."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Requests",
+          "rows": 6
+        }
+      ],
+      "explain": "Checked on the server."
+    },
+    {
+      "id": "t7",
+      "name": "A stale card does not duplicate",
+      "kind": "local",
+      "run": "addRequest",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB",
+            "formInputs": {
+              "summary": {
+                "stringInputs": {
+                  "value": [
+                    "Projector in room B shows no picture"
+                  ]
+                }
+              },
+              "priority": {
+                "stringInputs": {
+                  "value": [
+                    "High"
+                  ]
+                }
+              }
+            }
+          },
+          "gmail": {
+            "messageId": "msg-2001",
+            "threadId": "thr-2001",
+            "accessToken": "virtual-access-token"
+          }
+        }
+      ],
+      "dataset": "larger",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "Already tracked as R-6."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Requests",
+          "rows": 9
+        }
+      ],
+      "explain": "Checked under the lock."
+    },
+    {
+      "id": "t8",
+      "name": "Missing configuration is explained",
+      "kind": "local",
+      "run": "onHomepage",
+      "args": [
+        {
+          "commonEventObject": {
+            "hostApp": "GMAIL",
+            "platform": "WEB"
+          }
+        }
+      ],
+      "dataset": "invalid",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Add TRACKER_SHEET_ID in Script Properties: the ID of the tracker spreadsheet."
+        }
+      ],
+      "explain": "Says what to add."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Rules tested without cards."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates the Requests sheet",
+      "kind": "local",
+      "dataset": "empty",
+      "run": "setupTracker",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "A1",
+          "value": "ID"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "I1",
+          "value": "Added"
+        }
+      ],
+      "explain": "Header row only."
+    },
+    {
+      "id": "t11",
+      "name": "The real add-on",
+      "kind": "manual",
+      "manual": "Create a standalone Apps Script project, add the files and the manifest, create a tracker spreadsheet and set TRACKER_SHEET_ID, run setupTracker. Choose Deploy → Test deployments, install for Gmail, open Gmail and the add-on, and authorize. Check the homepage, add an email, open it again (Already tracked) and mark it done. Do not publish it.",
+      "explain": "Checked in real Gmail with a test deployment."
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "project": "p087",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "New threads become tickets",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "importTickets",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Tickets",
+          "values": [
+            [
+              "ID",
+              "Thread ID",
+              "Received",
+              "From",
+              "Subject",
+              "Category",
+              "Priority",
+              "Agent",
+              "Status",
+              "Due",
+              "Resolved",
+              "Resolution",
+              "Note"
+            ],
+            [
+              "T-1001",
+              "th-1001",
+              {
+                "__date": "2026-03-13T14:00:00.000Z"
+              },
+              "Farah Haddad <farah@cedar.example>",
+              "Refund for order 881",
+              "Billing",
+              "Normal",
+              "Maya Chen",
+              "In progress",
+              {
+                "__date": "2026-03-14T14:00:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "T-1002",
+              "th-1002",
+              {
+                "__date": "2026-03-15T18:00:00.000Z"
+              },
+              "George Li <george@lilogistics.example>",
+              "App error after update",
+              "Technical",
+              "Normal",
+              "Omar Haddad",
+              "Open",
+              {
+                "__date": "2026-03-16T18:00:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "T-1003",
+              "th-1003",
+              {
+                "__date": "2026-03-12T15:00:00.000Z"
+              },
+              "Ivy Chan <ivy@chan.example>",
+              "Password reset link expired",
+              "Account",
+              "Normal",
+              "Omar Haddad",
+              "Resolved",
+              {
+                "__date": "2026-03-13T15:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-12T17:00:00.000Z"
+              },
+              "Sent a new reset link from the admin page.",
+              ""
+            ],
+            [
+              "T-1004",
+              "th-1004",
+              {
+                "__date": "2026-03-16T07:30:00.000Z"
+              },
+              "Nora Diaz <nora@diaz.example>",
+              "Booking site down for EU customers",
+              "Technical",
+              "High",
+              "Lena Park",
+              "Open",
+              {
+                "__date": "2026-03-16T11:30:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "T-1005",
+              "th-a",
+              {
+                "__date": "2026-03-16T12:10:00.000Z"
+              },
+              "Ana Silva <ana@birch.example>",
+              "Invoice 4410 charged twice",
+              "Billing",
+              "Normal",
+              "Maya Chen",
+              "Open",
+              {
+                "__date": "2026-03-17T12:10:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "T-1006",
+              "th-b",
+              {
+                "__date": "2026-03-16T11:45:00.000Z"
+              },
+              "Ben Okafor <ben@lakeside.example>",
+              "URGENT: checkout is down",
+              "Technical",
+              "High",
+              "Omar Haddad",
+              "Open",
+              {
+                "__date": "2026-03-16T15:45:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "T-1007",
+              "th-c",
+              {
+                "__date": "2026-03-15T21:00:00.000Z"
+              },
+              "Keiko Sato <keiko@sato.example>",
+              "Cannot change my password",
+              "Account",
+              "Normal",
+              "Omar Haddad",
+              "Open",
+              {
+                "__date": "2026-03-16T21:00:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "T-1008",
+              "th-d",
+              {
+                "__date": "2026-03-14T16:20:00.000Z"
+              },
+              "Luis Ortega <luis@ortega.example>",
+              "Do you ship to Iceland?",
+              "General",
+              "Low",
+              "Lena Park",
+              "Open",
+              {
+                "__date": "2026-03-17T16:20:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Imported 4 ticket(s) with 4 acknowledgement draft(s); ignored 1 automatic message(s). Nothing was sent."
+        }
+      ],
+      "explain": "Four tickets, one ignored."
+    },
+    {
+      "id": "t2",
+      "name": "Acknowledgements are drafts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "importTickets",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "Ben Okafor <ben@lakeside.example>",
+          "subject": "Re: URGENT: checkout is down",
+          "includes": [
+            "ticket T-1006 (Technical, High priority)",
+            "We will reply by Mon 16 Mar 11:45"
+          ]
+        },
+        {
+          "type": "draftCount",
+          "count": 4
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Never sent."
+    },
+    {
+      "id": "t3",
+      "name": "A second import adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "importTickets",
+        "importTickets"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Imported 0 ticket(s) with 0 acknowledgement draft(s); ignored 1 automatic message(s). Nothing was sent."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Tickets",
+          "rows": 9
+        },
+        {
+          "type": "draftCount",
+          "count": 4
+        }
+      ],
+      "explain": "Keyed by thread."
+    },
+    {
+      "id": "t4",
+      "name": "SLA check",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "checkSla",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "SLA check: 3 open ticket(s), 2 overdue."
+        },
+        {
+          "type": "cell",
+          "sheet": "Tickets",
+          "a1": "M2",
+          "value": "Overdue by 47 h"
+        },
+        {
+          "type": "cell",
+          "sheet": "Tickets",
+          "a1": "M5",
+          "value": "Overdue by 1 h"
+        },
+        {
+          "type": "cell",
+          "sheet": "Tickets",
+          "a1": "M3",
+          "value": ""
+        }
+      ],
+      "explain": "Two overdue."
+    },
+    {
+      "id": "t5",
+      "name": "The desk and its queue",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getQueue",
+      "args": [
+        ""
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "id": "T-1004",
+                "subject": "Booking site down for EU customers",
+                "from": "Nora Diaz <nora@diaz.example>",
+                "category": "Technical",
+                "priority": "High",
+                "agent": "Lena Park",
+                "status": "Open",
+                "due": "Mon 16 Mar 07:30",
+                "overdue": true
+              },
+              {
+                "id": "T-1001",
+                "subject": "Refund for order 881",
+                "from": "Farah Haddad <farah@cedar.example>",
+                "category": "Billing",
+                "priority": "Normal",
+                "agent": "Maya Chen",
+                "status": "In progress",
+                "due": "Sat 14 Mar 10:00",
+                "overdue": true
+              },
+              {
+                "id": "T-1002",
+                "subject": "App error after update",
+                "from": "George Li <george@lilogistics.example>",
+                "category": "Technical",
+                "priority": "Normal",
+                "agent": "Omar Haddad",
+                "status": "Open",
+                "due": "Mon 16 Mar 14:00",
+                "overdue": false
+              }
+            ],
+            "agents": [
+              "Lena Park",
+              "Maya Chen",
+              "Omar Haddad"
+            ],
+            "count": 3
+          }
+        }
+      ],
+      "explain": "High first, then due."
+    },
+    {
+      "id": "t6",
+      "name": "Resolve and refuse",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "resolveTicket",
+      "args": [
+        "T-1004",
+        "Restarted the EU booking server; pages load again."
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": "T-1004 is resolved. A reply draft is ready in Gmail; nothing was sent."
+        },
+        {
+          "type": "cell",
+          "sheet": "Tickets",
+          "a1": "I5",
+          "value": "Resolved"
+        },
+        {
+          "type": "cell",
+          "sheet": "Tickets",
+          "a1": "L5",
+          "value": "Restarted the EU booking server; pages load again."
+        },
+        {
+          "type": "draft",
+          "to": "Nora Diaz <nora@diaz.example>",
+          "includes": "Restarted the EU booking server; pages load again."
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "A reply draft."
+    },
+    {
+      "id": "t7",
+      "name": "Larger and invalid data",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "importTickets",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Imported 5 ticket(s) with 5 acknowledgement draft(s); ignored 2 automatic message(s). Nothing was sent."
+        },
+        {
+          "type": "cell",
+          "sheet": "Tickets",
+          "a1": "M8",
+          "value": "Check: no agent for Legal"
+        }
+      ],
+      "explain": "Gaps are reported."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without Gmail."
+    },
+    {
+      "id": "t9",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSupport",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Support",
+          "items": [
+            "Import new tickets→importTickets",
+            "Check SLAs→checkSla",
+            "Open the desk→showDesk"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Rules",
+          "a1": "A2",
+          "value": "invoice"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Agents"
+        }
+      ],
+      "explain": "Ready for a test email."
+    },
+    {
+      "id": "t10",
+      "name": "The real desk",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupSupport. In Gmail create a label support and put a test email with the word invoice under it. Import new tickets: one Billing ticket assigned to you and an acknowledgement draft on the thread; import again: nothing new. Open the desk, click Start, then Resolve with a sentence: a reply draft appears; Sent stays empty.",
+      "explain": "Checked with real Gmail and a real sidebar."
+    }
+  ]
+}

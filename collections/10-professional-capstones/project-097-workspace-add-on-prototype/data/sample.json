@@ -1,0 +1,156 @@
+{
+  "label": "Sample (five requests, three open; two untracked emails)",
+  "sheets": {
+    "Requests": [
+      [
+        "ID",
+        "Message ID",
+        "From",
+        "Subject",
+        "Summary",
+        "Priority",
+        "Status",
+        "Added by",
+        "Added"
+      ],
+      [
+        "R-1",
+        "msg-1001",
+        "Omar Haddad <omar.haddad@riverside.example>",
+        "Wi-Fi drops in meeting room A",
+        "Wi-Fi drops in room A",
+        "Normal",
+        "Done",
+        "desk@riverside.example",
+        {
+          "__date": "2026-03-09T14:00:00.000Z"
+        }
+      ],
+      [
+        "R-2",
+        "msg-1002",
+        "Keiko Sato <keiko.sato@riverside.example>",
+        "Laptop will not charge",
+        "Keiko's laptop will not charge",
+        "High",
+        "Open",
+        "desk@riverside.example",
+        {
+          "__date": "2026-03-11T15:00:00.000Z"
+        }
+      ],
+      [
+        "R-3",
+        "msg-1003",
+        "Ben Okafor <ben.okafor@riverside.example>",
+        "Access to the finance folder",
+        "Finance folder access for Ben",
+        "Normal",
+        "Open",
+        "desk@riverside.example",
+        {
+          "__date": "2026-03-12T16:00:00.000Z"
+        }
+      ],
+      [
+        "R-4",
+        "msg-1004",
+        "Maya Chen <maya.chen@riverside.example>",
+        "New monitor cable",
+        "HDMI cable for Maya",
+        "Low",
+        "Open",
+        "desk@riverside.example",
+        {
+          "__date": "2026-03-13T13:00:00.000Z"
+        }
+      ],
+      [
+        "R-5",
+        "msg-1005",
+        "Luis Ortega <luis.ortega@riverside.example>",
+        "Printer jam on floor 2",
+        "Printer jam, floor 2",
+        "Normal",
+        "Done",
+        "desk@riverside.example",
+        {
+          "__date": "2026-03-13T17:00:00.000Z"
+        }
+      ]
+    ]
+  },
+  "gmail": {
+    "threads": [
+      {
+        "id": "thr-2001",
+        "labels": [
+          "INBOX"
+        ],
+        "messages": [
+          {
+            "id": "msg-2001",
+            "from": "Ana Silva <ana.silva@riverside.example>",
+            "to": "desk@riverside.example",
+            "subject": "Projector in room B is broken",
+            "date": "2026-03-16T12:10:00Z",
+            "body": "Hi, the projector in room B shows no picture since this morning. Can someone look? Ana"
+          }
+        ]
+      },
+      {
+        "id": "thr-2002",
+        "labels": [
+          "INBOX"
+        ],
+        "messages": [
+          {
+            "id": "msg-2002",
+            "from": "Dev Patel <dev.patel@riverside.example>",
+            "to": "desk@riverside.example",
+            "subject": "Hi",
+            "date": "2026-03-16T12:30:00Z",
+            "body": "Quick one: can I get a second keyboard? Dev"
+          }
+        ]
+      },
+      {
+        "id": "thr-1002",
+        "labels": [
+          "INBOX"
+        ],
+        "messages": [
+          {
+            "id": "msg-1002",
+            "from": "Keiko Sato <keiko.sato@riverside.example>",
+            "to": "desk@riverside.example",
+            "subject": "Laptop will not charge",
+            "date": "2026-03-11T14:55:00Z",
+            "body": "My laptop stopped charging yesterday."
+          }
+        ]
+      },
+      {
+        "id": "thr-1001",
+        "labels": [
+          "INBOX"
+        ],
+        "messages": [
+          {
+            "id": "msg-1001",
+            "from": "Omar Haddad <omar.haddad@riverside.example>",
+            "to": "desk@riverside.example",
+            "subject": "Wi-Fi drops in meeting room A",
+            "date": "2026-03-09T13:50:00Z",
+            "body": "The Wi-Fi keeps dropping in room A."
+          }
+        ]
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "TRACKER_SHEET_ID": "virtual-spreadsheet-001"
+    }
+  }
+}

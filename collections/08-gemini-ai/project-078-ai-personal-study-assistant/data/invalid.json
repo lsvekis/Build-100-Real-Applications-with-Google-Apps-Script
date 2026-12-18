@@ -1,0 +1,140 @@
+{
+  "label": "Invalid (one Photosynthesis question has answer index 4)",
+  "sheets": {
+    "Topics": [
+      [
+        "Topic",
+        "Fingerprint",
+        "Questions",
+        "Status"
+      ]
+    ],
+    "Questions": [
+      [
+        "Topic",
+        "Question",
+        "A",
+        "B",
+        "C",
+        "D",
+        "Correct",
+        "Explanation",
+        "Source",
+        "My answer",
+        "Result"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_13ucccl",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"questions\":[{\"question\":\"Where in plant cells does photosynthesis happen?\",\"choices\":[\"In the chloroplasts\",\"In the mitochondria\",\"In the nucleus\",\"In the cell wall\"],\"answer\":0,\"explanation\":\"The notes say photosynthesis happens in the chloroplasts.\",\"sourceQuote\":\"Photosynthesis happens in the chloroplasts of plant cells.\"},{\"question\":\"Which gas does photosynthesis produce?\",\"choices\":[\"Carbon dioxide\",\"Oxygen\",\"Nitrogen\",\"Hydrogen\"],\"answer\":4,\"explanation\":\"Photosynthesis makes glucose and oxygen.\",\"sourceQuote\":\"It uses light energy, water and carbon dioxide to make glucose and oxygen.\"},{\"question\":\"Why do leaves look green?\",\"choices\":[\"Chlorophyll reflects green light\",\"Leaves contain green water\",\"Glucose is green\",\"Oxygen is green\"],\"answer\":0,\"explanation\":\"Chlorophyll reflects green light.\",\"sourceQuote\":\"Chlorophyll reflects green light, so leaves look green.\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 330,
+          "total_output_tokens": 223,
+          "total_tokens": 553
+        }
+      },
+      "note": "Prepared Gemini answer with an answer index out of range (written for the lesson)",
+      "payloadIncludes": [
+        "Topic: Photosynthesis"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_25r57c",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"questions\":[{\"question\":\"Where does cell respiration mainly happen?\",\"choices\":[\"In the mitochondria\",\"In the chloroplasts\",\"In the cell membrane\",\"In the nucleus\"],\"answer\":0,\"explanation\":\"The notes say it happens mainly in the mitochondria.\",\"sourceQuote\":\"It happens mainly in the mitochondria.\"},{\"question\":\"What does cell respiration release from glucose?\",\"choices\":[\"Water\",\"Energy\",\"Light\",\"Chlorophyll\"],\"answer\":1,\"explanation\":\"Cell respiration releases energy from glucose.\",\"sourceQuote\":\"Cell respiration releases energy from glucose.\"},{\"question\":\"What does aerobic respiration produce?\",\"choices\":[\"Carbon dioxide and water\",\"Oxygen and glucose\",\"carbon dioxide and water\",\"Light and heat\"],\"answer\":0,\"explanation\":\"It produces carbon dioxide and water.\",\"sourceQuote\":\"Aerobic respiration needs oxygen and produces carbon dioxide and water.\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 330,
+          "total_output_tokens": 217,
+          "total_tokens": 547
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Topic: Cell respiration"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_grbe6g",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"questions\":[{\"question\":\"What makes water evaporate from oceans and lakes?\",\"choices\":[\"The sun heating it\",\"The moon\",\"Wind only\",\"Clouds\"],\"answer\":0,\"explanation\":\"Water evaporates when the sun heats it.\",\"sourceQuote\":\"Water evaporates from oceans and lakes when the sun heats it.\"},{\"question\":\"What happens when water vapour cools?\",\"choices\":[\"It evaporates\",\"It condenses into clouds\",\"It freezes into hail\",\"It disappears\"],\"answer\":1,\"explanation\":\"Cooling vapour condenses into clouds.\",\"sourceQuote\":\"Water vapour cools and condenses into clouds.\"},{\"question\":\"Which of these is a form of precipitation?\",\"choices\":[\"Evaporation\",\"Condensation\",\"Snow\",\"Vapour\"],\"answer\":2,\"explanation\":\"Rain, snow and hail are precipitation.\",\"sourceQuote\":\"Precipitation returns water to the ground as rain, snow or hail.\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 330,
+          "total_output_tokens": 207,
+          "total_tokens": 537
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Topic: The water cycle"
+      ]
+    }
+  ],
+  "drive": {
+    "files": [
+      {
+        "id": "virtual-doc-biology-notes",
+        "name": "Biology notes",
+        "updated": "2026-03-13T18:00:00Z",
+        "doc": "! Biology notes\nSpring term, unit 2\n# Photosynthesis\nPhotosynthesis happens in the chloroplasts of plant cells.\nIt uses light energy, water and carbon dioxide to make glucose and oxygen.\nThe green pigment chlorophyll absorbs mostly red and blue light.\n# Cell respiration\nCell respiration releases energy from glucose.\nIt happens mainly in the mitochondria.\nAerobic respiration needs oxygen and produces carbon dioxide and water.\n# The water cycle\nWater evaporates from oceans and lakes when the sun heats it.\nWater vapour cools and condenses into clouds.\nPrecipitation returns water to the ground as rain, snow or hail."
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "STUDY_DOC_ID": "virtual-doc-biology-notes",
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

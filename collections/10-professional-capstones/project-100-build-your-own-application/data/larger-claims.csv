@@ -1,0 +1,10 @@
+ID,Submitted,Employee,Spent on,Category,Amount,Description,Receipt,Status,Reviewer,Note,Key
+C-1,2026-03-13 11:10:00,ana.silva@riverside.example,2026-03-11 08:00:00,Travel,240,Train to Ottawa for the client visit,https://drive.example/receipts/c1.pdf,Submitted,,,k1mq8x2a9qa
+C-2,2026-03-13 12:40:00,ben.okafor@riverside.example,2026-03-10 08:00:00,Meals,42,Lunch with the Lakeview client,https://drive.example/receipts/c2.pdf,Submitted,,,k1mq9b7c3wd
+C-3,2026-03-05 09:00:00,maya.chen@riverside.example,2026-03-02 07:00:00,Supplies,85,Whiteboard markers and flip chart paper,https://drive.example/receipts/c3.pdf,Approved,finance@riverside.example,,k1mp2v6d8ze
+C-4,2026-03-14 09:20:00,learner@example.com,2026-03-09 08:00:00,Training,300,Online Apps Script course,https://drive.example/receipts/c4.pdf,Submitted,,,k1mr4n1e5xf
+C-5,2026-02-23 13:00:00,learner@example.com,2026-02-20 07:00:00,Meals,22,Team breakfast,,Rejected,finance@riverside.example,Team meals come from the events budget.,k1mn7h3f2yg
+C-6,2026-03-15 06:00:00,maya.chen@riverside.example,2026-03-13 08:00:00,Travel,64.5,Taxi to the airport,,Submitted,,,k1ms1p4g6vh
+C-7,2026-03-15 07:30:00,ben.okafor@riverside.example,2026-03-12 08:00:00,Supplies,140,Headset for client calls,https://drive.example/receipts/c7.pdf,Submitted,,,k1ms2q5h7ui
+C-8,2026-03-10 05:00:00,ana.silva@riverside.example,2026-03-06 07:00:00,Meals,18.75,Coffee with a new hire,,Approved,learner@example.com,,k1mq0r6i8tj
+C-9,2026-03-16 04:30:00,learner@example.com,2026-03-15 08:00:00,Travel,120,Parking for the Hamilton workshop,https://drive.example/receipts/c9.pdf,Submitted,,,k1mt3s7j9sk

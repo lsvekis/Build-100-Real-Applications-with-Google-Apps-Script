@@ -1,0 +1,97 @@
+{
+  "label": "Larger (JSONPlaceholder /todos, 8 records with true/false)",
+  "sheets": {
+    "Transform Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Source URL",
+        "https://jsonplaceholder.typicode.com/todos"
+      ],
+      [
+        "Output Sheet",
+        "Contacts"
+      ]
+    ],
+    "Mapping": [
+      [
+        "Title",
+        "Path",
+        "Transform"
+      ],
+      [
+        "User",
+        "userId",
+        "number"
+      ],
+      [
+        "Task",
+        "title",
+        "text"
+      ],
+      [
+        "Done",
+        "completed",
+        "yesno"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/todos",
+      "body": [
+        {
+          "userId": 1,
+          "id": 1,
+          "title": "Order printer paper",
+          "completed": false
+        },
+        {
+          "userId": 1,
+          "id": 2,
+          "title": "Book the training room",
+          "completed": true
+        },
+        {
+          "userId": 2,
+          "id": 3,
+          "title": "Send the March invoice",
+          "completed": true
+        },
+        {
+          "userId": 2,
+          "id": 4,
+          "title": "Update the price list",
+          "completed": false
+        },
+        {
+          "userId": 3,
+          "id": 5,
+          "title": "Review the lab safety sheet",
+          "completed": true
+        },
+        {
+          "userId": 3,
+          "id": 6,
+          "title": "Archive last year's reports",
+          "completed": false
+        },
+        {
+          "userId": 4,
+          "id": 7,
+          "title": "Plan the team lunch",
+          "completed": false
+        },
+        {
+          "userId": 5,
+          "id": 8,
+          "title": "Check the stock count",
+          "completed": true
+        }
+      ],
+      "note": "JSONPlaceholder /todos (sample values)"
+    }
+  ]
+}

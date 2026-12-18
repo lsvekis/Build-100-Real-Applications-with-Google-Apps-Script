@@ -1,0 +1,169 @@
+{
+  "label": "Larger (10 rows: blank, \" remote \", missing name, TBD date, empty checklist)",
+  "sheets": {
+    "Employees": [
+      [
+        "Name",
+        "Email",
+        "Department",
+        "Role",
+        "Manager",
+        "Start Date",
+        "Location",
+        "Status",
+        "Document URL"
+      ],
+      [
+        "Ana Silva",
+        "ana@example.com",
+        "Engineering",
+        "Developer",
+        "Priya Shah",
+        "2026-03-23",
+        "Remote",
+        "",
+        ""
+      ],
+      [
+        "Ben Okafor",
+        "ben@example.com",
+        "Sales",
+        "Account Executive",
+        "Tom Reyes",
+        "2026-03-23",
+        "Toronto Office",
+        "",
+        ""
+      ],
+      [
+        "Cara Nguyen",
+        "cara@example.com",
+        "Engineering",
+        "QA Analyst",
+        "Priya Shah",
+        "2026-03-30",
+        "Toronto Office",
+        "",
+        ""
+      ],
+      [
+        "Dev Patel",
+        "dev@example.com",
+        "Sales",
+        "Sales Coordinator",
+        "Tom Reyes",
+        "2026-03-16",
+        "Remote",
+        "Created",
+        "virtual://docs/earlier-dev-patel"
+      ],
+      [
+        "Eve Martin",
+        "eve@example.com",
+        "Finance",
+        "Analyst",
+        "Rosa Diaz",
+        "2026-04-06",
+        "Remote",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Gus Lee",
+        "gus@example.com",
+        "Engineering",
+        "Developer",
+        "Priya Shah",
+        "2026-04-06",
+        " remote ",
+        "",
+        ""
+      ],
+      [
+        "",
+        "hana@example.com",
+        "Sales",
+        "Account Executive",
+        "Tom Reyes",
+        "2026-04-06",
+        "Toronto Office",
+        "",
+        ""
+      ],
+      [
+        "Ivan Ross",
+        "ivan@example.com",
+        "Sales",
+        "Account Executive",
+        "Tom Reyes",
+        "TBD",
+        "Toronto Office",
+        "",
+        ""
+      ],
+      [
+        "Jo Park",
+        "jo@example.com",
+        "Design",
+        "Designer",
+        "Kim Lee",
+        "2026-04-13",
+        "Toronto Office",
+        "",
+        ""
+      ]
+    ],
+    "Departments": [
+      [
+        "Department",
+        "Buddy",
+        "Checklist"
+      ],
+      [
+        "Engineering",
+        "Lena Fischer",
+        "Set up your laptop; Request code repository access; Read the engineering handbook; Pair with your buddy on a small fix"
+      ],
+      [
+        "Sales",
+        "Omar Haddad",
+        "Complete CRM training; Shadow two client calls; Review the price list"
+      ],
+      [
+        "Design",
+        "Rae Kim",
+        ""
+      ]
+    ]
+  },
+  "props": {
+    "TEMPLATE_ID": "virtual-template-onboarding",
+    "ONBOARDING_FOLDER_ID": "virtual-folder-onboarding"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-onboarding",
+        "name": "Onboarding Packs"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-onboarding",
+        "name": "Onboarding Template",
+        "doc": "! Welcome to the team, {{First Name}}\n# Your first day\nStart date: {{Start Date}}\nRole: {{Role}} in {{Department}}\nManager: {{Manager}}\nBuddy: {{Buddy}}\n# Your first-week checklist\n{{CHECKLIST}}\n# Remote setup\nYour laptop will be shipped to your home address by {{Ship By}}.\nJoin the team video call at 9:30 on your first day.\n# Questions\nContact {{Manager}} or the People team at any time."
+      }
+    ]
+  }
+}

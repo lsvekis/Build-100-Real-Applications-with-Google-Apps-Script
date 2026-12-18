@@ -1,0 +1,9 @@
+Name,Type,Folder,Owner,Modified,Size (KB),Age (Days),Status,Link,ID
+Northwind meeting notes,Google Docs,My Drive / Clients / Northwind,learner@example.com,2026-03-12 10:20:00,0,3,Active,virtual://docs/virtual-file-notes,virtual-file-notes
+Budget 2026,Google Sheets,My Drive / Finance,learner@example.com,2026-03-09 14:00:00,0,6,Active,virtual://drive/virtual-file-budget,virtual-file-budget
+Invoice Northwind 2026-03-02.pdf,PDF,My Drive / Clients / Northwind,learner@example.com,2026-03-02 10:30:00,82.3,13,Active,virtual://drive/virtual-file-inv,virtual-file-inv
+Invoice Lakeside 2026-02-15.pdf,PDF,My Drive / Clients / Lakeside,learner@example.com,2026-02-15 10:10:00,77.2,28,Active,virtual://drive/virtual-file-inv2,virtual-file-inv2
+Expenses 2025.xlsx,Excel,My Drive / Finance,(shared drive),2025-08-30 11:00:00,20,197,Stale,virtual://drive/virtual-file-exp,virtual-file-exp
+Lakeside's proposal.docx,Word,My Drive / Clients / Lakeside,learner@example.com,2025-06-20 09:00:00,44.2,269,Stale,virtual://drive/virtual-file-prop,virtual-file-prop
+Northwind contract 2025.pdf,PDF,My Drive / Clients / Northwind,learner@example.com,2025-02-03 11:00:00,305.2,405,Stale,virtual://drive/virtual-file-contract,virtual-file-contract
+Logo.png,PNG image,My Drive,design@example.com,2024-10-01 11:00:00,15,530,Stale,virtual://drive/virtual-file-logo,virtual-file-logo

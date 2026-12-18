@@ -1,0 +1,11 @@
+Response ID,Signed In,Email,Session,Result
+resp-0001,2026-03-09 09:02:00,ana.silva@example.com,S1,Recorded
+resp-0002,2026-03-09 09:04:00,ben@lakeside.example,S1,Recorded
+resp-0003,2026-03-09 09:05:00,keiko@sato.example,S1,Recorded
+resp-0004,2026-03-09 09:07:00,maya.chen@example.com,S1,Recorded
+resp-0005,2026-03-11 13:01:00,ana.silva@example.com,S2,Recorded
+resp-0006,2026-03-11 13:03:00,keiko@sato.example,S2,Recorded
+resp-0007,2026-03-11 13:20:00,keiko@sato.example,S2,Duplicate
+resp-0008,2026-03-11 13:22:00,omar@cedar.example,S2,Not on roster
+resp-0009,2026-03-13 15:00:00,ana.silva@example.com,S3,Recorded
+resp-0010,2026-03-11 13:30:00,maya.chen@example.com,S2,Recorded

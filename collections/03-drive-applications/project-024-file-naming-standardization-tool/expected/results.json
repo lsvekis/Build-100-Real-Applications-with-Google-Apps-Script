@@ -1,0 +1,169 @@
+[
+  {
+    "label": "Preview rebuilt",
+    "function": "previewNames",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed 4 renames, 1 already standard, 1 conflict(s). Drive was not changed."
+    ],
+    "sheet": "Rename Preview",
+    "values": [
+      [
+        "Current Name",
+        "Proposed Name",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "2026-01-15 Launch Plan.pdf",
+        "2026-01-15 Launch Plan.pdf",
+        "",
+        "Already standard",
+        "virtual-file-launch"
+      ],
+      [
+        "budget   v2 (1).xlsx",
+        "2026-02-20 Budget V2.xlsx",
+        "",
+        "Proposed",
+        "virtual-file-budget"
+      ],
+      [
+        "Company logo.png",
+        "2025-11-12 Company Logo.png",
+        "",
+        "Proposed",
+        "virtual-file-logo"
+      ],
+      [
+        "Copy of meeting_notes_20260310",
+        "2026-03-10 Meeting Notes",
+        "Yes",
+        "Proposed",
+        "virtual-file-notes"
+      ],
+      [
+        "FINAL invoice northwind 2026-03-02.pdf",
+        "2026-03-02 Invoice Northwind.pdf",
+        "Yes",
+        "Proposed",
+        "virtual-file-inv1"
+      ],
+      [
+        "Invoice Northwind 2026-03-02.pdf",
+        "",
+        "",
+        "Conflict: same name as FINAL invoice northwind 2026-03-02.pdf",
+        "virtual-file-inv2"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Status after applying approved renames",
+    "function": "applyApprovedRenames",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Renamed 2, skipped 1, waiting for approval 1"
+    ],
+    "sheet": "Rename Preview",
+    "values": [
+      [
+        "Current Name",
+        "Proposed Name",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "2026-01-15 Launch Plan.pdf",
+        "2026-01-15 Launch Plan.pdf",
+        "",
+        "Already standard",
+        "virtual-file-launch"
+      ],
+      [
+        "budget   v2 (1).xlsx",
+        "2026-02-20 Budget V2.xlsx",
+        "",
+        "Proposed",
+        "virtual-file-budget"
+      ],
+      [
+        "Copy of meeting_notes_20260310",
+        "2026-03-10 Meeting Notes",
+        "Yes",
+        "Renamed 2026-03-16 09:00",
+        "virtual-file-notes"
+      ],
+      [
+        "FINAL invoice northwind 2026-03-02.pdf",
+        "2026-03-02 Invoice Northwind.pdf",
+        "Yes",
+        "Renamed 2026-03-16 09:00",
+        "virtual-file-inv1"
+      ],
+      [
+        "Invoice Northwind 2026-03-02.pdf",
+        "",
+        "",
+        "Conflict: same name as FINAL invoice northwind 2026-03-02.pdf",
+        "virtual-file-inv2"
+      ],
+      [
+        "logo.PNG",
+        "2025-11-12 Logo.png",
+        "Yes",
+        "Skipped: renamed since preview",
+        "virtual-file-logo"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Rename Log",
+    "function": "applyApprovedRenames",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Renamed 2, skipped 1, waiting for approval 1"
+    ],
+    "sheet": "Rename Log",
+    "values": [
+      [
+        "Time",
+        "File ID",
+        "Old Name",
+        "New Name"
+      ],
+      [
+        "2026-03-16 09:00",
+        "virtual-file-notes",
+        "Copy of meeting_notes_20260310",
+        "2026-03-10 Meeting Notes"
+      ],
+      [
+        "2026-03-16 09:00",
+        "virtual-file-inv1",
+        "FINAL invoice northwind 2026-03-02.pdf",
+        "2026-03-02 Invoice Northwind.pdf"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of applyApprovedRenames",
+    "function": "applyApprovedRenames",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Renamed 2, skipped 1, waiting for approval 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

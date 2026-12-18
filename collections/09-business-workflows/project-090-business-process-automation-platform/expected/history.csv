@@ -1,0 +1,8 @@
+Time,ID,Event,Detail
+2026-03-13 11:00:00,R-7,approved by Manager,Pending → Approved; final
+2026-03-16 09:00:00,R-1,submitted,New → Pending; waiting for Manager
+2026-03-16 09:00:00,R-2,approved by Manager,Pending → Pending; waiting for Finance
+2026-03-16 09:00:00,R-3,approved by Manager,Pending → Approved; final
+2026-03-16 09:00:00,R-4,validated,New → Needs changes; Details is required
+2026-03-16 09:00:00,R-5,validated,New → Needs changes; Amount must be at most 5000
+2026-03-16 09:00:00,R-6,rejected,Pending → Rejected; by Director

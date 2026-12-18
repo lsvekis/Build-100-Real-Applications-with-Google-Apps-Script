@@ -1,0 +1,414 @@
+{
+  "project": "p086",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Items advance",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "advanceAll",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Content",
+          "values": [
+            [
+              "ID",
+              "Title",
+              "Author",
+              "Author Email",
+              "Stage",
+              "Ready",
+              "Doc ID",
+              "Decision",
+              "Comments",
+              "Published URL",
+              "Note"
+            ],
+            [
+              "C-201",
+              "Spring product guide",
+              "Ana Silva",
+              "ana@northwind.example",
+              "Idea",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "C-202",
+              "Five ways to cut shipping costs",
+              "Ben Okafor",
+              "ben@northwind.example",
+              "Drafting",
+              "",
+              "virtual-doc-0001",
+              "",
+              "",
+              "",
+              "Write the draft, then set Ready to Yes"
+            ],
+            [
+              "C-203",
+              "Customer story: Cedar Co",
+              "Keiko Sato",
+              "keiko@northwind.example",
+              "In review",
+              "Yes",
+              "doc-203",
+              "",
+              "",
+              "",
+              "Waiting for the reviewer"
+            ],
+            [
+              "C-204",
+              "How we test our software",
+              "Luis Ortega",
+              "luis@northwind.example",
+              "Drafting",
+              "Yes",
+              "doc-204",
+              "",
+              "",
+              "",
+              "Check: 24 words; at least 50 needed"
+            ],
+            [
+              "C-205",
+              "Office move update",
+              "Farah Haddad",
+              "farah@northwind.example",
+              "Drafting",
+              "",
+              "doc-205",
+              "",
+              "Add the new address and the opening date.",
+              "",
+              "Changes requested"
+            ],
+            [
+              "C-206",
+              "March newsletter",
+              "George Li",
+              "george@northwind.example",
+              "Approved",
+              "Yes",
+              "doc-206",
+              "Approved",
+              "",
+              "",
+              "Publish it, then paste the Published URL"
+            ],
+            [
+              "C-207",
+              "Holiday opening hours",
+              "Maya Chen",
+              "maya@northwind.example",
+              "Published",
+              "Yes",
+              "doc-207",
+              "Approved",
+              "",
+              "https://www.northwind.example/blog/holiday-hours",
+              "Announcement draft ready to review"
+            ],
+            [
+              "C-208",
+              "Pricing update",
+              "Omar Haddad",
+              "omar@northwind.example",
+              "Published",
+              "Yes",
+              "doc-208",
+              "Approved",
+              "",
+              "https://www.northwind.example/blog/pricing-2026",
+              "Announcement draft ready to review"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "History",
+          "values": [
+            [
+              "Time",
+              "ID",
+              "From",
+              "To",
+              "Detail"
+            ],
+            [
+              {
+                "__date": "2026-03-12T15:00:00.000Z"
+              },
+              "C-208",
+              "Approved",
+              "Published",
+              "https://www.northwind.example/blog/pricing-2026"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "C-202",
+              "Accepted",
+              "Drafting",
+              "created C-202 Five ways to cut shipping costs"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "C-203",
+              "Drafting",
+              "In review",
+              "review requested"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "C-205",
+              "In review",
+              "Drafting",
+              "changes requested"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "C-206",
+              "In review",
+              "Approved",
+              "approved"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "C-207",
+              "Approved",
+              "Published",
+              "https://www.northwind.example/blog/holiday-hours"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Advanced items: 1 doc(s) created, 1 sent for review, 1 back to drafting, 1 approved, 1 published; 1 to check, 0 error(s). 3 draft email(s) prepared; nothing was sent or published."
+        }
+      ],
+      "explain": "Five moves, one check."
+    },
+    {
+      "id": "t2",
+      "name": "Drafts for review, changes and announcement",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "advanceAll",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "editor@northwind.example",
+          "subject": "Review: Customer story: Cedar Co (C-203)",
+          "includes": [
+            "Keiko Sato has a draft ready for review",
+            "virtual://docs/doc-203",
+            "Decision column for C-203"
+          ]
+        },
+        {
+          "type": "draft",
+          "to": "farah@northwind.example",
+          "subject": "Changes requested: Office move update",
+          "includes": [
+            "Add the new address and the opening date.",
+            "set Ready to Yes again"
+          ]
+        },
+        {
+          "type": "draft",
+          "to": "newsletter@northwind.example",
+          "subject": "New: Holiday opening hours",
+          "includes": [
+            "https://www.northwind.example/blog/holiday-hours"
+          ]
+        },
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Never sent."
+    },
+    {
+      "id": "t3",
+      "name": "The new draft document",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "advanceAll",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "C-202 Five ways to cut shipping costs",
+          "includes": [
+            "Five ways to cut shipping costs",
+            "By Ben Okafor",
+            "TODO"
+          ]
+        },
+        {
+          "type": "fileCount",
+          "folder": "Content drafts",
+          "count": 9
+        }
+      ],
+      "explain": "Copied and filled."
+    },
+    {
+      "id": "t4",
+      "name": "A second run moves nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "advanceAll",
+        "advanceAll"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Advanced items: 0 doc(s) created, 0 sent for review, 0 back to drafting, 0 approved, 0 published; 1 to check, 0 error(s). 0 draft email(s) prepared; nothing was sent or published."
+        },
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "History",
+          "rows": 7
+        }
+      ],
+      "explain": "Each step waits for a person."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: every problem on its own row",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "advanceAll",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Advanced items: 1 doc(s) created, 1 sent for review, 1 back to drafting, 1 approved, 1 published; 4 to check, 1 error(s). 3 draft email(s) prepared; nothing was sent or published."
+        },
+        {
+          "type": "cell",
+          "sheet": "Content",
+          "a1": "K10",
+          "value": "Check: title missing"
+        },
+        {
+          "type": "cell",
+          "sheet": "Content",
+          "a1": "K12",
+          "value": "Check: unknown stage Reviewed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Content",
+          "a1": "K13",
+          "value": "Check decision: write Approved or Changes requested"
+        }
+      ],
+      "explain": "One bad row never stops the others."
+    },
+    {
+      "id": "t6",
+      "name": "Invalid: a missing template",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "advanceAll",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Advanced items: 0 doc(s) created, 1 sent for review, 1 back to drafting, 1 approved, 1 published; 1 to check, 1 error(s). 3 draft email(s) prepared; nothing was sent or published."
+        },
+        {
+          "type": "cell",
+          "sheet": "Content",
+          "a1": "E3",
+          "value": "Accepted"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Content drafts",
+          "count": 8
+        }
+      ],
+      "explain": "Nothing half-done."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without drafts."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupPublishing",
+        "onOpen",
+        "advanceAll",
+        "stageSummary"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Publishing",
+          "items": [
+            "Advance items→advanceAll",
+            "Stage summary→stageSummary"
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Stages: Idea 0 · Accepted 0 · Drafting 1 · In review 0 · Approved 0 · Published 0"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Content drafts (practice)",
+          "count": 1
+        }
+      ],
+      "explain": "The practice item gets its draft."
+    },
+    {
+      "id": "t9",
+      "name": "The real workflow",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupPublishing (every address is yours). Advance items: a copy of the template appears in Content drafts (practice) and C-1 is Drafting. Set Ready to Yes: the next run reports TODO notes; write 50 words, remove the TODO and run again: a review draft appears in Gmail Drafts. Write Changes requested, run: a draft to you, back to Drafting. Nothing appears in Sent.",
+      "explain": "Checked with real Drive, Docs and Gmail."
+    }
+  ]
+}

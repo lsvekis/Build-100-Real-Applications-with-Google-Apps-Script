@@ -1,0 +1,339 @@
+{
+  "project": "p005",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "findDuplicates writes the expected review",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "findDuplicates",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Duplicate Groups",
+          "values": [
+            [
+              "Group",
+              "Row",
+              "Name",
+              "Email",
+              "City",
+              "Keep"
+            ],
+            [
+              1,
+              2,
+              "Ada Lovelace",
+              "ada@example.com",
+              "London",
+              "Yes"
+            ],
+            [
+              1,
+              4,
+              "ada lovelace",
+              " ADA@example.com ",
+              "London",
+              "No"
+            ],
+            [
+              1,
+              8,
+              "A. Lovelace",
+              "ada@example.com",
+              "Paris",
+              "No"
+            ],
+            [
+              2,
+              5,
+              "Linus Torvalds",
+              "",
+              "Helsinki",
+              "Yes"
+            ],
+            [
+              2,
+              7,
+              "linus  torvalds",
+              "",
+              "helsinki",
+              "No"
+            ]
+          ]
+        }
+      ],
+      "explain": "Email and composite matches with default decisions."
+    },
+    {
+      "id": "t2",
+      "name": "findDuplicates log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "findDuplicates",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"records\":7,\"groups\":2,\"duplicateRows\":3}"
+        }
+      ],
+      "explain": "7 records, 2 groups, 3 duplicate rows."
+    },
+    {
+      "id": "t3",
+      "name": "Both steps produce the expected deduplicated list",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "findDuplicates",
+        "applyReview"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Deduplicated",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "City"
+            ],
+            [
+              "Ada Lovelace",
+              "ada@example.com",
+              "London"
+            ],
+            [
+              "Grace Hopper",
+              "grace@example.com",
+              "New York"
+            ],
+            [
+              "Linus Torvalds",
+              "",
+              "Helsinki"
+            ],
+            [
+              "Margaret Hamilton",
+              "margaret@example.com",
+              "Boston"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"kept\":4,\"removed\":3}"
+        }
+      ],
+      "explain": "End-to-end with the default decisions."
+    },
+    {
+      "id": "t4",
+      "name": "No duplicates: empty review, everything kept",
+      "kind": "local",
+      "dataset": "noDupes",
+      "runs": [
+        "findDuplicates",
+        "applyReview"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Duplicate Groups",
+          "values": [
+            [
+              "Group",
+              "Row",
+              "Name",
+              "Email",
+              "City",
+              "Keep"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"kept\":3,\"removed\":0}"
+        }
+      ],
+      "explain": "No false positives."
+    },
+    {
+      "id": "t5",
+      "name": "applyReview needs the review sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyReview",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Duplicate Groups sheet not found. Run findDuplicates first."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Deduplicated",
+          "not": true
+        }
+      ],
+      "explain": "Steps must run in order."
+    },
+    {
+      "id": "t6",
+      "name": "Missing Contacts or columns stop with a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "findDuplicates",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Contacts needs Name, Email and City columns."
+        }
+      ],
+      "explain": "Structural check."
+    },
+    {
+      "id": "t7",
+      "name": "A group with no Keep = Yes is refused",
+      "kind": "local",
+      "dataset": "reviewed",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Duplicate Groups",
+          "a1": "F2",
+          "value": "No"
+        }
+      ],
+      "run": "applyReview",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Group 1 has no row marked Keep = Yes."
+        }
+      ],
+      "explain": "Never remove every copy of a record."
+    },
+    {
+      "id": "t8",
+      "name": "A stale review is refused",
+      "kind": "local",
+      "dataset": "reviewed",
+      "ops": [
+        {
+          "op": "insertRow",
+          "sheet": "Contacts",
+          "row": 2,
+          "values": [
+            "New Person",
+            "new@example.com",
+            "Rome"
+          ]
+        }
+      ],
+      "run": "applyReview",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Review is out of date: row 2 has changed."
+        }
+      ],
+      "explain": "Inserted rows shift every row number."
+    },
+    {
+      "id": "t9",
+      "name": "Larger dataset and Contacts unchanged",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "findDuplicates",
+        "applyReview"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"kept\":7,\"removed\":5}"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Contacts"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Deduplicated",
+          "rows": 8
+        }
+      ],
+      "explain": "4 groups, a blank row skipped, the source preserved."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 6
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t11",
+      "name": "Checkbox values count as Keep",
+      "kind": "local",
+      "dataset": "reviewed",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Duplicate Groups",
+          "a1": "F2",
+          "value": false
+        },
+        {
+          "op": "setCell",
+          "sheet": "Duplicate Groups",
+          "a1": "F4",
+          "value": true
+        }
+      ],
+      "run": "applyReview",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Deduplicated",
+          "a1": "A5",
+          "value": "A. Lovelace"
+        }
+      ],
+      "explain": "Ticked checkboxes come back from getValues() as true."
+    },
+    {
+      "id": "t12",
+      "name": "Setup does not overwrite an existing Contacts sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupContacts",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Contacts"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t13",
+      "name": "Real Sheets: checkboxes in the Keep column",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, run findDuplicates, select the Keep column and use Insert → Checkbox (Yes/No text will need to be replaced with ticks), then run applyReview and confirm the ticked rows are kept.",
+      "explain": "Checkbox insertion and values are platform behavior."
+    }
+  ]
+}

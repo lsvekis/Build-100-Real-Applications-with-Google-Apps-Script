@@ -1,0 +1,251 @@
+{
+  "label": "Invalid (Settings points to a task list that no longer exists)",
+  "sheets": {
+    "Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Company",
+        "Northwind Trading"
+      ],
+      [
+        "HR Contact",
+        "Priya Nair, People Team"
+      ],
+      [
+        "Parent Folder ID",
+        "virtual-folder-onboarding"
+      ],
+      [
+        "Welcome Template ID",
+        "virtual-template-welcome"
+      ],
+      [
+        "Task List ID",
+        "list-old"
+      ]
+    ],
+    "Employees": [
+      [
+        "ID",
+        "Name",
+        "Email",
+        "Role",
+        "Manager",
+        "Start Date",
+        "Approved",
+        "Status",
+        "Folder ID",
+        "Doc ID",
+        "Tasks",
+        "Draft ID"
+      ],
+      [
+        "E-101",
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Data Analyst",
+        "Sam Rivera",
+        {
+          "__date": "2026-03-23T04:00:00.000Z"
+        },
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-102",
+        "Ben Okafor",
+        "ben.okafor@example.com",
+        "Support Specialist",
+        "Dana Kim",
+        {
+          "__date": "2026-03-30T04:00:00.000Z"
+        },
+        false,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-103",
+        "Keiko Sato",
+        "keiko.sato(at)example.com",
+        "Designer",
+        "Sam Rivera",
+        {
+          "__date": "2026-03-23T04:00:00.000Z"
+        },
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-104",
+        "Luis Ortega",
+        "luis.ortega@example.com",
+        "Developer",
+        "Dana Kim",
+        {
+          "__date": "2026-03-09T04:00:00.000Z"
+        },
+        true,
+        "Complete",
+        "virtual-folder-e104",
+        "virtual-doc-e104",
+        "4 tasks",
+        "r-0031"
+      ],
+      [
+        "E-105",
+        "Maya Chen",
+        "maya.chen@example.com",
+        "Product Manager",
+        "Omar Haddad",
+        {
+          "__date": "2026-04-06T04:00:00.000Z"
+        },
+        true,
+        "Stopped at tasks: API call to tasks.tasks.list failed with error: Not Found (task list list-old). Fix it and run again; finished steps are kept.",
+        "virtual-folder-e105",
+        "virtual-doc-e105",
+        "",
+        ""
+      ]
+    ],
+    "Checklist": [
+      [
+        "Task",
+        "Days from start"
+      ],
+      [
+        "Prepare laptop and accounts",
+        -3
+      ],
+      [
+        "Welcome meeting with manager",
+        0
+      ],
+      [
+        "Complete security training",
+        2
+      ],
+      [
+        "30-day check-in",
+        30
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "Employee ID",
+        "Event",
+        "Detail"
+      ]
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-onboarding",
+        "name": "Onboarding"
+      },
+      {
+        "id": "virtual-folder-e104",
+        "name": "E-104 Luis Ortega",
+        "parent": "virtual-folder-onboarding"
+      },
+      {
+        "id": "virtual-folder-e105",
+        "name": "E-105 Maya Chen",
+        "parent": "virtual-folder-onboarding"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-welcome",
+        "name": "Welcome pack template",
+        "parent": "virtual-folder-onboarding",
+        "doc": "! Welcome pack\n# Welcome to {{Company}}, {{Name}}!\nRole: {{Role}}\nManager: {{Manager}}\nFirst day: {{Start Date}}\nQuestions? Contact {{HR Contact}}."
+      },
+      {
+        "id": "virtual-doc-e104",
+        "name": "Welcome pack - Luis Ortega",
+        "parent": "virtual-folder-e104",
+        "doc": "! Welcome pack\n# Welcome to Northwind Trading, Luis Ortega!\nRole: Developer\nManager: Dana Kim\nFirst day: Monday 9 March 2026\nQuestions? Contact Priya Nair, People Team."
+      },
+      {
+        "id": "virtual-doc-e105",
+        "name": "Welcome pack - Maya Chen",
+        "parent": "virtual-folder-e105",
+        "doc": "! Welcome pack\n# Welcome to Northwind Trading, Maya Chen!\nRole: Product Manager\nManager: Omar Haddad\nFirst day: Monday 6 April 2026\nQuestions? Contact Priya Nair, People Team."
+      }
+    ]
+  },
+  "tasks": {
+    "lists": [
+      {
+        "id": "list-onboarding",
+        "title": "Onboarding",
+        "tasks": [
+          {
+            "id": "task-104a",
+            "title": "Prepare laptop and accounts (Luis Ortega)",
+            "notes": "Onboarding E-104: Prepare laptop and accounts",
+            "due": "2026-03-06",
+            "status": "completed"
+          },
+          {
+            "id": "task-104b",
+            "title": "Welcome meeting with manager (Luis Ortega)",
+            "notes": "Onboarding E-104: Welcome meeting with manager",
+            "due": "2026-03-09",
+            "status": "completed"
+          },
+          {
+            "id": "task-104c",
+            "title": "Complete security training (Luis Ortega)",
+            "notes": "Onboarding E-104: Complete security training",
+            "due": "2026-03-11",
+            "status": "needsAction"
+          },
+          {
+            "id": "task-104d",
+            "title": "30-day check-in (Luis Ortega)",
+            "notes": "Onboarding E-104: 30-day check-in",
+            "due": "2026-04-08",
+            "status": "needsAction"
+          },
+          {
+            "id": "task-105a",
+            "title": "Prepare laptop and accounts (Maya Chen)",
+            "notes": "Onboarding E-105: Prepare laptop and accounts",
+            "due": "2026-04-03",
+            "status": "needsAction"
+          }
+        ]
+      }
+    ]
+  },
+  "gmail": {
+    "drafts": [
+      {
+        "id": "r-0031",
+        "to": "luis.ortega@example.com",
+        "subject": "Welcome to Northwind Trading, Luis!",
+        "body": "Hi Luis,\n\nWelcome to Northwind Trading!",
+        "date": "2026-03-02T15:00:00Z"
+      }
+    ]
+  }
+}

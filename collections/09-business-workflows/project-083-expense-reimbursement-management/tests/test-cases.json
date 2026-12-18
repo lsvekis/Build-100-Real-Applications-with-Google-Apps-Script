@@ -1,0 +1,607 @@
+{
+  "project": "p083",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample is checked",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "checkExpenses",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Expenses",
+          "values": [
+            [
+              "Line ID",
+              "Employee",
+              "Date",
+              "Category",
+              "Description",
+              "Amount",
+              "Receipt ID",
+              "Status",
+              "Checked"
+            ],
+            [
+              "EXP-01",
+              "Ana Silva",
+              {
+                "__date": "2026-03-10T16:00:00.000Z"
+              },
+              "Meals",
+              "Client lunch",
+              62.4,
+              "rcpt-01",
+              "OK",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-02",
+              "Ana Silva",
+              {
+                "__date": "2026-03-11T16:00:00.000Z"
+              },
+              "Travel",
+              "Train to Ottawa",
+              148,
+              "rcpt-02",
+              "OK",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-03",
+              "Ben Okafor",
+              {
+                "__date": "2026-03-09T16:00:00.000Z"
+              },
+              "Meals",
+              "Team dinner",
+              180,
+              "rcpt-03",
+              "Check: over the Meals limit of $75.00",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-04",
+              "Ben Okafor",
+              {
+                "__date": "2026-03-12T16:00:00.000Z"
+              },
+              "Office supplies",
+              "Notebooks",
+              38.5,
+              "",
+              "OK",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-05",
+              "Keiko Sato",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              "Software",
+              "Design plugin",
+              89,
+              "",
+              "Check: receipt needed",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-06",
+              "Keiko Sato",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              "Travel",
+              "Taxi",
+              42,
+              "rcpt-99",
+              "Check: receipt not found",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-07",
+              "Luis Ortega",
+              {
+                "__date": "2025-11-20T17:00:00.000Z"
+              },
+              "Meals",
+              "Conference lunch",
+              24,
+              "",
+              "Check: older than 90 days",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-08",
+              "Luis Ortega",
+              {
+                "__date": "2026-03-02T16:00:00.000Z"
+              },
+              "Travel",
+              "Hotel",
+              410,
+              "rcpt-08",
+              "Approved",
+              {
+                "__date": "2026-03-05T14:00:00.000Z"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Checked 7 line(s): 3 OK, 4 to check. Nothing was approved or paid."
+        },
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Receipts are only read."
+    },
+    {
+      "id": "t2",
+      "name": "A second check gives the same result",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "checkExpenses",
+        "checkExpenses"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Expenses",
+          "values": [
+            [
+              "Line ID",
+              "Employee",
+              "Date",
+              "Category",
+              "Description",
+              "Amount",
+              "Receipt ID",
+              "Status",
+              "Checked"
+            ],
+            [
+              "EXP-01",
+              "Ana Silva",
+              {
+                "__date": "2026-03-10T16:00:00.000Z"
+              },
+              "Meals",
+              "Client lunch",
+              62.4,
+              "rcpt-01",
+              "OK",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-02",
+              "Ana Silva",
+              {
+                "__date": "2026-03-11T16:00:00.000Z"
+              },
+              "Travel",
+              "Train to Ottawa",
+              148,
+              "rcpt-02",
+              "OK",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-03",
+              "Ben Okafor",
+              {
+                "__date": "2026-03-09T16:00:00.000Z"
+              },
+              "Meals",
+              "Team dinner",
+              180,
+              "rcpt-03",
+              "Check: over the Meals limit of $75.00",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-04",
+              "Ben Okafor",
+              {
+                "__date": "2026-03-12T16:00:00.000Z"
+              },
+              "Office supplies",
+              "Notebooks",
+              38.5,
+              "",
+              "OK",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-05",
+              "Keiko Sato",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              "Software",
+              "Design plugin",
+              89,
+              "",
+              "Check: receipt needed",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-06",
+              "Keiko Sato",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              "Travel",
+              "Taxi",
+              42,
+              "rcpt-99",
+              "Check: receipt not found",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-07",
+              "Luis Ortega",
+              {
+                "__date": "2025-11-20T17:00:00.000Z"
+              },
+              "Meals",
+              "Conference lunch",
+              24,
+              "",
+              "Check: older than 90 days",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "EXP-08",
+              "Luis Ortega",
+              {
+                "__date": "2026-03-02T16:00:00.000Z"
+              },
+              "Travel",
+              "Hotel",
+              410,
+              "rcpt-08",
+              "Approved",
+              {
+                "__date": "2026-03-05T14:00:00.000Z"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Checked 7 line(s): 3 OK, 4 to check. Nothing was approved or paid."
+        }
+      ],
+      "explain": "Checks are repeatable."
+    },
+    {
+      "id": "t3",
+      "name": "The review report",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "checkExpenses",
+        "prepareReport"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Review",
+          "values": [
+            [
+              "Employee",
+              "Lines",
+              "Ready (OK)",
+              "Approved",
+              "To check"
+            ],
+            [
+              "Ana Silva",
+              2,
+              "$210.40",
+              "$0.00",
+              0
+            ],
+            [
+              "Ben Okafor",
+              2,
+              "$38.50",
+              "$0.00",
+              1
+            ],
+            [
+              "Keiko Sato",
+              2,
+              "$0.00",
+              "$0.00",
+              2
+            ],
+            [
+              "Luis Ortega",
+              2,
+              "$0.00",
+              "$410.00",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "docTable",
+          "doc": "Expense review 2026-03-16",
+          "values": [
+            [
+              "Employee",
+              "Lines",
+              "Ready (OK)",
+              "Approved",
+              "To check"
+            ],
+            [
+              "Ana Silva",
+              "2",
+              "$210.40",
+              "$0.00",
+              "0"
+            ],
+            [
+              "Ben Okafor",
+              "2",
+              "$38.50",
+              "$0.00",
+              "1"
+            ],
+            [
+              "Keiko Sato",
+              "2",
+              "$0.00",
+              "$0.00",
+              "2"
+            ],
+            [
+              "Luis Ortega",
+              "2",
+              "$0.00",
+              "$410.00",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "docText",
+          "doc": "Expense review 2026-03-16",
+          "includes": "EXP-03 Ben Okafor ($180.00): over the Meals limit of $75.00"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Expense reports",
+          "count": 1
+        },
+        {
+          "type": "log",
+          "equals": "Review sheet updated for 4 employee(s). Created Expense review 2026-03-16 with 4 line(s) to check. Nothing was approved or paid."
+        }
+      ],
+      "explain": "Sheet and document agree."
+    },
+    {
+      "id": "t4",
+      "name": "One document per day",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "checkExpenses",
+        "prepareReport",
+        "prepareReport"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Review sheet updated for 4 employee(s). Expense review 2026-03-16 already exists; no second document was created."
+        },
+        {
+          "type": "fileCount",
+          "folder": "Expense reports",
+          "count": 1
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Review",
+          "values": [
+            [
+              "Employee",
+              "Lines",
+              "Ready (OK)",
+              "Approved",
+              "To check"
+            ],
+            [
+              "Ana Silva",
+              2,
+              "$210.40",
+              "$0.00",
+              0
+            ],
+            [
+              "Ben Okafor",
+              2,
+              "$38.50",
+              "$0.00",
+              1
+            ],
+            [
+              "Keiko Sato",
+              2,
+              "$0.00",
+              "$0.00",
+              2
+            ],
+            [
+              "Luis Ortega",
+              2,
+              "$0.00",
+              "$410.00",
+              1
+            ]
+          ]
+        }
+      ],
+      "explain": "The same-day check."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: five more kinds of problem",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "checkExpenses",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Checked 12 line(s): 3 OK, 9 to check. Nothing was approved or paid."
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "H10",
+          "value": "Check: date is in the future"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "H11",
+          "value": "Check: possible duplicate of EXP-01"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "H12",
+          "value": "Check: unknown category Gifts"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "H13",
+          "value": "Check: receipt is not in the Receipts folder"
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "H14",
+          "value": "Check: amount is not a number"
+        }
+      ],
+      "explain": "Each reason is named."
+    },
+    {
+      "id": "t6",
+      "name": "A broken policy stops before any change",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "checkExpenses",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Policy for Meals: limits must be numbers. Fix the Policy sheet; nothing was checked."
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "H2",
+          "value": ""
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without Drive."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupExpenses",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Expenses",
+          "items": [
+            "Check expenses→checkExpenses",
+            "Prepare review report→prepareReport"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Expenses",
+          "a1": "A2",
+          "value": "EXP-1"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Policy"
+        },
+        {
+          "type": "folderExists",
+          "folder": "Receipts (practice)"
+        }
+      ],
+      "explain": "Practice resources only."
+    },
+    {
+      "id": "t9",
+      "name": "The real workflow",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupExpenses. Upload a receipt PDF to Receipts (practice), copy its ID (from the address) into Receipt ID, and run Check expenses: the line is OK. Change the ID to a wrong one: receipt not found. Run Prepare review report twice: one Expense review document in Expense reports (practice).",
+      "explain": "Checked with real Drive and Docs."
+    }
+  ]
+}

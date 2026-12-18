@@ -1,0 +1,12 @@
+Workflow,Step,Action,Field,Value
+purchase,1,require,Name,
+purchase,2,check,Email,email
+purchase,3,check,Amount,number>0
+purchase,4,check,Amount,max:1000
+purchase,5,set,Route,Team budget
+purchase,6,copyTo,,Orders
+onboarding,1,require,Email,
+onboarding,2,stamp,Route,
+onboarding,3,set,Log,IT setup for {{Name}}
+expenses,1,check,Amount,below:500
+expenses,3,sendEmail,Email,Approved

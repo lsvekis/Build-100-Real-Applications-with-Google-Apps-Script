@@ -1,0 +1,264 @@
+{
+  "project": "p038",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview proposes the right labels",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewLabels",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Label Plan",
+          "range": "F1:I10",
+          "values": [
+            [
+              "Rule",
+              "Label",
+              "Archive",
+              "Status"
+            ],
+            [
+              2,
+              "Dev/Alerts",
+              "Yes",
+              "Proposed"
+            ],
+            [
+              3,
+              "Finance",
+              "No",
+              "Proposed"
+            ],
+            [
+              4,
+              "Newsletters",
+              "Yes",
+              "Proposed"
+            ],
+            [
+              "",
+              "",
+              "",
+              "No rule"
+            ],
+            [
+              5,
+              "HR",
+              "No",
+              "Proposed"
+            ],
+            [
+              3,
+              "Finance",
+              "No",
+              "No change"
+            ],
+            [
+              "",
+              "",
+              "",
+              "No rule"
+            ],
+            [
+              6,
+              "Security",
+              "No",
+              "Proposed"
+            ],
+            [
+              "",
+              "",
+              "",
+              "No rule"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Proposed 5 label change(s) for 9 threads (3 without a rule, 1 already done). Nothing was changed in Gmail."
+        }
+      ],
+      "explain": "Rules and statuses."
+    },
+    {
+      "id": "t2",
+      "name": "Previewing keeps approvals and changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "previewLabels",
+        "previewLabels"
+      ],
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Label Plan",
+          "a1": "A2",
+          "value": "Yes"
+        },
+        {
+          "type": "cell",
+          "sheet": "Label Plan",
+          "a1": "A6",
+          "value": ""
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t3",
+      "name": "Only approved rows change Gmail, once",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "applyApprovedLabels",
+        "applyApprovedLabels"
+      ],
+      "expect": [
+        {
+          "type": "threadLabels",
+          "thread": "th-deals",
+          "labels": [
+            "Newsletters"
+          ]
+        },
+        {
+          "type": "threadState",
+          "thread": "th-deals",
+          "inbox": false
+        },
+        {
+          "type": "threadLabels",
+          "thread": "th-signin",
+          "labels": []
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Label Log",
+          "rows": 4
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Approval and idempotency."
+    },
+    {
+      "id": "t4",
+      "name": "Applying without a plan explains what to do",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "deleteSheet",
+          "sheet": "Label Plan"
+        }
+      ],
+      "run": "applyApprovedLabels",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Run Preview labels first."
+        }
+      ],
+      "explain": "Clear order of steps."
+    },
+    {
+      "id": "t5",
+      "name": "A rule with no condition stops the preview",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewLabels",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Label Rules row 7: give at least one"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: capitals, replies, labelled but not archived",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "previewLabels",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Label Plan').find(r => r[1] === 'th-caps')[6] === 'Dev/Alerts'",
+          "expected": "capital letters still match"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Label Plan').find(r => r[1] === 'th-reply')[6] === 'Finance' && vals('Label Plan').find(r => r[1] === 'th-reply')[3] === 'billing@northwind.example'",
+          "expected": "the first message decides"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Label Plan').find(r => r[1] === 'th-archived-label')[8] === 'Proposed'",
+          "expected": "labelled but still in the inbox → archive proposed"
+        }
+      ],
+      "explain": "Real inboxes are messy."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupLabels",
+        "setupLabels",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Labels",
+          "items": [
+            "Preview labels→previewLabels",
+            "Apply approved labels→applyApprovedLabels"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Label Rules",
+          "rows": 3
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Label Log"
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: an approved label is applied",
+      "kind": "manual",
+      "manual": "Install the script, run setupLabels, set Search to a narrow query such as in:inbox newer_than:2d, run previewLabels, type Yes on one row, run applyApprovedLabels and check the label in Gmail. Remove the label by hand afterwards if you like.",
+      "explain": "Labels and archiving are checked in real Gmail."
+    }
+  ]
+}

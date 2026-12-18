@@ -1,0 +1,282 @@
+{
+  "project": "p049",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Reminder drafts are right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "prepareReminders",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "dana.kim@example.com",
+          "subject": "Deadlines: 1 overdue, 1 due soon",
+          "includes": "Hi Dana,\n\nOverdue:\n- Submit expense report (due Fri 13 Mar, 3 days ago)\n\nDue soon:\n- Update website (due today)\n\nThis reminder was prepared from the Deadlines sheet."
+        },
+        {
+          "type": "draft",
+          "to": "sam.rivera@example.com",
+          "subject": "Deadlines: 1 due soon",
+          "includes": "Hi Sam,\n\nDue soon:\n- Renew software licence (due Wed 18 Mar, in 2 days)\n\nThis reminder was prepared from the Deadlines sheet."
+        },
+        {
+          "type": "draft",
+          "to": "keiko@sato.example",
+          "includes": "Hi Keiko,\n\nDue soon:\n- Book venue (due Fri 20 Mar, in 4 days)\n\nThis reminder was prepared from the Deadlines sheet."
+        },
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "noSend"
+        },
+        {
+          "type": "log",
+          "equals": "Prepared 3 reminder draft(s) for 4 deadline(s): 1 overdue, 3 due within 7 days. Nothing was sent."
+        }
+      ],
+      "explain": "One per owner."
+    },
+    {
+      "id": "t2",
+      "name": "Rows remember the reminder and explain problems",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "prepareReminders",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Deadlines",
+          "range": "G1:H9",
+          "values": [
+            [
+              "Last Reminder",
+              "Notes"
+            ],
+            [
+              {
+                "__date": "2026-03-16T04:00:00.000Z"
+              },
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-16T04:00:00.000Z"
+              },
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-16T04:00:00.000Z"
+              },
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              "Error: invalid owner email"
+            ],
+            [
+              {
+                "__date": "2026-03-16T04:00:00.000Z"
+              },
+              ""
+            ],
+            [
+              "",
+              "No due date"
+            ]
+          ]
+        }
+      ],
+      "explain": "Last Reminder and Notes."
+    },
+    {
+      "id": "t3",
+      "name": "Running twice prepares nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "prepareReminders",
+        "prepareReminders"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "includes": "Prepared 0 reminder draft(s) for 0 deadline(s): 0 overdue, 0 due within 7 days. Nothing was sent."
+        }
+      ],
+      "explain": "Once a day."
+    },
+    {
+      "id": "t4",
+      "name": "Reminder Days of 0 stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "prepareReminders",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Reminder Days must be a whole number of 1 or more."
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Calendar markers are right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "markDeadlinesInCalendar",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Deadlines",
+          "range": "F1:F9",
+          "values": [
+            [
+              "Calendar Event ID"
+            ],
+            [
+              ""
+            ],
+            [
+              "ev0002@virtual.calendar"
+            ],
+            [
+              "ev0003@virtual.calendar"
+            ],
+            [
+              "ev-d104@virtual.calendar"
+            ],
+            [
+              "ev-d105@virtual.calendar"
+            ],
+            [
+              ""
+            ],
+            [
+              "ev0004@virtual.calendar"
+            ],
+            [
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "event",
+          "title": "Due: Renew software licence",
+          "start": "2026-03-18 00:00",
+          "allDay": true,
+          "tags": {
+            "deadlineId": "D-102"
+          }
+        },
+        {
+          "type": "event",
+          "title": "Due: Book venue",
+          "start": "2026-03-20 00:00"
+        },
+        {
+          "type": "event",
+          "title": "[Done] Due: Send newsletter"
+        },
+        {
+          "type": "noInvites"
+        },
+        {
+          "type": "log",
+          "equals": "Calendar markers: 3 created, 1 moved, 1 marked done, 0 unchanged. Nothing was deleted and no invitations were sent."
+        }
+      ],
+      "explain": "Create, move, done."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: messy owners and lower-case done",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "dailyDeadlineRun",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "sam.rivera@example.com",
+          "subject": "Deadlines: 2 due soon",
+          "includes": "Approve budget (due tomorrow)"
+        },
+        {
+          "type": "eventCount",
+          "titleIncludes": "File minutes",
+          "count": 0
+        }
+      ],
+      "explain": "Trimmed, lower-cased; done is done."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupDeadlines",
+        "setupDeadlines",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Deadlines",
+          "items": [
+            "Prepare reminder drafts→prepareReminders",
+            "Update calendar markers→markDeadlinesInCalendar"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Deadlines",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail and Calendar: your own deadlines",
+      "kind": "manual",
+      "manual": "Install the script, run setupDeadlines, then prepareReminders and markDeadlinesInCalendar. Open Gmail Drafts (one draft to you) and Calendar (one all-day marker in two days). Change the due date and run markDeadlinesInCalendar again: the marker moves. Run installDailyDeadlineTrigger if you want it every morning; remove the trigger, drafts and markers afterwards.",
+      "explain": "Checked with real Gmail and Calendar."
+    }
+  ]
+}

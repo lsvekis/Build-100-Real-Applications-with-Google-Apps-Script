@@ -1,0 +1,176 @@
+{
+  "label": "Invalid Requests sheet (Notes column missing)",
+  "sheets": {
+    "Requests": [
+      [
+        "Request ID",
+        "Type",
+        "Client",
+        "Email",
+        "Amount",
+        "Due Date",
+        "Status",
+        "Reviewer",
+        "Version",
+        "Document URL",
+        "PDF URL"
+      ],
+      [
+        "R-101",
+        "Quote",
+        "Northwind Traders",
+        "ana@example.com",
+        5445,
+        "2026-03-31",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-102",
+        "Letter",
+        "Blue Harbor Clinic",
+        "ben.example.com",
+        800,
+        "2026-03-27",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-103",
+        "Quote",
+        "Lakeside Bakery",
+        "cara@example.com",
+        1950,
+        "2026-03-27",
+        "Approved",
+        "Maya Chen",
+        1,
+        "virtual://docs/virtual-draft-lakeside",
+        ""
+      ],
+      [
+        "R-104",
+        "Quote",
+        "Summit Legal",
+        "dev@example.com",
+        1250,
+        "2026-03-20",
+        "Approved",
+        "",
+        1,
+        "virtual://docs/virtual-draft-summit",
+        ""
+      ],
+      [
+        "R-105",
+        "Letter",
+        "Granite Gym",
+        "gus@example.com",
+        300,
+        "2026-03-25",
+        "Changes requested",
+        "Omar Haddad",
+        1,
+        "virtual://docs/virtual-draft-granite",
+        ""
+      ],
+      [
+        "R-100",
+        "Quote",
+        "Maple Dental",
+        "fay@example.com",
+        2200,
+        "2026-03-13",
+        "Exported",
+        "Maya Chen",
+        1,
+        "virtual://docs/earlier-maple",
+        "virtual://drive/earlier-maple-pdf"
+      ]
+    ],
+    "Templates": [
+      [
+        "Type",
+        "Template ID"
+      ],
+      [
+        "Quote",
+        "virtual-template-quote"
+      ],
+      [
+        "Letter",
+        "virtual-template-letter"
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Timestamp",
+        "Request ID",
+        "Action",
+        "From",
+        "To",
+        "Details"
+      ],
+      [
+        "2026-03-12 14:05",
+        "R-100",
+        "Exported",
+        "Approved",
+        "Exported",
+        "Quote R-100 - Maple Dental v1.pdf (approved by Maya Chen)"
+      ]
+    ]
+  },
+  "props": {
+    "DRAFTS_FOLDER_ID": "virtual-folder-drafts",
+    "EXPORTS_FOLDER_ID": "virtual-folder-exports"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-drafts",
+        "name": "Drafts"
+      },
+      {
+        "id": "virtual-folder-exports",
+        "name": "Exports"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-quote",
+        "name": "Quote Template",
+        "doc": "! Quote {{Request ID}} for {{Client}}\nVersion {{Version}}\nTotal: {{Amount}}\nThis quote is valid until {{Due Date}}."
+      },
+      {
+        "id": "virtual-template-letter",
+        "name": "Letter Template",
+        "doc": "! Letter for {{Client}}\nReference {{Request ID}} · version {{Version}}\nAmount due: {{Amount}} by {{Due Date}}."
+      },
+      {
+        "id": "virtual-draft-lakeside",
+        "name": "Quote R-103 - Lakeside Bakery v1",
+        "parent": "virtual-folder-drafts",
+        "doc": "! Quote R-103 for Lakeside Bakery\nVersion 1\nTotal: $1,950.00\nThis quote is valid until March 27, 2026."
+      },
+      {
+        "id": "virtual-draft-summit",
+        "name": "Quote R-104 - Summit Legal v1",
+        "parent": "virtual-folder-drafts",
+        "doc": "! Quote R-104 for Summit Legal\nVersion 1\nTotal: $1,250.00\nThis quote is valid until March 20, 2026."
+      },
+      {
+        "id": "virtual-draft-granite",
+        "name": "Letter R-105 - Granite Gym v1",
+        "parent": "virtual-folder-drafts",
+        "doc": "! Letter for Granite Gym\nReference R-105 · version 1\nAmount due: $300.00 by March 25, 2026."
+      }
+    ]
+  }
+}

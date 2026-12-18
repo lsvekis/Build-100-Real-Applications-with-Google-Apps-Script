@@ -1,0 +1,7 @@
+Time,ID,From,To,Detail
+2026-03-12 11:00:00,C-208,Approved,Published,https://www.northwind.example/blog/pricing-2026
+2026-03-16 09:00:00,C-202,Accepted,Drafting,created C-202 Five ways to cut shipping costs
+2026-03-16 09:00:00,C-203,Drafting,In review,review requested
+2026-03-16 09:00:00,C-205,In review,Drafting,changes requested
+2026-03-16 09:00:00,C-206,In review,Approved,approved
+2026-03-16 09:00:00,C-207,Approved,Published,https://www.northwind.example/blog/holiday-hours

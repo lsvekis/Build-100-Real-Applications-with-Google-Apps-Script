@@ -1,0 +1,32 @@
+ID,To,Name,Purpose,Key points,Tone,Subject,Body,Status,Draft ID
+E-101,maria.lopez@example.com,Maria Lopez,Thank her for speaking at the March workshop and ask for her slides,Workshop on 12 March with 40 attendees; feedback score 4.8 out of 5; slides wanted for the shared folder by 2026-03-20,Warm,"Thank you for a great workshop, Maria","Hi Maria,
+
+Thank you for speaking at our workshop on 12 March. The 40 attendees rated it 4.8 out of 5, and many asked for your slides.
+
+Could you send them by 2026-03-20 so we can add them to the shared folder?
+
+Warm regards,
+Sam Rivera, Events team",Ready for review,
+E-102,tom.becker@example.com,Tom Becker,Remind him that invoice INV-2207 is overdue,"Invoice INV-2207 for 1,250.00 dollars was due on 2026-03-01; pay at https://pay.example.com/inv-2207; ignore this if already paid",Polite and firm,Reminder: invoice INV-2207 is overdue,"Hi Tom,
+
+This is a reminder that invoice INV-2207 for 1,250.00 dollars was due on 2026-03-01 and is now overdue. We would be grateful if you could arrange payment this week.
+
+You can pay online at https://pay.example.com/inv-2207. If you have already paid, please ignore this message, and thank you.
+
+If anything about the invoice is unclear, just reply to this email and we will help.
+
+Best regards,
+Sam Rivera, Events team",Ready for review,
+E-103,priya.nair@example.com,Priya Nair,Confirm the new date for the quarterly review,Moved from 18 March to 25 March at 10:00; same room; agenda unchanged,Friendly,Quarterly review moved to 25 March,"Hi Priya,
+
+A quick note to confirm that the quarterly review has moved from 18 March to 25 March at 10:00. It is in the same room and the agenda is unchanged. You can add it to your calendar here: https://calendar.example.com/review-25-march.
+
+See you there,
+[Your name]",Check: placeholder [Your name]; link not in the request: https://calendar.example.com/review-25-march,
+E-104,sam at example dot com,Sam Lee,Invite him to the spring social,Friday 27 March at 17:00 in the lobby,Friendly,,,Failed: To is not an email address,
+E-105,lee.wong@example.com,Lee Wong,Welcome her to the events team,Starts on 23 March; first task is the April newsletter,Warm,"Welcome to the events team, Lee","Hi Lee,
+
+Welcome to the events team! We are glad you start on 23 March. Your first task will be the April newsletter, and we will walk you through it in your first week.
+
+Warm regards,
+Sam Rivera, Events team",Approved,

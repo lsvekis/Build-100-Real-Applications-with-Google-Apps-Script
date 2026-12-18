@@ -1,0 +1,23 @@
+Key,Subject,Body
+approval,Approval needed: {{ID}} {{Title}},"Hi,
+
+{{Requester}} asks for approval of {{Workflow}} request {{ID}}: {{Title}} ({{Amount}}).
+
+Write Approved or Rejected in the Decision column.
+
+Operations"
+approved,Approved: {{ID}} {{Title}},"Hi,
+
+Your {{Workflow}} request {{ID}} ({{Title}}) is approved.
+
+Operations"
+rejected,Not approved: {{ID}} {{Title}},"Hi,
+
+Your {{Workflow}} request {{ID}} ({{Title}}) was not approved.
+
+Operations"
+changes,Changes needed: {{ID}} {{Title}},"Hi,
+
+Please fix your {{Workflow}} request {{ID}}: {{Note}}.
+
+Operations"

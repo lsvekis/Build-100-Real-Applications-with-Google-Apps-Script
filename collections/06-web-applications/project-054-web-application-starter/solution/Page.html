@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("Styles") ?></style>
+  </head>
+  <body>
+    <header>
+      <strong><?= app ?></strong>
+      <nav>
+        <? links.forEach(function (link) { ?>
+        <a href="<?= link.href ?>" class="<?= link.current ? 'current' : '' ?>"><?= link.label ?></a>
+        <? }); ?>
+      </nav>
+    </header>
+    <main>
+      <? if (page === "home") { ?>
+      <h1>Welcome to <?= app ?></h1>
+      <p id="who"><?= user ? "Signed in as " + user : "Not signed in" ?></p>
+      <p>This page was built on the server by doGet(). The button below runs browser-side JavaScript that asks the server for the next session.</p>
+      <button id="next-btn" type="button">What's next?</button>
+      <p id="next" role="status"></p>
+      <? } else if (page === "schedule") { ?>
+      <h1>Schedule</h1>
+      <p id="count"><?= sessions.length ?> upcoming sessions</p>
+      <table>
+        <thead><tr><th>Date</th><th>Time</th><th>Session</th><th>Room</th><th>Host</th></tr></thead>
+        <tbody>
+          <? sessions.forEach(function (s) { ?>
+          <tr><td><?= s.date ?></td><td><?= s.time ?></td><td><?= s.session ?></td><td><?= s.room ?></td><td><?= s.host ?></td></tr>
+          <? }); ?>
+        </tbody>
+      </table>
+      <? } else if (page === "about") { ?>
+      <h1>About</h1>
+      <p><?= app ?> version <?= version ?> is an Apps Script web app. Each link adds ?page=… to the address, and doGet(e) reads it from e.parameter.</p>
+      <? } else { ?>
+      <h1>Page not found</h1>
+      <p>That page does not exist. <a id="home-link" href="<?= url ?>">Go to the home page</a>.</p>
+      <? } ?>
+    </main>
+    <?!= include("Script") ?>
+  </body>
+</html>

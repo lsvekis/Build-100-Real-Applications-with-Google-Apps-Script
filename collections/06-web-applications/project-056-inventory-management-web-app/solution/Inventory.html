@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("InventoryCss") ?></style>
+  </head>
+  <body>
+    <header><h1><?= title ?></h1><span id="low-badge" class="badge"></span></header>
+    <main>
+      <section>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search SKU, name, category or location" aria-label="Search" autocomplete="off">
+          <label class="inline"><input id="low-only" type="checkbox"<?= lowOnly ? " checked" : "" ?>> Low stock only</label>
+        </div>
+        <p id="count" class="muted">Loading…</p>
+        <table>
+          <thead><tr><th>SKU</th><th>Item</th><th>Location</th><th class="num">Qty</th><th class="num">Reorder at</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <section class="side">
+        <h2>Stock movement</h2>
+        <form id="move-form" novalidate>
+          <label for="m-sku">SKU</label>
+          <input id="m-sku" name="sku" autocomplete="off">
+          <label for="m-reason">Reason</label>
+          <select id="m-reason" name="reason">
+            <? reasons.forEach(function (r) { ?><option><?= r ?></option><? }); ?>
+          </select>
+          <label for="m-change">Quantity (a count correction can be negative)</label>
+          <input id="m-change" name="change" inputmode="numeric" autocomplete="off">
+          <button id="move-btn" type="submit" class="primary">Record movement</button>
+        </form>
+        <h2>New item</h2>
+        <form id="item-form" novalidate>
+          <label for="i-sku">SKU</label><input id="i-sku" name="sku" placeholder="ABC-123" autocomplete="off">
+          <label for="i-name">Name</label><input id="i-name" name="name" autocomplete="off">
+          <label for="i-category">Category</label><input id="i-category" name="category" autocomplete="off">
+          <label for="i-location">Location</label><input id="i-location" name="location" autocomplete="off">
+          <label for="i-qty">Opening stock</label><input id="i-qty" name="qty" inputmode="numeric">
+          <label for="i-reorder">Reorder at</label><input id="i-reorder" name="reorder" inputmode="numeric">
+          <button id="item-btn" type="submit">Create item</button>
+        </form>
+        <p id="msg" role="status"></p>
+      </section>
+    </main>
+    <?!= include("InventoryJs") ?>
+  </body>
+</html>

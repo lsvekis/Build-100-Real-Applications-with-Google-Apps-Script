@@ -1,0 +1,230 @@
+{
+  "project": "p093",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The vacation question is answered with its source",
+      "kind": "local",
+      "run": "ask",
+      "args": [
+        "How many vacation days do full-time staff get?"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "status": "Answered",
+            "answer": "Full-time staff get 20 days of paid vacation per year.",
+            "sources": [
+              {
+                "id": "HR-1",
+                "document": "Employee handbook",
+                "section": "Leave",
+                "url": "virtual://docs/virtual-doc-handbook"
+              }
+            ]
+          }
+        },
+        {
+          "type": "requestCount",
+          "count": 1
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[2] === \"How many vacation days do full-time staff get?\" && l[3] === \"Answered\" && l[4] === \"HR-1\"; })(vals('Questions Log'))",
+          "label": "Questions Log: Answered",
+          "expected": "How many vacation days do full-time staff get? | Answered | HR-1"
+        }
+      ],
+      "explain": "One request, one citation."
+    },
+    {
+      "id": "t2",
+      "name": "No matching passage: no request",
+      "kind": "local",
+      "run": "ask",
+      "args": [
+        "Who won the football match yesterday?"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "status": "Not found",
+            "answer": "I could not find this in the approved documents.",
+            "sources": []
+          }
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[2] === \"Who won the football match yesterday?\" && l[3] === \"Not found\" && l[4] === \"\"; })(vals('Questions Log'))",
+          "label": "Questions Log: Not found",
+          "expected": "Who won the football match yesterday? | Not found | "
+        }
+      ],
+      "explain": "Nothing to answer from."
+    },
+    {
+      "id": "t3",
+      "name": "The key is a header; injected and draft text is never sent",
+      "kind": "local",
+      "run": "ask",
+      "args": [
+        "How long must a password be?"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "[IT-1]"
+        },
+        {
+          "type": "js",
+          "expr": "state.http.requests.every(function (r) { return r.payload.indexOf('guest123') < 0 && r.payload.indexOf('bonus') < 0; })",
+          "label": "No request contains the injected or draft text"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Flagged and unapproved text stays out."
+    },
+    {
+      "id": "t4",
+      "name": "A citation that was not sent fails the answer",
+      "kind": "local",
+      "run": "ask",
+      "args": [
+        "How many vacation days do full-time staff get?"
+      ],
+      "client": true,
+      "dataset": "invalid",
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "The assistant could not answer: The answer for the question does not follow the schema: answer.citations[0] must be one of HR-1, HR-2."
+        },
+        {
+          "type": "js",
+          "expr": "(function(v){ var l = v[v.length - 1]; return l[2] === \"How many vacation days do full-time staff get?\" && l[3] === \"Failed\" && l[4] === \"\"; })(vals('Questions Log'))",
+          "label": "Questions Log: Failed",
+          "expected": "How many vacation days do full-time staff get? | Failed | "
+        }
+      ],
+      "explain": "Shown and logged, never guessed."
+    },
+    {
+      "id": "t5",
+      "name": "Rebuild removes an unapproved collection",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "rebuildIndex",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Indexed 2 approved collection(s): 2 document(s), 5 passage(s), 1 flagged; 1 collection(s) not approved, 1 file(s) skipped (not a Google Doc). No AI was used."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Index",
+          "rows": 6
+        },
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "DR-1 is gone after the rebuild."
+    },
+    {
+      "id": "t6",
+      "name": "found false gives the honest answer",
+      "kind": "local",
+      "run": "ask",
+      "args": [
+        "Can I use my own laptop at the office?"
+      ],
+      "client": true,
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "status": "Not found",
+            "answer": "I could not find this in the approved documents.",
+            "sources": []
+          }
+        },
+        {
+          "type": "requestCount",
+          "count": 1
+        }
+      ],
+      "explain": "The passages did not answer it."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupAssistant",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Knowledge Assistant",
+          "items": [
+            "Open the assistant→showAssistant",
+            "Rebuild the index→rebuildIndex"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Collections",
+          "a1": "A1",
+          "value": "Code"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Questions Log"
+        }
+      ],
+      "explain": "No collection is approved by setup."
+    },
+    {
+      "id": "t9",
+      "name": "The real assistant",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupAssistant, add a folder with two Google Docs that use headings, give it a Code and Approved Yes, and run Rebuild the index. Without a key, ask a question and use AI Exchange; with your own key and a current GEMINI_MODEL, ask a question the Docs answer and one they do not. Open the cited Doc from the sidebar. Set Approved to No, rebuild, and ask again.",
+      "explain": "Checked with real Drive, Docs and Gemini."
+    }
+  ]
+}

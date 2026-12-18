@@ -1,0 +1,145 @@
+{
+  "label": "Invalid (the Request Type question was renamed Request)",
+  "sheets": {
+    "Form Responses 1": [
+      [
+        "Timestamp",
+        "Email Address",
+        "Full Name",
+        "Team",
+        "Request",
+        "Quantity",
+        "Needed By"
+      ],
+      [
+        {
+          "__date": "2026-03-12T14:15:00Z"
+        },
+        "ana.silva@example.com",
+        "Ana Silva",
+        "Sales",
+        "Laptop",
+        1,
+        "2026-03-20"
+      ],
+      [
+        {
+          "__date": "2026-03-12T20:40:00Z"
+        },
+        "ben.okafor@example.com",
+        "Ben Okafor",
+        "Support",
+        "Headset",
+        4,
+        "2026-03-14"
+      ],
+      [
+        {
+          "__date": "2026-03-13T13:05:00Z"
+        },
+        "farah@cedar.example",
+        "Farah Haddad",
+        "Finance",
+        "Monitor",
+        2,
+        "2026-03-27"
+      ],
+      [
+        {
+          "__date": "2026-03-13T15:30:00Z"
+        },
+        "george.li@example.com",
+        "George Li",
+        "Operations",
+        "Tablet",
+        1,
+        "2026-03-30"
+      ],
+      [
+        {
+          "__date": "2026-03-14T12:20:00Z"
+        },
+        "keiko.sato@example.com",
+        "Keiko Sato",
+        "Marketing",
+        "Software licence",
+        12,
+        "2026-03-31"
+      ],
+      [
+        {
+          "__date": "2026-03-15T23:45:00Z"
+        },
+        "luis.ortega@example.com",
+        "Luis Ortega",
+        "Sales",
+        "Monitor",
+        2,
+        "2026-03-24"
+      ],
+      [
+        {
+          "__date": "2026-03-16T12:10:00Z"
+        },
+        "maya.chen@example.com",
+        "Maya Chen",
+        "Support",
+        "Headset",
+        3,
+        "2026-03-19"
+      ]
+    ],
+    "Processing Rules": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Request Types",
+        "Laptop; Monitor; Headset; Software licence"
+      ],
+      [
+        "Max Quantity",
+        10
+      ],
+      [
+        "Lead Days",
+        3
+      ],
+      [
+        "Email Domain",
+        "example.com"
+      ]
+    ],
+    "Processing Results": [
+      [
+        "Response Key",
+        "Received",
+        "Name",
+        "Email",
+        "Team",
+        "Request",
+        "Quantity",
+        "Needed By",
+        "Result",
+        "Problems",
+        "Reference"
+      ],
+      [
+        "2026-03-12T10:15:00|ana.silva@example.com",
+        {
+          "__date": "2026-03-12T14:15:00Z"
+        },
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Sales",
+        "Laptop",
+        1,
+        "2026-03-20",
+        "Accepted",
+        "",
+        "REQ-0001"
+      ]
+    ]
+  }
+}

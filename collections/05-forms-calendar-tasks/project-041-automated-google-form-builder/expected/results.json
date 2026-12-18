@@ -1,0 +1,91 @@
+[
+  {
+    "label": "Form Preview after previewForm",
+    "function": "previewForm",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "\"Customer Feedback Survey\": 7 question(s) ready, 0 with problems. Nothing was created."
+    ],
+    "sheet": "Form Preview",
+    "values": [
+      [
+        "#",
+        "Question",
+        "Type",
+        "Choices",
+        "Required",
+        "Check"
+      ],
+      [
+        1,
+        "About you",
+        "SECTION_HEADER",
+        "",
+        "No",
+        "OK"
+      ],
+      [
+        2,
+        "Your name",
+        "TEXT",
+        "",
+        "Yes",
+        "OK"
+      ],
+      [
+        3,
+        "How did you hear about us?",
+        "MULTIPLE_CHOICE",
+        "Search / Friend / Social media / Event",
+        "Yes",
+        "OK"
+      ],
+      [
+        4,
+        "Which products do you use?",
+        "CHECKBOX",
+        "Billing / Scheduling / Reports",
+        "No",
+        "OK"
+      ],
+      [
+        5,
+        "How satisfied are you overall?",
+        "SCALE",
+        "1-5",
+        "Yes",
+        "OK"
+      ],
+      [
+        6,
+        "Best day to contact you",
+        "LIST",
+        "Monday / Tuesday / Wednesday / Thursday / Friday",
+        "No",
+        "OK"
+      ],
+      [
+        7,
+        "Anything else?",
+        "PARAGRAPH_TEXT",
+        "",
+        "No",
+        "OK"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of buildForm",
+    "function": "buildForm",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Built \"Customer Feedback Survey\" with 7 item(s): https://docs.google.com/forms/d/virtual-form-0001/edit"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

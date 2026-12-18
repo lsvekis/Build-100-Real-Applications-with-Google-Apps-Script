@@ -1,0 +1,12 @@
+Name,Email,Course,Completed On,Attendance,Score,Certificate ID,Status,PDF URL
+Ana Silva,ana@example.com,Apps Script Basics,2026-03-13,0.95,88,,,
+Ben Okafor,ben@example.com,Apps Script Basics,2026-03-13,0.75,91,,,
+Cara Nguyen,cara@example.com,Sheets for Teams,2026-03-12,100,72,,,
+Dev Patel,dev@example.com,Sheets for Teams,2026-03-12,0.9,84,SFT-20260312-EARLY,Issued,virtual://drive/earlier-dev-patel
+Eve Martin,eve@example.com,Docs Automation,2026-03-14,0.9,80,,,
+Fay Ortiz,fay@example.com,Apps Script Basics,2026-03-13,0.85,70,,,
+,,,,,,,,
+Gus Lee,gus@example.com,Apps Script Basics,2026-03-13,0.9,77,ASB-20260313-KEEP1,,
+,hana@example.com,Sheets for Teams,2026-03-12,1,90,,,
+Ivan Ross,ivan@example.com,Sheets for Teams,next week,1,90,,,
+Jo Park,jo@example.com,Apps Script Basics,2026-03-13,90%,85,,,

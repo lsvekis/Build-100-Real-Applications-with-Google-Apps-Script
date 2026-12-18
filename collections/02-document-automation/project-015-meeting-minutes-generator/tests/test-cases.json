@@ -1,0 +1,314 @@
+{
+  "project": "p015",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Weekly Product Sync minutes have the exact expected text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Minutes - Weekly Product Sync - 2026-03-16",
+          "equals": "Weekly Product Sync\nDate: Monday, March 16, 2026 · Attendees: Ana Silva, Ben Okafor, Cara Nguyen\nDiscussion\nRelease 2.3 is on track for April.\nCustomers asked for CSV export.\nDecisions\nMove the beta to March 30.\nAction items\nAction\tOwner\tDue\nBook the demo room\tCara Nguyen\tMar 19\nUpdate the release notes\tBen Okafor\tMar 20"
+        }
+      ],
+      "explain": "Sections, sorting and prefixes removed."
+    },
+    {
+      "id": "t2",
+      "name": "Budget Review: Unassigned and No date, listed last",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Minutes - Budget Review - 2026-03-17",
+          "equals": "Budget Review\nDate: Tuesday, March 17, 2026 · Attendees: Dev Patel, Eve Martin\nDiscussion\nTravel costs are 12% over plan.\nDecisions\nFreeze new travel until April.\nAction items\nAction\tOwner\tDue\nSend the revised forecast\tEve Martin\tMar 24\nReview vendor contracts\tUnassigned\tNo date"
+        }
+      ],
+      "explain": "Defaults and the comparator."
+    },
+    {
+      "id": "t3",
+      "name": "Document structure: title, headings and list types",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "docElements",
+          "doc": "Minutes - Weekly Product Sync - 2026-03-16",
+          "first": 8,
+          "values": [
+            [
+              "TITLE",
+              "Weekly Product Sync"
+            ],
+            [
+              "NORMAL",
+              "Date: Monday, March 16, 2026 · Attendees: Ana Silva, Ben Okafor, Cara Nguyen"
+            ],
+            [
+              "HEADING1",
+              "Discussion"
+            ],
+            [
+              "LIST_ITEM",
+              "Release 2.3 is on track for April."
+            ],
+            [
+              "LIST_ITEM",
+              "Customers asked for CSV export."
+            ],
+            [
+              "HEADING1",
+              "Decisions"
+            ],
+            [
+              "LIST_ITEM",
+              "Move the beta to March 30."
+            ],
+            [
+              "HEADING1",
+              "Action items"
+            ]
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "(() => { const d = state.drive.items.filter(i => i.name === \"Minutes - Weekly Product Sync - 2026-03-16\").pop(); if (!d) return false; const li = d.doc.body.filter(e => e.t === \"li\"); return li.map(e => e.glyph).join() === \"BULLET,BULLET,NUMBER\"; })()",
+          "label": "Bullets then numbers"
+        }
+      ],
+      "explain": "Built in code, element by element."
+    },
+    {
+      "id": "t4",
+      "name": "Action items are appended below existing rows",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Action Items",
+          "values": [
+            [
+              "Meeting ID",
+              "Action",
+              "Owner",
+              "Due",
+              "Status"
+            ],
+            [
+              "M-100",
+              "Draft the project charter",
+              "Ana Silva",
+              "2026-03-13",
+              "Done"
+            ],
+            [
+              "M-101",
+              "Book the demo room",
+              "Cara Nguyen",
+              "2026-03-19",
+              "Open"
+            ],
+            [
+              "M-101",
+              "Update the release notes",
+              "Ben Okafor",
+              "2026-03-20",
+              "Open"
+            ],
+            [
+              "M-102",
+              "Send the revised forecast",
+              "Eve Martin",
+              "2026-03-24",
+              "Open"
+            ],
+            [
+              "M-102",
+              "Review vendor contracts",
+              "Unassigned",
+              "",
+              "Open"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Meetings",
+          "range": "E1:F5",
+          "values": [
+            [
+              "Status",
+              "Minutes URL"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0001"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0002"
+            ],
+            [
+              "Skipped: no notes",
+              ""
+            ],
+            [
+              "Created",
+              "virtual://docs/earlier-kickoff"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Created 2, skipped 1, already created 1 · 4 action items"
+        }
+      ],
+      "explain": "getLastRow() + 1."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Notes: Type"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateMinutes",
+        "generateMinutes"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "My Drive",
+          "mime": "doc",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Action Items",
+          "rows": 6
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t7",
+      "name": "The action table header is shaded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "(() => { const d = state.drive.items.filter(i => i.name === \"Minutes - Weekly Product Sync - 2026-03-16\").pop(); if (!d) return false; const t = d.doc.body.find(e => e.t === \"table\"); return !!t && t.rows[0].every(c => c.bg === \"#e8eaed\") && t.rows[1].every(c => !c.bg); })()",
+          "label": "Header cells #e8eaed, body cells plain"
+        }
+      ],
+      "explain": "TableCell.setBackgroundColor()."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: blank row, missing ID, text date, trimmed IDs and prefixes in any case",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateMinutes",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created 3, skipped 3, already created 1 · 5 action items"
+        },
+        {
+          "type": "cell",
+          "sheet": "Meetings",
+          "a1": "E8",
+          "value": "Skipped: missing meeting ID"
+        },
+        {
+          "type": "cell",
+          "sheet": "Meetings",
+          "a1": "E9",
+          "value": "Skipped: invalid date"
+        },
+        {
+          "type": "docText",
+          "doc": "Minutes - Design Review - 2026-03-19",
+          "includes": [
+            "Decisions\nUse the blue theme",
+            "Share the mockups\tJo Park\tMar 23"
+          ]
+        }
+      ],
+      "explain": "Validation, trimming and classification."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates the sheets once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupMinutes",
+        "setupMinutes"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Notes",
+          "rows": 7
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Action Items",
+          "rows": 1
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Docs: headings, lists and table",
+      "kind": "manual",
+      "manual": "Install the script, run setupMinutes and generateMinutes, then open the minutes from the Minutes URL column. Confirm the title style, the bulleted and numbered lists, and the shaded header row of the action table.",
+      "explain": "Styles can only be checked in real Google Docs."
+    }
+  ]
+}

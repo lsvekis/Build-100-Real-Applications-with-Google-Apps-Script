@@ -1,0 +1,392 @@
+{
+  "label": "Sample (6 Finance emails, 7 attachments, yesterday's plan with 2 approvals)",
+  "sheets": {
+    "Attachment Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Search",
+        "has:attachment label:Finance"
+      ],
+      [
+        "Allowed Types",
+        "pdf, png, jpg, csv, xlsx"
+      ],
+      [
+        "Max Size MB",
+        10
+      ]
+    ],
+    "Attachment Rules": [
+      [
+        "Types",
+        "Name Contains",
+        "Folder ID"
+      ],
+      [
+        "pdf",
+        "invoice",
+        "virtual-folder-invoices"
+      ],
+      [
+        "pdf, png, jpg",
+        "receipt",
+        "virtual-folder-receipts"
+      ],
+      [
+        "pdf",
+        "contract",
+        "virtual-folder-contracts"
+      ],
+      [
+        "pdf",
+        "",
+        "virtual-folder-documents"
+      ]
+    ],
+    "Attachment Log": [
+      [
+        "Saved At",
+        "File",
+        "Folder",
+        "File ID",
+        "Message ID",
+        "Hash"
+      ],
+      [
+        "2026-03-02",
+        "2026-03-01 receipt-0301.pdf",
+        "Receipts",
+        "virtual-file-receipt-0301",
+        "fin-0301-m1",
+        "084c024d911dca45d87f83c615df57c9095b7a41"
+      ]
+    ],
+    "Attachment Plan": [
+      [
+        "Approve?",
+        "Received",
+        "From",
+        "File",
+        "Size KB",
+        "Folder",
+        "Folder ID",
+        "Save As",
+        "Status",
+        "Message ID",
+        "Part",
+        "Hash"
+      ],
+      [
+        "",
+        "2026-03-01",
+        "receipts@cityparking.example",
+        "receipt-0301.pdf",
+        22,
+        "Receipts",
+        "virtual-folder-receipts",
+        "2026-03-01 receipt-0301.pdf",
+        "Skipped: already saved on 2026-03-02",
+        "fin-0301-m1",
+        1,
+        "084c024d911dca45d87f83c615df57c9095b7a41"
+      ],
+      [
+        "Yes",
+        "2026-03-12",
+        "billing@northwind.example",
+        "Invoice-INV-3301.pdf",
+        48,
+        "Invoices",
+        "virtual-folder-invoices",
+        "2026-03-12 Invoice-INV-3301.pdf",
+        "Proposed",
+        "fin-3301-m1",
+        1,
+        "9b0c5bc7f3aaad5fd9e925a4af779e3ad5cdc6fe"
+      ],
+      [
+        "",
+        "2026-03-13",
+        "receipts@cityparking.example",
+        "receipt-0313.png",
+        120,
+        "Receipts",
+        "virtual-folder-receipts",
+        "2026-03-13 receipt-0313.png",
+        "Proposed",
+        "fin-park-m1",
+        1,
+        "d736b392ead4d18813b2cb9753e3e5d9918e0462"
+      ],
+      [
+        "Yes",
+        "2026-03-14",
+        "legal@lakeside.example",
+        "Contract-Lakeside-signed.pdf",
+        300,
+        "Contracts",
+        "virtual-folder-contracts",
+        "2026-03-14 Contract-Lakeside-signed.pdf",
+        "Proposed",
+        "fin-contract-m1",
+        1,
+        "7186099b3fcfbdcf8453362c79947dc77f1fd407"
+      ],
+      [
+        "",
+        "2026-03-14",
+        "legal@lakeside.example",
+        "logo.png",
+        8,
+        "",
+        "",
+        "",
+        "Skipped: no matching rule",
+        "fin-contract-m1",
+        2,
+        "cf098151256e7cf78d42f4b517795c480f4db280"
+      ],
+      [
+        "",
+        "2026-03-15",
+        "billing@northwind.example",
+        "Invoice-INV-3301.pdf",
+        48,
+        "Invoices",
+        "virtual-folder-invoices",
+        "2026-03-15 Invoice-INV-3301.pdf",
+        "Skipped: same file as Invoice-INV-3301.pdf above",
+        "fin-resent-m1",
+        1,
+        "9b0c5bc7f3aaad5fd9e925a4af779e3ad5cdc6fe"
+      ],
+      [
+        "",
+        "2026-03-15",
+        "media@example.com",
+        "Annual-report-draft.pdf",
+        25600,
+        "Documents",
+        "virtual-folder-documents",
+        "2026-03-15 Annual-report-draft.pdf",
+        "Skipped: larger than 10 MB",
+        "fin-report-m1",
+        1,
+        "c5348ee4a8621493f26321425b34da3dd6f473aa"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "Finance"
+    ],
+    "threads": [
+      {
+        "id": "fin-0301",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "receipts@cityparking.example",
+            "to": "learner@example.com",
+            "subject": "Parking receipt",
+            "date": "2026-03-01T14:00:00Z",
+            "body": "Receipt attached.",
+            "attachments": [
+              {
+                "name": "receipt-0301.pdf",
+                "mimeType": "application/pdf",
+                "text": "City Parking receipt 0301 total 12.00",
+                "size": 22528
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fin-3301",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "Northwind Billing <billing@northwind.example>",
+            "to": "learner@example.com",
+            "subject": "Invoice INV-3301",
+            "date": "2026-03-12T15:00:00Z",
+            "body": "Please find the invoice attached.",
+            "attachments": [
+              {
+                "name": "Invoice-INV-3301.pdf",
+                "mimeType": "application/pdf",
+                "text": "Northwind invoice INV-3301 total 1,250.00",
+                "size": 49152
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fin-park",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "receipts@cityparking.example",
+            "to": "learner@example.com",
+            "subject": "Your parking receipt",
+            "date": "2026-03-13T13:30:00Z",
+            "body": "Thanks for parking with us.",
+            "attachments": [
+              {
+                "name": "receipt-0313.png",
+                "mimeType": "image/png",
+                "text": "(image) City Parking receipt 0313 total 9.50",
+                "size": 122880
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fin-contract",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "Lakeside Legal <legal@lakeside.example>",
+            "to": "learner@example.com",
+            "subject": "Signed contract",
+            "date": "2026-03-14T16:00:00Z",
+            "body": "The signed contract is attached.",
+            "attachments": [
+              {
+                "name": "Contract-Lakeside-signed.pdf",
+                "mimeType": "application/pdf",
+                "text": "Service contract Lakeside, signed by both parties",
+                "size": 307200
+              },
+              {
+                "name": "logo.png",
+                "mimeType": "image/png",
+                "text": "(image) Lakeside logo",
+                "size": 8192
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fin-resent",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "Northwind Billing <billing@northwind.example>",
+            "to": "learner@example.com",
+            "subject": "Invoice INV-3301 (resent)",
+            "date": "2026-03-15T14:00:00Z",
+            "body": "Sending again in case it was missed.",
+            "attachments": [
+              {
+                "name": "Invoice-INV-3301.pdf",
+                "mimeType": "application/pdf",
+                "text": "Northwind invoice INV-3301 total 1,250.00",
+                "size": 49152
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fin-report",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "Media Team <media@example.com>",
+            "to": "learner@example.com",
+            "subject": "Annual report draft",
+            "date": "2026-03-15T18:00:00Z",
+            "body": "Big file, sorry.",
+            "attachments": [
+              {
+                "name": "Annual-report-draft.pdf",
+                "mimeType": "application/pdf",
+                "text": "Annual report draft with photos",
+                "size": 26214400
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chat",
+        "labels": [],
+        "messages": [
+          {
+            "from": "friend@example.net",
+            "to": "learner@example.com",
+            "subject": "Photos",
+            "date": "2026-03-15T20:00:00Z",
+            "body": "Holiday photos.",
+            "attachments": [
+              {
+                "name": "beach.jpg",
+                "mimeType": "image/jpeg",
+                "text": "(image) beach",
+                "size": 204800
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance"
+      },
+      {
+        "id": "virtual-folder-invoices",
+        "name": "Invoices",
+        "parent": "virtual-folder-finance"
+      },
+      {
+        "id": "virtual-folder-receipts",
+        "name": "Receipts",
+        "parent": "virtual-folder-finance"
+      },
+      {
+        "id": "virtual-folder-contracts",
+        "name": "Contracts",
+        "parent": "virtual-folder-finance"
+      },
+      {
+        "id": "virtual-folder-documents",
+        "name": "Documents",
+        "parent": "virtual-folder-finance"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-receipt-0301",
+        "name": "2026-03-01 receipt-0301.pdf",
+        "parent": "virtual-folder-receipts",
+        "mimeType": "application/pdf",
+        "text": "City Parking receipt 0301 total 12.00",
+        "size": 22528
+      }
+    ]
+  }
+}

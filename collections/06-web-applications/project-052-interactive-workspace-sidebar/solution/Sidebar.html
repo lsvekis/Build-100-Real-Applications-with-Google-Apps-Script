@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("SidebarCss") ?></style>
+  </head>
+  <body>
+    <h2><?= title ?></h2>
+    <label for="owner-filter">Show</label>
+    <select id="owner-filter"><option value="">Everyone</option></select>
+    <ul id="list"><li class="muted">Loading…</li></ul>
+
+    <h3>Add an action</h3>
+    <form id="add-form" novalidate>
+      <label for="action">Action</label>
+      <input id="action" name="action" maxlength="<?= maxLength ?>" autocomplete="off">
+      <label for="owner">Owner</label>
+      <input id="owner" name="owner" autocomplete="off">
+      <label for="due">Due (optional)</label>
+      <input id="due" name="due" type="date">
+      <button id="add-btn" type="submit">Add</button>
+    </form>
+    <p id="msg" role="status"></p>
+
+    <script>
+      // Browser-side JavaScript: runs in the sidebar, not on Google's servers.
+      var list = document.getElementById("list");
+      var filter = document.getElementById("owner-filter");
+      var msg = document.getElementById("msg");
+
+      function say(text, isError) {
+        msg.textContent = text;
+        msg.className = isError ? "error" : "ok";
+      }
+
+      function load() {
+        google.script.run
+          .withSuccessHandler(render)
+          .withFailureHandler(function (err) { say(err.message, true); })
+          .getOpenActions(filter.value);
+      }
+
+      function render(data) {
+        var current = filter.value;
+        filter.innerHTML = '<option value="">Everyone</option>';
+        data.owners.forEach(function (o) {
+          var opt = document.createElement("option");
+          opt.value = o; opt.textContent = o; opt.selected = o === current;
+          filter.appendChild(opt);
+        });
+        list.innerHTML = "";
+        if (!data.items.length) { list.innerHTML = '<li class="muted">No open actions.</li>'; return; }
+        data.items.forEach(function (it) {
+          var li = document.createElement("li");
+          li.className = it.overdue ? "overdue" : "";
+          var text = document.createElement("span");
+          text.textContent = it.id + " " + it.action + " · " + it.owner + (it.due ? " · " + it.due : "");
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.textContent = "Done"; btn.setAttribute("data-id", it.id);
+          btn.onclick = function () { complete(it.id, li); };
+          li.appendChild(text); li.appendChild(btn);
+          list.appendChild(li);
+        });
+      }
+
+      function complete(id, li) {
+        li.classList.add("busy");
+        google.script.run
+          .withSuccessHandler(function (doneId, row) { say(doneId + " is done."); load(); })
+          .withFailureHandler(function (err, row) { row.classList.remove("busy"); say(err.message, true); })
+          .withUserObject(li)
+          .completeAction(id);
+      }
+
+      document.getElementById("add-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var form = this, button = document.getElementById("add-btn");
+        button.disabled = true;
+        say("Saving…");
+        google.script.run
+          .withSuccessHandler(function (res) { button.disabled = false; form.reset(); say(res.message); load(); })
+          .withFailureHandler(function (err) { button.disabled = false; say(err.message, true); })
+          .addAction(form);
+      });
+
+      filter.addEventListener("change", load);
+      load();
+    </script>
+  </body>
+</html>

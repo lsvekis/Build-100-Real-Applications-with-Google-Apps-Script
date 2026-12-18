@@ -1,0 +1,292 @@
+{
+  "project": "p017",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Template Library after the audit",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Template Library",
+          "values": [
+            [
+              "Name",
+              "Category",
+              "Document ID",
+              "Status",
+              "Placeholders",
+              "Issues",
+              "Last Checked"
+            ],
+            [
+              "Welcome Letter",
+              "Letters",
+              "virtual-template-welcome",
+              "Active",
+              "Name, Date, Manager",
+              "OK",
+              "2026-03-16"
+            ],
+            [
+              "Invoice",
+              "Invoices",
+              "virtual-template-invoice",
+              "Active",
+              "Invoice Number, Client, ITEMS",
+              "missing {{Total}}",
+              "2026-03-16"
+            ],
+            [
+              "Proposal - Standard",
+              "Proposals",
+              "virtual-template-proposal",
+              "Active",
+              "SERVICES, PRICING",
+              "missing {{Client}}; unbalanced braces",
+              "2026-03-16"
+            ],
+            [
+              "Old Letter 2024",
+              "Letters",
+              "virtual-template-old",
+              "Retired",
+              "Name",
+              "OK",
+              "2025-11-03"
+            ],
+            [
+              "Certificate",
+              "Certificates",
+              "virtual-template-deleted",
+              "Active",
+              "",
+              "document not found",
+              "2026-03-16"
+            ],
+            [
+              "Meeting Notes Template",
+              "",
+              "virtual-template-notes",
+              "Needs review",
+              "Meeting, Date",
+              "not registered",
+              "2026-03-16"
+            ]
+          ]
+        }
+      ],
+      "explain": "Placeholders, issues, dates and the appended row."
+    },
+    {
+      "id": "t2",
+      "name": "Issues are reported in the documented order",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Template Library",
+          "a1": "F4",
+          "value": "missing {{Client}}; unbalanced braces"
+        },
+        {
+          "type": "cell",
+          "sheet": "Template Library",
+          "a1": "F6",
+          "value": "document not found"
+        }
+      ],
+      "explain": "Not found alone; missing before unbalanced."
+    },
+    {
+      "id": "t3",
+      "name": "Retired rows are unchanged and not re-added",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Template Library",
+          "range": "E5:G5",
+          "values": [
+            [
+              "Name",
+              "OK",
+              "2025-11-03"
+            ]
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Template Library",
+          "rows": 7
+        }
+      ],
+      "explain": "Register first, then skip."
+    },
+    {
+      "id": "t4",
+      "name": "Log counts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Checked 4, with issues 3, retired 1, unregistered 1"
+        }
+      ],
+      "explain": "Checked, issues, retired, unregistered."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Categories: Required"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice appends nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "auditTemplates",
+        "auditTemplates"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Template Library",
+          "rows": 7
+        },
+        {
+          "type": "log",
+          "equals": "Checked 5, with issues 4, retired 1, unregistered 0"
+        }
+      ],
+      "explain": "The appended row is registered on the second run (its category is still empty)."
+    },
+    {
+      "id": "t7",
+      "name": "No template is modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Welcome Letter"
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Invoice"
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Proposal - Standard"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Templates",
+          "count": 5
+        }
+      ],
+      "explain": "Read-only audit."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: blank row, duplicate registration and unknown category",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Checked 6, with issues 5, retired 1, unregistered 1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Template Library",
+          "a1": "F8",
+          "value": "registered twice"
+        },
+        {
+          "type": "cell",
+          "sheet": "Template Library",
+          "a1": "F9",
+          "value": "unknown category"
+        },
+        {
+          "type": "cell",
+          "sheet": "Template Library",
+          "a1": "A10",
+          "value": "Meeting Notes Template"
+        }
+      ],
+      "explain": "Sets and categories."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTemplateLibrary",
+        "setupTemplateLibrary"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Templates",
+          "mime": "doc",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Categories",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Drive: a document you cannot open",
+      "kind": "manual",
+      "manual": "Install the script and run setupTemplateLibrary. Add a row whose Document ID belongs to a document you have no access to, then run auditTemplates. Confirm the row says document not found and every other row is still checked.",
+      "explain": "Permission errors can only be checked in real Drive."
+    }
+  ]
+}

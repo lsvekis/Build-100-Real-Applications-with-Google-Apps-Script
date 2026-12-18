@@ -1,0 +1,14 @@
+Template ID,Subject,Body,Approved
+T-SPRING,Spring update for {{Company}},"Hi {{First Name}},
+
+Our spring catalogue is ready, with new options for {{Company}}.
+
+Reply to this email if you would like a copy.
+
+Sam Rivera
+Northwind",Yes
+T-PARTNER,Partner meeting in April,"Hi {{First Name}},
+
+Can we meet in April to plan the next quarter?
+
+Sam",

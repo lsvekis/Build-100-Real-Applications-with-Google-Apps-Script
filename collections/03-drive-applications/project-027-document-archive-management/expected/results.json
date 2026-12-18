@@ -1,0 +1,198 @@
+[
+  {
+    "label": "Preview rebuilt",
+    "function": "previewArchive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed 3 files for the archive, 1 protected by a star. Drive was not changed."
+    ],
+    "sheet": "Archive Preview",
+    "values": [
+      [
+        "File",
+        "Folder",
+        "Modified",
+        "Age (Days)",
+        "Rule",
+        "Archive To",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "Northwind contract 2023.pdf",
+        "Projects / Contracts",
+        "2023-05-10T15:00:00.000Z",
+        1040,
+        "Old contracts",
+        "Contracts / 2023",
+        "Yes",
+        "Proposed",
+        "virtual-file-nwc"
+      ],
+      [
+        "Old logo.png",
+        "Projects / Active",
+        "2023-11-20T15:00:00.000Z",
+        846,
+        "Anything untouched for two years",
+        "Untouched / 2023",
+        "",
+        "Proposed",
+        "virtual-file-logo"
+      ],
+      [
+        "Contract template",
+        "Projects / Contracts",
+        "2024-01-10T15:00:00.000Z",
+        795,
+        "Anything untouched for two years",
+        "Untouched / 2024",
+        "",
+        "Protected (starred)",
+        "virtual-file-tpl"
+      ],
+      [
+        "Weekly report 2025-06-02.pdf",
+        "Projects / Reports",
+        "2025-06-02T15:00:00.000Z",
+        286,
+        "Old reports",
+        "Reports / 2025",
+        "Yes",
+        "Proposed",
+        "virtual-file-wk"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Status after archiving",
+    "function": "applyApprovedArchive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Archived 2, skipped 1, waiting for approval 1. Nothing was deleted."
+    ],
+    "sheet": "Archive Preview",
+    "values": [
+      [
+        "File",
+        "Folder",
+        "Modified",
+        "Age (Days)",
+        "Rule",
+        "Archive To",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "Northwind contract 2023.pdf",
+        "Projects / Contracts",
+        "2023-05-10T15:00:00.000Z",
+        1033,
+        "Old contracts",
+        "Contracts / 2023",
+        "Yes",
+        "Archived 2026-03-16 09:00",
+        "virtual-file-nwc"
+      ],
+      [
+        "Old logo.png",
+        "Projects / Active",
+        "2023-11-20T15:00:00.000Z",
+        839,
+        "Anything untouched for two years",
+        "Untouched / 2023",
+        "",
+        "Proposed",
+        "virtual-file-logo"
+      ],
+      [
+        "Contract template",
+        "Projects / Contracts",
+        "2024-01-10T15:00:00.000Z",
+        788,
+        "Anything untouched for two years",
+        "Untouched / 2024",
+        "",
+        "Protected (starred)",
+        "virtual-file-tpl"
+      ],
+      [
+        "Weekly report 2025-06-02.pdf",
+        "Projects / Reports",
+        "2025-06-02T15:00:00.000Z",
+        279,
+        "Old reports",
+        "Reports / 2025",
+        "Yes",
+        "Archived 2026-03-16 09:00",
+        "virtual-file-wk"
+      ],
+      [
+        "Q3 report 2025",
+        "Projects / Reports",
+        "2025-08-01T15:00:00.000Z",
+        220,
+        "Old reports",
+        "Reports / 2025",
+        "Yes",
+        "Skipped: changed since the preview",
+        "virtual-file-q3"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Archive Log",
+    "function": "applyApprovedArchive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Archived 2, skipped 1, waiting for approval 1. Nothing was deleted."
+    ],
+    "sheet": "Archive Log",
+    "values": [
+      [
+        "Time",
+        "File ID",
+        "File",
+        "From Folder",
+        "Archived To",
+        "Rule"
+      ],
+      [
+        "2026-03-16 09:00",
+        "virtual-file-nwc",
+        "Northwind contract 2023.pdf",
+        "Projects / Contracts",
+        "Archive / Contracts / 2023",
+        "Old contracts"
+      ],
+      [
+        "2026-03-16 09:00",
+        "virtual-file-wk",
+        "Weekly report 2025-06-02.pdf",
+        "Projects / Reports",
+        "Archive / Reports / 2025",
+        "Old reports"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of applyApprovedArchive",
+    "function": "applyApprovedArchive",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Archived 2, skipped 1, waiting for approval 1. Nothing was deleted."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

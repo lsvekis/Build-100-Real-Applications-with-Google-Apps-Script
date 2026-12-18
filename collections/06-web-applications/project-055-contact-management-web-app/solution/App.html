@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("AppCss") ?></style>
+  </head>
+  <body>
+    <header><h1><?= title ?></h1></header>
+    <main>
+      <section class="list">
+        <label for="q">Search</label>
+        <input id="q" type="search" value="<?= q ?>" placeholder="Name, email, company or tag" autocomplete="off">
+        <p id="count" class="muted">Loading…</p>
+        <ul id="list"></ul>
+      </section>
+      <section class="edit">
+        <h2 id="form-title">New contact</h2>
+        <form id="contact-form" novalidate>
+          <input type="hidden" id="id" name="id">
+          <label for="name">Name</label>
+          <input id="name" name="name" maxlength="<?= maxName ?>" autocomplete="off">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="off">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="off">
+          <label for="company">Company (optional)</label>
+          <input id="company" name="company" autocomplete="off">
+          <label for="tags">Tags, separated by commas</label>
+          <input id="tags" name="tags" autocomplete="off">
+          <div class="buttons">
+            <button id="save-btn" type="submit" class="primary">Save</button>
+            <button id="new-btn" type="button">New contact</button>
+          </div>
+        </form>
+        <p id="msg" role="status"></p>
+      </section>
+    </main>
+    <?!= include("AppJs") ?>
+  </body>
+</html>

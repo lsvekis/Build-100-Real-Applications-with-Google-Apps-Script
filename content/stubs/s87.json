@@ -1,0 +1,5 @@
+{"title": "Project 87 — Support Ticket Management Application", "stubs": {
+"classify_": "  // Step 2: lower-case the text; the first rule whose keyword appears sets the category (else General); any DESK.urgent word → High, otherwise General → Low and the rest → Normal.\n  return { category: \"General\", priority: \"Normal\" };",
+"assign_": "  // Step 3: agents whose categories include this one; return the name with the fewest Open or In progress tickets (ties: the earlier row), or \"\" when nobody covers it.\n  return \"\";",
+"resolveTicket": "  // Step 4: refuse resolutions under 10 characters; under the lock (withTicket_) refuse closed tickets, write Resolved, the time and the text, and prepare a reply draft on the thread.\n  throw new Error(\"Resolving tickets is not built yet.\");"
+}}

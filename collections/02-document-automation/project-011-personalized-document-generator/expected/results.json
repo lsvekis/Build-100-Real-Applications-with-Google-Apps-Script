@@ -1,0 +1,98 @@
+[
+  {
+    "label": "Letter for Ana Silva",
+    "function": "generateDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 3, skipped 1, already created 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Welcome Letter - Ana Silva",
+      "mimeType": "application/vnd.google-apps.document",
+      "folder": "My Drive / Generated Letters",
+      "text": "Welcome to Northwind Learning\nDate: March 16, 2026\nDear Ana Silva,\nThank you for choosing the Team plan for Silva Design. Your access starts on March 23, 2026.\nYour next steps\nSign in with ana@example.com\nBook your onboarding call\nKind regards,\nThe Northwind team"
+    }
+  },
+  {
+    "label": "Recipients after the run",
+    "function": "generateDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 3, skipped 1, already created 1"
+    ],
+    "sheet": "Recipients",
+    "values": [
+      [
+        "Name",
+        "Email",
+        "Company",
+        "Plan",
+        "Start Date",
+        "Status",
+        "Document URL"
+      ],
+      [
+        "Ana Silva",
+        "ana@example.com",
+        "Silva Design",
+        "Team",
+        "2026-03-23T04:00:00.000Z",
+        "Created",
+        "virtual://docs/virtual-doc-0001"
+      ],
+      [
+        "Ben Okafor",
+        "ben@example.com",
+        "Okafor Logistics",
+        "Starter",
+        "2026-04-01T04:00:00.000Z",
+        "Created",
+        "virtual://docs/virtual-doc-0002"
+      ],
+      [
+        "Cara Nguyen",
+        "cara@example",
+        "Nguyen Bakery",
+        "Pro",
+        "2026-03-30T04:00:00.000Z",
+        "Skipped: invalid email",
+        ""
+      ],
+      [
+        "Dev Patel",
+        "dev@example.com",
+        "Patel Clinic",
+        "Pro",
+        "2026-03-18T04:00:00.000Z",
+        "Created",
+        "virtual://docs/earlier-dev-patel"
+      ],
+      [
+        "Eve Martin",
+        "eve@example.com",
+        "Martin & Co",
+        "Team",
+        "2026-04-06T04:00:00.000Z",
+        "Created",
+        "virtual://docs/virtual-doc-0003"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "generateDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 3, skipped 1, already created 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

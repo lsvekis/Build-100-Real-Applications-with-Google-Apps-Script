@@ -1,0 +1,323 @@
+{
+  "project": "p059",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The portal opens",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Request portal",
+          "includes": [
+            "<h1>Request portal</h1>",
+            "<option>Facilities</option><option>IT</option><option>HR</option>",
+            "<option selected>Normal</option>",
+            "google.script.run"
+          ]
+        }
+      ],
+      "explain": "doGet and the template."
+    },
+    {
+      "id": "t2",
+      "name": "learner receives only their public requests",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getMyRequests",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "user": "learner@example.com",
+            "items": [
+              {
+                "id": "Q-4",
+                "title": "Parking permit",
+                "category": "Facilities",
+                "priority": "Low",
+                "status": "New",
+                "submitted": "13 Mar 2026",
+                "updated": "13 Mar 2026"
+              },
+              {
+                "id": "Q-3",
+                "title": "Second monitor",
+                "category": "IT",
+                "priority": "Normal",
+                "status": "In progress",
+                "submitted": "11 Mar 2026",
+                "updated": "12 Mar 2026"
+              },
+              {
+                "id": "Q-1",
+                "title": "Broken desk chair",
+                "category": "Facilities",
+                "priority": "Normal",
+                "status": "Done",
+                "submitted": "2 Mar 2026",
+                "updated": "4 Mar 2026"
+              }
+            ],
+            "open": 2,
+            "done": 1
+          }
+        }
+      ],
+      "explain": "Owner and projection."
+    },
+    {
+      "id": "t3",
+      "name": "Ben receives only his",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getMyRequests",
+      "user": "ben@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"user\":\"ben@example.com\"",
+            "VPN access",
+            "\"open\":1,\"done\":0"
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Second monitor",
+            "licence"
+          ],
+          "not": true
+        }
+      ],
+      "explain": "Another visitor."
+    },
+    {
+      "id": "t4",
+      "name": "Details for my request, not found for others",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "getRequest"
+      ],
+      "args": [
+        "Q-3"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "\"details\":\"For data work.\""
+        },
+        {
+          "type": "returnIncludes",
+          "text": [
+            "4410",
+            "keiko@example.com"
+          ],
+          "not": true
+        }
+      ],
+      "explain": "Own details only."
+    },
+    {
+      "id": "t5",
+      "name": "Another person's request is not found",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getRequest",
+      "args": [
+        "Q-2"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Request Q-2 was not found."
+        }
+      ],
+      "explain": "No disclosure."
+    },
+    {
+      "id": "t6",
+      "name": "A new request is stored with the server's email",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "submitRequest",
+      "args": [
+        {
+          "requester": "ana@example.com",
+          "title": "Projector bulb",
+          "category": "Facilities",
+          "priority": "Normal",
+          "details": "Room 2 projector is dim."
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "A7",
+          "value": "Q-6"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "C7",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "D7",
+          "value": "Projector bulb"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H7",
+          "value": "New"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "J7",
+          "value": ""
+        }
+      ],
+      "explain": "A forged requester field is ignored."
+    },
+    {
+      "id": "t7",
+      "name": "The open-request limit",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "submitRequest",
+      "args": [
+        {
+          "title": "Projector bulb",
+          "category": "Facilities",
+          "priority": "Normal",
+          "details": "Room 2 projector is dim."
+        }
+      ],
+      "ops": [
+        {
+          "op": "appendRow",
+          "sheet": "Requests",
+          "row": [
+            "Q-6",
+            "2026-03-14",
+            "learner@example.com",
+            "Whiteboard markers",
+            "Facilities",
+            "Low",
+            "",
+            "New",
+            "",
+            "",
+            "2026-03-14"
+          ]
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "You already have 3 open requests. Please wait until one is done."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Requests",
+          "rows": 7
+        }
+      ],
+      "explain": "At most 3 open."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: cancelled, missing dates, no requester",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "getMyRequests",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"open\":3,\"done\":2",
+            "\"id\":\"Q-7\",\"title\":\"Desk lamp\",\"category\":\"Facilities\",\"priority\":\"Low\",\"status\":\"New\",\"submitted\":\"\""
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": "Anonymous note",
+          "not": true
+        }
+      ],
+      "explain": "Tidy and safe."
+    },
+    {
+      "id": "t9",
+      "name": "A missing sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "getMyRequests",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Requests. Run setupRequests() first."
+        }
+      ],
+      "explain": "The page shows it."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t11",
+      "name": "Setup creates the sheet once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupRequests",
+        "setupRequests"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Requests",
+          "rows": 1
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t12",
+      "name": "Real deployment: two people",
+      "kind": "manual",
+      "manual": "Install the files, run setupRequests, deploy as me for Anyone within your organization. Submit a request yourself and ask a colleague to submit one. Each of you sees only your own; fill Assignee and Internal notes in the sheet and confirm they never appear in the page or the network panel.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Types,Name Contains,Folder ID
+pdf,invoice,virtual-folder-invoices
+"pdf, png, jpg",receipt,virtual-folder-old-receipts
+pdf,contract,virtual-folder-contracts
+pdf,,virtual-folder-documents

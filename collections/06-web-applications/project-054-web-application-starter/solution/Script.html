@@ -1,0 +1,16 @@
+<script>
+  // Browser-side JavaScript, included at the end of Page.html.
+  var button = document.getElementById("next-btn");
+  if (button) {
+    button.addEventListener("click", function () {
+      var out = document.getElementById("next");
+      button.disabled = true;
+      out.textContent = "Asking the server…";
+      out.className = "";
+      google.script.run
+        .withSuccessHandler(function (text) { button.disabled = false; out.textContent = text; })
+        .withFailureHandler(function (err) { button.disabled = false; out.textContent = err.message; out.className = "error"; })
+        .getNextSession();
+    });
+  }
+</script>

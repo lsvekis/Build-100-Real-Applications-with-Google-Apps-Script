@@ -1,0 +1,27 @@
+{
+  "label": "No duplicates",
+  "sheets": {
+    "Contacts": [
+      [
+        "Name",
+        "Email",
+        "City"
+      ],
+      [
+        "Ada Lovelace",
+        "ada@example.com",
+        "London"
+      ],
+      [
+        "Grace Hopper",
+        "grace@example.com",
+        "New York"
+      ],
+      [
+        "Margaret Hamilton",
+        "margaret@example.com",
+        "Boston"
+      ]
+    ]
+  }
+}

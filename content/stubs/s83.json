@@ -1,0 +1,5 @@
+{"title": "Project 83 — Expense Reimbursement Management System", "stubs": {
+"lineProblems_": "  // Step 2: return a list of problems: \"amount is not a number\" (and nothing else), \"amount must be more than 0\", \"unknown category <X>\", \"over the <X> limit of <max>\", \"date is not a date\", \"date is in the future\" or \"older than <maxAgeDays> days\".\n  return [];",
+"receiptProblems_": "  // Step 3: no Receipt ID → [\"receipt needed\"] when the amount is over the category's Receipt over; otherwise open the file (\"receipt not found\" if it fails) and check that its parent is the Receipts folder.\n  return [];",
+"summarize_": "  // Step 4: one entry per employee in first-seen order: { employee, lines, ok (sum of OK amounts), approved (sum of Approved amounts), check (count of Check: lines) }.\n  return [];"
+}}

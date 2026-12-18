@@ -1,0 +1,75 @@
+[
+  {
+    "label": "Places after enrichPlaces",
+    "function": "enrichPlaces",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Enriched 5 row(s): 3 unique place(s), 0 from cache, 3 requested, 0 not found."
+    ],
+    "sheet": "Places",
+    "values": [
+      [
+        "Place",
+        "Country code",
+        "Latitude",
+        "Longitude",
+        "Time zone",
+        "Source"
+      ],
+      [
+        "Toronto",
+        "CA",
+        43.70011,
+        -79.4163,
+        "America/Toronto",
+        "API"
+      ],
+      [
+        "Lisbon",
+        "PT",
+        38.71667,
+        -9.13333,
+        "Europe/Lisbon",
+        "API"
+      ],
+      [
+        "Toronto",
+        "CA",
+        43.70011,
+        -79.4163,
+        "America/Toronto",
+        "API"
+      ],
+      [
+        "London",
+        "GB",
+        51.50853,
+        -0.12574,
+        "Europe/London",
+        "API"
+      ],
+      [
+        "Lisbon",
+        "PT",
+        38.71667,
+        -9.13333,
+        "Europe/Lisbon",
+        "API"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of the first run",
+    "function": "enrichPlaces",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Enriched 5 row(s): 3 unique place(s), 0 from cache, 3 requested, 0 not found."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

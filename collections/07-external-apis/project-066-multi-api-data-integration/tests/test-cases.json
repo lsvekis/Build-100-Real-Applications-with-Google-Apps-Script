@@ -1,0 +1,277 @@
+{
+  "project": "p066",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The briefing is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildBriefing",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "City Briefing",
+          "values": [
+            [
+              "City",
+              "Country",
+              "Latitude",
+              "Longitude",
+              "Time zone",
+              "High °C",
+              "Rain mm",
+              "Currency",
+              "1 CAD =",
+              "Status"
+            ],
+            [
+              "Lisbon",
+              "Portugal",
+              38.71667,
+              -9.13333,
+              "Europe/Lisbon",
+              17.8,
+              0.4,
+              "EUR",
+              0.6428,
+              "OK"
+            ],
+            [
+              "London",
+              "United Kingdom",
+              51.50853,
+              -0.12574,
+              "Europe/London",
+              11.2,
+              3.6,
+              "GBP",
+              0.5402,
+              "OK"
+            ],
+            [
+              "New York",
+              "United States",
+              40.71427,
+              -74.00597,
+              "America/New_York",
+              7.5,
+              0,
+              "USD",
+              0.6991,
+              "OK"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Briefing for 3 city(ies): 3 found, 0 not found; 7 request(s)."
+        }
+      ],
+      "explain": "Three services joined."
+    },
+    {
+      "id": "t2",
+      "name": "Seven requests with the documented parameters",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildBriefing",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 7
+        },
+        {
+          "type": "request",
+          "urlIncludes": [
+            "name=New%20York",
+            "countryCode=US"
+          ]
+        },
+        {
+          "type": "request",
+          "urlIncludes": [
+            "timezone=Europe%2FLisbon",
+            "forecast_days=1"
+          ]
+        },
+        {
+          "type": "request",
+          "urlIncludes": "symbols=EUR%2CGBP%2CUSD"
+        }
+      ],
+      "explain": "3 + 3 + 1."
+    },
+    {
+      "id": "t3",
+      "name": "A failed forecast stays local",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setFixture",
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "query": {
+            "latitude": "51.50853"
+          },
+          "set": {
+            "status": 503,
+            "body": "Service Unavailable"
+          }
+        }
+      ],
+      "run": "buildBriefing",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "J3",
+          "value": "Weather unavailable (HTTP 503)"
+        },
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "F3",
+          "value": ""
+        },
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "J4",
+          "value": "OK"
+        }
+      ],
+      "explain": "Partial failure."
+    },
+    {
+      "id": "t4",
+      "name": "A bad currency stops before any request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildBriefing",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Cities row 2: Currency must be a three-letter code"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: base currency and a missing city",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildBriefing",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "I5",
+          "value": 1
+        },
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "J6",
+          "value": "Place not found"
+        },
+        {
+          "type": "requestCount",
+          "count": 10
+        },
+        {
+          "type": "log",
+          "equals": "Briefing for 5 city(ies): 4 found, 1 not found; 10 request(s)."
+        }
+      ],
+      "explain": "5 + 4 + 1."
+    },
+    {
+      "id": "t6",
+      "name": "Rates down, weather still there",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setFixture",
+          "url": "https://api.frankfurter.dev/v1/latest",
+          "query": {
+            "base": "CAD"
+          },
+          "set": {
+            "status": 500,
+            "body": "x"
+          }
+        }
+      ],
+      "run": "buildBriefing",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "J4",
+          "value": "Rate unavailable (HTTP 500)"
+        },
+        {
+          "type": "cell",
+          "sheet": "City Briefing",
+          "a1": "F4",
+          "value": 7.5
+        }
+      ],
+      "explain": "Independent failures."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupCities",
+        "setupCities",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Briefing",
+          "items": [
+            "Build city briefing→buildBriefing"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Cities",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real APIs: Open-Meteo and Frankfurter",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupCities and buildBriefing, and allow access. Check that Lisbon, London and New York have today's weather and rates, and that the time zones are right.",
+      "explain": "Checked against the real services."
+    }
+  ]
+}

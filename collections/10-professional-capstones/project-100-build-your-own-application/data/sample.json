@@ -1,0 +1,228 @@
+{
+  "label": "Sample (five claims: three waiting, one approved, one rejected)",
+  "sheets": {
+    "Claims": [
+      [
+        "ID",
+        "Submitted",
+        "Employee",
+        "Spent on",
+        "Category",
+        "Amount",
+        "Description",
+        "Receipt",
+        "Status",
+        "Reviewer",
+        "Note",
+        "Key"
+      ],
+      [
+        "C-1",
+        {
+          "__date": "2026-03-13T15:10:00.000Z"
+        },
+        "ana.silva@riverside.example",
+        {
+          "__date": "2026-03-11T12:00:00.000Z"
+        },
+        "Travel",
+        240,
+        "Train to Ottawa for the client visit",
+        "https://drive.example/receipts/c1.pdf",
+        "Submitted",
+        "",
+        "",
+        "k1mq8x2a9qa"
+      ],
+      [
+        "C-2",
+        {
+          "__date": "2026-03-13T16:40:00.000Z"
+        },
+        "ben.okafor@riverside.example",
+        {
+          "__date": "2026-03-10T12:00:00.000Z"
+        },
+        "Meals",
+        42,
+        "Lunch with the Lakeview client",
+        "https://drive.example/receipts/c2.pdf",
+        "Submitted",
+        "",
+        "",
+        "k1mq9b7c3wd"
+      ],
+      [
+        "C-3",
+        {
+          "__date": "2026-03-05T14:00:00.000Z"
+        },
+        "maya.chen@riverside.example",
+        {
+          "__date": "2026-03-02T12:00:00.000Z"
+        },
+        "Supplies",
+        85,
+        "Whiteboard markers and flip chart paper",
+        "https://drive.example/receipts/c3.pdf",
+        "Approved",
+        "finance@riverside.example",
+        "",
+        "k1mp2v6d8ze"
+      ],
+      [
+        "C-4",
+        {
+          "__date": "2026-03-14T13:20:00.000Z"
+        },
+        "learner@example.com",
+        {
+          "__date": "2026-03-09T12:00:00.000Z"
+        },
+        "Training",
+        300,
+        "Online Apps Script course",
+        "https://drive.example/receipts/c4.pdf",
+        "Submitted",
+        "",
+        "",
+        "k1mr4n1e5xf"
+      ],
+      [
+        "C-5",
+        {
+          "__date": "2026-02-23T18:00:00.000Z"
+        },
+        "learner@example.com",
+        {
+          "__date": "2026-02-20T12:00:00.000Z"
+        },
+        "Meals",
+        22,
+        "Team breakfast",
+        "",
+        "Rejected",
+        "finance@riverside.example",
+        "Team meals come from the events budget.",
+        "k1mn7h3f2yg"
+      ]
+    ],
+    "Policy": [
+      [
+        "Category",
+        "Limit",
+        "Receipt over"
+      ],
+      [
+        "Travel",
+        500,
+        75
+      ],
+      [
+        "Meals",
+        60,
+        25
+      ],
+      [
+        "Supplies",
+        200,
+        50
+      ],
+      [
+        "Training",
+        1000,
+        0
+      ]
+    ],
+    "Approvers": [
+      [
+        "Email",
+        "Name"
+      ],
+      [
+        "learner@example.com",
+        "You (the lesson's user)"
+      ],
+      [
+        "finance@riverside.example",
+        "Finance"
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "User",
+        "Action",
+        "Claim",
+        "Result"
+      ],
+      [
+        {
+          "__date": "2026-02-23T18:00:00.000Z"
+        },
+        "learner@example.com",
+        "Submit",
+        "C-5",
+        "Submitted"
+      ],
+      [
+        {
+          "__date": "2026-02-24T14:00:00.000Z"
+        },
+        "finance@riverside.example",
+        "Decide",
+        "C-5",
+        "Rejected"
+      ],
+      [
+        {
+          "__date": "2026-03-05T14:00:00.000Z"
+        },
+        "maya.chen@riverside.example",
+        "Submit",
+        "C-3",
+        "Submitted"
+      ],
+      [
+        {
+          "__date": "2026-03-06T15:30:00.000Z"
+        },
+        "finance@riverside.example",
+        "Decide",
+        "C-3",
+        "Approved"
+      ],
+      [
+        {
+          "__date": "2026-03-13T15:10:00.000Z"
+        },
+        "ana.silva@riverside.example",
+        "Submit",
+        "C-1",
+        "Submitted"
+      ],
+      [
+        {
+          "__date": "2026-03-13T16:40:00.000Z"
+        },
+        "ben.okafor@riverside.example",
+        "Submit",
+        "C-2",
+        "Submitted"
+      ],
+      [
+        {
+          "__date": "2026-03-14T13:20:00.000Z"
+        },
+        "learner@example.com",
+        "Submit",
+        "C-4",
+        "Submitted"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": []
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "label": "Larger dataset (12 order rows, 7 tickets)",
+  "sheets": {
+    "Orders": [
+      [
+        "Order ID",
+        "Date",
+        "Customer",
+        "Region",
+        "Amount",
+        "Status"
+      ],
+      [
+        "O-0999",
+        "2026-02-27",
+        "Birch Ltd",
+        "West",
+        1800,
+        "Shipped"
+      ],
+      [
+        "O-1001",
+        "2026-03-02",
+        "Acme Co",
+        "East",
+        2400,
+        "Shipped"
+      ],
+      [
+        "O-1002",
+        "2026-03-04",
+        "Birch Ltd",
+        "West",
+        1250,
+        "Shipped"
+      ],
+      [
+        "O-1003",
+        "2026-03-05",
+        "Cobalt Inc",
+        "East",
+        980,
+        "Cancelled"
+      ],
+      [
+        "O-1004",
+        "2026-03-09",
+        "Delta LLC",
+        "North",
+        3100,
+        "Processing"
+      ],
+      [
+        "O-1005",
+        "2026-03-11",
+        "Acme Co",
+        "East",
+        1500,
+        "Shipped"
+      ],
+      [
+        "O-1006",
+        "2026-03-13",
+        "Echo Group",
+        "West",
+        "",
+        "Processing"
+      ],
+      [
+        "O-1007",
+        "2026-03-14",
+        "Fjord AS",
+        "North",
+        760,
+        "Shiped"
+      ],
+      [
+        "O-1008",
+        "2026-03-15",
+        "Gamma Pty",
+        "South",
+        2200,
+        "Shipped"
+      ],
+      [
+        "O-1009",
+        "2026-03-16",
+        "Acme Co",
+        "East",
+        640,
+        "Processing"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "O-1010",
+        "2026-03-10",
+        "Hotel SA",
+        "West",
+        -50,
+        "Shipped"
+      ]
+    ],
+    "Tickets": [
+      [
+        "Ticket ID",
+        "Opened",
+        "Customer",
+        "Priority",
+        "Status"
+      ],
+      [
+        "T-501",
+        "2026-03-03",
+        "Acme Co",
+        "High",
+        "Open"
+      ],
+      [
+        "T-502",
+        "2026-03-08",
+        "Birch Ltd",
+        "Low",
+        "Closed"
+      ],
+      [
+        "T-503",
+        "2026-03-10",
+        "Delta LLC",
+        "Medium",
+        "Open"
+      ],
+      [
+        "T-504",
+        "2026-03-12",
+        "Echo Group",
+        "High",
+        "In progress"
+      ],
+      [
+        "T-505",
+        "2026-03-15",
+        "Cobalt Inc",
+        "Urgent",
+        "Open"
+      ],
+      [
+        "T-506",
+        "2026-02-20",
+        "Fjord AS",
+        "Low",
+        "Open"
+      ],
+      [
+        "T-507",
+        "2026-03-16",
+        "Gamma Pty",
+        "Medium",
+        "Open"
+      ]
+    ]
+  }
+}

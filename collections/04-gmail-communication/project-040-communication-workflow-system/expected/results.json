@@ -1,0 +1,90 @@
+[
+  {
+    "label": "Campaign Preview after previewCampaigns (Check column)",
+    "function": "previewCampaigns",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "SPRING-26: 3 ready, 4 skipped · PARTNER-Q2: template T-PARTNER is not approved. Nothing was created."
+    ],
+    "sheet": "Campaign Preview",
+    "values": [
+      [
+        "Campaign",
+        "Email",
+        "Name",
+        "Subject",
+        "Check"
+      ],
+      [
+        "SPRING-26",
+        "ana.silva@example.com",
+        "Ana Silva",
+        "Spring update for Lakeside Foods",
+        "Ready"
+      ],
+      [
+        "SPRING-26",
+        "farah@cedar.example",
+        "Farah Haddad",
+        "Spring update for Cedar Studio",
+        "Ready"
+      ],
+      [
+        "SPRING-26",
+        "george.li@lilogistics.example",
+        "George Li",
+        "",
+        "Skipped: opted out"
+      ],
+      [
+        "SPRING-26",
+        "keiko@sato.example",
+        "Keiko Sato",
+        "Spring update for Sato Design",
+        "Ready"
+      ],
+      [
+        "SPRING-26",
+        "luis.ortega example.org",
+        "Luis Ortega",
+        "",
+        "Skipped: invalid email"
+      ],
+      [
+        "SPRING-26",
+        "maya.chen@example.com",
+        "Maya Chen",
+        "",
+        "Skipped: already prepared"
+      ],
+      [
+        "SPRING-26",
+        "priya.nair@example.com",
+        "Nair",
+        "",
+        "Skipped: missing First Name"
+      ],
+      [
+        "PARTNER-Q2",
+        "",
+        "",
+        "",
+        "Blocked: template T-PARTNER is not approved"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of prepareCampaignDrafts",
+    "function": "prepareCampaignDrafts",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Prepared 3 draft(s): SPRING-26 3 · PARTNER-Q2 blocked (template T-PARTNER is not approved). Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

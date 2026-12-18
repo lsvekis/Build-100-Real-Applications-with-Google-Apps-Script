@@ -1,0 +1,111 @@
+[
+  {
+    "label": "Follow-Ups after syncFollowUps (columns E–J)",
+    "function": "syncFollowUps",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Tracked 6 follow-ups: 1 overdue, 2 due today, 1 waiting, 1 replied, 1 done · 1 new thread(s) added. Gmail was not changed."
+    ],
+    "sheet": "Follow-Ups",
+    "values": [
+      [
+        "Contact",
+        "Email",
+        "Topic",
+        "Thread ID",
+        "Last Contact",
+        "Last From",
+        "Follow-Up Days",
+        "Due",
+        "Status",
+        "Follow-Up Draft"
+      ],
+      [
+        "Ana Silva",
+        "ana.silva@example.com",
+        "the Q2 proposal",
+        "thread-proposal",
+        "2026-03-09T15:00:00.000Z",
+        "Me",
+        3,
+        "2026-03-12T04:00:00.000Z",
+        "Overdue",
+        ""
+      ],
+      [
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "the contract",
+        "thread-contract",
+        "2026-03-12T16:00:00.000Z",
+        "Contact",
+        3,
+        "2026-03-15T04:00:00.000Z",
+        "Replied",
+        ""
+      ],
+      [
+        "Farah Haddad",
+        "farah@cedar.example",
+        "workshop dates",
+        "thread-workshop",
+        "2026-03-13T15:00:00.000Z",
+        "Me",
+        5,
+        "2026-03-18T04:00:00.000Z",
+        "Waiting",
+        ""
+      ],
+      [
+        "George Li",
+        "george.li@lilogistics.example",
+        "invoice 0042",
+        "thread-invoice",
+        "2026-03-11T14:00:00.000Z",
+        "Me",
+        5,
+        "2026-03-16T04:00:00.000Z",
+        "Due today",
+        ""
+      ],
+      [
+        "Emma Wong",
+        "emma@harborfoods.example",
+        "the catalog",
+        "thread-catalog",
+        "2026-03-02T15:00:00.000Z",
+        "Me",
+        7,
+        "2026-03-09T04:00:00.000Z",
+        "Done",
+        ""
+      ],
+      [
+        "Lena Berg",
+        "lena@harbor.example",
+        "Partnership idea",
+        "thread-partner",
+        "2026-03-13T16:00:00.000Z",
+        "Me",
+        3,
+        "2026-03-16T04:00:00.000Z",
+        "Due today",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of syncFollowUps",
+    "function": "syncFollowUps",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Tracked 6 follow-ups: 1 overdue, 2 due today, 1 waiting, 1 replied, 1 done · 1 new thread(s) added. Gmail was not changed."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

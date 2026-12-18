@@ -1,0 +1,8 @@
+Timestamp,Email Address,Full Name,Team,Request,Quantity,Needed By
+2026-03-12 10:15:00,ana.silva@example.com,Ana Silva,Sales,Laptop,1,2026-03-20
+2026-03-12 16:40:00,ben.okafor@example.com,Ben Okafor,Support,Headset,4,2026-03-14
+2026-03-13 09:05:00,farah@cedar.example,Farah Haddad,Finance,Monitor,2,2026-03-27
+2026-03-13 11:30:00,george.li@example.com,George Li,Operations,Tablet,1,2026-03-30
+2026-03-14 08:20:00,keiko.sato@example.com,Keiko Sato,Marketing,Software licence,12,2026-03-31
+2026-03-15 19:45:00,luis.ortega@example.com,Luis Ortega,Sales,Monitor,2,2026-03-24
+2026-03-16 08:10:00,maya.chen@example.com,Maya Chen,Support,Headset,3,2026-03-19

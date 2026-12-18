@@ -1,0 +1,300 @@
+{
+  "project": "p058",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The portal opens",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Resource portal",
+          "includes": [
+            "<h1>Resource portal</h1>",
+            "id=\"results\"",
+            "google.script.run"
+          ]
+        }
+      ],
+      "explain": "doGet and the template."
+    },
+    {
+      "id": "t2",
+      "name": "Staff receive exactly the approved staff resources",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchResources",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "id": "R-01",
+                "title": "Expense policy",
+                "type": "Policy",
+                "topic": "Finance",
+                "summary": "How to claim travel and meal expenses.",
+                "url": "https://docs.google.com/document/d/EXAMPLE-01",
+                "updated": "10 Feb 2026"
+              },
+              {
+                "id": "R-08",
+                "title": "Laptop request form",
+                "type": "Form",
+                "topic": "IT",
+                "summary": "Ask for a new or replacement laptop.",
+                "url": "",
+                "updated": "5 Mar 2026"
+              },
+              {
+                "id": "R-04",
+                "title": "Onboarding guide",
+                "type": "Guide",
+                "topic": "People",
+                "summary": "First week checklist for new staff and their managers.",
+                "url": "https://docs.google.com/document/d/EXAMPLE-04",
+                "updated": "25 Feb 2026"
+              },
+              {
+                "id": "R-02",
+                "title": "Travel request form",
+                "type": "Form",
+                "topic": "Travel",
+                "summary": "Request approval before booking travel.",
+                "url": "https://docs.google.com/forms/d/EXAMPLE-02",
+                "updated": "20 Jan 2026"
+              }
+            ],
+            "shown": 4,
+            "total": 4,
+            "types": [
+              "Form",
+              "Guide",
+              "Policy"
+            ],
+            "role": "staff"
+          }
+        }
+      ],
+      "explain": "Visibility on the server."
+    },
+    {
+      "id": "t3",
+      "name": "A manager receives manager resources too",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchResources",
+      "user": "ana@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"shown\":6,\"total\":6",
+            "Budget template",
+            "Performance review guide",
+            "\"types\":[\"Form\",\"Guide\",\"Policy\",\"Template\"],\"role\":\"manager\""
+          ]
+        }
+      ],
+      "explain": "Role from Session."
+    },
+    {
+      "id": "t4",
+      "name": "A Managers entry in capitals still counts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchResources",
+      "user": "keiko@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "\"role\":\"manager\""
+        }
+      ],
+      "explain": "Normalized."
+    },
+    {
+      "id": "t5",
+      "name": "Search ranks by weighted matches",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchResources",
+      "args": [
+        "travel"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "id": "R-02",
+                "title": "Travel request form",
+                "type": "Form",
+                "topic": "Travel",
+                "summary": "Request approval before booking travel.",
+                "url": "https://docs.google.com/forms/d/EXAMPLE-02",
+                "updated": "20 Jan 2026"
+              },
+              {
+                "id": "R-01",
+                "title": "Expense policy",
+                "type": "Policy",
+                "topic": "Finance",
+                "summary": "How to claim travel and meal expenses.",
+                "url": "https://docs.google.com/document/d/EXAMPLE-01",
+                "updated": "10 Feb 2026"
+              }
+            ],
+            "shown": 2,
+            "total": 4,
+            "types": [
+              "Form",
+              "Guide",
+              "Policy"
+            ],
+            "role": "staff"
+          }
+        }
+      ],
+      "explain": "Title 3, topic 2, summary 1."
+    },
+    {
+      "id": "t6",
+      "name": "Type and query together",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchResources",
+      "args": [
+        "request",
+        "FORM"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"shown\":2,",
+            "Laptop request form",
+            "Travel request form"
+          ]
+        }
+      ],
+      "explain": "Both filters."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: tidy values, no title, unknown audience",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "searchResources",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"shown\":5,\"total\":5",
+            "\"title\":\"Holiday calendar\",\"type\":\"guide\"",
+            "\"url\":\"https://drive.google.com/file/d/EXAMPLE-09\""
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Security checklist",
+            "A row without a title"
+          ],
+          "not": true
+        }
+      ],
+      "explain": "Trimmed and filtered."
+    },
+    {
+      "id": "t8",
+      "name": "A missing sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "searchResources",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Resources. Run setupResources() first."
+        }
+      ],
+      "explain": "The page shows it."
+    },
+    {
+      "id": "t9",
+      "name": "?q= and ?type= reach the page",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "query": "q=expense&type=Policy",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "includes": [
+            "value=\"expense\"",
+            "data-initial=\"Policy\""
+          ]
+        }
+      ],
+      "explain": "e.parameter, escaped."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t11",
+      "name": "Setup creates the sheets once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupResources",
+        "setupResources"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Resources",
+          "rows": 5
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Managers",
+          "rows": 2
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t12",
+      "name": "Real deployment: two accounts",
+      "kind": "manual",
+      "manual": "Install the files, run setupResources (it adds your email to Managers), replace the placeholder links with real document links and deploy for Anyone within your organization. Open the /exec URL yourself and with a colleague's account: you see the Budget template, they do not. Open the browser's network panel: the draft is not in any response.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

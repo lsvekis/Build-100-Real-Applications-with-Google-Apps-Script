@@ -1,0 +1,328 @@
+{
+  "project": "p003",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "insertToolkitExamples writes the expected Toolkit sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "insertToolkitExamples",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Toolkit",
+          "values": [
+            [
+              "Example",
+              "Result",
+              "",
+              "Line totals (spill)"
+            ],
+            [
+              "Line total for Laptop",
+              2160,
+              "",
+              2160
+            ],
+            [
+              "Customer name cleaned",
+              "Ada Lovelace",
+              "",
+              1350
+            ],
+            [
+              "Customer initials",
+              "GH",
+              "",
+              120
+            ],
+            [
+              "Orders with Qty above 2",
+              2,
+              "",
+              189.99
+            ],
+            [
+              "Average price weighted by Qty",
+              372.73,
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "All five functions return the documented results."
+    },
+    {
+      "id": "t2",
+      "name": "LINE_TOTAL formulas in every row",
+      "kind": "local",
+      "dataset": "formulas",
+      "recalc": true,
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Orders",
+          "range": "F1:F5",
+          "values": [
+            [
+              "Line Total"
+            ],
+            [
+              2160
+            ],
+            [
+              1350
+            ],
+            [
+              120
+            ],
+            [
+              189.99
+            ]
+          ]
+        }
+      ],
+      "explain": "Formula evaluation with cell arguments, including rounding 189.9905 → 189.99."
+    },
+    {
+      "id": "t3",
+      "name": "Range formula spills one total per row",
+      "kind": "local",
+      "dataset": "formulas",
+      "recalc": true,
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Orders",
+          "range": "H2:H5",
+          "values": [
+            [
+              2160
+            ],
+            [
+              1350
+            ],
+            [
+              120
+            ],
+            [
+              189.99
+            ]
+          ]
+        }
+      ],
+      "explain": "2D array return values."
+    },
+    {
+      "id": "t4",
+      "name": "Invalid inputs show clear cell errors",
+      "kind": "local",
+      "dataset": "invalid",
+      "recalc": true,
+      "expect": [
+        {
+          "type": "cellError",
+          "sheet": "Orders",
+          "a1": "F2",
+          "includes": "LINE_TOTAL needs numbers"
+        },
+        {
+          "type": "cellError",
+          "sheet": "Orders",
+          "a1": "F3",
+          "includes": "Discount must be between 0 and 100."
+        },
+        {
+          "type": "cellError",
+          "sheet": "Orders",
+          "a1": "F4",
+          "includes": "LINE_TOTAL needs numbers"
+        },
+        {
+          "type": "cell",
+          "sheet": "Orders",
+          "a1": "F5",
+          "value": 189.99
+        }
+      ],
+      "explain": "Text quantity, 150% discount and blank price each fail; the valid row still works."
+    },
+    {
+      "id": "t5",
+      "name": "insertToolkitExamples needs the Orders sheet",
+      "kind": "local",
+      "dataset": "noOrders",
+      "run": "insertToolkitExamples",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Orders sheet not found."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Toolkit",
+          "not": true
+        }
+      ],
+      "explain": "Missing input fails early."
+    },
+    {
+      "id": "t6",
+      "name": "Running insertToolkitExamples twice does not duplicate rows",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "insertToolkitExamples",
+        "insertToolkitExamples"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Toolkit",
+          "rows": 6
+        }
+      ],
+      "explain": "Repeated execution."
+    },
+    {
+      "id": "t7",
+      "name": "Orders is never modified",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "insertToolkitExamples",
+      "expect": [
+        {
+          "type": "unchanged",
+          "sheet": "Orders"
+        },
+        {
+          "type": "cell",
+          "sheet": "Toolkit",
+          "a1": "B5",
+          "value": 2
+        }
+      ],
+      "explain": "Larger dataset: the examples still use rows 2–5, so the count stays 2, and the 10 orders are untouched."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests call the functions directly."
+    },
+    {
+      "id": "t9",
+      "name": "Private helpers cannot be used in a cell",
+      "kind": "local",
+      "dataset": "formulas",
+      "recalc": true,
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Orders",
+          "a1": "J2",
+          "value": "=lineTotal_(2, 10, 0)"
+        }
+      ],
+      "expect": [
+        {
+          "type": "cellError",
+          "sheet": "Orders",
+          "a1": "J2",
+          "includes": "private"
+        }
+      ],
+      "explain": "Names ending in _ are hidden from formulas (simulated platform rule)."
+    },
+    {
+      "id": "t10",
+      "name": "Setup does not overwrite an existing Orders sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupOrdersSheet",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Orders"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t11",
+      "name": "Setup then examples produces the expected Toolkit",
+      "kind": "local",
+      "dataset": "noOrders",
+      "runs": [
+        "setupOrdersSheet",
+        "insertToolkitExamples"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Toolkit",
+          "values": [
+            [
+              "Example",
+              "Result",
+              "",
+              "Line totals (spill)"
+            ],
+            [
+              "Line total for Laptop",
+              2160,
+              "",
+              2160
+            ],
+            [
+              "Customer name cleaned",
+              "Ada Lovelace",
+              "",
+              1350
+            ],
+            [
+              "Customer initials",
+              "GH",
+              "",
+              120
+            ],
+            [
+              "Orders with Qty above 2",
+              2,
+              "",
+              189.99
+            ],
+            [
+              "Average price weighted by Qty",
+              372.73,
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "The setup data matches the sample."
+    },
+    {
+      "id": "t12",
+      "name": "Real Sheets: autocomplete, Loading… and recalculation",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, type =LIN in a cell and confirm LINE_TOTAL appears in autocomplete with its help text. Enter the formulas, change an argument and confirm the result updates (Loading… may show briefly). Type =lineTotal_(1,1,0) and confirm it is not found.",
+      "explain": "Autocomplete, server-side execution and caching are platform behavior."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "label": "Template ID points to a missing file",
+  "sheets": {
+    "Recipients": [
+      [
+        "Name",
+        "Email",
+        "Company",
+        "Plan",
+        "Start Date",
+        "Status",
+        "Document URL"
+      ],
+      [
+        "Ana Silva",
+        "ana@example.com",
+        "Silva Design",
+        "Team",
+        "2026-03-23",
+        "",
+        ""
+      ],
+      [
+        "Ben Okafor",
+        "ben@example.com",
+        "Okafor Logistics",
+        "Starter",
+        "2026-04-01",
+        "",
+        ""
+      ],
+      [
+        "Cara Nguyen",
+        "cara@example",
+        "Nguyen Bakery",
+        "Pro",
+        "2026-03-30",
+        "",
+        ""
+      ],
+      [
+        "Dev Patel",
+        "dev@example.com",
+        "Patel Clinic",
+        "Pro",
+        "2026-03-18",
+        "Created",
+        "virtual://docs/earlier-dev-patel"
+      ],
+      [
+        "Eve Martin",
+        "eve@example.com",
+        "Martin & Co",
+        "Team",
+        "2026-04-06",
+        "",
+        ""
+      ]
+    ]
+  },
+  "props": {
+    "TEMPLATE_ID": "virtual-template-deleted",
+    "OUTPUT_FOLDER_ID": "virtual-folder-letters"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-letters",
+        "name": "Generated Letters"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-welcome",
+        "name": "Welcome Letter Template",
+        "doc": "! Welcome to Northwind Learning\nDate: {{Today}}\nDear {{Name}},\nThank you for choosing the {{Plan}} plan for {{Company}}. Your access starts on {{Start Date}}.\n## Your next steps\n- Sign in with {{Email}}\n- Book your onboarding call\nKind regards,\nThe Northwind team"
+      }
+    ]
+  },
+  "hidden": true
+}

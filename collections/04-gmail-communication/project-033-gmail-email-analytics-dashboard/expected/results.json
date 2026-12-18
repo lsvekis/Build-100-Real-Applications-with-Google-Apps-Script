@@ -1,0 +1,221 @@
+[
+  {
+    "label": "Email Metrics",
+    "function": "analyzeMailbox",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Analyzed 7 threads (12 messages) for \"label:support newer_than:30d\". Gmail was not changed."
+    ],
+    "sheet": "Email Metrics",
+    "values": [
+      [
+        "Metric",
+        "Value"
+      ],
+      [
+        "Threads",
+        7
+      ],
+      [
+        "Messages",
+        12
+      ],
+      [
+        "Unread threads",
+        3
+      ],
+      [
+        "Threads with attachments",
+        2
+      ],
+      [
+        "Answered",
+        4
+      ],
+      [
+        "Waiting for a reply",
+        3
+      ],
+      [
+        "Average first reply (hours)",
+        7.5
+      ],
+      [
+        "Busiest weekday",
+        "Thursday (2)"
+      ],
+      [
+        "Top sender domain",
+        "lakeside.example (3)"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Thread Data",
+    "function": "analyzeMailbox",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Analyzed 7 threads (12 messages) for \"label:support newer_than:30d\". Gmail was not changed."
+    ],
+    "sheet": "Thread Data",
+    "values": [
+      [
+        "Thread ID",
+        "Subject",
+        "From",
+        "Domain",
+        "Received",
+        "Weekday",
+        "Messages",
+        "Unread",
+        "Attachments",
+        "First Reply (h)",
+        "Status"
+      ],
+      [
+        "thread-login",
+        "Login problem",
+        "ben@lakeside.example",
+        "lakeside.example",
+        "2026-03-09T14:00:00.000Z",
+        "Monday",
+        2,
+        "No",
+        0,
+        2.5,
+        "Answered"
+      ],
+      [
+        "thread-invoice",
+        "Invoice question",
+        "ana.silva@example.com",
+        "example.com",
+        "2026-03-10T13:30:00.000Z",
+        "Tuesday",
+        2,
+        "No",
+        1,
+        24,
+        "Answered"
+      ],
+      [
+        "thread-dark",
+        "Feature request: dark mode",
+        "george.li@lilogistics.example",
+        "lilogistics.example",
+        "2026-03-12T15:00:00.000Z",
+        "Thursday",
+        3,
+        "No",
+        0,
+        3,
+        "Answered"
+      ],
+      [
+        "thread-export",
+        "Cannot export report",
+        "farah@cedar.example",
+        "cedar.example",
+        "2026-03-12T19:00:00.000Z",
+        "Thursday",
+        1,
+        "Yes",
+        0,
+        "",
+        "Waiting"
+      ],
+      [
+        "thread-reset",
+        "Password reset",
+        "ben@lakeside.example",
+        "lakeside.example",
+        "2026-03-13T12:00:00.000Z",
+        "Friday",
+        2,
+        "No",
+        0,
+        0.5,
+        "Answered"
+      ],
+      [
+        "thread-damaged",
+        "Order damaged",
+        "emma@harborfoods.example",
+        "harborfoods.example",
+        "2026-03-14T15:00:00.000Z",
+        "Saturday",
+        1,
+        "Yes",
+        1,
+        "",
+        "Waiting"
+      ],
+      [
+        "thread-login2",
+        "Login problem again",
+        "ben@lakeside.example",
+        "lakeside.example",
+        "2026-03-15T20:00:00.000Z",
+        "Sunday",
+        1,
+        "Yes",
+        0,
+        "",
+        "Waiting"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Senders",
+    "function": "analyzeMailbox",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Analyzed 7 threads (12 messages) for \"label:support newer_than:30d\". Gmail was not changed."
+    ],
+    "sheet": "Senders",
+    "values": [
+      [
+        "Domain",
+        "Threads"
+      ],
+      [
+        "lakeside.example",
+        3
+      ],
+      [
+        "cedar.example",
+        1
+      ],
+      [
+        "example.com",
+        1
+      ],
+      [
+        "harborfoods.example",
+        1
+      ],
+      [
+        "lilogistics.example",
+        1
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "analyzeMailbox",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Analyzed 7 threads (12 messages) for \"label:support newer_than:30d\". Gmail was not changed."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

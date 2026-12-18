@@ -1,0 +1,64 @@
+=== Thread fin-0301 · labels: Finance
+From: receipts@cityparking.example
+To: learner@example.com
+Date: 2026-03-01 14:00 UTC
+Subject: Parking receipt
+Attachment: receipt-0301.pdf (application/pdf)
+
+Receipt attached.
+
+=== Thread fin-3301 · labels: Finance
+From: Northwind Billing <billing@northwind.example>
+To: learner@example.com
+Date: 2026-03-12 15:00 UTC
+Subject: Invoice INV-3301
+Attachment: Invoice-INV-3301.pdf (application/pdf)
+
+Please find the invoice attached.
+
+=== Thread fin-park · labels: Finance
+From: receipts@cityparking.example
+To: learner@example.com
+Date: 2026-03-13 13:30 UTC
+Subject: Your parking receipt
+Attachment: receipt-0313.png (image/png)
+
+Thanks for parking with us.
+
+=== Thread fin-contract · labels: Finance
+From: Lakeside Legal <legal@lakeside.example>
+To: learner@example.com
+Date: 2026-03-14 16:00 UTC
+Subject: Signed contract
+Attachment: Contract-Lakeside-signed.pdf (application/pdf)
+Attachment: logo.png (image/png)
+
+The signed contract is attached.
+
+=== Thread fin-resent · labels: Finance
+From: Northwind Billing <billing@northwind.example>
+To: learner@example.com
+Date: 2026-03-15 14:00 UTC
+Subject: Invoice INV-3301 (resent)
+Attachment: Invoice-INV-3301.pdf (application/pdf)
+
+Sending again in case it was missed.
+
+=== Thread fin-report · labels: Finance
+From: Media Team <media@example.com>
+To: learner@example.com
+Date: 2026-03-15 18:00 UTC
+Subject: Annual report draft
+Attachment: Annual-report-draft.pdf (application/pdf)
+
+Big file, sorry.
+
+=== Thread chat
+From: friend@example.net
+To: learner@example.com
+Date: 2026-03-15 20:00 UTC
+Subject: Photos
+Attachment: beach.jpg (image/jpeg)
+
+Holiday photos.
+

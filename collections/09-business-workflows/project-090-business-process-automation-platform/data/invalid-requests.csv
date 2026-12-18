@@ -1,0 +1,9 @@
+ID,Workflow,Requester,Title,Amount,Details,Status,Step,Approver,Decision,Note
+R-1,Purchase,ana@northwind.example,Laptop stand,80,,,,,,
+R-2,Purchase,ben@northwind.example,Design software licence,1500,,Pending,Manager,maya@northwind.example,Approved,Waiting for Manager
+R-3,Purchase,keiko@northwind.example,Meeting room chairs,900,,Pending,Manager,maya@northwind.example,Approved,Waiting for Manager
+R-4,Leave,luis@northwind.example,Holiday,,,,,,,
+R-5,Travel,farah@northwind.example,Client visit Montreal,6200,Train and two nights,,,,,
+R-6,Travel,george@northwind.example,Conference in Berlin,2400,Flights and hotel,Pending,Director,director@northwind.example,Rejected,Waiting for Director
+R-7,Leave,omar@northwind.example,Day off,,20 March,Approved,,,,Approved
+R-8,Purchase,lena@northwind.example,Second monitor,300,,Pending,Manager,maya@northwind.example,,Waiting for Manager

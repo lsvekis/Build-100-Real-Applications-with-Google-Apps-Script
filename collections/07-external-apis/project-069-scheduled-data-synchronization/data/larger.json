@@ -1,0 +1,80 @@
+{
+  "label": "Larger (first sync into an empty spreadsheet; the API answers 503 once, then 200)",
+  "sheets": {
+    "Sheet1": []
+  },
+  "http": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/todos",
+      "sequence": [
+        {
+          "headers": {
+            "Retry-After": "2"
+          },
+          "status": 503,
+          "body": "Service Unavailable",
+          "contentType": "text/plain"
+        },
+        {
+          "body": [
+            {
+              "userId": 1,
+              "id": 1,
+              "title": "Order printer paper",
+              "completed": false
+            },
+            {
+              "userId": 1,
+              "id": 2,
+              "title": "Book the training room",
+              "completed": true
+            },
+            {
+              "userId": 2,
+              "id": 3,
+              "title": "Send the March invoice",
+              "completed": true
+            },
+            {
+              "userId": 2,
+              "id": 4,
+              "title": "Update the price list",
+              "completed": true
+            },
+            {
+              "userId": 3,
+              "id": 5,
+              "title": "Review the lab safety sheet",
+              "completed": true
+            },
+            {
+              "userId": 3,
+              "id": 6,
+              "title": "Archive last year's reports",
+              "completed": false
+            },
+            {
+              "userId": 5,
+              "id": 8,
+              "title": "Check the stock count",
+              "completed": true
+            },
+            {
+              "userId": 5,
+              "id": 9,
+              "title": "Order new badges",
+              "completed": false
+            },
+            {
+              "userId": 1,
+              "id": 10,
+              "title": "Renew the domain name",
+              "completed": false
+            }
+          ]
+        }
+      ],
+      "note": "JSONPlaceholder /todos: busy once, then OK (sample)"
+    }
+  ]
+}

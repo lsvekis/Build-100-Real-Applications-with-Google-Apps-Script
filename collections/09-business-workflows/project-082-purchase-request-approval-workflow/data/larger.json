@@ -1,0 +1,264 @@
+{
+  "label": "Larger (adds an unknown cost center, a zero amount, \" approved \" with spaces and an unclear decision)",
+  "sheets": {
+    "Requests": [
+      [
+        "ID",
+        "Submitted",
+        "Requester",
+        "Item",
+        "Supplier",
+        "Amount",
+        "Cost Center",
+        "Status",
+        "Approver",
+        "Decision",
+        "Approver Draft",
+        "Requester Draft"
+      ],
+      [
+        "PR-1001",
+        {
+          "__date": "2026-03-16T13:00:00.000Z"
+        },
+        "ana.silva@example.com",
+        "Standing desk",
+        "Deskworks",
+        420,
+        "OPS",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "PR-1002",
+        {
+          "__date": "2026-03-16T13:00:00.000Z"
+        },
+        "ben.okafor@example.com",
+        "Conference booth",
+        "Expo Partners",
+        2400,
+        "MKT",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "PR-1003",
+        {
+          "__date": "2026-03-15T13:00:00.000Z"
+        },
+        "keiko.sato@example.com",
+        "Laptop",
+        "TechSource",
+        "1,250",
+        "IT",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "PR-1004",
+        {
+          "__date": "2026-03-10T13:00:00.000Z"
+        },
+        "luis.ortega@example.com",
+        "Annual software licences",
+        "CloudSoft",
+        6000,
+        "IT",
+        "Awaiting approval",
+        "director@example.com",
+        "Approved",
+        "r-0040",
+        ""
+      ],
+      [
+        "PR-1005",
+        {
+          "__date": "2026-03-11T13:00:00.000Z"
+        },
+        "maya.chen@example.com",
+        "Trade show travel",
+        "Skyways",
+        1500,
+        "MKT",
+        "Awaiting approval",
+        "finance@example.com",
+        "Approved",
+        "r-0041",
+        ""
+      ],
+      [
+        "PR-1006",
+        {
+          "__date": "2026-03-12T13:00:00.000Z"
+        },
+        "dev.patel@example.com",
+        "Printer toner",
+        "Inkline",
+        180,
+        "OPS",
+        "Awaiting approval",
+        "lead@example.com",
+        "Rejected",
+        "r-0042",
+        ""
+      ],
+      [
+        "PR-1007",
+        {
+          "__date": "2026-03-09T13:00:00.000Z"
+        },
+        "lena.fischer@example.com",
+        "Team offsite venue",
+        "Lakeside Lodge",
+        3200,
+        "OPS",
+        "Awaiting approval",
+        "finance@example.com",
+        "",
+        "r-0043",
+        ""
+      ],
+      [
+        "PR-1008",
+        {
+          "__date": "2026-03-14T13:00:00.000Z"
+        },
+        "tom.reid@example.com",
+        "Projector",
+        "AV Hub",
+        900,
+        "OPS",
+        "Awaiting approval",
+        "finance@example.com",
+        "",
+        "r-0044",
+        ""
+      ],
+      [
+        "PR-1009",
+        {
+          "__date": "2026-03-16T13:00:00.000Z"
+        },
+        "nora.diaz@example.com",
+        "Recruiting ads",
+        "JobBoard",
+        750,
+        "HR",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "PR-1010",
+        {
+          "__date": "2026-03-16T13:00:00.000Z"
+        },
+        "omar.haddad@example.com",
+        "Cables",
+        "AV Hub",
+        0,
+        "IT",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "PR-1011",
+        {
+          "__date": "2026-03-13T13:00:00.000Z"
+        },
+        "ivy.chan@example.com",
+        "Webcams",
+        "TechSource",
+        260,
+        "IT",
+        "Awaiting approval",
+        "lead@example.com",
+        " approved ",
+        "r-0045",
+        ""
+      ],
+      [
+        "PR-1012",
+        {
+          "__date": "2026-03-13T13:00:00.000Z"
+        },
+        "sam.ortiz@example.com",
+        "Plants",
+        "GreenCo",
+        140,
+        "OPS",
+        "Awaiting approval",
+        "lead@example.com",
+        "Maybe",
+        "r-0046",
+        ""
+      ]
+    ],
+    "Rules": [
+      [
+        "Up to",
+        "Approver"
+      ],
+      [
+        500,
+        "lead@example.com"
+      ],
+      [
+        5000,
+        "finance@example.com"
+      ],
+      [
+        "",
+        "director@example.com"
+      ]
+    ],
+    "Budget": [
+      [
+        "Cost Center",
+        "Budget",
+        "Committed"
+      ],
+      [
+        "MKT",
+        10000,
+        8200
+      ],
+      [
+        "OPS",
+        20000,
+        4500
+      ],
+      [
+        "IT",
+        15000,
+        14000
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "Request ID",
+        "Event",
+        "Detail"
+      ]
+    ]
+  },
+  "gmail": {
+    "drafts": []
+  }
+}

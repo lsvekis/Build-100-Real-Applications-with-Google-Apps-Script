@@ -1,0 +1,5 @@
+Proposal for {Client}}
+Services
+{{SERVICES}}
+Investment
+{{PRICING}}

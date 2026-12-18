@@ -1,0 +1,278 @@
+{
+  "project": "p008",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected Budget Report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildBudgetReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Budget Report",
+          "values": [
+            [
+              "Category",
+              "Budget",
+              "Spent",
+              "Remaining",
+              "% Used",
+              "Status"
+            ],
+            [
+              "Groceries",
+              400,
+              218.15,
+              181.85,
+              54.5,
+              "Under"
+            ],
+            [
+              "Dining",
+              150,
+              151.5,
+              -1.5,
+              101,
+              "Over"
+            ],
+            [
+              "Transport",
+              120,
+              113.3,
+              6.7,
+              94.4,
+              "Near limit"
+            ],
+            [
+              "Utilities",
+              200,
+              171.2,
+              28.8,
+              85.6,
+              "Under"
+            ],
+            [
+              "Gifts",
+              "",
+              25,
+              "",
+              "",
+              "No budget"
+            ],
+            [
+              "Uncategorized",
+              "",
+              60,
+              "",
+              "",
+              "Review"
+            ],
+            [
+              "Total",
+              870,
+              739.15,
+              130.85,
+              85,
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "Totals, remaining, % used, statuses and Total row."
+    },
+    {
+      "id": "t2",
+      "name": "Uncategorized list and log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildBudgetReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Uncategorized",
+          "values": [
+            [
+              "Date",
+              "Description",
+              "Amount"
+            ],
+            [
+              "2026-03-10",
+              "Concert tickets",
+              60
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "2026-03 {\"expenses\":12,\"otherMonths\":1,\"invalid\":1,\"uncategorized\":1,\"overBudget\":1}"
+        }
+      ],
+      "explain": "Review list and counts."
+    },
+    {
+      "id": "t3",
+      "name": "A duplicate budget category stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildBudgetReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Duplicate category in Budgets: Dining"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Budget Report",
+          "not": true
+        }
+      ],
+      "explain": "Ambiguous master data."
+    },
+    {
+      "id": "t4",
+      "name": "Missing Budgets sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noBudgets",
+      "run": "buildBudgetReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Budgets sheet not found."
+        }
+      ],
+      "explain": "Missing input."
+    },
+    {
+      "id": "t5",
+      "name": "No expenses: every budget is Under with 0 spent",
+      "kind": "local",
+      "dataset": "noExpenses",
+      "run": "buildBudgetReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Budget Report",
+          "range": "A6:F6",
+          "values": [
+            [
+              "Total",
+              870,
+              0,
+              870,
+              0,
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Uncategorized",
+          "rows": 1
+        }
+      ],
+      "explain": "Boundary condition."
+    },
+    {
+      "id": "t6",
+      "name": "Larger dataset: April, zero amount and blank row skipped; inputs unchanged",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildBudgetReport",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "2026-03 {\"expenses\":16,\"otherMonths\":2,\"invalid\":2,\"uncategorized\":3,\"overBudget\":2}"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Budget Report",
+          "range": "A5:F5",
+          "values": [
+            [
+              "Utilities",
+              200,
+              216.2,
+              -16.2,
+              108.1,
+              "Over"
+            ]
+          ]
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Expenses"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Budgets"
+        }
+      ],
+      "explain": "Phone plan matches Utilities; cinema and taxi need review."
+    },
+    {
+      "id": "t7",
+      "name": "Running twice gives the same result",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildBudgetReport",
+        "buildBudgetReport"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Budget Report",
+          "rows": 8
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Uncategorized",
+          "rows": 2
+        }
+      ],
+      "explain": "Repeated execution."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 6
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup does not overwrite existing sheets",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupBudget",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Expenses"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t10",
+      "name": "Real Sheets: current month and time zone",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, change the sample dates to the current month and run buildBudgetReport. Check File → Settings → Time zone, add an expense dated the last day of the previous month and confirm it is counted as another month.",
+      "explain": "The real current date and time zone are platform behavior; the simulator fixes today at 16 March 2026."
+    }
+  ]
+}

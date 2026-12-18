@@ -1,0 +1,72 @@
+[
+  {
+    "label": "Platform Report after runPlatform",
+    "function": "runPlatform",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Platform run: 3 source(s) run, 1 skipped; 15 record(s) written, 1 problem(s); 3 request(s), 0 from cache."
+    ],
+    "sheet": "Platform Report",
+    "values": [
+      [
+        "Source",
+        "Result",
+        "From",
+        "Records",
+        "Problems",
+        "Target",
+        "Details"
+      ],
+      [
+        "Users",
+        "OK",
+        "API",
+        5,
+        0,
+        "Users",
+        ""
+      ],
+      [
+        "Todos",
+        "OK",
+        "API",
+        8,
+        0,
+        "Todos",
+        ""
+      ],
+      [
+        "Places",
+        "Skipped",
+        "",
+        0,
+        0,
+        "Places",
+        "Disabled"
+      ],
+      [
+        "Orders",
+        "Partial",
+        "API",
+        2,
+        1,
+        "Orders",
+        "Record 3: total should be number but is text"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of runPlatform",
+    "function": "runPlatform",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Platform run: 3 source(s) run, 1 skipped; 15 record(s) written, 1 problem(s); 3 request(s), 0 from cache."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

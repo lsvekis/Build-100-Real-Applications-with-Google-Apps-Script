@@ -1,0 +1,126 @@
+[
+  {
+    "label": "Filtered Report sheet",
+    "function": "generateReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "2026-03-01 to 2026-03-15; region east, west; category all; min 100; by Rep → 7 rows"
+    ],
+    "sheet": "Filtered Report",
+    "values": [
+      [
+        "Date",
+        "Region",
+        "Category",
+        "Rep",
+        "Amount"
+      ],
+      [
+        "2026-03-02T05:00:00.000Z",
+        "East",
+        "Software",
+        "Ana",
+        1200
+      ],
+      [
+        "2026-03-03T05:00:00.000Z",
+        "West",
+        "Hardware",
+        "Ben",
+        300
+      ],
+      [
+        "2026-03-06T05:00:00.000Z",
+        "West",
+        "Software",
+        "Ben",
+        640
+      ],
+      [
+        "2026-03-09T04:00:00.000Z",
+        "East",
+        "Services",
+        "Cara",
+        220
+      ],
+      [
+        "2026-03-10T04:00:00.000Z",
+        "West",
+        "Hardware",
+        "Ana",
+        150
+      ],
+      [
+        "2026-03-12T04:00:00.000Z",
+        "East",
+        "Software",
+        "Ana",
+        500
+      ],
+      [
+        "2026-03-15T04:00:00.000Z",
+        "west",
+        "Services",
+        "Ben",
+        410
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Report Summary sheet",
+    "function": "generateReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "2026-03-01 to 2026-03-15; region east, west; category all; min 100; by Rep → 7 rows"
+    ],
+    "sheet": "Report Summary",
+    "values": [
+      [
+        "Rep",
+        "Count",
+        "Total",
+        "Average"
+      ],
+      [
+        "Ana",
+        3,
+        1850,
+        616.67
+      ],
+      [
+        "Ben",
+        3,
+        1350,
+        450
+      ],
+      [
+        "Cara",
+        1,
+        220,
+        220
+      ],
+      [
+        "Total",
+        7,
+        3420,
+        488.57
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "generateReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "2026-03-01 to 2026-03-15; region east, west; category all; min 100; by Rep → 7 rows"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,360 @@
+{
+  "project": "p048",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sign-ins are imported and classified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "importSignIns",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Attendance Log",
+          "range": "C6:E11",
+          "values": [
+            [
+              "ana.silva@example.com",
+              "S2",
+              "Recorded"
+            ],
+            [
+              "keiko@sato.example",
+              "S2",
+              "Recorded"
+            ],
+            [
+              "keiko@sato.example",
+              "S2",
+              "Duplicate"
+            ],
+            [
+              "omar@cedar.example",
+              "S2",
+              "Not on roster"
+            ],
+            [
+              "ana.silva@example.com",
+              "S3",
+              "Recorded"
+            ],
+            [
+              "maya.chen@example.com",
+              "S2",
+              "Recorded"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Imported 6 sign-in(s): 4 recorded, 1 duplicate, 1 not on roster, 0 unknown session."
+        }
+      ],
+      "explain": "Recorded, duplicate, not on roster."
+    },
+    {
+      "id": "t2",
+      "name": "The completion report is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildCompletionReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Completion Report",
+          "range": "A1:I6",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "Team",
+              "Required Sessions",
+              "Optional Sessions",
+              "Assignments Passed",
+              "Average Score",
+              "Status",
+              "Notes"
+            ],
+            [
+              "Ana Silva",
+              "ana.silva@example.com",
+              "Sales",
+              "2 of 2",
+              1,
+              "2 of 2",
+              88.5,
+              "Complete",
+              ""
+            ],
+            [
+              "Ben Okafor",
+              "ben@lakeside.example",
+              "Support",
+              "1 of 2",
+              0,
+              "0 of 2",
+              64,
+              "At risk",
+              "Missed Formulas lab; Quiz 1 score 64 is below 70; Project due 20 Mar"
+            ],
+            [
+              "Keiko Sato",
+              "keiko@sato.example",
+              "Sales",
+              "2 of 2",
+              0,
+              "2 of 2",
+              81,
+              "Complete",
+              ""
+            ],
+            [
+              "Luis Ortega",
+              "luis.ortega@example.org",
+              "Finance",
+              "0 of 2",
+              0,
+              "0 of 2",
+              "",
+              "At risk",
+              "Missed Kick-off, Formulas lab; Quiz 1 overdue; Project due 20 Mar"
+            ],
+            [
+              "Maya Chen",
+              "maya.chen@example.com",
+              "Support",
+              "2 of 2",
+              0,
+              "1 of 2",
+              78,
+              "In progress",
+              "Project due 20 Mar"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "includes": "5 learners: 2 complete, 1 in progress, 2 at risk, 0 not started."
+        }
+      ],
+      "explain": "Counts, average, status, notes."
+    },
+    {
+      "id": "t3",
+      "name": "Importing twice adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "importSignIns",
+        "importSignIns"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Attendance Log",
+          "rows": 11
+        },
+        {
+          "type": "log",
+          "equals": "Imported 0 sign-in(s): 0 recorded, 0 duplicate, 0 not on roster, 0 unknown session."
+        },
+        {
+          "type": "formsUnchanged"
+        }
+      ],
+      "explain": "Response IDs remember."
+    },
+    {
+      "id": "t4",
+      "name": "A missing pass score stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildCompletionReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Pass Score must be a number from 1 to 100."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Completion Report",
+          "not": true
+        }
+      ],
+      "explain": "Fail before writing."
+    },
+    {
+      "id": "t5",
+      "name": "Building the report imports new sign-ins first",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildCompletionReport",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Imported 6 sign-in(s): 4 recorded, 1 duplicate, 1 not on roster, 0 unknown session."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Attendance Log",
+          "rows": 11
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Completion Report",
+          "range": "A1:I6",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "Team",
+              "Required Sessions",
+              "Optional Sessions",
+              "Assignments Passed",
+              "Average Score",
+              "Status",
+              "Notes"
+            ],
+            [
+              "Ana Silva",
+              "ana.silva@example.com",
+              "Sales",
+              "2 of 2",
+              1,
+              "2 of 2",
+              88.5,
+              "Complete",
+              ""
+            ],
+            [
+              "Ben Okafor",
+              "ben@lakeside.example",
+              "Support",
+              "1 of 2",
+              0,
+              "0 of 2",
+              64,
+              "At risk",
+              "Missed Formulas lab; Quiz 1 score 64 is below 70; Project due 20 Mar"
+            ],
+            [
+              "Keiko Sato",
+              "keiko@sato.example",
+              "Sales",
+              "2 of 2",
+              0,
+              "2 of 2",
+              81,
+              "Complete",
+              ""
+            ],
+            [
+              "Luis Ortega",
+              "luis.ortega@example.org",
+              "Finance",
+              "0 of 2",
+              0,
+              "0 of 2",
+              "",
+              "At risk",
+              "Missed Kick-off, Formulas lab; Quiz 1 overdue; Project due 20 Mar"
+            ],
+            [
+              "Maya Chen",
+              "maya.chen@example.com",
+              "Support",
+              "2 of 2",
+              0,
+              "1 of 2",
+              78,
+              "In progress",
+              "Project due 20 Mar"
+            ]
+          ]
+        }
+      ],
+      "explain": "One click is enough."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: a renamed session and a learner who has not started",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildCompletionReport",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Attendance Log",
+          "a1": "E12",
+          "value": "Unknown session"
+        },
+        {
+          "type": "cell",
+          "sheet": "Completion Report",
+          "a1": "A7",
+          "value": "Dana Kim"
+        },
+        {
+          "type": "cell",
+          "sheet": "Completion Report",
+          "a1": "H7",
+          "value": "At risk"
+        }
+      ],
+      "explain": "Unknown titles are logged; Dana missed the required sessions."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTraining",
+        "setupTraining",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Training",
+          "items": [
+            "Import sign-ins→importSignIns",
+            "Build completion report→buildCompletionReport"
+          ]
+        },
+        {
+          "type": "formCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Sessions",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup creates one form."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Forms: sign yourself in",
+      "kind": "manual",
+      "manual": "Install the script, run setupTraining, open the form's link from the log and sign in to two sessions, one of them twice. Run importSignIns and buildCompletionReport. Add a score for Quiz 1 and build the report again. Delete the practice form afterwards.",
+      "explain": "Checked with a real form."
+    }
+  ]
+}

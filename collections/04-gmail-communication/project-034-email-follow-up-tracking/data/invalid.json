@@ -1,0 +1,221 @@
+{
+  "label": "Invalid settings (Default Days is three)",
+  "sheets": {
+    "Follow-Ups": [
+      [
+        "Contact",
+        "Email",
+        "Topic",
+        "Thread ID",
+        "Last Contact",
+        "Last From",
+        "Follow-Up Days",
+        "Due",
+        "Status",
+        "Follow-Up Draft"
+      ],
+      [
+        "Ana Silva",
+        "ana.silva@example.com",
+        "the Q2 proposal",
+        "thread-proposal",
+        "",
+        "",
+        3,
+        "",
+        "",
+        ""
+      ],
+      [
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "the contract",
+        "thread-contract",
+        "",
+        "",
+        3,
+        "",
+        "",
+        ""
+      ],
+      [
+        "Farah Haddad",
+        "farah@cedar.example",
+        "workshop dates",
+        "thread-workshop",
+        "",
+        "",
+        5,
+        "",
+        "",
+        ""
+      ],
+      [
+        "George Li",
+        "george.li@lilogistics.example",
+        "invoice 0042",
+        "thread-invoice",
+        "",
+        "",
+        5,
+        "",
+        "",
+        ""
+      ],
+      [
+        "Emma Wong",
+        "emma@harborfoods.example",
+        "the catalog",
+        "thread-catalog",
+        "",
+        "",
+        7,
+        "",
+        "Done",
+        ""
+      ]
+    ],
+    "Follow-Up Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Label",
+        "Follow-up"
+      ],
+      [
+        "Default Days",
+        "three"
+      ],
+      [
+        "Message",
+        "Hi {{First Name}},\n\nJust following up on {{Topic}}. Is there anything you need from me?\n\nThanks,\nSam"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "Follow-up"
+    ],
+    "threads": [
+      {
+        "id": "thread-proposal",
+        "labels": [
+          "Follow-up"
+        ],
+        "messages": [
+          {
+            "from": "Sam Rivera <learner@example.com>",
+            "to": "Ana Silva <ana.silva@example.com>",
+            "subject": "Proposal for Q2",
+            "date": "2026-03-09T15:00:00Z",
+            "body": "Here is the proposal."
+          }
+        ]
+      },
+      {
+        "id": "thread-contract",
+        "labels": [
+          "Follow-up"
+        ],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "Ben Okafor <ben@lakeside.example>",
+            "subject": "Contract signature",
+            "date": "2026-03-10T14:00:00Z",
+            "body": "Could you sign?"
+          },
+          {
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "learner@example.com",
+            "subject": "Re: Contract signature",
+            "date": "2026-03-12T16:00:00Z",
+            "body": "Signed, attached."
+          }
+        ]
+      },
+      {
+        "id": "thread-workshop",
+        "labels": [
+          "Follow-up"
+        ],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "Farah Haddad <farah@cedar.example>",
+            "subject": "Workshop dates",
+            "date": "2026-03-13T15:00:00Z",
+            "body": "Which dates suit you?"
+          }
+        ]
+      },
+      {
+        "id": "thread-invoice",
+        "labels": [
+          "Follow-up"
+        ],
+        "messages": [
+          {
+            "from": "george.li@lilogistics.example",
+            "to": "learner@example.com",
+            "subject": "Invoice 0042",
+            "date": "2026-03-10T14:00:00Z",
+            "body": "Invoice attached."
+          },
+          {
+            "from": "learner@example.com",
+            "to": "george.li@lilogistics.example",
+            "subject": "Re: Invoice 0042",
+            "date": "2026-03-11T14:00:00Z",
+            "body": "Paid today; can you confirm?"
+          }
+        ]
+      },
+      {
+        "id": "thread-catalog",
+        "labels": [
+          "Follow-up"
+        ],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "Emma Wong <emma@harborfoods.example>",
+            "subject": "Catalog request",
+            "date": "2026-03-02T15:00:00Z",
+            "body": "Catalog attached."
+          }
+        ]
+      },
+      {
+        "id": "thread-partner",
+        "labels": [
+          "Follow-up"
+        ],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "Lena Berg <lena@harbor.example>",
+            "subject": "Partnership idea",
+            "date": "2026-03-13T16:00:00Z",
+            "body": "Shall we talk?"
+          }
+        ]
+      },
+      {
+        "id": "thread-news",
+        "labels": [],
+        "messages": [
+          {
+            "from": "news@shop.example",
+            "to": "learner@example.com",
+            "subject": "Weekly deals",
+            "date": "2026-03-15T11:00:00Z",
+            "body": "Sale"
+          }
+        ]
+      }
+    ]
+  }
+}

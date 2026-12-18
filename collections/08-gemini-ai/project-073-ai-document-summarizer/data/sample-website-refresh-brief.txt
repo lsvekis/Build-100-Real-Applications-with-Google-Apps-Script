@@ -1,0 +1,5 @@
+Website refresh brief
+Goal: make it easier for customers to find prices and book a call.
+Keiko Tanaka leads the project. Page drafts are due on 2026-04-10 and the new site launches on 2026-05-04.
+Scope: home page, pricing page and booking form. The blog is out of scope.
+Risks: the booking form depends on the calendar integration, which has not been tested.

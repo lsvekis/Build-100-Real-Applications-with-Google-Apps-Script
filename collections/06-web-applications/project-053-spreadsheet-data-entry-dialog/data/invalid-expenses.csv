@@ -1,0 +1,4 @@
+Date,Employee,Category,Amount,Description,Receipt,Entered by
+2026-03-02,Ana Silva,Travel,184.2,Train to Montreal,Yes,ana@example.com
+2026-03-05,Ben Okafor,Meals,38.75,Team lunch,No,ben@example.com
+2026-03-10,Keiko Tanaka,Software,29.99,Diagram tool (monthly),Yes,keiko@example.com

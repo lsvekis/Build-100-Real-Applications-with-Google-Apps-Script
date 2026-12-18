@@ -1,0 +1,13 @@
+ID,Title,Author,Author Email,Stage,Ready,Doc ID,Decision,Comments,Published URL,Note
+C-201,Spring product guide,Ana Silva,ana@northwind.example,Idea,,,,,,
+C-202,Five ways to cut shipping costs,Ben Okafor,ben@northwind.example,Accepted,,,,,,
+C-203,Customer story: Cedar Co,Keiko Sato,keiko@northwind.example,Drafting,Yes,doc-203,,,,
+C-204,How we test our software,Luis Ortega,luis@northwind.example,Drafting,Yes,doc-204,,,,
+C-205,Office move update,Farah Haddad,farah@northwind.example,In review,Yes,doc-205,Changes requested,Add the new address and the opening date.,,Waiting for the reviewer
+C-206,March newsletter,George Li,george@northwind.example,In review,Yes,doc-206,Approved,,,Waiting for the reviewer
+C-207,Holiday opening hours,Maya Chen,maya@northwind.example,Approved,Yes,doc-207,Approved,,https://www.northwind.example/blog/holiday-hours,"Publish it, then paste the Published URL"
+C-208,Pricing update,Omar Haddad,omar@northwind.example,Published,Yes,doc-208,Approved,,https://www.northwind.example/blog/pricing-2026,Announcement draft ready to review
+C-209,,Raj Patel,raj@northwind.example,Accepted,,,,,,
+C-210,Behind the scenes,Lena Park,lena@northwind.example,Drafting,Yes,doc-missing,,,,
+C-211,Team spotlight,Dev Patel,dev@northwind.example,Reviewed,Yes,doc-211,,,,
+C-212,New partner programme,Ivy Chan,ivy@northwind.example,In review,Yes,doc-212,ok,,,Waiting for the reviewer

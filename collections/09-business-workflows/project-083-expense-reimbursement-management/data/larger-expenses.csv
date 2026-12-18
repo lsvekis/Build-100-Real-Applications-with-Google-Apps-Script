@@ -1,0 +1,14 @@
+Line ID,Employee,Date,Category,Description,Amount,Receipt ID,Status,Checked
+EXP-01,Ana Silva,2026-03-10 12:00:00,Meals,Client lunch,62.4,rcpt-01,,
+EXP-02,Ana Silva,2026-03-11 12:00:00,Travel,Train to Ottawa,148,rcpt-02,,
+EXP-03,Ben Okafor,2026-03-09 12:00:00,Meals,Team dinner,180,rcpt-03,,
+EXP-04,Ben Okafor,2026-03-12 12:00:00,Office supplies,Notebooks,38.5,,,
+EXP-05,Keiko Sato,2026-03-13 12:00:00,Software,Design plugin,89,,,
+EXP-06,Keiko Sato,2026-03-13 12:00:00,Travel,Taxi,42,rcpt-99,,
+EXP-07,Luis Ortega,2025-11-20 12:00:00,Meals,Conference lunch,24,,,
+EXP-08,Luis Ortega,2026-03-02 11:00:00,Travel,Hotel,410,rcpt-08,Approved,2026-03-05 09:00:00
+EXP-09,Maya Chen,2026-03-20 12:00:00,Meals,Lunch,30,rcpt-09,,
+EXP-10,Ana Silva,2026-03-10 12:00:00,Meals,Client lunch,62.4,rcpt-01,,
+EXP-11,Dev Patel,2026-03-12 12:00:00,Gifts,Thank-you gift,50,,,
+EXP-12,Dev Patel,2026-03-12 12:00:00,Office supplies,Desk lamp,75,rcpt-12,,
+EXP-13,Tom Reid,2026-03-14 12:00:00,Meals,Lunch,"12,50",,,

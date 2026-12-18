@@ -1,0 +1,266 @@
+{
+  "label": "Sample (five new requests and one approved reply)",
+  "sheets": {
+    "Requests": [
+      [
+        "ID",
+        "Received",
+        "From",
+        "Subject",
+        "Message",
+        "Category",
+        "Priority",
+        "Summary",
+        "Needs human",
+        "Status"
+      ],
+      [
+        "REQ-0",
+        {
+          "__date": "2026-03-13T15:00:00Z"
+        },
+        "chris.wu@example.com",
+        "Opening hours",
+        "Are you open on Easter Monday?",
+        "Other",
+        "Low",
+        "Asks whether we are open on Easter Monday.",
+        false,
+        "Triaged"
+      ],
+      [
+        "REQ-1",
+        {
+          "__date": "2026-03-16T11:05:00Z"
+        },
+        "alex.martin@example.com",
+        "Order 4821 not delivered",
+        "Hi, my order 4821 was due last Friday and has not arrived. Can you check where it is?",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "REQ-2",
+        {
+          "__date": "2026-03-16T12:10:00Z"
+        },
+        "jamie.lee@example.com",
+        "Site down",
+        "Your booking site is down since 8am and our customers cannot book. This is urgent!",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "REQ-3",
+        {
+          "__date": "2026-03-16T12:20:00Z"
+        },
+        "sam.ortiz@example.com",
+        "Invoice question",
+        "I was charged twice for March. Please refund the second payment.",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "REQ-4",
+        {
+          "__date": "2026-03-16T12:40:00Z"
+        },
+        "pat.kim@example.com",
+        "Thanks!",
+        "Just wanted to say the new dashboard is great.",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "REQ-5",
+        {
+          "__date": "2026-03-16T12:45:00Z"
+        },
+        "lou.bates@example.com",
+        "(no subject)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Review": [
+      [
+        "Action ID",
+        "Request ID",
+        "To",
+        "Reply subject",
+        "Reply body",
+        "Decision",
+        "Draft ID",
+        "Notes"
+      ],
+      [
+        "A-REQ-0",
+        "REQ-0",
+        "chris.wu@example.com",
+        "Re: Opening hours",
+        "Hi,\n\nThank you for asking. Yes, we are open on Easter Monday.\n\nThe Support Team",
+        "Approved",
+        "",
+        ""
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "Action ID",
+        "Event",
+        "Detail"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_107dodj",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\":\"Order\",\"priority\":\"Normal\",\"summary\":\"Order 4821 was due last Friday and has not arrived.\",\"needsHuman\":false,\"reason\":\"\",\"suggestedReply\":\"Hi,\\n\\nThank you for letting us know. We are checking where order 4821 is and will update you as soon as we hear from the carrier.\\n\\nThe Support Team\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 280,
+          "total_output_tokens": 77,
+          "total_tokens": 357
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Subject: Order 4821 not delivered"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_15geodv",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\":\"Technical\",\"priority\":\"High\",\"summary\":\"The booking site has been down since 8am; customers cannot book.\",\"needsHuman\":true,\"reason\":\"Outage affects customers\",\"suggestedReply\":\"Hi,\\n\\nThank you for telling us. Our team is looking into the booking site now and we will update you as soon as it is working again.\\n\\nThe Support Team\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 280,
+          "total_output_tokens": 87,
+          "total_tokens": 367
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Subject: Site down"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_9bnitz",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\":\"Billing\",\"priority\":\"Normal\",\"summary\":\"Charged twice for March; asks for a refund of the second payment.\",\"needsHuman\":false,\"reason\":\"\",\"suggestedReply\":\"Hi,\\n\\nThank you for your message. We are checking your March payments and will get back to you shortly.\\n\\nThe Support Team\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 280,
+          "total_output_tokens": 74,
+          "total_tokens": 354
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Subject: Invoice question"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_2rome6",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\":\"Feedback\",\"priority\":\"Low\",\"summary\":\"Praises the new dashboard.\",\"needsHuman\":false,\"reason\":\"\",\"suggestedReply\":\"Hi,\\n\\nThank you for the kind words about the new dashboard!\\n\\n[Your name]\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 280,
+          "total_output_tokens": 52,
+          "total_tokens": 332
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Subject: Thanks!"
+      ]
+    }
+  ],
+  "gmail": {},
+  "props": {
+    "script": {
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

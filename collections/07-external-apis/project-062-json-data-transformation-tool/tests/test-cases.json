@@ -1,0 +1,271 @@
+{
+  "project": "p062",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Contacts is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "transformJson",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Contacts",
+          "values": [
+            [
+              "Name",
+              "Email domain",
+              "City",
+              "Latitude"
+            ],
+            [
+              "Ana Silva",
+              "example.com",
+              "TORONTO",
+              43.6532
+            ],
+            [
+              "Ben Okafor",
+              "example.org",
+              "OTTAWA",
+              45.4215
+            ],
+            [
+              "Keiko Tanaka",
+              "example.net",
+              "MONTREAL",
+              45.5019
+            ],
+            [
+              "Dana Roy",
+              "example.com",
+              "HALIFAX",
+              44.6488
+            ],
+            [
+              "Omar Haddad",
+              "example.org",
+              "CALGARY",
+              51.0447
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Transformed 5 record(s) into Contacts (4 columns)."
+        }
+      ],
+      "explain": "Four transforms."
+    },
+    {
+      "id": "t2",
+      "name": "Explore lists 15 paths",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "exploreJson",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "JSON Paths",
+          "range": "A1:C6",
+          "values": [
+            [
+              "Path",
+              "Type",
+              "Example"
+            ],
+            [
+              "id",
+              "number",
+              1
+            ],
+            [
+              "name",
+              "text",
+              "Ana Silva"
+            ],
+            [
+              "username",
+              "text",
+              "anasilva"
+            ],
+            [
+              "email",
+              "text",
+              "ana@example.com"
+            ],
+            [
+              "address.street",
+              "text",
+              "11 Harbour Street"
+            ]
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "JSON Paths",
+          "rows": 16
+        },
+        {
+          "type": "log",
+          "equals": "Found 15 path(s) in 3 record(s) from https://jsonplaceholder.typicode.com/users."
+        }
+      ],
+      "explain": "In order of first appearance."
+    },
+    {
+      "id": "t3",
+      "name": "One GET per run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "transformJson",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 1
+        },
+        {
+          "type": "request",
+          "method": "GET",
+          "urlIncludes": "/users",
+          "header": "Accept"
+        }
+      ],
+      "explain": "No extra calls."
+    },
+    {
+      "id": "t4",
+      "name": "An unknown transform stops before any request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "transformJson",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "unknown transform \"date\""
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Contacts",
+          "not": true
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: todos with Yes and No",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "transformJson",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Contacts",
+          "rows": 9
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "C2",
+          "value": "No"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "C3",
+          "value": "Yes"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "A9",
+          "value": 5
+        }
+      ],
+      "explain": "Booleans and numbers."
+    },
+    {
+      "id": "t6",
+      "name": "A 404 stops the transform",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setFixture",
+          "url": "https://jsonplaceholder.typicode.com/users",
+          "set": {
+            "status": 404,
+            "body": {}
+          }
+        }
+      ],
+      "run": "transformJson",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "The API answered 404"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Contacts",
+          "not": true
+        }
+      ],
+      "explain": "Nothing written."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTransform",
+        "setupTransform",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "JSON Tool",
+          "items": [
+            "Explore paths→exploreJson",
+            "Transform records→transformJson"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Mapping",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real API: JSONPlaceholder /users",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupTransform, exploreJson and transformJson, and allow the external request permission. JSON Paths lists the real fields and Contacts fills with 10 fictional people (the real values differ from the lesson's).",
+      "explain": "Checked against the real API."
+    }
+  ]
+}

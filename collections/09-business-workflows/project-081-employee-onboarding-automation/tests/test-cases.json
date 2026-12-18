@@ -1,0 +1,404 @@
+{
+  "project": "p081",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample is onboarded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "onboardApproved",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Employees",
+          "values": [
+            [
+              "ID",
+              "Name",
+              "Email",
+              "Role",
+              "Manager",
+              "Start Date",
+              "Approved",
+              "Status",
+              "Folder ID",
+              "Doc ID",
+              "Tasks",
+              "Draft ID"
+            ],
+            [
+              "E-101",
+              "Ana Silva",
+              "ana.silva@example.com",
+              "Data Analyst",
+              "Sam Rivera",
+              {
+                "__date": "2026-03-23T04:00:00.000Z"
+              },
+              true,
+              "Complete",
+              "virtual-folder-0001",
+              "virtual-doc-0002",
+              "4 tasks",
+              "r-0101"
+            ],
+            [
+              "E-102",
+              "Ben Okafor",
+              "ben.okafor@example.com",
+              "Support Specialist",
+              "Dana Kim",
+              {
+                "__date": "2026-03-30T04:00:00.000Z"
+              },
+              false,
+              "Waiting for approval",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "E-103",
+              "Keiko Sato",
+              "keiko.sato(at)example.com",
+              "Designer",
+              "Sam Rivera",
+              {
+                "__date": "2026-03-23T04:00:00.000Z"
+              },
+              true,
+              "Fix: invalid email",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "E-104",
+              "Luis Ortega",
+              "luis.ortega@example.com",
+              "Developer",
+              "Dana Kim",
+              {
+                "__date": "2026-03-09T04:00:00.000Z"
+              },
+              true,
+              "Complete",
+              "virtual-folder-e104",
+              "virtual-doc-e104",
+              "4 tasks",
+              "r-0031"
+            ],
+            [
+              "E-105",
+              "Maya Chen",
+              "maya.chen@example.com",
+              "Product Manager",
+              "Omar Haddad",
+              {
+                "__date": "2026-04-06T04:00:00.000Z"
+              },
+              true,
+              "Complete",
+              "virtual-folder-e105",
+              "virtual-doc-e105",
+              "4 tasks",
+              "r-0102"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Audit Log",
+          "values": [
+            [
+              "Time",
+              "Employee ID",
+              "Event",
+              "Detail"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-101",
+              "Folder created",
+              "E-101 Ana Silva"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-101",
+              "Document created",
+              "Welcome pack - Ana Silva"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-101",
+              "Tasks added",
+              "4 new of 4"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-101",
+              "Draft created",
+              "to ana.silva@example.com (not sent)"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-101",
+              "Complete",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-105",
+              "Tasks added",
+              "3 new of 4"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-105",
+              "Draft created",
+              "to maya.chen@example.com (not sent)"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "E-105",
+              "Complete",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Onboarded 2 employee(s); 0 stopped, 1 waiting for approval, 1 to fix. Welcome emails are drafts; nothing was sent."
+        },
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Two complete, two only marked, one skipped."
+    },
+    {
+      "id": "t2",
+      "name": "A second run creates nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "onboardApproved",
+        "onboardApproved"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Onboarded 0 employee(s); 0 stopped, 1 waiting for approval, 1 to fix. Welcome emails are drafts; nothing was sent."
+        },
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "taskCount",
+          "list": "Onboarding",
+          "count": 12
+        },
+        {
+          "type": "folderCount",
+          "parent": "Onboarding",
+          "count": 3
+        }
+      ],
+      "explain": "Complete rows are skipped."
+    },
+    {
+      "id": "t3",
+      "name": "Checking creates nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "checkEmployees",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Checked: 2 ready, 1 waiting for approval, 1 to fix. Nothing was created."
+        },
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "tasksUnchanged"
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "H6",
+          "value": "Stopped at tasks: API call to tasks.tasks.list failed with error: Not Found (task list list-old). Fix it and run again; finished steps are kept."
+        }
+      ],
+      "explain": "A preview; a Stopped status is kept."
+    },
+    {
+      "id": "t4",
+      "name": "A missing task list stops at tasks and keeps earlier steps",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "onboardApproved",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "H2",
+          "value": "Stopped at tasks: API call to tasks.tasks.list failed with error: Not Found (task list list-old). Fix it and run again; finished steps are kept."
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "I2",
+          "value": "virtual-folder-0001"
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "J2",
+          "value": "virtual-doc-0002"
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        }
+      ],
+      "explain": "No draft before tasks succeed."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: three different problems",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "onboardApproved",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Onboarded 3 employee(s); 0 stopped, 1 waiting for approval, 3 to fix"
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "H8",
+          "value": "Fix: missing role"
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "H9",
+          "value": "Fix: start date is not a date"
+        },
+        {
+          "type": "docText",
+          "doc": "Welcome pack - Dev Patel",
+          "includes": "Manager: your manager"
+        }
+      ],
+      "explain": "Each problem is named."
+    },
+    {
+      "id": "t6",
+      "name": "Tasks are due relative to the start date",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "onboardApproved",
+      "expect": [
+        {
+          "type": "task",
+          "title": "Prepare laptop and accounts (Ana Silva)",
+          "due": "2026-03-20",
+          "notesIncludes": "Onboarding E-101: Prepare laptop and accounts"
+        },
+        {
+          "type": "task",
+          "title": "30-day check-in (Maya Chen)",
+          "due": "2026-05-06"
+        }
+      ],
+      "explain": "Due dates and keys."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without side effects."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupOnboarding",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Onboarding",
+          "items": [
+            "Check new hires→checkEmployees",
+            "Onboard approved employees→onboardApproved"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "A2",
+          "value": "E-1"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Audit Log"
+        },
+        {
+          "type": "folderExists",
+          "folder": "Onboarding (practice)"
+        }
+      ],
+      "explain": "Setup creates practice resources only."
+    },
+    {
+      "id": "t9",
+      "name": "The real workflow",
+      "kind": "manual",
+      "manual": "In a test spreadsheet add the Tasks service and run setupOnboarding. Set E-1's Approved to TRUE and run onboardApproved: a folder with a welcome pack appears in Onboarding (practice), three tasks in the practice task list and a draft to yourself in Gmail Drafts; nothing in Sent. Run it again: nothing new is created.",
+      "explain": "Checked with real Drive, Tasks and Gmail."
+    }
+  ]
+}

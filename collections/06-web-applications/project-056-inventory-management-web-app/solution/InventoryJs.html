@@ -1,0 +1,55 @@
+<script>
+  // Browser-side JavaScript: runs in the visitor's browser.
+  var q = document.getElementById("q");
+  var lowOnly = document.getElementById("low-only");
+  var rows = document.getElementById("rows");
+  var msg = document.getElementById("msg");
+  var timer = null;
+
+  function say(text, isError) { msg.textContent = text; msg.className = isError ? "error" : "ok"; }
+
+  function load() {
+    google.script.run
+      .withSuccessHandler(render)
+      .withFailureHandler(function (err) { say(err.message, true); })
+      .searchItems(q.value, lowOnly.checked);
+  }
+
+  function render(data) {
+    document.getElementById("count").textContent = "Showing " + data.shown + " of " + data.total + " items";
+    document.getElementById("low-badge").textContent = data.low ? data.low + " low" : "";
+    rows.innerHTML = "";
+    data.items.forEach(function (it) {
+      var tr = document.createElement("tr");
+      if (it.low) tr.className = "low";
+      [it.sku, it.name + (it.category ? " (" + it.category + ")" : ""), it.location, it.qty, it.reorder].forEach(function (v, i) {
+        var td = document.createElement("td"); td.textContent = v; if (i > 2) td.className = "num"; tr.appendChild(td);
+      });
+      var td = document.createElement("td");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = "Move"; btn.setAttribute("data-sku", it.sku);
+      btn.onclick = function () { document.getElementById("m-sku").value = it.sku; document.getElementById("m-change").focus(); };
+      td.appendChild(btn); tr.appendChild(td);
+      rows.appendChild(tr);
+    });
+  }
+
+  function submit(formId, buttonId, fn) {
+    var form = document.getElementById(formId);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var button = document.getElementById(buttonId);
+      button.disabled = true;
+      say("Saving…");
+      google.script.run
+        .withSuccessHandler(function (res) { button.disabled = false; form.reset(); say(res.message); load(); })
+        .withFailureHandler(function (err) { button.disabled = false; say(err.message, true); })[fn](form);
+    });
+  }
+
+  submit("move-form", "move-btn", "adjustStock");
+  submit("item-form", "item-btn", "createItem");
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(load, 250); });
+  lowOnly.addEventListener("change", load);
+  load();
+</script>

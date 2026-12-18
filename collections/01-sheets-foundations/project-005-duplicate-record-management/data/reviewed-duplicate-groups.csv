@@ -1,0 +1,6 @@
+Group,Row,Name,Email,City,Keep
+1,2,Ada Lovelace,ada@example.com,London,Yes
+1,4,ada lovelace, ADA@example.com ,London,No
+1,8,A. Lovelace,ada@example.com,Paris,No
+2,5,Linus Torvalds,,Helsinki,Yes
+2,7,linus  torvalds,,helsinki,No

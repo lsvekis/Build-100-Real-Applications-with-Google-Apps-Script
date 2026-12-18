@@ -1,0 +1,206 @@
+[
+  {
+    "label": "Content after advanceAll",
+    "function": "advanceAll",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Advanced items: 1 doc(s) created, 1 sent for review, 1 back to drafting, 1 approved, 1 published; 1 to check, 0 error(s). 3 draft email(s) prepared; nothing was sent or published."
+    ],
+    "sheet": "Content",
+    "values": [
+      [
+        "ID",
+        "Title",
+        "Author",
+        "Author Email",
+        "Stage",
+        "Ready",
+        "Doc ID",
+        "Decision",
+        "Comments",
+        "Published URL",
+        "Note"
+      ],
+      [
+        "C-201",
+        "Spring product guide",
+        "Ana Silva",
+        "ana@northwind.example",
+        "Idea",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-202",
+        "Five ways to cut shipping costs",
+        "Ben Okafor",
+        "ben@northwind.example",
+        "Drafting",
+        "",
+        "virtual-doc-0001",
+        "",
+        "",
+        "",
+        "Write the draft, then set Ready to Yes"
+      ],
+      [
+        "C-203",
+        "Customer story: Cedar Co",
+        "Keiko Sato",
+        "keiko@northwind.example",
+        "In review",
+        "Yes",
+        "doc-203",
+        "",
+        "",
+        "",
+        "Waiting for the reviewer"
+      ],
+      [
+        "C-204",
+        "How we test our software",
+        "Luis Ortega",
+        "luis@northwind.example",
+        "Drafting",
+        "Yes",
+        "doc-204",
+        "",
+        "",
+        "",
+        "Check: 24 words; at least 50 needed"
+      ],
+      [
+        "C-205",
+        "Office move update",
+        "Farah Haddad",
+        "farah@northwind.example",
+        "Drafting",
+        "",
+        "doc-205",
+        "",
+        "Add the new address and the opening date.",
+        "",
+        "Changes requested"
+      ],
+      [
+        "C-206",
+        "March newsletter",
+        "George Li",
+        "george@northwind.example",
+        "Approved",
+        "Yes",
+        "doc-206",
+        "Approved",
+        "",
+        "",
+        "Publish it, then paste the Published URL"
+      ],
+      [
+        "C-207",
+        "Holiday opening hours",
+        "Maya Chen",
+        "maya@northwind.example",
+        "Published",
+        "Yes",
+        "doc-207",
+        "Approved",
+        "",
+        "https://www.northwind.example/blog/holiday-hours",
+        "Announcement draft ready to review"
+      ],
+      [
+        "C-208",
+        "Pricing update",
+        "Omar Haddad",
+        "omar@northwind.example",
+        "Published",
+        "Yes",
+        "doc-208",
+        "Approved",
+        "",
+        "https://www.northwind.example/blog/pricing-2026",
+        "Announcement draft ready to review"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "History after advanceAll",
+    "function": "advanceAll",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Advanced items: 1 doc(s) created, 1 sent for review, 1 back to drafting, 1 approved, 1 published; 1 to check, 0 error(s). 3 draft email(s) prepared; nothing was sent or published."
+    ],
+    "sheet": "History",
+    "values": [
+      [
+        "Time",
+        "ID",
+        "From",
+        "To",
+        "Detail"
+      ],
+      [
+        "2026-03-12T15:00:00.000Z",
+        "C-208",
+        "Approved",
+        "Published",
+        "https://www.northwind.example/blog/pricing-2026"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "C-202",
+        "Accepted",
+        "Drafting",
+        "created C-202 Five ways to cut shipping costs"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "C-203",
+        "Drafting",
+        "In review",
+        "review requested"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "C-205",
+        "In review",
+        "Drafting",
+        "changes requested"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "C-206",
+        "In review",
+        "Approved",
+        "approved"
+      ],
+      [
+        "2026-03-16T13:00:00.000Z",
+        "C-207",
+        "Approved",
+        "Published",
+        "https://www.northwind.example/blog/holiday-hours"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of advanceAll",
+    "function": "advanceAll",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Advanced items: 1 doc(s) created, 1 sent for review, 1 back to drafting, 1 approved, 1 published; 1 to check, 0 error(s). 3 draft email(s) prepared; nothing was sent or published."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

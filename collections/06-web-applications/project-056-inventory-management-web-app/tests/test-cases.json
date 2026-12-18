@@ -1,0 +1,366 @@
+{
+  "project": "p056",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The app opens",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Inventory",
+          "includes": [
+            "<h1>Inventory</h1>",
+            "<option>Received</option><option>Sold</option><option>Damaged</option><option>Count correction</option>",
+            "id=\"move-form\"",
+            "id=\"item-form\""
+          ]
+        }
+      ],
+      "explain": "doGet and the template."
+    },
+    {
+      "id": "t2",
+      "name": "The page receives every item with low flags",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "searchItems",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "sku": "CBL-101",
+                "name": "USB-C cable 1 m",
+                "category": "Cables",
+                "qty": 42,
+                "reorder": 20,
+                "location": "A1",
+                "low": false
+              },
+              {
+                "sku": "HDM-120",
+                "name": "HDMI cable 2 m",
+                "category": "Cables",
+                "qty": 18,
+                "reorder": 20,
+                "location": "A2",
+                "low": true
+              },
+              {
+                "sku": "KBD-210",
+                "name": "Wireless keyboard",
+                "category": "Peripherals",
+                "qty": 6,
+                "reorder": 8,
+                "location": "B2",
+                "low": true
+              },
+              {
+                "sku": "MON-300",
+                "name": "27-inch monitor",
+                "category": "Displays",
+                "qty": 12,
+                "reorder": 4,
+                "location": "C1",
+                "low": false
+              },
+              {
+                "sku": "MSE-115",
+                "name": "Optical mouse",
+                "category": "Peripherals",
+                "qty": 3,
+                "reorder": 10,
+                "location": "B2",
+                "low": true
+              }
+            ],
+            "shown": 5,
+            "total": 5,
+            "low": 3
+          }
+        }
+      ],
+      "explain": "Plain items."
+    },
+    {
+      "id": "t3",
+      "name": "Receiving stock updates and logs",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "adjustStock",
+      "args": [
+        {
+          "sku": "kbd-210",
+          "reason": "Received",
+          "change": "10"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "D4",
+          "value": 16
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "B4",
+          "value": "KBD-210"
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "C4",
+          "value": 10
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "D4",
+          "value": "Received"
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "E4",
+          "value": "learner@example.com"
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "F4",
+          "value": 16
+        }
+      ],
+      "explain": "Quantity and log."
+    },
+    {
+      "id": "t4",
+      "name": "A positive sale still removes stock",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "adjustStock",
+      "args": [
+        {
+          "sku": "MON-300",
+          "reason": "Sold",
+          "change": "2"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "D5",
+          "value": 10
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "C4",
+          "value": -2
+        }
+      ],
+      "explain": "The reason decides."
+    },
+    {
+      "id": "t5",
+      "name": "Overselling is refused and nothing is logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "adjustStock",
+      "args": [
+        {
+          "sku": "MSE-115",
+          "reason": "Sold",
+          "change": "5"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Only 3 in stock: cannot remove 5."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Movements",
+          "rows": 3
+        }
+      ],
+      "explain": "Never below zero."
+    },
+    {
+      "id": "t6",
+      "name": "New items log their opening stock; duplicates are refused",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "createItem"
+      ],
+      "args": [
+        {
+          "sku": "tbl-050",
+          "name": "Tablet stand",
+          "category": "Accessories",
+          "location": "D1",
+          "qty": "8",
+          "reorder": "3"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "A7",
+          "value": "TBL-050"
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "D7",
+          "value": 8
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "C4",
+          "value": 8
+        },
+        {
+          "type": "cell",
+          "sheet": "Movements",
+          "a1": "D4",
+          "value": "Received"
+        }
+      ],
+      "explain": "Created and logged."
+    },
+    {
+      "id": "t7",
+      "name": "An existing SKU in other capitals is refused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createItem",
+      "args": [
+        {
+          "sku": "cbl-101",
+          "name": "Copy"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "SKU CBL-101 already exists."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Items",
+          "rows": 6
+        }
+      ],
+      "explain": "Unique SKUs."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: tidy SKUs, empty quantities and zero stock",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "searchItems",
+      "args": [
+        "",
+        true
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"shown\":5,\"total\":8,\"low\":5",
+            "\"sku\":\"HDM-121\",\"name\":\"HDMI cable 5 m\",\"category\":\"Cables\",\"qty\":0",
+            "SSD-500"
+          ]
+        }
+      ],
+      "explain": "Trimmed, upper case, empty = 0."
+    },
+    {
+      "id": "t9",
+      "name": "A missing Movements sheet stops before writing",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "adjustStock",
+      "args": [
+        {
+          "sku": "kbd-210",
+          "reason": "Received",
+          "change": "10"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Movements. Run setupInventory() first."
+        }
+      ],
+      "explain": "Clear error."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t11",
+      "name": "Setup creates the sheets once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupInventory",
+        "setupInventory"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Items",
+          "rows": 5
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Movements",
+          "rows": 1
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t12",
+      "name": "Real deployment: movements and the log",
+      "kind": "manual",
+      "manual": "Install the files, run setupInventory, open Deploy → Test deployments → /dev. Receive, sell and damage items, try to oversell, create an item, and check Items and Movements after each step.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

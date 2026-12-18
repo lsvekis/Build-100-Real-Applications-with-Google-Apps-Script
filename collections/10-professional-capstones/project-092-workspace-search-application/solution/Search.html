@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font: 13px Arial, sans-serif; margin: 12px; color: #202124; }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      form { display: flex; gap: 6px; }
+      input { flex: 1; padding: 4px; }
+      ul { list-style: none; padding: 0; }
+      li { border: 1px solid #dadce0; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+      .meta { color: #5f6368; font-size: 12px; }
+      .evidence { margin-top: 4px; }
+      mark { background: #fde293; }
+      #msg.error { color: #d93025; }
+    </style>
+  </head>
+  <body>
+    <h2><?= title ?></h2>
+    <form id="form">
+      <label for="q" class="meta">Search words</label>
+      <input id="q" name="q" autocomplete="off">
+      <button id="go" type="submit">Search</button>
+    </form>
+    <p id="msg" class="meta" role="status">Searches only the folders and labels in the Sources sheet.</p>
+    <ul id="results"></ul>
+
+    <script>
+      // Browser-side JavaScript. It sends only the words; the server decides what may be searched.
+      var form = document.getElementById("form");
+      var results = document.getElementById("results");
+      var msg = document.getElementById("msg");
+
+      form.onsubmit = function (event) {
+        event.preventDefault();
+        msg.className = "meta";
+        msg.textContent = "Searching…";
+        google.script.run
+          .withSuccessHandler(render)
+          .withFailureHandler(function (err) { msg.className = "error"; msg.textContent = err.message; results.innerHTML = ""; })
+          .search(document.getElementById("q").value);
+      };
+
+      function render(data) {
+        results.innerHTML = "";
+        msg.className = "meta";
+        msg.textContent = data.results.length + " result(s) for " + data.terms.join(" ") + " in " + data.searched.join(", ") + ".";
+        data.results.forEach(function (r) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = r.url; a.target = "_blank"; a.rel = "noopener"; a.className = "title";
+          a.textContent = r.title;
+          var meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = r.kind + " · " + r.source + " · score " + r.score;
+          var ev = document.createElement("div");
+          ev.className = "evidence";
+          highlight(ev, r.evidence, data.terms);
+          li.appendChild(a); li.appendChild(meta); li.appendChild(ev);
+          results.appendChild(li);
+        });
+      }
+
+      // Text from documents is added as text, never as HTML, so it cannot run code in the sidebar.
+      function highlight(el, text, terms) {
+        var low = text.toLowerCase(), i = 0;
+        while (i < text.length) {
+          var next = -1, word = "";
+          terms.forEach(function (w) { var at = low.indexOf(w, i); if (at >= 0 && (next < 0 || at < next)) { next = at; word = w; } });
+          if (next < 0) { el.appendChild(document.createTextNode(text.slice(i))); break; }
+          el.appendChild(document.createTextNode(text.slice(i, next)));
+          var m = document.createElement("mark"); m.textContent = text.substr(next, word.length); el.appendChild(m);
+          i = next + word.length;
+        }
+      }
+    </script>
+  </body>
+</html>

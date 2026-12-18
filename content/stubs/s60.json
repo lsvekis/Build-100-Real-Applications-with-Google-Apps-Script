@@ -1,0 +1,4 @@
+{"title": "Project 60 — Complete Business Management Web Application", "stubs": {
+"can": "  // Step 2: true only when APP.perms has this role (an own property) and its list contains the page.\n  return true;",
+"priceOrder": "  // Step 3: subtotal = qty × price, tax = subtotal × taxRate, total = subtotal + tax, each rounded to cents.\n  return { subtotal: 0, tax: 0, total: 0 };",
+"getReport": "  // Step 4: requirePage_(\"dashboard\"), then business name, number of orders, revenue (money), byStatus\n  // [{ label, count, total }] sorted by label and byProduct [{ label: product name, total }] largest first.\n  return null;"}}

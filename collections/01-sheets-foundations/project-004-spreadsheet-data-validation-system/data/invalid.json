@@ -1,0 +1,21 @@
+{
+  "label": "Missing Email column",
+  "sheets": {
+    "Customers": [
+      [
+        "ID",
+        "Name",
+        "E-mail",
+        "Amount",
+        "Category"
+      ],
+      [
+        "C001",
+        "Ada Lovelace",
+        "ada@example.com",
+        1200,
+        "Retail"
+      ]
+    ]
+  }
+}

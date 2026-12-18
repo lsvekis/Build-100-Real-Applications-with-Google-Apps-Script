@@ -1,0 +1,8 @@
+#,Question,Type,Choices,Required,Check
+1,About you,SECTION_HEADER,,No,OK
+2,Your name,TEXT,,Yes,OK
+3,How did you hear about us?,MULTIPLE_CHOICE,Search / Friend / Social media / Event,Yes,OK
+4,Which products do you use?,CHECKBOX,Billing / Scheduling / Reports,No,OK
+5,How satisfied are you overall?,SCALE,1-5,Yes,OK
+6,Best day to contact you,LIST,Monday / Tuesday / Wednesday / Thursday / Friday,No,OK
+7,Anything else?,PARAGRAPH_TEXT,,No,OK

@@ -1,0 +1,9 @@
+Line ID,Employee,Date,Category,Description,Amount,Receipt ID,Status,Checked
+EXP-01,Ana Silva,2026-03-10 12:00:00,Meals,Client lunch,62.4,rcpt-01,OK,2026-03-16 09:00:00
+EXP-02,Ana Silva,2026-03-11 12:00:00,Travel,Train to Ottawa,148,rcpt-02,OK,2026-03-16 09:00:00
+EXP-03,Ben Okafor,2026-03-09 12:00:00,Meals,Team dinner,180,rcpt-03,Check: over the Meals limit of $75.00,2026-03-16 09:00:00
+EXP-04,Ben Okafor,2026-03-12 12:00:00,Office supplies,Notebooks,38.5,,OK,2026-03-16 09:00:00
+EXP-05,Keiko Sato,2026-03-13 12:00:00,Software,Design plugin,89,,Check: receipt needed,2026-03-16 09:00:00
+EXP-06,Keiko Sato,2026-03-13 12:00:00,Travel,Taxi,42,rcpt-99,Check: receipt not found,2026-03-16 09:00:00
+EXP-07,Luis Ortega,2025-11-20 12:00:00,Meals,Conference lunch,24,,Check: older than 90 days,2026-03-16 09:00:00
+EXP-08,Luis Ortega,2026-03-02 11:00:00,Travel,Hotel,410,rcpt-08,Approved,2026-03-05 09:00:00

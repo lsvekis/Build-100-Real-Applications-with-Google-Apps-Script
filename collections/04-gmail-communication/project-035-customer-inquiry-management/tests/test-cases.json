@@ -1,0 +1,264 @@
+{
+  "project": "p035",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview classifies every new inquiry",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewInquiries",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Inquiry Preview",
+          "range": "F1:I7",
+          "values": [
+            [
+              "Category",
+              "Priority",
+              "Order #",
+              "Summary"
+            ],
+            [
+              "Shipping",
+              "Normal",
+              "ORD-20417",
+              "Hi, I ordered a tent on 2 March and it has not arrived."
+            ],
+            [
+              "Returns & refunds",
+              "High",
+              "ORD-20388",
+              "The camping stove in order ord-20388 arrived damaged."
+            ],
+            [
+              "Product question",
+              "Normal",
+              "",
+              "Do the hiking boots run small?"
+            ],
+            [
+              "Sales",
+              "High",
+              "",
+              "We would like a quote for 40 backpacks for a school trip in May."
+            ],
+            [
+              "Billing",
+              "Urgent",
+              "ORD-20455",
+              "My card was charged twice for order ORD-20455."
+            ],
+            [
+              "Other",
+              "Normal",
+              "",
+              "Click here to claim your prize."
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Inquiry Preview",
+          "range": "C1:E7",
+          "values": [
+            [
+              "Customer",
+              "Email",
+              "Subject"
+            ],
+            [
+              "Priya Nair",
+              "priya.nair@example.com",
+              "Where is my order ORD-20417?"
+            ],
+            [
+              "Tom Becker",
+              "tom.becker@example.net",
+              "Refund for damaged stove"
+            ],
+            [
+              "Keiko Sato",
+              "keiko@sato.example",
+              "Question about sizes"
+            ],
+            [
+              "accounts@brightpath.example",
+              "accounts@brightpath.example",
+              "Bulk order quote"
+            ],
+            [
+              "Luis Ortega",
+              "luis.ortega@example.org",
+              "Charged twice"
+            ],
+            [
+              "promo@deals.example",
+              "promo@deals.example",
+              "You have won a prize"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Previewed 6 new inquiries (1 already tracked). Change Add? to Yes or No, then run Add selected. Gmail was not changed."
+        }
+      ],
+      "explain": "Rules, order numbers and summaries."
+    },
+    {
+      "id": "t2",
+      "name": "Previewing never changes Gmail or the tracker",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "previewInquiries",
+        "previewInquiries"
+      ],
+      "expect": [
+        {
+          "type": "gmailUnchanged"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Inquiries",
+          "rows": 2
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t3",
+      "name": "Only Yes rows are added, once",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "previewInquiries",
+        "addSelectedInquiries",
+        "addSelectedInquiries"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Inquiries",
+          "rows": 7
+        },
+        {
+          "type": "js",
+          "expr": "!vals('Inquiries').some(r => r[10] === 'inq-1006')",
+          "expected": "the Review row is not added"
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Approval and idempotency."
+    },
+    {
+      "id": "t4",
+      "name": "Adding without a preview explains what to do",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "addSelectedInquiries",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Run Preview new inquiries first."
+        }
+      ],
+      "explain": "Clear order of steps."
+    },
+    {
+      "id": "t5",
+      "name": "A bad priority stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewInquiries",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Inquiry Rules row 3: Priority must be"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: you wrote first, no customer, long text, a comma in a name",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "previewInquiries",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Previewed 8 new inquiries (1 already tracked, 1 without a customer message)"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Inquiry Preview').find(r => r[9] === 'inq-1010')[2] === 'Owen Price'",
+          "expected": "Owen is the customer although you wrote first"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Inquiry Preview').find(r => r[9] === 'inq-1012')[2] === 'Adler, Ruth' && vals('Inquiry Preview').find(r => r[9] === 'inq-1012')[5] === 'Returns & refunds' && vals('Inquiry Preview').find(r => r[9] === 'inq-1012')[8].length === 80",
+          "expected": "\"Adler, Ruth\", REFUND matched, summary shortened to 80"
+        }
+      ],
+      "explain": "Real inboxes are messy."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupInquiries",
+        "setupInquiries",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Inquiries",
+          "items": [
+            "Preview new inquiries→previewInquiries",
+            "Add selected to tracker→addSelectedInquiries"
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "state.gmail.labels.indexOf('Inquiries') >= 0",
+          "expected": "label created"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Inquiry Rules",
+          "rows": 8
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: labelled emails are previewed and added",
+      "kind": "manual",
+      "manual": "Install the script, run setupInquiries, add the Inquiries label to two or three real customer emails, run previewInquiries, set one row to No, run addSelectedInquiries and check that only the Yes rows reach Inquiries.",
+      "explain": "Search and message text are checked in real Gmail."
+    }
+  ]
+}

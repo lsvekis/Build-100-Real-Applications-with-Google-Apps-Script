@@ -1,0 +1,306 @@
+{
+  "label": "Larger (you wrote first in one thread, a thread with no customer message, a long summary, a name with a comma)",
+  "sheets": {
+    "Inquiries": [
+      [
+        "Received",
+        "Customer",
+        "Email",
+        "Subject",
+        "Category",
+        "Priority",
+        "Order #",
+        "Summary",
+        "Status",
+        "Owner",
+        "Thread ID"
+      ],
+      [
+        "2026-03-10",
+        "Marta Kowalski",
+        "marta@kowalski.example",
+        "Exchange a jacket",
+        "Returns & refunds",
+        "Normal",
+        "",
+        "Can I exchange my jacket for a larger size?",
+        "In progress",
+        "Dana",
+        "inq-0998"
+      ]
+    ],
+    "Inquiry Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Search",
+        "label:Inquiries"
+      ],
+      [
+        "Urgent Words",
+        "urgent, asap, immediately"
+      ],
+      [
+        "Max Threads",
+        50
+      ]
+    ],
+    "Inquiry Rules": [
+      [
+        "Keyword",
+        "Category",
+        "Priority"
+      ],
+      [
+        "refund",
+        "Returns & refunds",
+        "High"
+      ],
+      [
+        "exchange",
+        "Returns & refunds",
+        "Normal"
+      ],
+      [
+        "damaged",
+        "Returns & refunds",
+        "High"
+      ],
+      [
+        "charged",
+        "Billing",
+        "High"
+      ],
+      [
+        "invoice",
+        "Billing",
+        "Normal"
+      ],
+      [
+        "arrived",
+        "Shipping",
+        "Normal"
+      ],
+      [
+        "delivery",
+        "Shipping",
+        "Normal"
+      ],
+      [
+        "quote",
+        "Sales",
+        "High"
+      ],
+      [
+        "bulk",
+        "Sales",
+        "High"
+      ],
+      [
+        "size",
+        "Product question",
+        "Normal"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "Inquiries"
+    ],
+    "threads": [
+      {
+        "id": "inq-0998",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "Marta Kowalski <marta@kowalski.example>",
+            "to": "learner@example.com",
+            "subject": "Exchange a jacket",
+            "date": "2026-03-10T15:30:00Z",
+            "body": "Can I exchange my jacket for a larger size?"
+          }
+        ]
+      },
+      {
+        "id": "inq-1001",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "Priya Nair <priya.nair@example.com>",
+            "to": "learner@example.com",
+            "subject": "Where is my order ORD-20417?",
+            "date": "2026-03-13T14:20:00Z",
+            "body": "Hi, I ordered a tent on 2 March and it has not arrived. Can you check the delivery status?"
+          }
+        ]
+      },
+      {
+        "id": "inq-1002",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "Tom Becker <tom.becker@example.net>",
+            "to": "learner@example.com",
+            "subject": "Refund for damaged stove",
+            "date": "2026-03-14T09:05:00Z",
+            "body": "The camping stove in order ord-20388 arrived damaged. I would like a refund please."
+          },
+          {
+            "from": "Sam Rivera <learner@example.com>",
+            "to": "tom.becker@example.net",
+            "subject": "Re: Refund for damaged stove",
+            "date": "2026-03-14T11:00:00Z",
+            "body": "Sorry to hear that. Could you send a photo?"
+          },
+          {
+            "from": "Tom Becker <tom.becker@example.net>",
+            "to": "learner@example.com",
+            "subject": "Re: Refund for damaged stove",
+            "date": "2026-03-14T12:10:00Z",
+            "body": "Photo attached.",
+            "attachments": [
+              {
+                "name": "stove.jpg",
+                "mimeType": "image/jpeg",
+                "text": "(photo)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inq-1003",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "Keiko Sato <keiko@sato.example>",
+            "to": "learner@example.com",
+            "subject": "Question about sizes",
+            "date": "2026-03-14T18:40:00Z",
+            "body": "Do the hiking boots run small? I usually wear a 39."
+          }
+        ]
+      },
+      {
+        "id": "inq-1004",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "accounts@brightpath.example",
+            "to": "learner@example.com",
+            "subject": "Bulk order quote",
+            "date": "2026-03-15T13:00:00Z",
+            "body": "We would like a quote for 40 backpacks for a school trip in May."
+          }
+        ]
+      },
+      {
+        "id": "inq-1005",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "Luis Ortega <luis.ortega@example.org>",
+            "to": "learner@example.com",
+            "subject": "Charged twice",
+            "date": "2026-03-15T22:10:00Z",
+            "body": "My card was charged twice for order ORD-20455. Please fix this urgently."
+          }
+        ]
+      },
+      {
+        "id": "inq-1006",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "promo@deals.example",
+            "to": "learner@example.com",
+            "subject": "You have won a prize",
+            "date": "2026-03-16T07:00:00Z",
+            "body": "Click here to claim your prize."
+          }
+        ]
+      },
+      {
+        "id": "news-1",
+        "labels": [],
+        "messages": [
+          {
+            "from": "news@shop.example",
+            "to": "learner@example.com",
+            "subject": "Weekly deals",
+            "date": "2026-03-15T11:00:00Z",
+            "body": "Sale on tents. Refund policy inside."
+          }
+        ]
+      },
+      {
+        "id": "inq-1010",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "Owen Price <owen@price.example>",
+            "subject": "Your quote",
+            "date": "2026-03-12T14:00:00Z",
+            "body": "Here is the quote you asked for."
+          },
+          {
+            "from": "Owen Price <owen@price.example>",
+            "to": "learner@example.com",
+            "subject": "Re: Your quote",
+            "date": "2026-03-13T13:00:00Z",
+            "body": "Thanks. Could you add delivery to Halifax?"
+          }
+        ]
+      },
+      {
+        "id": "inq-1011",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "team@example.com",
+            "subject": "Checking in",
+            "date": "2026-03-12T15:00:00Z",
+            "body": "Internal note, no customer here."
+          }
+        ]
+      },
+      {
+        "id": "inq-1012",
+        "labels": [
+          "Inquiries"
+        ],
+        "messages": [
+          {
+            "from": "\"Adler, Ruth\" <ruth@adler.example>",
+            "to": "learner@example.com",
+            "subject": "REFUND",
+            "date": "2026-03-15T16:00:00Z",
+            "body": "I sent the sleeping bag back on Monday with the return form and the tracking number from the post office but nobody has confirmed anything"
+          }
+        ]
+      }
+    ]
+  }
+}

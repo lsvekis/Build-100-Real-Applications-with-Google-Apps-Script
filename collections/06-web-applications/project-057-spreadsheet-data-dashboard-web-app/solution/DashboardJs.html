@@ -1,0 +1,60 @@
+<script>
+  // Browser-side JavaScript: draws what the server sends. No totals are calculated here.
+  var region = document.getElementById("region");
+  var month = document.getElementById("month");
+  var first = true;
+
+  function fill(select, options, keep) {
+    var current = keep || select.value;
+    select.length = 1;
+    options.forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.key; opt.textContent = o.label; opt.selected = o.key === current;
+      select.appendChild(opt);
+    });
+  }
+
+  function bars(id, list) {
+    var box = document.getElementById(id);
+    box.innerHTML = "";
+    list.forEach(function (b) {
+      var row = document.createElement("div"); row.className = "bar-row";
+      var label = document.createElement("span"); label.className = "label"; label.textContent = b.label;
+      var track = document.createElement("div"); track.className = "track";
+      var fillBar = document.createElement("span"); fillBar.style.width = b.pct + "%"; track.appendChild(fillBar);
+      var value = document.createElement("span"); value.className = "value"; value.textContent = b.text;
+      row.appendChild(label); row.appendChild(track); row.appendChild(value);
+      box.appendChild(row);
+    });
+  }
+
+  function render(d) {
+    var initial = first ? region.getAttribute("data-initial") : "";
+    fill(region, d.regions.map(function (r) { return { key: r, label: r }; }), initial);
+    fill(month, d.months);
+    document.getElementById("kpi-revenue").textContent = d.kpis.revenue;
+    document.getElementById("kpi-units").textContent = d.kpis.units;
+    document.getElementById("kpi-orders").textContent = d.kpis.orders;
+    document.getElementById("kpi-average").textContent = d.kpis.average;
+    document.getElementById("empty").hidden = d.kpis.orders > 0;
+    bars("by-region", d.byRegion);
+    bars("by-month", d.byMonth);
+    bars("by-product", d.byProduct);
+    document.getElementById("status").textContent = "Data as of " + d.asOf + (d.skipped ? " · " + d.skipped + " rows skipped" : "");
+    if (first && initial && region.value === initial) { first = false; load(); return; }
+    first = false;
+  }
+
+  function load() {
+    document.getElementById("status").textContent = "Loading…";
+    google.script.run
+      .withSuccessHandler(render)
+      .withFailureHandler(function (err) { var s = document.getElementById("status"); s.textContent = err.message; s.className = "error"; })
+      .getDashboardData({ region: region.value, month: month.value });
+  }
+
+  region.addEventListener("change", load);
+  month.addEventListener("change", load);
+  document.getElementById("refresh").addEventListener("click", load);
+  load();
+</script>

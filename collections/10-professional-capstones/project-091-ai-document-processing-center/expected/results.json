@@ -1,0 +1,99 @@
+[
+  {
+    "label": "Queue after processInbox",
+    "function": "processInbox",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Inbox: 5 file(s): 2 ready for review, 1 need review, 1 unsupported, 1 unchanged, 0 failed (1187 tokens). Nothing is recorded until a person approves."
+    ],
+    "sheet": "Queue",
+    "values": [
+      [
+        "File ID",
+        "File name",
+        "Last updated",
+        "Type",
+        "Data",
+        "Confidence",
+        "Status",
+        "Decision"
+      ],
+      [
+        "virtual-doc-adatum",
+        "INV-2026-027 Adatum",
+        "2026-03-09T16:00:00.000Z",
+        "Invoice",
+        "{\"Vendor\":\"Adatum IT\",\"Invoice number\":\"INV-2026-027\",\"Total\":320,\"Due date\":\"2026-03-30\"}",
+        "High",
+        "Ready for review",
+        "Approve"
+      ],
+      [
+        "virtual-doc-cleaning",
+        "Cleaning contract",
+        "2026-03-12T10:30:00.000Z",
+        "Contract",
+        "{\"Party\":\"Contoso Cleaning Ltd.\",\"Start date\":\"2026-04-01\",\"End date\":\"2027-03-31\",\"Value\":18000}",
+        "High",
+        "Ready for review",
+        ""
+      ],
+      [
+        "virtual-file-fabrikam",
+        "Fabrikam invoice.txt",
+        "2026-03-14T09:00:00.000Z",
+        "Invoice",
+        "{\"Vendor\":\"Fabrikam Catering\",\"Invoice number\":\"F-5521\",\"Total\":960}",
+        "Medium",
+        "Needs review: Due date is missing; confidence Medium",
+        ""
+      ],
+      [
+        "virtual-doc-northwind",
+        "INV-2026-031 Northwind",
+        "2026-03-13T14:00:00.000Z",
+        "Invoice",
+        "{\"Vendor\":\"Northwind Office Supplies\",\"Invoice number\":\"INV-2026-031\",\"Total\":1240.5,\"Due date\":\"2026-04-15\"}",
+        "High",
+        "Ready for review",
+        ""
+      ],
+      [
+        "virtual-file-receipt",
+        "Receipt photo.jpg",
+        "2026-03-15T18:00:00.000Z",
+        "",
+        "",
+        "",
+        "Unsupported: image/jpeg is not read (save it as a Google Doc first)",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of processInbox",
+    "function": "processInbox",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Inbox: 5 file(s): 2 ready for review, 1 need review, 1 unsupported, 1 unchanged, 0 failed (1187 tokens). Nothing is recorded until a person approves."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of recordDecisions",
+    "function": "recordDecisions",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Decisions: 1 recorded, 0 rejected, 0 to check. No file was changed."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

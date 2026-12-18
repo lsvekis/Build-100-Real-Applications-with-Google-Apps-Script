@@ -1,0 +1,378 @@
+{
+  "project": "p020",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Requests after one run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Requests",
+          "values": [
+            [
+              "Request ID",
+              "Type",
+              "Client",
+              "Email",
+              "Amount",
+              "Due Date",
+              "Status",
+              "Reviewer",
+              "Version",
+              "Document URL",
+              "PDF URL",
+              "Notes"
+            ],
+            [
+              "R-101",
+              "Quote",
+              "Northwind Traders",
+              "ana@example.com",
+              5445,
+              "2026-03-31",
+              "In review",
+              "",
+              1,
+              "virtual://docs/virtual-doc-0001",
+              "",
+              ""
+            ],
+            [
+              "R-102",
+              "Letter",
+              "Blue Harbor Clinic",
+              "ben.example.com",
+              800,
+              "2026-03-27",
+              "Invalid",
+              "",
+              "",
+              "",
+              "",
+              "email address is not valid"
+            ],
+            [
+              "R-103",
+              "Quote",
+              "Lakeside Bakery",
+              "cara@example.com",
+              1950,
+              "2026-03-27",
+              "Exported",
+              "Maya Chen",
+              1,
+              "virtual://docs/virtual-draft-lakeside",
+              "virtual://drive/virtual-pdf-0002",
+              "Approved by Maya Chen"
+            ],
+            [
+              "R-104",
+              "Quote",
+              "Summit Legal",
+              "dev@example.com",
+              1250,
+              "2026-03-20",
+              "In review",
+              "",
+              1,
+              "virtual://docs/virtual-draft-summit",
+              "",
+              "Approval needs a reviewer name"
+            ],
+            [
+              "R-105",
+              "Letter",
+              "Granite Gym",
+              "gus@example.com",
+              300,
+              "2026-03-25",
+              "In review",
+              "Omar Haddad",
+              2,
+              "virtual://docs/virtual-doc-0003",
+              "",
+              "Version 2 created after changes were requested"
+            ],
+            [
+              "R-100",
+              "Quote",
+              "Maple Dental",
+              "fay@example.com",
+              2200,
+              "2026-03-13",
+              "Exported",
+              "Maya Chen",
+              1,
+              "virtual://docs/earlier-maple",
+              "virtual://drive/earlier-maple-pdf",
+              "Approved by Maya Chen"
+            ]
+          ]
+        }
+      ],
+      "explain": "Every transition."
+    },
+    {
+      "id": "t2",
+      "name": "Audit Log rows",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Audit Log",
+          "values": [
+            [
+              "Timestamp",
+              "Request ID",
+              "Action",
+              "From",
+              "To",
+              "Details"
+            ],
+            [
+              "2026-03-12 14:05",
+              "R-100",
+              "Exported",
+              "Approved",
+              "Exported",
+              "Quote R-100 - Maple Dental v1.pdf (approved by Maya Chen)"
+            ],
+            [
+              "2026-03-16 09:00",
+              "R-101",
+              "Draft created",
+              "New",
+              "In review",
+              "Quote R-101 - Northwind Traders v1"
+            ],
+            [
+              "2026-03-16 09:00",
+              "R-102",
+              "Validation failed",
+              "New",
+              "Invalid",
+              "email address is not valid"
+            ],
+            [
+              "2026-03-16 09:00",
+              "R-103",
+              "Exported",
+              "Approved",
+              "Exported",
+              "Quote R-103 - Lakeside Bakery v1.pdf (approved by Maya Chen)"
+            ],
+            [
+              "2026-03-16 09:00",
+              "R-104",
+              "Approval returned",
+              "Approved",
+              "In review",
+              "reviewer name is required"
+            ],
+            [
+              "2026-03-16 09:00",
+              "R-105",
+              "New version",
+              "Changes requested",
+              "In review",
+              "Letter R-105 - Granite Gym v2"
+            ]
+          ]
+        }
+      ],
+      "explain": "Who, what, when."
+    },
+    {
+      "id": "t3",
+      "name": "Draft text for R-101",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Quote R-101 - Northwind Traders v1",
+          "equals": "Quote R-101 for Northwind Traders\nVersion 1\nTotal: $5,445.00\nThis quote is valid until March 31, 2026."
+        },
+        {
+          "type": "docText",
+          "doc": "Letter R-105 - Granite Gym v2",
+          "includes": "version 2"
+        }
+      ],
+      "explain": "Fields and versions."
+    },
+    {
+      "id": "t4",
+      "name": "Only the approved, reviewed request is exported",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Exports",
+          "mime": "pdf",
+          "count": 1
+        },
+        {
+          "type": "docExists",
+          "doc": "Quote R-103 - Lakeside Bakery v1.pdf",
+          "folder": "Exports"
+        },
+        {
+          "type": "log",
+          "equals": "Drafted 2, invalid 1, exported 1, returned 1, unchanged 1"
+        }
+      ],
+      "explain": "Approval gate."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Requests: Notes"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "runWorkflow",
+        "runWorkflow"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Drafted 0, invalid 1, exported 0, returned 0, unchanged 5"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 7
+        },
+        {
+          "type": "fileCount",
+          "folder": "Drafts",
+          "count": 5
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t7",
+      "name": "Templates are never modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Quote Template"
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Letter Template"
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Letter R-105 - Granite Gym v1"
+        }
+      ],
+      "explain": "Copy then fill; old versions stay."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: every validation rule and a retried Invalid row",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "runWorkflow",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Drafted 3, invalid 4, exported 1, returned 1, unchanged 2"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "L9",
+          "value": "unknown document type Invoice"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "L11",
+          "value": "due date is in the past"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "G12",
+          "value": "In review"
+        }
+      ],
+      "explain": "Validation order and retries."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates everything once and the workflow runs on it",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupWorkflow",
+        "setupWorkflow",
+        "runWorkflow"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Drafts",
+          "mime": "doc",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Docs and Drive: the full cycle",
+      "kind": "manual",
+      "manual": "Install the script and run setupWorkflow and runWorkflow. Open a draft, set its Status to Changes requested, run again and confirm v2. Then set Approved with your name as Reviewer, run again and open the PDF in Exports. Check every step in Audit Log.",
+      "explain": "The full cycle with real files and a real reviewer."
+    }
+  ]
+}

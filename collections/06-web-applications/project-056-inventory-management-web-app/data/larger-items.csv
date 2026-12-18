@@ -1,0 +1,10 @@
+SKU,Name,Category,Qty,Reorder at,Location
+CBL-101,USB-C cable 1 m,Cables,42,20,A1
+HDM-120,HDMI cable 2 m,Cables,18,20,A2
+KBD-210,Wireless keyboard,Peripherals,6,8,B2
+MON-300,27-inch monitor,Displays,12,4,C1
+MSE-115,Optical mouse,Peripherals,3,10,B2
+  hdm-121 ,HDMI cable 5 m,Cables,,5,A2
+,,,,,
+PRN-400,Label printer,Peripherals,2,1,D3
+SSD-500,1 TB SSD,Storage,0,2,C3

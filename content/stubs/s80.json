@@ -1,0 +1,5 @@
+{"title": "Project 80 — AI Business Workflow Assistant", "stubs": {
+"triageRow_": "  // Step 2: skip an empty message; ask Gemini with the subject and message (never the sender's address) and triageSchema(); apply applyRules_(); return columns F–J (Category, Priority, Summary, Needs human, Triaged), the suggested reply and the review notes. Catch errors so one request cannot stop the others.\n  return { count: \"failed\", write: [\"\", \"\", \"\", \"\", \"Failed: not built yet\"] };",
+"applyRules_": "  // Step 3: start from the model's priority, needsHuman and reason; URGENT words make the priority High; NEEDS_PERSON words set needsHuman true and add \"rule: mentions <word>\" to the reason.\n  return { priority: d.priority, needsHuman: d.needsHuman, reason: d.reason };",
+"processDecisions": "  // Step 4: Rejected → Closed: rejected; Approved without a Draft ID → one Gmail draft, Drafted and its ID; update the request's Status and the Audit Log. Never send, never retry a failed draft.\n  console.log(\"Processing decisions is not built yet.\");\n  return { drafted: 0, rejected: 0, failed: 0 };"
+}}

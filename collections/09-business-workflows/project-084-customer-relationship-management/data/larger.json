@@ -1,0 +1,328 @@
+{
+  "label": "Larger (adds a contact with a typo in the email, a lost contact and one with no history)",
+  "sheets": {
+    "Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Task List ID",
+        "list-crm"
+      ],
+      [
+        "Follow-up days",
+        7
+      ]
+    ],
+    "Contacts": [
+      [
+        "ID",
+        "Name",
+        "Company",
+        "Email",
+        "Stage",
+        "Owner",
+        "Last Contact",
+        "Next Follow-up",
+        "Task ID",
+        "Follow-up Status"
+      ],
+      [
+        "C-101",
+        "Ana Silva",
+        "Birch Ltd",
+        "ana.silva@example.com",
+        "Proposal",
+        "Maya Chen",
+        {
+          "__date": "2026-03-02T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-16T16:00:00.000Z"
+        },
+        "",
+        ""
+      ],
+      [
+        "C-102",
+        "Ben Okafor",
+        "Lakeside Studio",
+        "ben@lakeside.example",
+        "Qualified",
+        "Maya Chen",
+        {
+          "__date": "2026-03-09T16:00:00.000Z"
+        },
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-103",
+        "Keiko Sato",
+        "Sato Design",
+        "keiko@sato.example",
+        "Lead",
+        "Omar Haddad",
+        "",
+        {
+          "__date": "2026-03-30T16:00:00.000Z"
+        },
+        "",
+        ""
+      ],
+      [
+        "C-104",
+        "Luis Ortega",
+        "Ortega Build",
+        "luis@ortega.example",
+        "Won",
+        "Omar Haddad",
+        {
+          "__date": "2026-02-20T16:00:00.000Z"
+        },
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-105",
+        "Farah Haddad",
+        "Cedar Co",
+        "farah@cedar.example",
+        "Proposal",
+        "Maya Chen",
+        {
+          "__date": "2026-03-05T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-10T16:00:00.000Z"
+        },
+        "task-c105",
+        "Task due 2026-03-10"
+      ],
+      [
+        "C-106",
+        "George Li",
+        "Li Logistics",
+        "george.li@lilogistics.example",
+        "Lead",
+        "Omar Haddad",
+        {
+          "__date": "2026-03-12T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-18T16:00:00.000Z"
+        },
+        "task-c106",
+        "Task due 2026-03-18"
+      ],
+      [
+        "C-107",
+        "Dev Patel",
+        "Patel Foods",
+        "dev.patel(at)example.com",
+        "Lead",
+        "Maya Chen",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-108",
+        "Nora Diaz",
+        "Diaz Travel",
+        "nora@diaz.example",
+        "Lost",
+        "Omar Haddad",
+        {
+          "__date": "2026-02-10T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-01T16:00:00.000Z"
+        },
+        "",
+        ""
+      ],
+      [
+        "C-109",
+        "Ivy Chan",
+        "Chan Media",
+        "ivy@chan.example",
+        "Qualified",
+        "Maya Chen",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Interactions": [
+      [
+        "Message ID",
+        "Date",
+        "Contact ID",
+        "Direction",
+        "Subject"
+      ],
+      [
+        "msg-a1",
+        {
+          "__date": "2026-03-02T16:00:00.000Z"
+        },
+        "C-101",
+        "In",
+        "Proposal questions"
+      ],
+      [
+        "msg-b1",
+        {
+          "__date": "2026-03-09T16:00:00.000Z"
+        },
+        "C-102",
+        "In",
+        "Pricing for 20 seats"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": [
+      {
+        "id": "thread-birch",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-a1",
+            "from": "Ana Silva <ana.silva@example.com>",
+            "to": "maya@northwind.example",
+            "subject": "Proposal questions",
+            "date": "2026-03-02T16:00:00Z",
+            "body": "…"
+          },
+          {
+            "id": "msg-a2",
+            "from": "Maya Chen <maya@northwind.example>",
+            "to": "ana.silva@example.com",
+            "subject": "Re: Proposal questions",
+            "date": "2026-03-03T15:00:00Z",
+            "body": "…"
+          }
+        ]
+      },
+      {
+        "id": "thread-lakeside",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-b1",
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "sales@northwind.example",
+            "subject": "Pricing for 20 seats",
+            "date": "2026-03-09T16:00:00Z",
+            "body": "…"
+          },
+          {
+            "id": "msg-b2",
+            "from": "Maya Chen <maya@northwind.example>",
+            "to": "ben@lakeside.example",
+            "subject": "Re: Pricing for 20 seats",
+            "date": "2026-03-13T14:00:00Z",
+            "body": "…"
+          },
+          {
+            "id": "msg-b3",
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "maya@northwind.example",
+            "subject": "Re: Pricing for 20 seats",
+            "date": "2026-03-14T15:30:00Z",
+            "body": "…"
+          }
+        ]
+      },
+      {
+        "id": "thread-cedar",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-f1",
+            "from": "Farah Haddad <farah@cedar.example>",
+            "to": "maya@northwind.example",
+            "subject": "Contract draft",
+            "date": "2026-03-11T18:00:00Z",
+            "body": "…"
+          }
+        ]
+      },
+      {
+        "id": "thread-news",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-n1",
+            "from": "News <news@tools.example>",
+            "to": "maya@northwind.example",
+            "subject": "March product news",
+            "date": "2026-03-12T12:00:00Z",
+            "body": "…"
+          }
+        ]
+      },
+      {
+        "id": "thread-ortega",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-l1",
+            "from": "Luis Ortega <luis@ortega.example>",
+            "to": "maya@northwind.example",
+            "subject": "Thanks for the project",
+            "date": "2026-01-10T16:00:00Z",
+            "body": "…"
+          }
+        ]
+      },
+      {
+        "id": "thread-diaz",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-d1",
+            "from": "Nora Diaz <nora@diaz.example>",
+            "to": "maya@northwind.example",
+            "subject": "We chose another supplier",
+            "date": "2026-03-10T16:00:00Z",
+            "body": "…"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "lists": [
+      {
+        "id": "list-crm",
+        "title": "CRM follow-ups",
+        "tasks": [
+          {
+            "id": "task-c105",
+            "title": "Follow up: Farah Haddad (Cedar Co)",
+            "notes": "CRM C-105 · owner Maya Chen",
+            "due": "2026-03-10",
+            "status": "completed",
+            "completed": "2026-03-12T15:00:00.000Z"
+          },
+          {
+            "id": "task-c106",
+            "title": "Follow up: George Li (Li Logistics)",
+            "notes": "CRM C-106 · owner Omar Haddad",
+            "due": "2026-03-18",
+            "status": "needsAction"
+          }
+        ]
+      }
+    ]
+  }
+}

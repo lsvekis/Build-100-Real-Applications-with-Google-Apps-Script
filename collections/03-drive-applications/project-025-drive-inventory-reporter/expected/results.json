@@ -1,0 +1,187 @@
+[
+  {
+    "label": "Drive Inventory",
+    "function": "runInventory",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Query: trashed = false",
+      "Inventory: 8 files in 5 folders · 4 stale"
+    ],
+    "sheet": "Drive Inventory",
+    "values": [
+      [
+        "Name",
+        "Type",
+        "Folder",
+        "Owner",
+        "Modified",
+        "Size (KB)",
+        "Age (Days)",
+        "Status",
+        "Link",
+        "ID"
+      ],
+      [
+        "Northwind meeting notes",
+        "Google Docs",
+        "My Drive / Clients / Northwind",
+        "learner@example.com",
+        "2026-03-12T14:20:00.000Z",
+        0,
+        3,
+        "Active",
+        "virtual://docs/virtual-file-notes",
+        "virtual-file-notes"
+      ],
+      [
+        "Budget 2026",
+        "Google Sheets",
+        "My Drive / Finance",
+        "learner@example.com",
+        "2026-03-09T18:00:00.000Z",
+        0,
+        6,
+        "Active",
+        "virtual://drive/virtual-file-budget",
+        "virtual-file-budget"
+      ],
+      [
+        "Invoice Northwind 2026-03-02.pdf",
+        "PDF",
+        "My Drive / Clients / Northwind",
+        "learner@example.com",
+        "2026-03-02T15:30:00.000Z",
+        82.3,
+        13,
+        "Active",
+        "virtual://drive/virtual-file-inv",
+        "virtual-file-inv"
+      ],
+      [
+        "Invoice Lakeside 2026-02-15.pdf",
+        "PDF",
+        "My Drive / Clients / Lakeside",
+        "learner@example.com",
+        "2026-02-15T15:10:00.000Z",
+        77.2,
+        28,
+        "Active",
+        "virtual://drive/virtual-file-inv2",
+        "virtual-file-inv2"
+      ],
+      [
+        "Expenses 2025.xlsx",
+        "Excel",
+        "My Drive / Finance",
+        "(shared drive)",
+        "2025-08-30T15:00:00.000Z",
+        20,
+        197,
+        "Stale",
+        "virtual://drive/virtual-file-exp",
+        "virtual-file-exp"
+      ],
+      [
+        "Lakeside's proposal.docx",
+        "Word",
+        "My Drive / Clients / Lakeside",
+        "learner@example.com",
+        "2025-06-20T13:00:00.000Z",
+        44.2,
+        269,
+        "Stale",
+        "virtual://drive/virtual-file-prop",
+        "virtual-file-prop"
+      ],
+      [
+        "Northwind contract 2025.pdf",
+        "PDF",
+        "My Drive / Clients / Northwind",
+        "learner@example.com",
+        "2025-02-03T16:00:00.000Z",
+        305.2,
+        405,
+        "Stale",
+        "virtual://drive/virtual-file-contract",
+        "virtual-file-contract"
+      ],
+      [
+        "Logo.png",
+        "PNG image",
+        "My Drive",
+        "design@example.com",
+        "2024-10-01T15:00:00.000Z",
+        15,
+        530,
+        "Stale",
+        "virtual://drive/virtual-file-logo",
+        "virtual-file-logo"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Inventory Summary",
+    "function": "runInventory",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Query: trashed = false",
+      "Inventory: 8 files in 5 folders · 4 stale"
+    ],
+    "sheet": "Inventory Summary",
+    "values": [
+      [
+        "Folder",
+        "Files",
+        "Stale",
+        "Size (KB)"
+      ],
+      [
+        "My Drive",
+        1,
+        1,
+        15
+      ],
+      [
+        "My Drive / Clients",
+        0,
+        0,
+        0
+      ],
+      [
+        "My Drive / Clients / Lakeside",
+        2,
+        1,
+        121.4
+      ],
+      [
+        "My Drive / Clients / Northwind",
+        3,
+        1,
+        387.5
+      ],
+      [
+        "My Drive / Finance",
+        2,
+        1,
+        20
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "runInventory",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Query: trashed = false",
+      "Inventory: 8 files in 5 folders · 4 stale"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

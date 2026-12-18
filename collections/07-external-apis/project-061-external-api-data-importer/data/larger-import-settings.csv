@@ -1,0 +1,5 @@
+Setting,Value
+Source URL,https://jsonplaceholder.typicode.com/users
+Target Sheet,Users
+Columns,"id, name, email, address.city, company.name, website, address.geo"
+Records Path,

@@ -1,0 +1,294 @@
+{
+  "label": "Invalid (no DUPLICATE_FOLDER_ID in Script Properties)",
+  "sheets": {
+    "Duplicate Candidates": [
+      [
+        "Group",
+        "Name",
+        "Folder",
+        "Size (KB)",
+        "Created",
+        "Modified",
+        "Match",
+        "Suggestion",
+        "Move to Review",
+        "Status",
+        "File ID"
+      ],
+      [
+        1,
+        "Budget 2026.xlsx",
+        "Team Share / Reports",
+        20,
+        {
+          "__date": "2026-01-05T15:00:00Z"
+        },
+        {
+          "__date": "2026-01-20T15:00:00Z"
+        },
+        "Same name, type and size",
+        "Keep (oldest)",
+        "",
+        "Candidate",
+        "virtual-file-b1"
+      ],
+      [
+        1,
+        "Copy of Budget 2026.xlsx",
+        "Team Share / Old",
+        20,
+        {
+          "__date": "2026-02-01T15:00:00Z"
+        },
+        {
+          "__date": "2026-02-01T15:00:00Z"
+        },
+        "Same name, type and size",
+        "Review",
+        "Yes",
+        "Candidate",
+        "virtual-file-b2"
+      ],
+      [
+        1,
+        "Budget 2026 (1).xlsx",
+        "Team Share",
+        20,
+        {
+          "__date": "2026-02-10T15:00:00Z"
+        },
+        {
+          "__date": "2026-02-10T15:00:00Z"
+        },
+        "Same name, type and size",
+        "Review",
+        "Yes",
+        "Candidate",
+        "virtual-file-b3"
+      ],
+      [
+        2,
+        "Logo.png",
+        "Team Share / Reports",
+        15,
+        {
+          "__date": "2025-07-01T15:00:00Z"
+        },
+        {
+          "__date": "2025-07-01T15:00:00Z"
+        },
+        "Same name, type and size",
+        "Keep (oldest)",
+        "",
+        "Candidate",
+        "virtual-file-l1"
+      ],
+      [
+        2,
+        "logo.PNG",
+        "Team Share / Old",
+        15,
+        {
+          "__date": "2025-09-12T15:00:00Z"
+        },
+        {
+          "__date": "2025-09-12T15:00:00Z"
+        },
+        "Same name, type and size",
+        "Review",
+        "Yes",
+        "Candidate",
+        "virtual-file-l2"
+      ],
+      [
+        3,
+        "Meeting notes",
+        "Team Share / Reports",
+        0,
+        {
+          "__date": "2026-01-12T15:00:00Z"
+        },
+        {
+          "__date": "2026-03-02T15:00:00Z"
+        },
+        "Same name and type (Google file: compare the content)",
+        "Keep (oldest)",
+        "",
+        "Candidate",
+        "virtual-file-m1"
+      ],
+      [
+        3,
+        "Copy of Meeting notes",
+        "Team Share / Old",
+        0,
+        {
+          "__date": "2026-02-03T15:00:00Z"
+        },
+        {
+          "__date": "2026-02-03T15:00:00Z"
+        },
+        "Same name and type (Google file: compare the content)",
+        "Review",
+        "",
+        "Candidate",
+        "virtual-file-m2"
+      ],
+      [
+        4,
+        "Proposal.docx",
+        "Team Share / Reports",
+        44.2,
+        {
+          "__date": "2025-11-03T15:00:00Z"
+        },
+        {
+          "__date": "2025-11-03T15:00:00Z"
+        },
+        "Same name and type, different size",
+        "Keep (oldest)",
+        "",
+        "Candidate",
+        "virtual-file-p1"
+      ],
+      [
+        4,
+        "Proposal (1).docx",
+        "Team Share",
+        44.9,
+        {
+          "__date": "2025-11-20T15:00:00Z"
+        },
+        {
+          "__date": "2025-11-20T15:00:00Z"
+        },
+        "Same name and type, different size",
+        "Review",
+        "",
+        "Candidate",
+        "virtual-file-p2"
+      ]
+    ]
+  },
+  "props": {},
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-team",
+        "name": "Team Share",
+        "created": "2025-06-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-reports",
+        "name": "Reports",
+        "parent": "virtual-folder-team",
+        "created": "2025-06-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-old",
+        "name": "Old",
+        "parent": "virtual-folder-team",
+        "created": "2025-06-01T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-b1",
+        "name": "Budget 2026.xlsx",
+        "parent": "virtual-folder-reports",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-01-05T15:00:00Z",
+        "updated": "2026-01-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b2",
+        "name": "Copy of Budget 2026.xlsx",
+        "parent": "virtual-folder-old",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-02-01T15:00:00Z",
+        "updated": "2026-02-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b3",
+        "name": "Budget 2026 (1).xlsx",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-02-10T15:00:00Z",
+        "updated": "2026-02-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-l1",
+        "name": "Logo.png",
+        "parent": "virtual-folder-reports",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2025-07-01T15:00:00Z",
+        "updated": "2025-07-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-l2",
+        "name": "logo.PNG",
+        "parent": "virtual-folder-old",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2025-09-12T15:00:00Z",
+        "updated": "2026-03-14T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-p1",
+        "name": "Proposal.docx",
+        "parent": "virtual-folder-reports",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 45210,
+        "created": "2025-11-03T15:00:00Z",
+        "updated": "2025-11-03T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-p2",
+        "name": "Proposal (1).docx",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 46002,
+        "created": "2025-11-20T15:00:00Z",
+        "updated": "2025-11-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-m1",
+        "name": "Meeting notes",
+        "parent": "virtual-folder-reports",
+        "doc": "! Notes\nAgenda",
+        "created": "2026-01-12T15:00:00Z",
+        "updated": "2026-03-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-m2",
+        "name": "Copy of Meeting notes",
+        "parent": "virtual-folder-old",
+        "doc": "! Notes\nAgenda",
+        "created": "2026-02-03T15:00:00Z",
+        "updated": "2026-02-03T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-inv",
+        "name": "Invoice 2026-03-02.pdf",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/pdf",
+        "size": 84275,
+        "created": "2026-03-02T15:00:00Z",
+        "updated": "2026-03-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-pr",
+        "name": "Proposal.pdf",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/pdf",
+        "size": 51200,
+        "created": "2025-11-04T15:00:00Z",
+        "updated": "2025-11-04T15:00:00Z"
+      }
+    ]
+  }
+}

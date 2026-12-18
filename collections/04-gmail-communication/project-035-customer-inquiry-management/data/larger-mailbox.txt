@@ -1,0 +1,110 @@
+=== Thread inq-0998 · labels: Inquiries
+From: Marta Kowalski <marta@kowalski.example>
+To: learner@example.com
+Date: 2026-03-10 15:30 UTC
+Subject: Exchange a jacket
+
+Can I exchange my jacket for a larger size?
+
+=== Thread inq-1001 · labels: Inquiries
+From: Priya Nair <priya.nair@example.com>
+To: learner@example.com
+Date: 2026-03-13 14:20 UTC
+Subject: Where is my order ORD-20417?
+
+Hi, I ordered a tent on 2 March and it has not arrived. Can you check the delivery status?
+
+=== Thread inq-1002 · labels: Inquiries
+From: Tom Becker <tom.becker@example.net>
+To: learner@example.com
+Date: 2026-03-14 09:05 UTC
+Subject: Refund for damaged stove
+
+The camping stove in order ord-20388 arrived damaged. I would like a refund please.
+
+From: Sam Rivera <learner@example.com>
+To: tom.becker@example.net
+Date: 2026-03-14 11:00 UTC
+Subject: Re: Refund for damaged stove
+
+Sorry to hear that. Could you send a photo?
+
+From: Tom Becker <tom.becker@example.net>
+To: learner@example.com
+Date: 2026-03-14 12:10 UTC
+Subject: Re: Refund for damaged stove
+Attachment: stove.jpg (image/jpeg)
+
+Photo attached.
+
+=== Thread inq-1003 · labels: Inquiries
+From: Keiko Sato <keiko@sato.example>
+To: learner@example.com
+Date: 2026-03-14 18:40 UTC
+Subject: Question about sizes
+
+Do the hiking boots run small? I usually wear a 39.
+
+=== Thread inq-1004 · labels: Inquiries
+From: accounts@brightpath.example
+To: learner@example.com
+Date: 2026-03-15 13:00 UTC
+Subject: Bulk order quote
+
+We would like a quote for 40 backpacks for a school trip in May.
+
+=== Thread inq-1005 · labels: Inquiries
+From: Luis Ortega <luis.ortega@example.org>
+To: learner@example.com
+Date: 2026-03-15 22:10 UTC
+Subject: Charged twice
+
+My card was charged twice for order ORD-20455. Please fix this urgently.
+
+=== Thread inq-1006 · labels: Inquiries
+From: promo@deals.example
+To: learner@example.com
+Date: 2026-03-16 07:00 UTC
+Subject: You have won a prize
+
+Click here to claim your prize.
+
+=== Thread news-1
+From: news@shop.example
+To: learner@example.com
+Date: 2026-03-15 11:00 UTC
+Subject: Weekly deals
+
+Sale on tents. Refund policy inside.
+
+=== Thread inq-1010 · labels: Inquiries
+From: learner@example.com
+To: Owen Price <owen@price.example>
+Date: 2026-03-12 14:00 UTC
+Subject: Your quote
+
+Here is the quote you asked for.
+
+From: Owen Price <owen@price.example>
+To: learner@example.com
+Date: 2026-03-13 13:00 UTC
+Subject: Re: Your quote
+
+Thanks. Could you add delivery to Halifax?
+
+=== Thread inq-1011 · labels: Inquiries
+From: learner@example.com
+To: team@example.com
+Date: 2026-03-12 15:00 UTC
+Subject: Checking in
+
+Internal note, no customer here.
+
+=== Thread inq-1012 · labels: Inquiries
+From: "Adler, Ruth" <ruth@adler.example>
+To: learner@example.com
+Date: 2026-03-15 16:00 UTC
+Subject: REFUND
+
+I sent the sleeping bag back on Monday with the return form and the tracking number from the post office but nobody has confirmed anything
+

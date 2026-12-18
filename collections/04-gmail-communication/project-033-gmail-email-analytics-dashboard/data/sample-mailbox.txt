@@ -1,0 +1,116 @@
+=== Thread thread-login · labels: Support
+From: Ben Okafor <ben@lakeside.example>
+To: support@northwind.example
+Date: 2026-03-09 14:00 UTC
+Subject: Login problem
+
+I cannot sign in since this morning.
+
+From: Maya Chen <maya@northwind.example>
+To: ben@lakeside.example
+Date: 2026-03-09 16:30 UTC
+Subject: Re: Login problem
+
+Please try the reset link.
+
+=== Thread thread-invoice · labels: Support
+From: Ana Silva <ana.silva@example.com>
+To: support@northwind.example
+Date: 2026-03-10 13:30 UTC
+Subject: Invoice question
+Attachment: invoice-0310.pdf (application/pdf)
+
+Line 3 looks doubled.
+
+From: Omar Haddad <omar@northwind.example>
+To: ana.silva@example.com
+Date: 2026-03-11 13:30 UTC
+Subject: Re: Invoice question
+
+You are right; a corrected invoice is attached.
+
+=== Thread thread-export · labels: Support
+From: Farah Haddad <farah@cedar.example>
+To: support@northwind.example
+Date: 2026-03-12 19:00 UTC
+Subject: Cannot export report   (unread)
+
+Export button does nothing.
+
+=== Thread thread-dark · labels: Support, Ideas
+From: george.li@lilogistics.example
+To: support@northwind.example
+Date: 2026-03-12 15:00 UTC
+Subject: Feature request: dark mode
+
+Please add dark mode.
+
+From: Maya Chen <maya@northwind.example>
+To: george.li@lilogistics.example
+Date: 2026-03-12 18:00 UTC
+Subject: Re: Feature request: dark mode
+
+Thanks, noted.
+
+From: george.li@lilogistics.example
+To: maya@northwind.example
+Date: 2026-03-12 18:20 UTC
+Subject: Re: Feature request: dark mode
+
+Thank you!
+
+=== Thread thread-reset · labels: Support
+From: Ben Okafor <ben@lakeside.example>
+To: support@northwind.example
+Date: 2026-03-13 12:00 UTC
+Subject: Password reset
+
+The reset link expired.
+
+From: Maya Chen <maya@northwind.example>
+To: ben@lakeside.example
+Date: 2026-03-13 12:30 UTC
+Subject: Re: Password reset
+
+New link sent.
+
+=== Thread thread-damaged · labels: Support
+From: Emma Wong <emma@harborfoods.example>
+To: support@northwind.example
+Date: 2026-03-14 15:00 UTC
+Subject: Order damaged   (unread)
+Attachment: box.jpg (image/jpeg)
+
+The box arrived crushed.
+
+=== Thread thread-login2 · labels: Support
+From: Ben Okafor <ben@lakeside.example>
+To: support@northwind.example
+Date: 2026-03-15 20:00 UTC
+Subject: Login problem again   (unread)
+
+Same problem again.
+
+=== Thread thread-old · labels: Support
+From: lena@harbor.example
+To: support@northwind.example
+Date: 2026-02-01 15:00 UTC
+Subject: Old question
+
+Do you ship to Canada?
+
+From: Omar Haddad <omar@northwind.example>
+To: lena@harbor.example
+Date: 2026-02-02 15:00 UTC
+Subject: Re: Old question
+
+Yes.
+
+=== Thread thread-news
+From: Deals <news@shop.example>
+To: learner@example.com
+Date: 2026-03-15 11:00 UTC
+Subject: Weekly deals   (unread)
+
+Sale!
+

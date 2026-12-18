@@ -1,0 +1,247 @@
+{
+  "label": "Invalid (a field rule with an unknown type)",
+  "sheets": {
+    "Endpoints": [
+      [
+        "Name",
+        "URL",
+        "Shape",
+        "Fields"
+      ],
+      [
+        "Users",
+        "https://jsonplaceholder.typicode.com/users",
+        "list",
+        "id:integer, name:text"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "body": [
+        {
+          "id": 1,
+          "name": "Ana Silva",
+          "username": "anasilva",
+          "email": "ana@example.com",
+          "address": {
+            "street": "11 Harbour Street",
+            "suite": "Suite 101",
+            "city": "Toronto",
+            "zipcode": "M5V 1A1",
+            "geo": {
+              "lat": "43.6532",
+              "lng": "-79.3832"
+            }
+          },
+          "phone": "416-555-0101",
+          "website": "northwind.example",
+          "company": {
+            "name": "Northwind Studio",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 2,
+          "name": "Ben Okafor",
+          "username": "benok",
+          "email": "ben@example.org",
+          "address": {
+            "street": "22 Harbour Street",
+            "suite": "Suite 102",
+            "city": "Ottawa",
+            "zipcode": "M5V 2A2",
+            "geo": {
+              "lat": "45.4215",
+              "lng": "-75.6972"
+            }
+          },
+          "phone": "613-555-0102",
+          "website": "contoso.example",
+          "company": {
+            "name": "Contoso Supplies",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 3,
+          "name": "Keiko Tanaka",
+          "username": "keikot",
+          "email": "keiko@example.net",
+          "address": {
+            "street": "33 Harbour Street",
+            "suite": "Suite 103",
+            "city": "Montreal",
+            "zipcode": "M5V 3A3",
+            "geo": {
+              "lat": "45.5019",
+              "lng": "-73.5674"
+            }
+          },
+          "phone": "514-555-0103",
+          "website": "fabrikam.example",
+          "company": {
+            "name": "Fabrikam Labs",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Dana Roy",
+          "username": "danaroy",
+          "email": "dana@example.com",
+          "address": {
+            "street": "44 Harbour Street",
+            "suite": "Suite 104",
+            "city": "Halifax",
+            "zipcode": "M5V 4A4",
+            "geo": {
+              "lat": "44.6488",
+              "lng": "-63.5752"
+            }
+          },
+          "phone": "902-555-0104",
+          "website": "northwind.example",
+          "company": {
+            "name": "Northwind Studio",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 5,
+          "name": "Omar Haddad",
+          "username": "omarh",
+          "email": "omar@example.org",
+          "address": {
+            "street": "55 Harbour Street",
+            "suite": "Suite 105",
+            "city": "Calgary",
+            "zipcode": "M5V 5A5",
+            "geo": {
+              "lat": "51.0447",
+              "lng": "-114.0719"
+            }
+          },
+          "phone": "403-555-0105",
+          "website": "tailspin.example",
+          "company": {
+            "name": "Tailspin Toys",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        }
+      ],
+      "note": "JSONPlaceholder /users (sample values)"
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/todos",
+      "body": [
+        {
+          "userId": 1,
+          "id": 1,
+          "title": "Order printer paper",
+          "completed": false
+        },
+        {
+          "userId": 1,
+          "id": 2,
+          "title": "Book the training room",
+          "completed": true
+        },
+        {
+          "userId": 2,
+          "id": 3,
+          "title": "Send the March invoice",
+          "completed": true
+        },
+        {
+          "userId": 2,
+          "id": 4,
+          "title": "Update the price list",
+          "completed": false
+        },
+        {
+          "userId": 3,
+          "id": 5,
+          "title": "Review the lab safety sheet",
+          "completed": true
+        },
+        {
+          "userId": 3,
+          "id": 6,
+          "title": "Archive last year's reports",
+          "completed": false
+        },
+        {
+          "userId": 4,
+          "id": 7,
+          "title": "Plan the team lunch",
+          "completed": false
+        },
+        {
+          "userId": 5,
+          "id": 8,
+          "title": "Check the stock count",
+          "completed": true
+        }
+      ],
+      "note": "JSONPlaceholder /todos (sample values)"
+    },
+    {
+      "url": "https://api.example.com/v1/orders?archived=true",
+      "body": [],
+      "note": "fictional orders API: no archived orders"
+    },
+    {
+      "url": "https://api.example.com/v1/orders",
+      "body": [
+        {
+          "id": 101,
+          "customer": "Ana Silva",
+          "total": 42.5,
+          "paid": true
+        },
+        {
+          "id": 102,
+          "customer": "Ben Okafor",
+          "paid": false
+        },
+        {
+          "id": 103,
+          "customer": "Keiko Tanaka",
+          "total": "12.50",
+          "paid": true
+        }
+      ],
+      "note": "fictional orders API with two faulty records"
+    },
+    {
+      "url": "https://api.example.com/v1/inventory",
+      "status": 500,
+      "body": "Internal Server Error",
+      "contentType": "text/plain",
+      "note": "fictional inventory API: server error"
+    },
+    {
+      "url": "https://status.example.com/api",
+      "body": "<html><body>Scheduled maintenance</body></html>",
+      "contentType": "text/html",
+      "note": "fictional status API answering with a web page"
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "body": {
+        "userId": 1,
+        "id": 1,
+        "title": "Sample post title",
+        "body": "Sample post body for the lesson."
+      },
+      "note": "JSONPlaceholder /posts/1 (sample values)"
+    }
+  ]
+}

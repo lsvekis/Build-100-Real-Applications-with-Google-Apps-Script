@@ -1,0 +1,8 @@
+ID,Fact,Value
+F1,Total revenue (all months),'40000
+F2,Revenue by month,'2026-01: 12600; 2026-02: 12800; 2026-03: 14600
+F3,Change from 2026-02 to 2026-03,'+14.1%
+F4,Revenue by region (share of total),'East: 18450 (46.1%); West: 11950 (29.9%); North: 9600 (24%)
+F5,Revenue by product (share of total),'Team plan: 26100 (65.3%); Starter plan: 13900 (34.8%)
+F6,Total units,'365
+F7,Change by region from 2026-01 to 2026-03,'East: +25.9%; West: -25.6%; North: +68%

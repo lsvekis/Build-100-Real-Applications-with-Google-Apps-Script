@@ -1,0 +1,12 @@
+Question,Type,Choices,Required,Help Text
+  About you ,section,,,
+,,,,
+Your name,short answer,,x,
+How did you hear about us?,MULTIPLE CHOICE,"Search
+Friend
+Social media
+Event",yes,
+When did you become a customer?,Date,,No,
+Which products do you use?,Checkboxes,Billing;Scheduling; Reports;,,
+How likely are you to recommend us?,Linear scale,0-10,Yes,"0 = not likely, 10 = very likely"
+Anything else?,Paragraph,,,

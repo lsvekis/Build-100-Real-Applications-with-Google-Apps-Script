@@ -1,0 +1,6 @@
+{"title": "Project 91 — AI-Powered Document Processing Center", "stubs": {
+"processFile_": "  // Step 2: skip types other than SUPPORTED and empty files (Unsupported: …); read the text; ask Gemini with buildPrompt_(), the allowed types and docSchema(types); then list the problems (Other, fieldProblems_, notInText_, confidence below High) and return { count, tokens, type, data, confidence, status }. Catch errors so one file cannot stop the others.\n  return { count: \"failed\", status: \"Failed: not built yet\" };",
+"fieldProblems_": "  // Step 3: for each field of the type: a missing required field, a number that is not a number, a date that is not a real date; then any key that is not a field of the type.\n  return [];",
+"notInText_": "  // Step 3: every text and number value must be written in the document (ignore case and thousands separators); return \"<Field> <value> is not in the document\" for each one that is not.\n  return [];",
+"recordDecisions": "  // Step 4: under a script lock, for each row with a Decision that is not Recorded or Rejected: Reject → Rejected; Approve → check Type and Data again (approvalProblems_), then append to Register once (by File ID) and set Recorded. Write every step to the Audit Log. Never change a file.\n  console.log(\"recordDecisions is not built yet.\");\n  return null;"
+}}

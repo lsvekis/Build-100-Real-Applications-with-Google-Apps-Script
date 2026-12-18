@@ -1,0 +1,6 @@
+Label,From Contains,Subject Contains,Body Contains,Archive?
+Dev/Alerts,github,,,Yes
+Finance,,invoice,,No
+Newsletters,,,unsubscribe,Yes
+HR,hr@,,,No
+Security,bank.example,sign-in,,No

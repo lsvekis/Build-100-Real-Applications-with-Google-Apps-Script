@@ -1,0 +1,11 @@
+ID,To,Name,Purpose,Key points,Tone,Subject,Body,Status,Draft ID
+E-101,maria.lopez@example.com,Maria Lopez,Thank her for speaking at the March workshop and ask for her slides,Workshop on 12 March with 40 attendees; feedback score 4.8 out of 5; slides wanted for the shared folder by 2026-03-20,Warm,,,,
+E-102,tom.becker@example.com,Tom Becker,Remind him that invoice INV-2207 is overdue,"Invoice INV-2207 for 1,250.00 dollars was due on 2026-03-01; pay at https://pay.example.com/inv-2207; ignore this if already paid",Polite and firm,,,,
+E-103,priya.nair@example.com,Priya Nair,Confirm the new date for the quarterly review,Moved from 18 March to 25 March at 10:00; same room; agenda unchanged,Friendly,,,,
+E-104,sam at example dot com,Sam Lee,Invite him to the spring social,Friday 27 March at 17:00 in the lobby,Friendly,,,,
+E-105,lee.wong@example.com,Lee Wong,Welcome her to the events team,Starts on 23 March; first task is the April newsletter,Warm,"Welcome to the events team, Lee","Hi Lee,
+
+Welcome to the events team! We are glad you start on 23 March. Your first task will be the April newsletter, and we will walk you through it in your first week.
+
+Warm regards,
+Sam Rivera, Events team",Approved,

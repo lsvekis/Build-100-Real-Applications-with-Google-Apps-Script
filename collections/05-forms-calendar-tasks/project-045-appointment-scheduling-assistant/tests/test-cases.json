@@ -1,0 +1,370 @@
+{
+  "project": "p045",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Every request gets the right result",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "proposeAppointments",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Appointment Requests",
+          "range": "H1:L7",
+          "values": [
+            [
+              "Status",
+              "Option 1",
+              "Option 2",
+              "Option 3",
+              "Notes"
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-17T14:30:00.000Z"
+              },
+              {
+                "__date": "2026-03-19T20:30:00.000Z"
+              },
+              "",
+              ""
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-17T15:30:00.000Z"
+              },
+              {
+                "__date": "2026-03-19T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-20T13:00:00.000Z"
+              },
+              ""
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-20T14:00:00.000Z"
+              },
+              "",
+              "",
+              "Only 1 option(s) found."
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-19T17:00:00.000Z"
+              },
+              "",
+              "",
+              "Only 1 option(s) found."
+            ],
+            [
+              "No times available",
+              "",
+              "",
+              "",
+              "No free 30-minute time from Wed 18 Mar to Wed 18 Mar."
+            ],
+            [
+              "Check request",
+              "",
+              "",
+              "",
+              "Minutes must be a whole number from 15 to 240."
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Proposed times for 3 request(s), 1 with no free time, 1 to check. Nothing was booked."
+        }
+      ],
+      "explain": "Options, no times and check request."
+    },
+    {
+      "id": "t2",
+      "name": "The calendar is never changed",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "proposeAppointments",
+        "listFreeTimes"
+      ],
+      "expect": [
+        {
+          "type": "calendarUnchanged"
+        },
+        {
+          "type": "noInvites"
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t3",
+      "name": "Free times are right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "listFreeTimes",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Free Times",
+          "range": "A1:D8",
+          "values": [
+            [
+              "Day",
+              "From",
+              "To",
+              "Minutes"
+            ],
+            [
+              "Tue 17 Mar",
+              "10:15",
+              "12:45",
+              150
+            ],
+            [
+              "Tue 17 Mar",
+              "14:45",
+              "17:00",
+              135
+            ],
+            [
+              "Thu 19 Mar",
+              "09:00",
+              "09:15",
+              15
+            ],
+            [
+              "Thu 19 Mar",
+              "11:45",
+              "14:45",
+              180
+            ],
+            [
+              "Thu 19 Mar",
+              "16:15",
+              "17:00",
+              45
+            ],
+            [
+              "Fri 20 Mar",
+              "09:00",
+              "11:45",
+              165
+            ],
+            [
+              "Fri 20 Mar",
+              "13:15",
+              "13:45",
+              30
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "7 free time(s) from Tue 17 Mar to Sat 21 Mar."
+        }
+      ],
+      "explain": "Working hours minus busy times."
+    },
+    {
+      "id": "t4",
+      "name": "Impossible working hours stop the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "proposeAppointments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Day End must be after Day Start."
+        },
+        {
+          "type": "cell",
+          "sheet": "Appointment Requests",
+          "a1": "H3",
+          "value": ""
+        }
+      ],
+      "explain": "Fail before writing."
+    },
+    {
+      "id": "t5",
+      "name": "Running twice proposes nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "proposeAppointments",
+        "proposeAppointments"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Appointment Requests",
+          "range": "H1:L7",
+          "values": [
+            [
+              "Status",
+              "Option 1",
+              "Option 2",
+              "Option 3",
+              "Notes"
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-17T14:30:00.000Z"
+              },
+              {
+                "__date": "2026-03-19T20:30:00.000Z"
+              },
+              "",
+              ""
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-17T15:30:00.000Z"
+              },
+              {
+                "__date": "2026-03-19T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-20T13:00:00.000Z"
+              },
+              ""
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-20T14:00:00.000Z"
+              },
+              "",
+              "",
+              "Only 1 option(s) found."
+            ],
+            [
+              "Proposed",
+              {
+                "__date": "2026-03-19T17:00:00.000Z"
+              },
+              "",
+              "",
+              "Only 1 option(s) found."
+            ],
+            [
+              "No times available",
+              "",
+              "",
+              "",
+              "No free 30-minute time from Wed 18 Mar to Wed 18 Mar."
+            ],
+            [
+              "Check request",
+              "",
+              "",
+              "",
+              "Minutes must be a whole number from 15 to 240."
+            ]
+          ]
+        }
+      ],
+      "explain": "Rows with a Status are skipped."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: spaces, capitals, reversed dates",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "proposeAppointments",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Appointment Requests",
+          "a1": "H8",
+          "value": "Proposed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Appointment Requests",
+          "a1": "I8",
+          "value": {
+            "__date": "2026-03-17T19:00:00.000Z"
+          }
+        },
+        {
+          "type": "cell",
+          "sheet": "Appointment Requests",
+          "a1": "H9",
+          "value": "Check request"
+        },
+        {
+          "type": "cell",
+          "sheet": "Appointment Requests",
+          "a1": "L9",
+          "value": "Latest is before Earliest."
+        }
+      ],
+      "explain": "Messy requests still work or are explained."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupScheduling",
+        "setupScheduling",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Appointments",
+          "items": [
+            "Propose times→proposeAppointments",
+            "List free times→listFreeTimes"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Appointment Requests",
+          "rows": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Scheduling Settings",
+          "rows": 8
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Calendar: propose times for yourself",
+      "kind": "manual",
+      "manual": "Install the script, run setupScheduling, and run proposeAppointments. Compare the options with your real calendar: each should be free, inside working hours, with a buffer around your meetings. Check that no event was created.",
+      "explain": "Checked against a real calendar."
+    }
+  ]
+}

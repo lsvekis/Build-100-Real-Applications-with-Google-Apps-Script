@@ -1,0 +1,4 @@
+Rule,Phrase,Reason
+Banned,refund,Refunds are decided by Billing
+Banned,discount,Discounts need a manager
+Banned,guarantee,Replies never give guarantees

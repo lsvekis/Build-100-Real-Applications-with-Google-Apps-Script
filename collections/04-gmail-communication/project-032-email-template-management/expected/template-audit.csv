@@ -1,0 +1,7 @@
+Template,Category,Status,Variables,Issues,Ready
+Welcome,Onboarding,Active,"first_name, plan, company, agent",,Yes
+Renewal reminder,Billing,Active,"plan, renewal_date, first_name, company, agent",,Yes
+Late payment,Billing,Active,"company, first_name, amount_due, plan, agent",unknown variable {{amount_due}},No
+Spring promo,Marketing,Retired,first_name,unbalanced braces,No
+Feedback request,Support,Active,"first_name, agent",Subject is empty,No
+welcome,Onboarding,Active,first_name,duplicate name of row 2,No

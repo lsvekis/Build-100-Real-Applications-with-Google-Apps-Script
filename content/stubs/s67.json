@@ -1,0 +1,5 @@
+{"title": "Project 67 — API Response Validation and Error Reporter", "stubs": {
+"validateRecord": "  // Step 2: for each field rule, \"Record n: path is missing\" (unless optional) or \"Record n: path should be type but is …\".\n  return [];",
+"validateResponse": "  // Step 3: check the code (200), the content type (json), the JSON and the shape before the records; fail with a clear problem.\n  const data = JSON.parse(text);\n  const records = Array.isArray(data) ? data : [data];\n  const problems = [];\n  records.forEach((rec, i) => validateRecord(rec, endpoint.fields, i + 1).forEach(p => problems.push(p)));\n  return { result: problems.length ? \"Failed\" : \"Passed\", http: code, records: records.length, problems, warnings: [] };",
+"logProblems_": "  // Step 4: add one Error Log row per problem (When | Endpoint | URL | Problem), creating the sheet with a header the first time.\n  return 0;"
+}}

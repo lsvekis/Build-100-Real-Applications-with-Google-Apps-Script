@@ -1,0 +1,37 @@
+{
+  "label": "Unexpected values (numbers, spaces-only cells, padded headers)",
+  "sheets": {
+    "Raw Data": [
+      [
+        " Name ",
+        "Email",
+        "City",
+        "Phone"
+      ],
+      [
+        12345,
+        "x@y.com",
+        "paris",
+        ""
+      ],
+      [
+        "   ",
+        "   ",
+        "",
+        ""
+      ],
+      [
+        "bob",
+        "   ",
+        "rome",
+        ""
+      ],
+      [
+        "Cy  Young",
+        "CY@EXAMPLE.COM",
+        "",
+        5550199
+      ]
+    ]
+  }
+}

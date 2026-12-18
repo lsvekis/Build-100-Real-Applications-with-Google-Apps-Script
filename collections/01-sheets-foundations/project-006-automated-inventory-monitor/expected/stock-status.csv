@@ -1,0 +1,5 @@
+SKU,Product,Current Stock,Days of Cover,Status,Reorder Qty
+P-100,Printer Paper,35,7,OK,0
+P-200,Toner,3,6,Reorder,9
+P-300,Pens,40,4,Reorder,160
+P-400,Staples,0,0,Out of stock,30

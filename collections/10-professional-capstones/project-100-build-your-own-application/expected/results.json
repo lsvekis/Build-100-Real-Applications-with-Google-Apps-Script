@@ -1,0 +1,34 @@
+[
+  {
+    "label": "The claims page (simulated web app)",
+    "function": "doGet",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of runAllTests",
+    "function": "runAllTests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PASS a claim within the rules has no problems",
+      "PASS an unknown category is refused",
+      "PASS a claim over the limit is refused",
+      "PASS a receipt is needed over the receipt amount",
+      "PASS a zero amount is refused",
+      "PASS a future date is refused",
+      "PASS a claim older than 60 days is refused",
+      "PASS the next ID follows the highest number",
+      "PASS approvers are matched without case",
+      "PASS days are counted between date keys",
+      "10 passed, 0 failed"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

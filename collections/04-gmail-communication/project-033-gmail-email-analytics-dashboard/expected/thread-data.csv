@@ -1,0 +1,8 @@
+Thread ID,Subject,From,Domain,Received,Weekday,Messages,Unread,Attachments,First Reply (h),Status
+thread-login,Login problem,ben@lakeside.example,lakeside.example,2026-03-09 10:00:00,Monday,2,No,0,2.5,Answered
+thread-invoice,Invoice question,ana.silva@example.com,example.com,2026-03-10 09:30:00,Tuesday,2,No,1,24,Answered
+thread-dark,Feature request: dark mode,george.li@lilogistics.example,lilogistics.example,2026-03-12 11:00:00,Thursday,3,No,0,3,Answered
+thread-export,Cannot export report,farah@cedar.example,cedar.example,2026-03-12 15:00:00,Thursday,1,Yes,0,,Waiting
+thread-reset,Password reset,ben@lakeside.example,lakeside.example,2026-03-13 08:00:00,Friday,2,No,0,0.5,Answered
+thread-damaged,Order damaged,emma@harborfoods.example,harborfoods.example,2026-03-14 11:00:00,Saturday,1,Yes,1,,Waiting
+thread-login2,Login problem again,ben@lakeside.example,lakeside.example,2026-03-15 16:00:00,Sunday,1,Yes,0,,Waiting

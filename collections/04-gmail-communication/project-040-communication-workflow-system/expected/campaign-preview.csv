@@ -1,0 +1,9 @@
+Campaign,Email,Name,Subject,Check
+SPRING-26,ana.silva@example.com,Ana Silva,Spring update for Lakeside Foods,Ready
+SPRING-26,farah@cedar.example,Farah Haddad,Spring update for Cedar Studio,Ready
+SPRING-26,george.li@lilogistics.example,George Li,,Skipped: opted out
+SPRING-26,keiko@sato.example,Keiko Sato,Spring update for Sato Design,Ready
+SPRING-26,luis.ortega example.org,Luis Ortega,,Skipped: invalid email
+SPRING-26,maya.chen@example.com,Maya Chen,,Skipped: already prepared
+SPRING-26,priya.nair@example.com,Nair,,Skipped: missing First Name
+PARTNER-Q2,,,,Blocked: template T-PARTNER is not approved

@@ -1,0 +1,6 @@
+Variable,Source Column,Default,Format
+first_name,Name,there,first word
+company,Company,your team,text
+plan,Plan,,text
+renewal_date,Renewal Date,soon,Date (long)
+agent,,Maya,text

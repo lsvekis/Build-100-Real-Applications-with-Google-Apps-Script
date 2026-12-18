@@ -1,0 +1,112 @@
+{
+  "label": "Sample (Team Drive Practice: 7 files in 4 folders)",
+  "sheets": {
+    "Drive Explorer": [
+      [
+        "Path",
+        "Name",
+        "Type",
+        "Size (KB)",
+        "Modified",
+        "Owner",
+        "ID"
+      ]
+    ]
+  },
+  "props": {
+    "EXPLORER_FOLDER_ID": "virtual-folder-team"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-team",
+        "name": "Team Drive Practice",
+        "updated": "2026-03-12T18:00:00Z"
+      },
+      {
+        "id": "virtual-folder-projects",
+        "name": "Projects",
+        "parent": "virtual-folder-team",
+        "updated": "2026-03-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-archive",
+        "name": "Archive 2025",
+        "parent": "virtual-folder-projects",
+        "updated": "2025-12-19T17:00:00Z"
+      },
+      {
+        "id": "virtual-folder-clients",
+        "name": "Shared with clients",
+        "parent": "virtual-folder-team",
+        "updated": "2026-03-12T18:00:00Z",
+        "owner": "ana@example.com"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-handbook",
+        "name": "Team Handbook",
+        "parent": "virtual-folder-team",
+        "doc": "! Team Handbook\nHow we work.",
+        "updated": "2026-03-02T15:30:00Z"
+      },
+      {
+        "id": "virtual-file-budget",
+        "name": "Budget 2026.xlsx",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 49152,
+        "updated": "2026-02-20T14:10:00Z"
+      },
+      {
+        "id": "virtual-file-logo",
+        "name": "logo.png",
+        "parent": "virtual-folder-team",
+        "mimeType": "image/png",
+        "size": 20480,
+        "updated": "2025-11-12T16:45:00Z"
+      },
+      {
+        "id": "virtual-file-brief",
+        "name": "Website Brief",
+        "parent": "virtual-folder-projects",
+        "doc": "! Website Brief",
+        "updated": "2026-03-10T13:20:00Z"
+      },
+      {
+        "id": "virtual-file-launch",
+        "name": "Launch Plan.pdf",
+        "parent": "virtual-folder-projects",
+        "mimeType": "application/pdf",
+        "size": 153600,
+        "updated": "2026-01-15T20:00:00Z"
+      },
+      {
+        "id": "virtual-file-oldprop",
+        "name": "Old Proposal.docx",
+        "parent": "virtual-folder-archive",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 30720,
+        "updated": "2025-06-30T19:00:00Z"
+      },
+      {
+        "id": "virtual-file-prices",
+        "name": "Price List.csv",
+        "parent": "virtual-folder-clients",
+        "mimeType": "text/csv",
+        "text": "Item,Price\nAudit,1200",
+        "size": 2048,
+        "updated": "2026-03-12T18:00:00Z",
+        "owner": "ana@example.com",
+        "mine": "edit"
+      },
+      {
+        "id": "virtual-file-personal",
+        "name": "Personal notes",
+        "doc": "! Notes",
+        "updated": "2026-03-01T12:00:00Z"
+      }
+    ]
+  }
+}

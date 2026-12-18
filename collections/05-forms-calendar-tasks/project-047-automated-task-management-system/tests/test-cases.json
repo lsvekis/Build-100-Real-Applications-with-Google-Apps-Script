@@ -1,0 +1,296 @@
+{
+  "project": "p047",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sync is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncTasks",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Task Sheet",
+          "range": "F1:I9",
+          "values": [
+            [
+              "Done",
+              "Task ID",
+              "Sync Status",
+              "Last Synced"
+            ],
+            [
+              "",
+              "task-t101",
+              "Unchanged",
+              {
+                "__date": "2026-03-09T14:00:00.000Z"
+              }
+            ],
+            [
+              "Yes",
+              "task-t102",
+              "Completed in Tasks",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "",
+              "task-t103",
+              "Updated: due",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "",
+              "virtual-task-0001",
+              "Created",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "",
+              "virtual-task-0002",
+              "Created",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "Yes",
+              "virtual-task-0003",
+              "Created",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "",
+              "",
+              "Error: Title is empty",
+              ""
+            ],
+            [
+              "",
+              "",
+              "Error: Due must be a date or empty",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Synced Team Actions: 3 created, 1 updated, 1 completed in Tasks, 1 unchanged, 2 error(s). Nothing was deleted."
+        }
+      ],
+      "explain": "Create, patch, pull, errors."
+    },
+    {
+      "id": "t2",
+      "name": "Google Tasks ends up right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncTasks",
+      "expect": [
+        {
+          "type": "taskCount",
+          "list": "Team Actions",
+          "count": 6
+        },
+        {
+          "type": "task",
+          "title": "Order name badges",
+          "due": "2026-03-20"
+        },
+        {
+          "type": "task",
+          "title": "Send agenda",
+          "status": "completed"
+        },
+        {
+          "type": "taskCount",
+          "list": "My Tasks",
+          "count": 1
+        }
+      ],
+      "explain": "Other lists are untouched."
+    },
+    {
+      "id": "t3",
+      "name": "Syncing twice changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncTasks",
+        "syncTasks"
+      ],
+      "expect": [
+        {
+          "type": "taskCount",
+          "list": "Team Actions",
+          "count": 6
+        },
+        {
+          "type": "log",
+          "equals": "Synced Team Actions: 0 created, 0 updated, 0 completed in Tasks, 6 unchanged, 2 error(s). Nothing was deleted."
+        }
+      ],
+      "explain": "IDs remember."
+    },
+    {
+      "id": "t4",
+      "name": "A missing list stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "syncTasks",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Task list not found: Ops Board"
+        },
+        {
+          "type": "tasksUnchanged"
+        }
+      ],
+      "explain": "No silent new list."
+    },
+    {
+      "id": "t5",
+      "name": "The owner summary is right",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncTasks",
+        "summarizeTasks"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Task Summary",
+          "range": "A1:E5",
+          "values": [
+            [
+              "Owner",
+              "Open",
+              "Overdue",
+              "Due in 7 Days",
+              "Completed"
+            ],
+            [
+              "Sam Rivera",
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              "Dana Kim",
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              "Keiko Sato",
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              "Priya Nair",
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "6 tasks: 4 open (1 overdue, 2 due in 7 days), 2 completed."
+        }
+      ],
+      "explain": "Open, overdue, soon, completed."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: spaces, done typed in lower case, a hand-made task",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "syncTasks",
+      "expect": [
+        {
+          "type": "task",
+          "title": "Print handouts",
+          "status": "completed",
+          "notesIncludes": "Owner: Dana Kim"
+        },
+        {
+          "type": "task",
+          "title": "Added by hand in Google Tasks",
+          "status": "needsAction"
+        },
+        {
+          "type": "cell",
+          "sheet": "Task Sheet",
+          "a1": "H11",
+          "value": "Created"
+        }
+      ],
+      "explain": "Messy rows work; other tasks are left alone."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTaskSheets",
+        "setupTaskSheets",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Tasks",
+          "items": [
+            "Sync with Google Tasks→syncTasks",
+            "Summarize by owner→summarizeTasks"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Task Sheet",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Tasks: a practice list",
+      "kind": "manual",
+      "manual": "Enable the Tasks service (Services → Google Tasks API), run setupTaskSheets and syncTasks. Open Google Tasks: a Practice Task Sheet list has two tasks. Complete one on your phone or in Gmail's side panel and sync again: Done becomes Yes. Delete the practice list yourself afterwards.",
+      "explain": "Checked with real Google Tasks."
+    }
+  ]
+}

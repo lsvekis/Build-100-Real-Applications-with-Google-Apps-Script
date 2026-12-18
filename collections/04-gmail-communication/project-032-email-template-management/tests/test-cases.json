@@ -1,0 +1,316 @@
+{
+  "project": "p032",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The audit finds every kind of issue",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Template Audit",
+          "values": [
+            [
+              "Template",
+              "Category",
+              "Status",
+              "Variables",
+              "Issues",
+              "Ready"
+            ],
+            [
+              "Welcome",
+              "Onboarding",
+              "Active",
+              "first_name, plan, company, agent",
+              "",
+              "Yes"
+            ],
+            [
+              "Renewal reminder",
+              "Billing",
+              "Active",
+              "plan, renewal_date, first_name, company, agent",
+              "",
+              "Yes"
+            ],
+            [
+              "Late payment",
+              "Billing",
+              "Active",
+              "company, first_name, amount_due, plan, agent",
+              "unknown variable {{amount_due}}",
+              "No"
+            ],
+            [
+              "Spring promo",
+              "Marketing",
+              "Retired",
+              "first_name",
+              "unbalanced braces",
+              "No"
+            ],
+            [
+              "Feedback request",
+              "Support",
+              "Active",
+              "first_name, agent",
+              "Subject is empty",
+              "No"
+            ],
+            [
+              "welcome",
+              "Onboarding",
+              "Active",
+              "first_name",
+              "duplicate name of row 2",
+              "No"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Audited 6 templates: 2 ready, 4 not ready."
+        }
+      ],
+      "explain": "Unknown variable, braces, empty subject, duplicate."
+    },
+    {
+      "id": "t2",
+      "name": "Preview fills variables and reports defaults",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewTemplate",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Template Preview",
+          "values": [
+            [
+              "Field",
+              "Value"
+            ],
+            [
+              "Template",
+              "Renewal reminder"
+            ],
+            [
+              "To",
+              "ben@lakeside.example"
+            ],
+            [
+              "Subject",
+              "Your Basic plan renews on April 15, 2026"
+            ],
+            [
+              "Body",
+              "Hi Ben,\n\nYour Basic plan for your team renews on April 15, 2026. Reply if you would like to change plans first.\n\nMaya, Customer Success"
+            ],
+            [
+              "Defaults used",
+              "company"
+            ],
+            [
+              "Issues",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Preview of Renewal reminder for ben@lakeside.example · ready. No draft was created."
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "No Gmail changes."
+    },
+    {
+      "id": "t3",
+      "name": "A ready template becomes one logged draft",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createTemplateDraft",
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Template Log",
+          "values": [
+            [
+              "Time",
+              "Template",
+              "To",
+              "Subject",
+              "Draft ID"
+            ],
+            [
+              "2026-03-16 09:00",
+              "Renewal reminder",
+              "ben@lakeside.example",
+              "Your Basic plan renews on April 15, 2026",
+              "r-0101"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Draft r-0101 created from Renewal reminder for ben@lakeside.example. Nothing was sent."
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Draft and log."
+    },
+    {
+      "id": "t4",
+      "name": "Templates that are not ready are refused",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Template Settings",
+          "a1": "B2",
+          "value": "Spring promo"
+        }
+      ],
+      "run": "createTemplateDraft",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Template Spring promo is not ready: status is Retired; unbalanced braces"
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "Status and structure."
+    },
+    {
+      "id": "t5",
+      "name": "The same draft is never made twice",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "createTemplateDraft",
+        "createTemplateDraft"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Template Log",
+          "rows": 2
+        }
+      ],
+      "explain": "The log guards."
+    },
+    {
+      "id": "t6",
+      "name": "An unknown format stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Variables row 5: unknown Format \"Date (long)\"."
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: spaces in braces, Draft status, repeated variables",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "auditTemplates",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Template Audit",
+          "a1": "D9",
+          "value": "first_name, agent"
+        },
+        {
+          "type": "cell",
+          "sheet": "Template Audit",
+          "a1": "F8",
+          "value": "No"
+        },
+        {
+          "type": "cell",
+          "sheet": "Template Audit",
+          "a1": "E10",
+          "value": "unknown variable {{holiday_date}}"
+        },
+        {
+          "type": "log",
+          "equals": "Audited 9 templates: 3 ready, 6 not ready."
+        }
+      ],
+      "explain": "Real libraries are messy."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTemplates",
+        "setupTemplates",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Templates",
+          "items": [
+            "Audit templates→auditTemplates",
+            "Preview for one contact→previewTemplate",
+            "Create draft for one contact→createTemplateDraft"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Templates",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Gmail: one draft per template and person",
+      "kind": "manual",
+      "manual": "Install the script, run setupTemplates, audit (Payment reminder is not ready), preview Welcome, create the draft, and check it in Gmail Drafts. Run Create draft again and confirm no second draft appears. Delete the practice draft.",
+      "explain": "Real drafts are checked in Gmail."
+    }
+  ]
+}

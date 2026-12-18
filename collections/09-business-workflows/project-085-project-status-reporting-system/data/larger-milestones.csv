@@ -1,0 +1,19 @@
+Project ID,Milestone,Due,Completed,Owner
+P-1,Wireframes,2026-03-06 11:00:00,2026-03-05 11:00:00,Maya Chen
+P-1,Launch,2026-04-30 12:00:00,,Maya Chen
+P-1,Visual design,2026-03-20 12:00:00,,Ana Silva
+P-1,Content ready,2026-03-27 12:00:00,,Ben Okafor
+P-1,Build pages,2026-04-17 12:00:00,,Ben Okafor
+P-2,Sign lease,2026-02-27 11:00:00,2026-02-26 11:00:00,Omar Haddad
+P-2,Book movers,2026-03-06 11:00:00,2026-03-09 12:00:00,Omar Haddad
+P-2,Move day,2026-03-13 12:00:00,,Omar Haddad
+P-3,Choose vendor,2026-03-02 11:00:00,2026-03-02 11:00:00,Lena Park
+P-3,Data migration,2026-03-11 12:00:00,,Raj Patel
+P-3,Testing,2026-04-15 12:00:00,,Lena Park
+P-3,Go-live,2026-05-15 12:00:00,,Lena Park
+P-4,Draft,2026-03-06 11:00:00,2026-03-04 11:00:00,Maya Chen
+P-4,Review,2026-03-13 12:00:00,2026-03-12 12:00:00,Ana Silva
+P-4,Print,2026-03-27 12:00:00,2026-03-13 12:00:00,Maya Chen
+P-5,Requirements,2026-03-10 12:00:00,,Omar Haddad
+P-6,Questions agreed,2026-03-18 12:00:00,,Ana Silva
+P-9,Kick-off,2026-03-17 12:00:00,,Raj Patel

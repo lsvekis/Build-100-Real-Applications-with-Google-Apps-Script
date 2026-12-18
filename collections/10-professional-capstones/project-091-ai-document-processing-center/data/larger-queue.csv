@@ -1,0 +1,4 @@
+File ID,File name,Last updated,Type,Data,Confidence,Status,Decision
+virtual-doc-adatum,INV-2026-027 Adatum,2026-03-09 12:00:00,Invoice,"{""Vendor"":""Adatum IT"",""Invoice number"":""INV-2026-027"",""Total"":320,""Due date"":""2026-03-30""}",High,Recorded,Approve
+virtual-doc-cleaning,Cleaning contract,2026-03-12 06:30:00,Contract,"{""Party"":""Contoso Cleaning Ltd."",""Start date"":""2026-04-01"",""End date"":""2027-03-31"",""Value"":18000}",High,Ready for review,Reject
+virtual-file-fabrikam,Fabrikam invoice.txt,2026-03-14 05:00:00,Invoice,"{""Vendor"":""Fabrikam Catering"",""Invoice number"":""F-5521"",""Total"":960}",Medium,Needs review: Due date is missing; confidence Medium,Approve

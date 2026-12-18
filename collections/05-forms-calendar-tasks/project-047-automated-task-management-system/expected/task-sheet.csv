@@ -1,0 +1,9 @@
+Task Key,Title,Owner,Due,Notes,Done,Task ID,Sync Status,Last Synced
+T-101,Book venue for offsite,Sam Rivera,2026-03-13,,,task-t101,Unchanged,2026-03-09 10:00:00
+T-102,Send agenda,Dana Kim,2026-03-18,,Yes,task-t102,Completed in Tasks,2026-03-16 09:00:00
+T-103,Order name badges,Keiko Sato,2026-03-20,,,task-t103,Updated: due,2026-03-16 09:00:00
+T-104,Prepare slides,Dana Kim,2026-03-17,Use the new template,,virtual-task-0001,Created,2026-03-16 09:00:00
+T-105,Collect feedback,Priya Nair,2026-03-23,,,virtual-task-0002,Created,2026-03-16 09:00:00
+T-106,Update budget sheet,Sam Rivera,2026-03-12,,Yes,virtual-task-0003,Created,2026-03-16 09:00:00
+T-107,,Omar Haddad,2026-03-20,,,,Error: Title is empty,
+T-108,Call caterer,Omar Haddad,next week,,,,Error: Due must be a date or empty,

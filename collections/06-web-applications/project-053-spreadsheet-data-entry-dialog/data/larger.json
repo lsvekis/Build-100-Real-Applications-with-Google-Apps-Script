@@ -1,0 +1,108 @@
+{
+  "label": "Larger (repeated and spaced categories, an empty row, a lower-case employee)",
+  "sheets": {
+    "Expenses": [
+      [
+        "Date",
+        "Employee",
+        "Category",
+        "Amount",
+        "Description",
+        "Receipt",
+        "Entered by"
+      ],
+      [
+        "2026-03-02",
+        "Ana Silva",
+        "Travel",
+        184.2,
+        "Train to Montreal",
+        "Yes",
+        "ana@example.com"
+      ],
+      [
+        "2026-03-05",
+        "Ben Okafor",
+        "Meals",
+        38.75,
+        "Team lunch",
+        "No",
+        "ben@example.com"
+      ],
+      [
+        "2026-03-10",
+        "Keiko Tanaka",
+        "Software",
+        29.99,
+        "Diagram tool (monthly)",
+        "Yes",
+        "keiko@example.com"
+      ],
+      [
+        "2026-02-20",
+        " ben okafor ",
+        "Travel",
+        412,
+        "Flight to Halifax",
+        "Yes",
+        "ben@example.com"
+      ],
+      [
+        "2026-03-11",
+        "Dana Roy",
+        "Supplies",
+        18.4,
+        "Notebooks",
+        "No",
+        "dana@example.com"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "2026-03-13",
+        "Ana Silva",
+        "Meals",
+        74.99,
+        "Client dinner",
+        "No",
+        "ana@example.com"
+      ]
+    ],
+    "Categories": [
+      [
+        "Category"
+      ],
+      [
+        "Travel"
+      ],
+      [
+        " Meals "
+      ],
+      [
+        "Meals"
+      ],
+      [
+        ""
+      ],
+      [
+        "Supplies"
+      ],
+      [
+        "Software"
+      ],
+      [
+        "Training"
+      ],
+      [
+        "Books"
+      ]
+    ]
+  }
+}

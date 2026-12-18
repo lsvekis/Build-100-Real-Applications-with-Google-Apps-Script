@@ -1,0 +1,12 @@
+{
+  "timeZone": "America/Toronto",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/calendar",
+    "https://mail.google.com/",
+    "https://www.googleapis.com/auth/script.scriptapp"
+  ]
+}

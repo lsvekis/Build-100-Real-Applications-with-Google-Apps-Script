@@ -1,0 +1,6 @@
+Name,Category,Document ID,Status,Placeholders,Issues,Last Checked
+Welcome Letter,Letters,virtual-template-welcome,Active,,,
+Invoice,Invoices,virtual-template-invoice,Active,,,
+Proposal - Standard,Proposals,virtual-template-proposal,Active,,,
+Old Letter 2024,Letters,virtual-template-old,Retired,Name,OK,2025-11-03
+Certificate,Certificates,virtual-template-deleted,Active,,,

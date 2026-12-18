@@ -1,0 +1,5 @@
+{"title": "Project 84 — Customer Relationship Management System", "stubs": {
+"messagesWith_": "  // Step 2: search Gmail for {from:<email> to:<email>} newer_than:<searchDays>d and return one { id, date, direction (In when the contact sent it, otherwise Out), subject } per message that involves the address.\n  return [];",
+"followUp_": "  // Step 3: closed stages → \"Closed (<stage>)\"; an open task → keep it; a completed task → next = completed + followUpDays; no date → last contact (or today) + followUpDays; within the horizon → create one task; otherwise \"Scheduled <date>\".\n  return { next: r[CC.next], taskId: String(r[CC.taskId]).trim(), status: \"Not scheduled yet\" };",
+"pipelineSummary": "  // Step 4: write Stage | Contacts | Follow-ups due (open stages, next follow-up today or earlier) to the Pipeline sheet and log the counts.\n  console.log(\"The pipeline summary is not built yet.\");\n  return [];"
+}}

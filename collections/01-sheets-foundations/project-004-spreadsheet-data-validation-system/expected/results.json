@@ -1,0 +1,75 @@
+[
+  {
+    "label": "Validation Report",
+    "function": "validateData",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"checked\":5,\"validRows\":1,\"issues\":7}"
+    ],
+    "sheet": "Validation Report",
+    "values": [
+      [
+        "Row",
+        "Field",
+        "Value",
+        "Problem"
+      ],
+      [
+        3,
+        "Email",
+        "grace@example",
+        "Not a valid email address"
+      ],
+      [
+        3,
+        "Category",
+        "wholesale",
+        "Inconsistent category: use Wholesale"
+      ],
+      [
+        4,
+        "Name",
+        "",
+        "Required value is missing"
+      ],
+      [
+        4,
+        "Amount",
+        "n/a",
+        "Not a number"
+      ],
+      [
+        5,
+        "Amount",
+        -50,
+        "Below minimum 0"
+      ],
+      [
+        5,
+        "ID",
+        "C001",
+        "Duplicate of row 2"
+      ],
+      [
+        6,
+        "Category",
+        "Partner",
+        "Unknown category"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "validateData",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"checked\":5,\"validRows\":1,\"issues\":7}"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

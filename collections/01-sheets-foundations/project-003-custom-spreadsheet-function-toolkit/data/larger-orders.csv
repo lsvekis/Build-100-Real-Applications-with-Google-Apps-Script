@@ -1,0 +1,11 @@
+Item,Qty,Unit Price,Discount %,Customer
+Laptop,2,1200,10,  ada   lovelace 
+Monitor,3,450,0,GRACE HOPPER
+Keyboard,5,30,20,linus torvalds
+Headset,1,199.99,5,margaret hamilton
+Mouse,10,25,0,alan turing
+Dock,2,180,15,katherine johnson
+Webcam,4,75.5,0,tim berners-lee
+Chair,6,210,12.5,barbara liskov
+Desk,1,640,0,ken thompson
+Cable,20,4.99,0,dennis ritchie

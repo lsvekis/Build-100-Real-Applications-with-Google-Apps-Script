@@ -1,0 +1,341 @@
+{
+  "project": "p029",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sharing audit is written",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Sharing Audit",
+          "values": [
+            [
+              "File",
+              "Folder",
+              "Owner",
+              "Link Sharing",
+              "Link Permission",
+              "Editors",
+              "Viewers",
+              "Outside People",
+              "Risk",
+              "Findings",
+              "Link",
+              "ID"
+            ],
+            [
+              "Price list.xlsx",
+              "Client Work",
+              "learner@example.com",
+              "ANYONE_WITH_LINK",
+              "EDIT",
+              "",
+              "",
+              "",
+              "High",
+              "Anyone with the link can edit",
+              "virtual://drive/virtual-file-prices",
+              "virtual-file-prices"
+            ],
+            [
+              "Website copy",
+              "Client Work",
+              "learner@example.com",
+              "ANYONE",
+              "VIEW",
+              "",
+              "",
+              "",
+              "High",
+              "Public on the web",
+              "virtual://docs/virtual-file-web",
+              "virtual-file-web"
+            ],
+            [
+              "Design mockups",
+              "Client Work / Partners",
+              "learner@example.com",
+              "PRIVATE",
+              "",
+              "studio@freelance.dev",
+              "buyer@northwind.com",
+              "studio@freelance.dev, buyer@northwind.com",
+              "Medium",
+              "1 editor(s) outside example.com · 1 viewer(s) outside example.com",
+              "virtual://drive/virtual-file-mock",
+              "virtual-file-mock"
+            ],
+            [
+              "Northwind contract.pdf",
+              "Client Work / Finance",
+              "learner@example.com",
+              "PRIVATE",
+              "",
+              "anna@example.com",
+              "buyer@northwind.com",
+              "buyer@northwind.com",
+              "Medium",
+              "1 viewer(s) outside example.com",
+              "virtual://drive/virtual-file-contract",
+              "virtual-file-contract"
+            ],
+            [
+              "Budget 2026",
+              "Client Work / Finance",
+              "learner@example.com",
+              "PRIVATE",
+              "",
+              "anna@example.com, ben@example.com, chris@example.com, dana@example.com, eli@example.com, fay@example.com",
+              "",
+              "",
+              "Low",
+              "6 editors (more than 5)",
+              "virtual://drive/virtual-file-budget",
+              "virtual-file-budget"
+            ],
+            [
+              "Lakeside brief",
+              "Client Work / Partners",
+              "partner@lakeside.com",
+              "PRIVATE",
+              "",
+              "(not visible)",
+              "(not visible)",
+              "",
+              "Low",
+              "Owned outside example.com · Editors and viewers not visible: you can only view this file",
+              "virtual://docs/virtual-file-brief",
+              "virtual-file-brief"
+            ],
+            [
+              "Logo.png",
+              "Client Work",
+              "learner@example.com",
+              "PRIVATE",
+              "",
+              "",
+              "",
+              "",
+              "OK",
+              "",
+              "virtual://drive/virtual-file-logo",
+              "virtual-file-logo"
+            ],
+            [
+              "Shared drive handbook",
+              "Client Work / Partners",
+              "(shared drive)",
+              "PRIVATE",
+              "",
+              "anna@example.com",
+              "",
+              "",
+              "OK",
+              "",
+              "virtual://docs/virtual-file-shared",
+              "virtual-file-shared"
+            ],
+            [
+              "Team notes",
+              "Client Work",
+              "learner@example.com",
+              "DOMAIN_WITH_LINK",
+              "VIEW",
+              "anna@example.com",
+              "",
+              "",
+              "OK",
+              "",
+              "virtual://docs/virtual-file-team",
+              "virtual-file-team"
+            ]
+          ]
+        }
+      ],
+      "explain": "Risk, reasons, highest first."
+    },
+    {
+      "id": "t2",
+      "name": "Outside people are listed once each",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "People Outside",
+          "values": [
+            [
+              "Email",
+              "Access",
+              "Files",
+              "File Names"
+            ],
+            [
+              "buyer@northwind.com",
+              "View",
+              2,
+              "Northwind contract.pdf, Design mockups"
+            ],
+            [
+              "studio@freelance.dev",
+              "Edit",
+              1,
+              "Design mockups"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Audited 9 files: 2 high, 2 medium, 2 low, 3 OK · 2 people outside example.com. Nothing was changed."
+        }
+      ],
+      "explain": "Grouped by person."
+    },
+    {
+      "id": "t3",
+      "name": "The audit never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t4",
+      "name": "Hidden sharing details are reported, not guessed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Lakeside brief' && r[5] === '(not visible)' && r[6] === '(not visible)' && r[8] === 'Low')",
+          "expected": "(not visible), Low"
+        }
+      ],
+      "explain": "Respects the executing user's permissions."
+    },
+    {
+      "id": "t5",
+      "name": "An invalid domain stops the audit",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Audit Settings: Company Domain must look like example.com."
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Link editing and public files are High",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Price list.xlsx' && r[8] === 'High')",
+          "expected": "Price list.xlsx is High"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Website copy' && r[8] === 'High')",
+          "expected": "Website copy is High"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Team notes' && r[8] === 'OK')",
+          "expected": "Team notes is OK"
+        }
+      ],
+      "explain": "Domain sharing is internal."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: link comments, capitals, domain sharing",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "auditSharing",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Survey results' && r[8] === 'Medium' && r[9] === 'Anyone with the link can comment')",
+          "expected": "link commenting is Medium"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Payroll 2024.xlsx' && r[7] === 'accountant@books.ca')",
+          "expected": "Anna@Example.COM is inside"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Sharing Audit').some(r => r[0] === 'Holiday schedule' && r[8] === 'OK')",
+          "expected": "Holiday schedule is OK"
+        }
+      ],
+      "explain": "Edge cases."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup fills in the domain once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupAudit",
+        "setupAudit"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "cell",
+          "sheet": "Audit Settings",
+          "a1": "B2",
+          "value": "example.com"
+        },
+        {
+          "type": "prop",
+          "key": "AUDIT_FOLDER_ID",
+          "value": "root"
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: read-only and accurate",
+      "kind": "manual",
+      "manual": "Install the script with the provided appsscript.json, point AUDIT_FOLDER_ID at a folder you know, run auditSharing and read the authorization screen (read-only Drive). Compare three rows with each file's Share dialog in Drive, including one file someone else owns.",
+      "explain": "Real sharing can only be checked in Drive."
+    }
+  ]
+}

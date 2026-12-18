@@ -1,0 +1,221 @@
+{
+  "label": "Sample (three workflows, six items; purchase validated yesterday)",
+  "sheets": {
+    "Items": [
+      [
+        "ID",
+        "Workflow",
+        "Name",
+        "Email",
+        "Amount",
+        "Route",
+        "Status",
+        "Done steps",
+        "Log"
+      ],
+      [
+        "I-1",
+        "purchase",
+        "Desk lamp",
+        "ana.silva@riverside.example",
+        45,
+        "",
+        "",
+        0,
+        ""
+      ],
+      [
+        "I-2",
+        "purchase",
+        "Laptop",
+        "ben.okafor@riverside.example",
+        1800,
+        "",
+        "",
+        0,
+        ""
+      ],
+      [
+        "I-3",
+        "onboarding",
+        "Maya Chen",
+        "maya.chen@riverside.example",
+        "",
+        "",
+        "",
+        0,
+        ""
+      ],
+      [
+        "I-4",
+        "purchase",
+        "Headset",
+        "not-an-email",
+        60,
+        "",
+        "",
+        0,
+        ""
+      ],
+      [
+        "I-5",
+        "purchase",
+        "Notebooks",
+        "luis.ortega@riverside.example",
+        20,
+        "Team budget",
+        "Done",
+        6,
+        ""
+      ],
+      [
+        "I-6",
+        "purchase",
+        "Office chair",
+        "keiko.sato@riverside.example",
+        240,
+        "Team budget",
+        "",
+        5,
+        ""
+      ]
+    ],
+    "Workflows": [
+      [
+        "Workflow",
+        "Step",
+        "Action",
+        "Field",
+        "Value"
+      ],
+      [
+        "purchase",
+        1,
+        "require",
+        "Name",
+        ""
+      ],
+      [
+        "purchase",
+        2,
+        "check",
+        "Email",
+        "email"
+      ],
+      [
+        "purchase",
+        3,
+        "check",
+        "Amount",
+        "number>0"
+      ],
+      [
+        "purchase",
+        4,
+        "check",
+        "Amount",
+        "max:1000"
+      ],
+      [
+        "purchase",
+        5,
+        "set",
+        "Route",
+        "Team budget"
+      ],
+      [
+        "purchase",
+        6,
+        "copyTo",
+        "",
+        "Orders"
+      ],
+      [
+        "onboarding",
+        1,
+        "require",
+        "Email",
+        ""
+      ],
+      [
+        "onboarding",
+        2,
+        "stamp",
+        "Route",
+        ""
+      ],
+      [
+        "onboarding",
+        3,
+        "set",
+        "Log",
+        "IT setup for {{Name}}"
+      ],
+      [
+        "expenses",
+        1,
+        "check",
+        "Amount",
+        "below:500"
+      ],
+      [
+        "expenses",
+        3,
+        "sendEmail",
+        "Email",
+        "Approved"
+      ]
+    ],
+    "Actions": [
+      [
+        "Action",
+        "Approved",
+        "Note"
+      ],
+      [
+        "require",
+        "Yes",
+        "Checks a field is filled in"
+      ],
+      [
+        "check",
+        "Yes",
+        "Checks a field against a rule"
+      ],
+      [
+        "set",
+        "Yes",
+        "Writes a value into a field"
+      ],
+      [
+        "copyTo",
+        "Yes",
+        "Copies the item to another sheet once"
+      ],
+      [
+        "stamp",
+        "No",
+        "Writes the time into a field; waiting for review"
+      ]
+    ],
+    "Orders": [
+      [
+        "ID",
+        "Name",
+        "Amount",
+        "Route"
+      ],
+      [
+        "I-6",
+        "Office chair",
+        240,
+        "Team budget"
+      ]
+    ]
+  },
+  "props": {
+    "script": {
+      "WF_purchase": "F665cab8"
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "project": "p095",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "A request that fits becomes a draft Doc",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDrafts",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Drafts: 1 ready for review, 2 to check, 0 waiting, 0 failed (1407 tokens). Nothing reaches learners until a reviewer approves."
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "G2",
+          "value": "virtual-doc-0001"
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-0001",
+          "includes": [
+            "AI draft for review. Not approved for learners.",
+            "Answer key",
+            "1. A. SUM adds every cell in the range."
+          ]
+        },
+        {
+          "type": "fileCount",
+          "folder": "virtual-folder-lessons",
+          "count": 3
+        }
+      ],
+      "explain": "One Doc, in the drafts folder."
+    },
+    {
+      "id": "t2",
+      "name": "A request that cannot be met is never sent",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDrafts",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F4",
+          "value": "Check: Minutes must be a whole number from 10 to 90"
+        },
+        {
+          "type": "requestCount",
+          "count": 2
+        },
+        {
+          "type": "js",
+          "expr": "state.http.requests.every(function (r) { return r.payload.indexOf('Writing meeting notes') < 0; })",
+          "label": "No request mentions L-3"
+        }
+      ],
+      "explain": "Checked first."
+    },
+    {
+      "id": "t3",
+      "name": "A sent-back lesson is drafted again with the note",
+      "kind": "local",
+      "runs": [
+        "applyReviews",
+        "generateDrafts"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F6",
+          "value": "Ready for review"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H6",
+          "value": 2
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "J6",
+          "value": ""
+        },
+        {
+          "type": "request",
+          "method": "POST",
+          "payloadIncludes": "Reviewer note: Use examples from a retail store."
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-0002",
+          "includes": "retail store"
+        }
+      ],
+      "explain": "Version 2 follows the note."
+    },
+    {
+      "id": "t4",
+      "name": "Reviews are applied once",
+      "kind": "local",
+      "runs": [
+        "applyReviews",
+        "applyReviews"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Reviews: 0 approved, 0 sent back, 0 to check (Revise needs a reviewer note). Nothing was shared or published."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Library",
+          "rows": 2
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-l4",
+          "includes": "Approved by learner@example.com on 16 March 2026."
+        }
+      ],
+      "explain": "Approved rows are not reviewed again."
+    },
+    {
+      "id": "t5",
+      "name": "A stopped run does not duplicate the Library",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "applyReviews",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Library",
+          "rows": 3
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F5",
+          "value": "Approved"
+        }
+      ],
+      "explain": "L-4 v1 was already recorded."
+    },
+    {
+      "id": "t6",
+      "name": "A lesson that breaks the rules is not written",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateDrafts",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F2",
+          "value": "Check: objective 3 has no quiz question; links are not accepted; resources are titles to look up"
+        },
+        {
+          "type": "fileCount",
+          "folder": "virtual-folder-lessons",
+          "count": 2
+        }
+      ],
+      "explain": "Checked before writing."
+    },
+    {
+      "id": "t7",
+      "name": "The key is a header and never logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDrafts",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "Topic: Spreadsheet formulas basics"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Secrets stay in Script Properties."
+    },
+    {
+      "id": "t8",
+      "name": "Larger requests are checked",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateDrafts",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F8",
+          "value": "Check: list 2 to 5 objectives, one per line"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F9",
+          "value": "Check: add a topic"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "F7",
+          "value": "Approved"
+        }
+      ],
+      "explain": "Approved rows are left alone."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 10
+        }
+      ],
+      "explain": "Rules tested without requests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "runs": [
+        "setupStudio",
+        "onOpen"
+      ],
+      "dataset": "empty",
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Lesson Studio",
+          "items": [
+            "Generate drafts→generateDrafts",
+            "Apply reviews→applyReviews"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "A2",
+          "value": "L-1"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Library"
+        }
+      ],
+      "explain": "One practice request."
+    },
+    {
+      "id": "t11",
+      "name": "The real studio",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupStudio, create a drafts folder and save its ID as LESSON_FOLDER_ID. Without a key, run Generate drafts and use AI Exchange; with your own key and a current GEMINI_MODEL, generate a draft. Open the Doc and check the banner and quiz. Write Revise with a note, apply reviews and generate again; then Approve and apply reviews twice.",
+      "explain": "Checked with real Drive, Docs and Gemini."
+    }
+  ]
+}

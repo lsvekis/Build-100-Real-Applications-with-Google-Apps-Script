@@ -1,0 +1,8 @@
+Approve?,Received,From,File,Size KB,Folder,Folder ID,Save As,Status,Message ID,Part,Hash
+,2026-03-01 09:00:00,receipts@cityparking.example,receipt-0301.pdf,22,Receipts,virtual-folder-receipts,2026-03-01 receipt-0301.pdf,Skipped: already saved on 2026-03-02,fin-0301-m1,1,084c024d911dca45d87f83c615df57c9095b7a41
+Yes,2026-03-12 11:00:00,billing@northwind.example,Invoice-INV-3301.pdf,48,Invoices,virtual-folder-invoices,2026-03-12 Invoice-INV-3301.pdf,Proposed,fin-3301-m1,1,9b0c5bc7f3aaad5fd9e925a4af779e3ad5cdc6fe
+,2026-03-13 09:30:00,receipts@cityparking.example,receipt-0313.png,120,Receipts,virtual-folder-receipts,2026-03-13 receipt-0313.png,Proposed,fin-park-m1,1,d736b392ead4d18813b2cb9753e3e5d9918e0462
+Yes,2026-03-14 12:00:00,legal@lakeside.example,Contract-Lakeside-signed.pdf,300,Contracts,virtual-folder-contracts,2026-03-14 Contract-Lakeside-signed.pdf,Proposed,fin-contract-m1,1,7186099b3fcfbdcf8453362c79947dc77f1fd407
+,2026-03-14 12:00:00,legal@lakeside.example,logo.png,8,,,,Skipped: no matching rule,fin-contract-m1,2,cf098151256e7cf78d42f4b517795c480f4db280
+,2026-03-15 10:00:00,billing@northwind.example,Invoice-INV-3301.pdf,48,Invoices,virtual-folder-invoices,2026-03-15 Invoice-INV-3301.pdf,Skipped: same file as Invoice-INV-3301.pdf above,fin-resent-m1,1,9b0c5bc7f3aaad5fd9e925a4af779e3ad5cdc6fe
+,2026-03-15 14:00:00,media@example.com,Annual-report-draft.pdf,25600,Documents,virtual-folder-documents,2026-03-15 Annual-report-draft.pdf,Skipped: larger than 10 MB,fin-report-m1,1,c5348ee4a8621493f26321425b34da3dd6f473aa

@@ -1,0 +1,4 @@
+{"title": "Project 59 — Project Request Submission and Tracking Portal", "stubs": {
+"isOwner": "  // Step 2: true when the Requester cell (trimmed, lower case, not empty) equals the email (trimmed, lower case).\n  return true;",
+"toPublic": "  // Step 3: only id, title, category, priority, status (\"New\" when empty), submitted and updated (dates as\n  // RQ.dateFormat text). Never the requester, details, assignee or internal notes.\n  return { id: String(r[QC.id]).trim() };",
+"submitRequest": "  // Step 4: currentUser_(), validateRequest(), then under a script lock refuse when this person already has\n  // RQ.maxOpen open requests, and append [id, now, email, title, category, priority, details, \"New\", \"\", \"\", now].\n  return { id: \"\", message: \"\" };"}}

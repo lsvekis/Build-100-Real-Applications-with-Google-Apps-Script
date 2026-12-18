@@ -1,0 +1,6 @@
+Session ID,Title,Date,Start,End,Location,Capacity,Status,Calendar Event ID,Folder URL,Brief URL,Notes
+S-201,Sheets Basics,2026-03-18,'09:00,'11:00,Room A,3,Approved,,,,
+S-202,Apps Script Intro,2026-03-19,'13:00,'16:00,Room B,2,Approved,ev-s202@virtual.calendar,,,
+S-203,Forms Deep Dive,2026-03-20,'10:00,'12:00,Online,4,Proposed,,,,
+S-204,Calendar Tips,2026-03-17,'14:00,'15:00,Room A,5,Cancelled,ev-s204@virtual.calendar,,,
+S-205,Docs Workshop,2026-03-24,'10:00,'09:00,Room B,3,Approved,,,,

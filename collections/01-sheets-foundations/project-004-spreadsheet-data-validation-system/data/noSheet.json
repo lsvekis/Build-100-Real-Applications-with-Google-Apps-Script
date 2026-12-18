@@ -1,0 +1,14 @@
+{
+  "label": "Missing Customers sheet",
+  "hidden": true,
+  "sheets": {
+    "Clients": [
+      [
+        "ID"
+      ],
+      [
+        "C001"
+      ]
+    ]
+  }
+}

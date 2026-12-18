@@ -1,0 +1,439 @@
+{
+  "project": "p010",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected metrics",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "range": "A3:C13",
+          "values": [
+            [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            [
+              "Revenue this month",
+              8250,
+              "Behind"
+            ],
+            [
+              "Target",
+              10000,
+              ""
+            ],
+            [
+              "% of target",
+              82.5,
+              ""
+            ],
+            [
+              "Orders this month",
+              4,
+              ""
+            ],
+            [
+              "Average order value",
+              2062.5,
+              ""
+            ],
+            [
+              "Orders processing",
+              1,
+              ""
+            ],
+            [
+              "Open tickets",
+              3,
+              ""
+            ],
+            [
+              "High priority open",
+              2,
+              "Attention"
+            ],
+            [
+              "Oldest open ticket (days)",
+              13,
+              "Overdue"
+            ],
+            [
+              "Data issues",
+              3,
+              "Review"
+            ]
+          ]
+        }
+      ],
+      "explain": "Revenue, orders, tickets, issues."
+    },
+    {
+      "id": "t2",
+      "name": "Regions, data issues and log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "range": "E3:F6",
+          "values": [
+            [
+              "Region",
+              "Revenue"
+            ],
+            [
+              "East",
+              3900
+            ],
+            [
+              "North",
+              3100
+            ],
+            [
+              "West",
+              1250
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Data Issues",
+          "values": [
+            [
+              "Sheet",
+              "Row",
+              "Problem"
+            ],
+            [
+              "Orders",
+              8,
+              "Amount is not a positive number"
+            ],
+            [
+              "Orders",
+              9,
+              "Unknown status: Shiped"
+            ],
+            [
+              "Tickets",
+              6,
+              "Unknown priority: Urgent"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"revenue\":8250,\"target\":10000,\"openTickets\":3,\"issues\":3}"
+        }
+      ],
+      "explain": "Second block and the issue list."
+    },
+    {
+      "id": "t3",
+      "name": "onOpen adds the Operations menu",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "onOpen",
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Operations",
+          "items": [
+            "Refresh dashboard→refreshDashboard",
+            "Set revenue target…→setRevenueTarget",
+            "Show last refresh→showLastRefresh"
+          ]
+        }
+      ],
+      "explain": "Menu items point at real function names."
+    },
+    {
+      "id": "t4",
+      "name": "Refresh saves LAST_REFRESH, colors statuses and shows a toast",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "prop",
+          "key": "LAST_REFRESH",
+          "value": "2026-03-16 09:00"
+        },
+        {
+          "type": "toast",
+          "includes": "Revenue 8250 of 10000"
+        },
+        {
+          "type": "format",
+          "sheet": "Dashboard",
+          "a1": "C4",
+          "key": "background",
+          "value": "#fff2cc"
+        }
+      ],
+      "explain": "State and feedback."
+    },
+    {
+      "id": "t5",
+      "name": "The target property is used",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setProp",
+          "key": "REVENUE_TARGET",
+          "value": "8000"
+        }
+      ],
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "range": "B4:C6",
+          "values": [
+            [
+              8250,
+              "On target"
+            ],
+            [
+              8000,
+              ""
+            ],
+            [
+              103.1,
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "Settings without code changes."
+    },
+    {
+      "id": "t6",
+      "name": "setRevenueTarget validates input",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setRevenueTarget",
+      "prompts": [
+        "-5"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "invalid"
+        },
+        {
+          "type": "alert",
+          "includes": "Please enter a positive number"
+        }
+      ],
+      "explain": "Negative numbers are rejected; nothing is saved."
+    },
+    {
+      "id": "t7",
+      "name": "Cancel leaves the target unchanged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setRevenueTarget",
+      "prompts": [
+        null
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "cancelled"
+        }
+      ],
+      "explain": "Cancel is not an error."
+    },
+    {
+      "id": "t8",
+      "name": "Invalid rows only: every row is an issue",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Data Issues",
+          "values": [
+            [
+              "Sheet",
+              "Row",
+              "Problem"
+            ],
+            [
+              "Orders",
+              2,
+              "Date is not a date"
+            ],
+            [
+              "Orders",
+              3,
+              "Amount is not a positive number"
+            ],
+            [
+              "Orders",
+              4,
+              "Unknown status: Returned"
+            ],
+            [
+              "Tickets",
+              2,
+              "Opened is not a date"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "range": "E3:F4",
+          "values": [
+            [
+              "Region",
+              "Revenue"
+            ],
+            [
+              "(none)",
+              0
+            ]
+          ]
+        }
+      ],
+      "explain": "No revenue, no division by zero, every problem listed."
+    },
+    {
+      "id": "t9",
+      "name": "Missing Orders sheet stops with a clear error and releases the lock",
+      "kind": "local",
+      "dataset": "noOrders",
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Orders sheet not found."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Dashboard",
+          "not": true
+        }
+      ],
+      "explain": "finally releases the lock even on failure."
+    },
+    {
+      "id": "t10",
+      "name": "Larger dataset and repeated runs",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "refreshDashboard",
+        "refreshDashboard"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"revenue\":11090,\"target\":10000,\"openTickets\":5,\"issues\":4}"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "range": "B12:C12",
+          "values": [
+            [
+              24,
+              "Overdue"
+            ]
+          ]
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Orders"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Tickets"
+        }
+      ],
+      "explain": "More regions, a February ticket, a negative amount."
+    },
+    {
+      "id": "t11",
+      "name": "No tickets: zero open, oldest 0",
+      "kind": "local",
+      "dataset": "noTickets",
+      "run": "refreshDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "range": "B10:C12",
+          "values": [
+            [
+              0,
+              ""
+            ],
+            [
+              0,
+              "OK"
+            ],
+            [
+              0,
+              "OK"
+            ]
+          ]
+        }
+      ],
+      "explain": "Boundary condition."
+    },
+    {
+      "id": "t12",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 6
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t13",
+      "name": "Setup does not overwrite existing sheets",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupOperations",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Orders"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t14",
+      "name": "Real Sheets: menu, dialogs and properties",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, reload the spreadsheet and confirm the Operations menu appears (after the first authorization). Use Set revenue target… with 12,000, then Refresh dashboard and check the target. Open Project Settings → Script Properties and confirm REVENUE_TARGET and LAST_REFRESH.",
+      "explain": "Menus, dialogs, authorization and properties are platform behavior."
+    }
+  ]
+}

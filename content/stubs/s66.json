@@ -1,0 +1,8 @@
+{
+"title": "Project 66 — Multi-API Data Integration Application",
+"stubs": {
+"pickPlace": "  // Step 2: the first geocoding result as { city, currency, found: true, country, lat, lng, timezone, status: \"OK\" }; explain a failed lookup or no results in status.\n  return { city: city.name, currency: city.currency, found: false, status: \"Place not found\" };",
+"todayWeather": "  // Step 3: { high, rain } from the first day of daily data, or { status } saying why the weather is missing.\n  return { status: \"Weather unavailable\" };",
+"briefingRow": "  // Step 4: add the rate (1 for the base currency) and a Status that explains anything missing.\n  const w = p.weather || {};\n  return [p.city, p.country || \"\", p.lat || \"\", p.lng || \"\", p.timezone || \"\", w.high === undefined ? \"\" : w.high, w.rain === undefined ? \"\" : w.rain, p.currency, \"\", p.status];"
+}
+}

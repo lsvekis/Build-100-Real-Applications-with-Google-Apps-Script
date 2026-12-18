@@ -1,0 +1,453 @@
+{
+  "project": "p050",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sign-ups are imported with the right statuses",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "importRegistrations",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Registrations",
+          "range": "C1:F10",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "Session ID",
+              "Status"
+            ],
+            [
+              "Ana Silva",
+              "ana.silva@example.com",
+              "S-201",
+              "Confirmed"
+            ],
+            [
+              "Ben Okafor",
+              "ben@lakeside.example",
+              "S-202",
+              "Confirmed"
+            ],
+            [
+              "Keiko Sato",
+              "keiko@sato.example",
+              "S-201",
+              "Confirmed"
+            ],
+            [
+              "Luis Ortega",
+              "luis.ortega(at)example.org",
+              "S-202",
+              "Invalid email"
+            ],
+            [
+              "Maya Chen",
+              "maya.chen@example.com",
+              "S-201",
+              "Confirmed"
+            ],
+            [
+              "Priya Nair",
+              "priya.nair@example.com",
+              "S-201",
+              "Full"
+            ],
+            [
+              "Omar Haddad",
+              "omar@cedar.example",
+              "S-203",
+              "Session not open"
+            ],
+            [
+              "Ana Silva",
+              "ana.silva@example.com",
+              "S-201",
+              "Duplicate"
+            ],
+            [
+              "Dev Patel",
+              "dev.patel@example.com",
+              "S-202",
+              "Confirmed"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "7 new sign-up(s): 3 Confirmed, 1 Full, 1 Duplicate, 1 Session not open, 1 Invalid email."
+        }
+      ],
+      "explain": "In order, with reasons."
+    },
+    {
+      "id": "t2",
+      "name": "Sessions are scheduled without invitations",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "scheduleSessions",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Sessions",
+          "range": "I1:I6",
+          "values": [
+            [
+              "Calendar Event ID"
+            ],
+            [
+              "ev0002@virtual.calendar"
+            ],
+            [
+              "ev-s202@virtual.calendar"
+            ],
+            [
+              ""
+            ],
+            [
+              "ev-s204@virtual.calendar"
+            ],
+            [
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Sessions",
+          "range": "L1:L6",
+          "values": [
+            [
+              "Notes"
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              "Error: End is not after Start"
+            ]
+          ]
+        },
+        {
+          "type": "event",
+          "title": "Sheets Basics",
+          "start": "2026-03-18 09:00",
+          "end": "2026-03-18 11:00",
+          "location": "Room A",
+          "tags": {
+            "sessionId": "S-201"
+          }
+        },
+        {
+          "type": "event",
+          "id": "ev-s202@virtual.calendar",
+          "location": "Room B"
+        },
+        {
+          "type": "event",
+          "title": "[Cancelled] Calendar Tips"
+        },
+        {
+          "type": "eventCount",
+          "count": 4
+        },
+        {
+          "type": "noInvites"
+        },
+        {
+          "type": "log",
+          "equals": "Calendar: 1 created, 1 updated, 1 marked cancelled, 0 unchanged. No invitations were sent and nothing was deleted."
+        }
+      ],
+      "explain": "Create, update, cancel."
+    },
+    {
+      "id": "t3",
+      "name": "Folders and briefs are built",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "importRegistrations",
+        "buildSessionPacks"
+      ],
+      "expect": [
+        {
+          "type": "folderExists",
+          "folder": "S-201 Sheets Basics",
+          "parent": "Training Packs"
+        },
+        {
+          "type": "folderCount",
+          "parent": "Training Packs",
+          "count": 2
+        },
+        {
+          "type": "docExists",
+          "doc": "Brief – S-201 Sheets Basics",
+          "folder": "S-201 Sheets Basics"
+        },
+        {
+          "type": "docExists",
+          "doc": "Brief – S-202 Apps Script Intro",
+          "folder": "S-202 Apps Script Intro"
+        },
+        {
+          "type": "docText",
+          "doc": "Brief – S-201 Sheets Basics",
+          "equals": "Session brief: Sheets Basics\nProgramme: Spring Training Programme\nSession: S-201\nWhen: Wednesday 18 March, 09:00–11:00\nWhere: Room A\nSeats taken: 3 of 3\nParticipants\nAna Silva (ana.silva@example.com)\nKeiko Sato (keiko@sato.example)\nMaya Chen (maya.chen@example.com)"
+        },
+        {
+          "type": "docText",
+          "doc": "Session Brief Template",
+          "includes": "{{Title}}"
+        }
+      ],
+      "explain": "Template copied, folder reused."
+    },
+    {
+      "id": "t4",
+      "name": "Everything: drafts and the audit log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runEventSystem",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "keiko@sato.example",
+          "subject": "Confirmed: Sheets Basics (S-201)",
+          "includes": "Hi Keiko,\n\nYour place is confirmed for Sheets Basics (S-201) on Wednesday 18 March, 09:00–11:00, Room A.\n\nSee you there,\nSam Rivera"
+        },
+        {
+          "type": "draft",
+          "to": "priya.nair@example.com",
+          "subject": "Session full: Sheets Basics (S-201)",
+          "includes": "Hi Priya,\n\nSheets Basics (S-201) on Wednesday 18 March is full, so we could not confirm your place. Reply to this message if another session suits you.\n\nSam Rivera"
+        },
+        {
+          "type": "draft",
+          "to": "dev.patel@example.com",
+          "includes": "Hi Dev,\n\nYour place is confirmed for Apps Script Intro (S-202) on Thursday 19 March, 13:00–16:00, Room B.\n\nSee you there,\nSam Rivera"
+        },
+        {
+          "type": "draftCount",
+          "count": 4
+        },
+        {
+          "type": "noSend"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Registrations",
+          "range": "G1:G10",
+          "values": [
+            [
+              "Draft"
+            ],
+            [
+              "Draft r-0011"
+            ],
+            [
+              "Draft r-0012"
+            ],
+            [
+              "Draft r-0101"
+            ],
+            [
+              ""
+            ],
+            [
+              "Draft r-0102"
+            ],
+            [
+              "Draft r-0103"
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              "Draft r-0104"
+            ]
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 6
+        },
+        {
+          "type": "cell",
+          "sheet": "Audit Log",
+          "a1": "B6",
+          "value": "Run"
+        }
+      ],
+      "explain": "Four drafts, five audit rows."
+    },
+    {
+      "id": "t5",
+      "name": "Running everything twice adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "runEventSystem",
+        "runEventSystem"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 4
+        },
+        {
+          "type": "eventCount",
+          "count": 4
+        },
+        {
+          "type": "fileCount",
+          "folder": "S-202 Apps Script Intro",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Registrations",
+          "rows": 10
+        },
+        {
+          "type": "log",
+          "includes": "Prepared 0 draft(s): 0 confirmation, 0 session full. Nothing was sent."
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t6",
+      "name": "A blank Training Folder ID stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "runEventSystem",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing in System Settings: Training Folder ID."
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        },
+        {
+          "type": "eventCount",
+          "count": 3
+        }
+      ],
+      "explain": "Fail fast, change nothing."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: lower-case status, messy email, answer without an ID",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "importRegistrations",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Registrations",
+          "range": "C11:F12",
+          "values": [
+            [
+              "Farah Haddad",
+              "farah@cedar.example",
+              "S-203",
+              "Confirmed"
+            ],
+            [
+              "George Li",
+              "george.li@example.com",
+              "DOCS",
+              "Unknown session"
+            ]
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Registrations",
+          "a1": "F8",
+          "value": "Confirmed"
+        }
+      ],
+      "explain": "Trimmed, lower-cased, explained."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTrainingSystem",
+        "setupTrainingSystem",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Training",
+          "items": [
+            "Run everything→runEventSystem",
+            "1. Import sign-ups→importRegistrations",
+            "2. Schedule sessions→scheduleSessions",
+            "3. Build session packs→buildSessionPacks",
+            "4. Prepare confirmation drafts→prepareConfirmations"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Sessions",
+          "rows": 2
+        },
+        {
+          "type": "formCount",
+          "count": 1
+        },
+        {
+          "type": "folderExists",
+          "folder": "Training Packs (practice)"
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Forms, Calendar, Drive, Docs and Gmail",
+      "kind": "manual",
+      "manual": "Install the script, run setupTrainingSystem, open the practice form and sign up once with your own email. Run runEventSystem: Registrations shows you as Confirmed, your calendar has a Practice session event (no invitation), Training Packs (practice) has a P-1 folder with a brief listing you, Gmail Drafts has your confirmation and Audit Log has five rows. Run it again: nothing new. Install the trigger if you want it on every sign-up; afterwards remove the trigger, drafts, event, form, folder and template.",
+      "explain": "Checked with the real services."
+    }
+  ]
+}

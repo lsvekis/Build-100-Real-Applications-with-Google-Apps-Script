@@ -1,0 +1,16 @@
+Welcome to the team, Ana
+Your first day
+Start date: Monday, March 23, 2026
+Role: Developer in Engineering
+Manager: Priya Shah
+Buddy: Lena Fischer
+Your first-week checklist
+Set up your laptop
+Request code repository access
+Read the engineering handbook
+Pair with your buddy on a small fix
+Remote setup
+Your laptop will be shipped to your home address by Monday, March 16, 2026.
+Join the team video call at 9:30 on your first day.
+Questions
+Contact Priya Shah or the People team at any time.

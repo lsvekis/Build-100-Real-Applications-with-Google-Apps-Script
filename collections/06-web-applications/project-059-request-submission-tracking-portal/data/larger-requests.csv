@@ -1,0 +1,10 @@
+ID,Submitted,Requester,Title,Category,Priority,Details,Status,Assignee,Internal notes,Updated
+Q-1,2026-03-02,learner@example.com,Broken desk chair,Facilities,Normal,The left armrest is loose.,Done,ana@example.com,Replaced on 4 March.,2026-03-04
+Q-2,2026-03-09,ben@example.com,VPN access,IT,High,Needed for travel next week.,In progress,keiko@example.com,Waiting for a licence.,2026-03-10
+Q-3,2026-03-11,learner@example.com,Second monitor,IT,Normal,For data work.,In progress,keiko@example.com,Ordered; budget code 4410.,2026-03-12
+Q-4,2026-03-13,LEARNER@example.com ,Parking permit,Facilities,Low,,,,,2026-03-13
+Q-5,2026-03-13,dana@example.com,Payslip question,HR,Normal,February payslip shows the wrong hours.,New,,Check with payroll.,2026-03-13
+,,,,,,,,,,
+Q-9,2026-03-14,learner@example.com,Old keyboard,IT,Low,, cancelled ,,,2026-03-15
+Q-7,,learner@example.com,Desk lamp,Facilities,Low,,New,,,
+Q-8,2026-03-15,,Anonymous note,HR,Normal,,New,,,2026-03-15

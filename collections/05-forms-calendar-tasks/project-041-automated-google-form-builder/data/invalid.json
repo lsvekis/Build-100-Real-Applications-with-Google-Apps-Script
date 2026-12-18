@@ -1,0 +1,97 @@
+{
+  "label": "Invalid (unknown type, one choice, duplicate choice, 1–12 scale, repeated and empty questions)",
+  "sheets": {
+    "Form Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Title",
+        "Customer Feedback Survey"
+      ],
+      [
+        "Description",
+        "Tell us how we're doing. It takes about two minutes."
+      ],
+      [
+        "Confirmation Message",
+        "Thank you! Your answers help us improve."
+      ],
+      [
+        "Collect Email",
+        "No"
+      ],
+      [
+        "Form ID",
+        ""
+      ],
+      [
+        "Edit URL",
+        ""
+      ],
+      [
+        "Published URL",
+        ""
+      ]
+    ],
+    "Questions": [
+      [
+        "Question",
+        "Type",
+        "Choices",
+        "Required",
+        "Help Text"
+      ],
+      [
+        "Your name",
+        "Short answer",
+        "",
+        "Yes",
+        ""
+      ],
+      [
+        "Stars",
+        "Rating",
+        "",
+        "Yes",
+        ""
+      ],
+      [
+        "How did you hear about us?",
+        "Multiple choice",
+        "Search",
+        "Yes",
+        ""
+      ],
+      [
+        "Best day to contact you",
+        "Dropdown",
+        "Monday; Tuesday; monday",
+        "No",
+        ""
+      ],
+      [
+        "How satisfied are you overall?",
+        "Linear scale",
+        "1-12",
+        "Yes",
+        ""
+      ],
+      [
+        "Your Name",
+        "Short answer",
+        "",
+        "No",
+        ""
+      ],
+      [
+        "",
+        "Paragraph",
+        "",
+        "",
+        ""
+      ]
+    ]
+  }
+}

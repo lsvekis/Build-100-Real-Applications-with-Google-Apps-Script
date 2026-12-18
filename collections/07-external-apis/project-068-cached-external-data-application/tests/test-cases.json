@@ -1,0 +1,351 @@
+{
+  "project": "p068",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The first run fills every row",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "enrichPlaces",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Places",
+          "values": [
+            [
+              "Place",
+              "Country code",
+              "Latitude",
+              "Longitude",
+              "Time zone",
+              "Source"
+            ],
+            [
+              "Toronto",
+              "CA",
+              43.70011,
+              -79.4163,
+              "America/Toronto",
+              "API"
+            ],
+            [
+              "Lisbon",
+              "PT",
+              38.71667,
+              -9.13333,
+              "Europe/Lisbon",
+              "API"
+            ],
+            [
+              "Toronto",
+              "CA",
+              43.70011,
+              -79.4163,
+              "America/Toronto",
+              "API"
+            ],
+            [
+              "London",
+              "GB",
+              51.50853,
+              -0.12574,
+              "Europe/London",
+              "API"
+            ],
+            [
+              "Lisbon",
+              "PT",
+              38.71667,
+              -9.13333,
+              "Europe/Lisbon",
+              "API"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Enriched 5 row(s): 3 unique place(s), 0 from cache, 3 requested, 0 not found."
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        }
+      ],
+      "explain": "One request per unique place."
+    },
+    {
+      "id": "t2",
+      "name": "The second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "enrichPlaces",
+        "enrichPlaces"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Places",
+          "values": [
+            [
+              "Place",
+              "Country code",
+              "Latitude",
+              "Longitude",
+              "Time zone",
+              "Source"
+            ],
+            [
+              "Toronto",
+              "CA",
+              43.70011,
+              -79.4163,
+              "America/Toronto",
+              "Cache"
+            ],
+            [
+              "Lisbon",
+              "PT",
+              38.71667,
+              -9.13333,
+              "Europe/Lisbon",
+              "Cache"
+            ],
+            [
+              "Toronto",
+              "CA",
+              43.70011,
+              -79.4163,
+              "America/Toronto",
+              "Cache"
+            ],
+            [
+              "London",
+              "GB",
+              51.50853,
+              -0.12574,
+              "Europe/London",
+              "Cache"
+            ],
+            [
+              "Lisbon",
+              "PT",
+              38.71667,
+              -9.13333,
+              "Europe/Lisbon",
+              "Cache"
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "equals": "Enriched 5 row(s): 3 unique place(s), 3 from cache, 0 requested, 0 not found."
+        }
+      ],
+      "explain": "Cache hits."
+    },
+    {
+      "id": "t3",
+      "name": "Answers are cached for six hours",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "enrichPlaces",
+      "expect": [
+        {
+          "type": "cacheHas",
+          "key": "geo:toronto|CA"
+        },
+        {
+          "type": "traceIncludes",
+          "text": "geo:toronto|CA (21600 s)"
+        }
+      ],
+      "explain": "TTL."
+    },
+    {
+      "id": "t4",
+      "name": "A bad country code stops before any request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "enrichPlaces",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Places row 2: Country code must be two letters"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: two Parises and a missing place",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "enrichPlaces",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Places",
+          "a1": "E7",
+          "value": "Europe/Paris"
+        },
+        {
+          "type": "cell",
+          "sheet": "Places",
+          "a1": "E8",
+          "value": "America/Chicago"
+        },
+        {
+          "type": "cell",
+          "sheet": "Places",
+          "a1": "F9",
+          "value": "Not found"
+        },
+        {
+          "type": "log",
+          "equals": "Enriched 8 row(s): 6 unique place(s), 0 from cache, 6 requested, 1 not found."
+        }
+      ],
+      "explain": "Keys include the country."
+    },
+    {
+      "id": "t10",
+      "name": "Entries expire after six hours",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "putCache",
+          "key": "geo:toronto|CA",
+          "value": "{\"lat\":43.70011,\"lng\":-79.4163,\"tz\":\"America/Toronto\"}",
+          "seconds": 21600
+        },
+        {
+          "op": "putCache",
+          "key": "geo:lisbon|PT",
+          "value": "{\"lat\":38.71667,\"lng\":-9.13333,\"tz\":\"Europe/Lisbon\"}",
+          "seconds": 21600
+        },
+        {
+          "op": "putCache",
+          "key": "geo:london|GB",
+          "value": "{\"lat\":51.50853,\"lng\":-0.12574,\"tz\":\"Europe/London\"}",
+          "seconds": 21600
+        },
+        {
+          "op": "advanceClock",
+          "hours": 7
+        }
+      ],
+      "run": "enrichPlaces",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "cell",
+          "sheet": "Places",
+          "a1": "F2",
+          "value": "API"
+        }
+      ],
+      "explain": "Expired entries are requested again."
+    },
+    {
+      "id": "t6",
+      "name": "Failures are not cached",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setFixture",
+          "url": "https://geocoding-api.open-meteo.com/v1/search",
+          "query": {
+            "name": "London"
+          },
+          "set": {
+            "status": 503,
+            "body": "x"
+          }
+        }
+      ],
+      "run": "enrichPlaces",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Places",
+          "a1": "F5",
+          "value": "Lookup failed (HTTP 503)"
+        },
+        {
+          "type": "cacheHas",
+          "key": "geo:london|GB",
+          "not": true
+        },
+        {
+          "type": "cacheHas",
+          "key": "geo:lisbon|PT"
+        }
+      ],
+      "explain": "Only good answers."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupPlaces",
+        "setupPlaces",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Places",
+          "items": [
+            "Fill in coordinates→enrichPlaces",
+            "Clear cached places→clearPlaceCache"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Places",
+          "rows": 6
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real cache and API",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupPlaces, then enrichPlaces twice, and allow access. Open Executions: the second run's log says 0 requested. Run clearPlaceCache and enrichPlaces again: 3 requested.",
+      "explain": "Checked with the real CacheService and API."
+    }
+  ]
+}

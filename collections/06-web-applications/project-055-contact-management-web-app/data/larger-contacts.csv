@@ -1,0 +1,9 @@
+ID,Name,Email,Phone,Company,Tags,Updated
+C-1,Ana Silva,ana.silva@example.com,416-555-0101,Northwind,client,2026-03-02
+C-2,Ben Okafor,ben@contoso.example,,Contoso,supplier,2026-02-20
+C-3,Keiko Tanaka,keiko.t@example.org,647 555 0199,Fabrikam,"client, vip",2026-03-10
+C-4,Dana Roy,dana.roy@example.com,,,partner,2026-01-15
+C-7, Zoe  Park ,ZOE.PARK@example.com,,Litware,Client,
+,,,,,,
+,Unfiled person,unfiled@example.com,,,,
+C-5,Lee Chen,lee@example.com,,Litware,partner,2026-03-11

@@ -1,0 +1,9 @@
+Request ID,Name,Email,Minutes,Earliest,Latest,Preferred,Status,Option 1,Option 2,Option 3,Notes
+R-101,Keiko Sato,keiko@sato.example,30,2026-03-17,2026-03-20,Any,Proposed,2026-03-17 10:30:00,2026-03-19 16:30:00,,
+R-102,Dana Kim,dana.kim@example.com,45,2026-03-17,2026-03-20,Any,,,,,
+R-103,Luis Ortega,luis.ortega@example.org,60,2026-03-17,2026-03-20,Morning,,,,,
+R-104,Priya Nair,priya.nair@example.com,90,2026-03-19,2026-03-20,Afternoon,,,,,
+R-105,Omar Haddad,omar@cedar.example,30,2026-03-18,2026-03-18,Any,,,,,
+R-106,Ivan Petrov,ivan@example.com,300,2026-03-17,2026-03-20,Any,,,,,
+R-107, Maya Chen , MAYA.CHEN@example.com ,30,2026-03-17,2026-03-20, AFTERNOON ,,,,,
+R-108,Ben Okafor,ben@lakeside.example,15,2026-03-20,2026-03-17,Any,,,,,

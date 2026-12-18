@@ -1,0 +1,129 @@
+{
+  "label": "Larger (6 files: a changed document, fields in a list, a document with no fields)",
+  "sheets": {
+    "Fields": [
+      [
+        "Field",
+        "Label",
+        "Type"
+      ],
+      [
+        "Client",
+        "Client",
+        "text"
+      ],
+      [
+        "Contract Value",
+        "Contract value",
+        "number"
+      ],
+      [
+        "Start Date",
+        "Start date",
+        "date"
+      ],
+      [
+        "Account Owner",
+        "Account owner",
+        "text"
+      ]
+    ],
+    "Extracted": [
+      [
+        "Document",
+        "Document ID",
+        "Last Updated",
+        "Title",
+        "Words",
+        "Tables",
+        "Client",
+        "Contract Value",
+        "Start Date",
+        "Account Owner",
+        "Status"
+      ],
+      [
+        "Contract - Lakeside Bakery",
+        "virtual-doc-lakeside",
+        "2026-03-02",
+        "Supply Agreement",
+        31,
+        0,
+        "Lakeside Bakery",
+        2400,
+        "2026-03-15",
+        "Cara Nguyen",
+        "Extracted"
+      ],
+      [
+        "Contract - Old Client",
+        "virtual-doc-old",
+        "2025-12-01",
+        "Service Agreement",
+        40,
+        1,
+        "Old Client Ltd",
+        9000,
+        "2026-01-01",
+        "Ana Silva",
+        "Extracted"
+      ]
+    ]
+  },
+  "props": {
+    "SOURCE_FOLDER_ID": "virtual-folder-contracts"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-contracts",
+        "name": "Signed Contracts"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-northwind",
+        "name": "Contract - Northwind Traders",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-10T04:00:00Z",
+        "doc": "! Service Agreement\nClient: Northwind Traders\nAccount owner: Ana Silva\n# Terms\nStart date: 2026-04-01\n| Item | Amount |\n| Contract value | $12,000.00 |\n| Payment | Monthly |\n- Includes onboarding for two teams"
+      },
+      {
+        "id": "virtual-doc-blueharbor",
+        "name": "Contract - Blue Harbor Clinic",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-12T04:00:00Z",
+        "doc": "! Maintenance Agreement\nCLIENT:   Blue Harbor Clinic\nContract value: 4,800\nStart date: April 15 2026\nAccount owner: Ben Okafor"
+      },
+      {
+        "id": "virtual-doc-lakeside",
+        "name": "Contract - Lakeside Bakery",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-14T04:00:00Z",
+        "doc": "! Supply Agreement\nClient: Lakeside Bakery\nContract value: 2,650\nStart date: 2026-03-15\nAccount owner: Cara Nguyen"
+      },
+      {
+        "id": "virtual-file-scan",
+        "name": "Scanned contract.pdf",
+        "parent": "virtual-folder-contracts",
+        "mimeType": "application/pdf",
+        "updated": "2026-03-11T04:00:00Z",
+        "text": "%PDF"
+      },
+      {
+        "id": "virtual-doc-granite",
+        "name": "Contract - Granite Gym",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-13T04:00:00Z",
+        "doc": "! Membership Agreement\n- Client: Granite Gym\n- Contract value: 1,200.50\n- Start date: 2026-05-01\n- Account owner: Gus Lee"
+      },
+      {
+        "id": "virtual-doc-notes",
+        "name": "Renewal notes",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-13T04:00:00Z",
+        "doc": "Meeting notes\nWe discussed renewals for next year."
+      }
+    ]
+  }
+}

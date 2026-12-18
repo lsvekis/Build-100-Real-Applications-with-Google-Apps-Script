@@ -1,0 +1,252 @@
+{
+  "project": "p011",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Ana's letter is fully and correctly filled",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Welcome Letter - Ana Silva",
+          "equals": "Welcome to Northwind Learning\nDate: March 16, 2026\nDear Ana Silva,\nThank you for choosing the Team plan for Silva Design. Your access starts on March 23, 2026.\nYour next steps\nSign in with ana@example.com\nBook your onboarding call\nKind regards,\nThe Northwind team"
+        }
+      ],
+      "explain": "Every placeholder, the date format and Today."
+    },
+    {
+      "id": "t2",
+      "name": "Status and Document URL are recorded for every row",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Recipients",
+          "range": "F1:G6",
+          "values": [
+            [
+              "Status",
+              "Document URL"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0001"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0002"
+            ],
+            [
+              "Skipped: invalid email",
+              ""
+            ],
+            [
+              "Created",
+              "virtual://docs/earlier-dev-patel"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0003"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Created 3, skipped 1, already created 1"
+        }
+      ],
+      "explain": "Created, skipped and already created rows."
+    },
+    {
+      "id": "t3",
+      "name": "Letters are saved in the output folder",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Generated Letters",
+          "count": 3
+        },
+        {
+          "type": "docExists",
+          "doc": "Welcome Letter - Eve Martin",
+          "folder": "Generated Letters",
+          "mime": "doc"
+        }
+      ],
+      "explain": "makeCopy(name, folder)."
+    },
+    {
+      "id": "t4",
+      "name": "A missing column stops the run before any document is made",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Recipients: Email"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Generated Letters",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "A wrong template ID gives a clear message",
+      "kind": "local",
+      "dataset": "noTemplate",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Template not found. Check Script Property TEMPLATE_ID (virtual-template-deleted)."
+        }
+      ],
+      "explain": "Configuration error."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice creates no duplicates",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateDocuments",
+        "generateDocuments"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Generated Letters",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "equals": "Created 0, skipped 1, already created 4"
+        }
+      ],
+      "explain": "Idempotency through the Status column."
+    },
+    {
+      "id": "t7",
+      "name": "The template is never modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Welcome Letter Template"
+        }
+      ],
+      "explain": "Copy then fill."
+    },
+    {
+      "id": "t8",
+      "name": "Larger list: blanks, spaces and a missing name",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateDocuments",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created 5, skipped 2, already created 1"
+        },
+        {
+          "type": "docExists",
+          "doc": "Welcome Letter - Fay Ortiz",
+          "folder": "Generated Letters"
+        },
+        {
+          "type": "cell",
+          "sheet": "Recipients",
+          "a1": "F9",
+          "value": "Skipped: missing name"
+        }
+      ],
+      "explain": "Trimming and validation."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup does nothing when everything exists",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupDocumentGenerator",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Recipients"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t11",
+      "name": "Setup creates the template, folder and properties in a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "run": "setupDocumentGenerator",
+      "expect": [
+        {
+          "type": "return",
+          "value": "created"
+        },
+        {
+          "type": "docText",
+          "doc": "Welcome Letter Template",
+          "includes": [
+            "Dear {{Name}},",
+            "{{Start Date}}"
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "!!state.props.script.TEMPLATE_ID && !!state.props.script.OUTPUT_FOLDER_ID",
+          "label": "Script Properties saved"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Recipients",
+          "rows": 5
+        }
+      ],
+      "explain": "DocumentApp.create() and DriveApp.createFolder()."
+    },
+    {
+      "id": "t12",
+      "name": "Real Docs: formatting and authorization",
+      "kind": "manual",
+      "manual": "Install the script in a real spreadsheet, run setupDocumentGenerator, then generateDocuments. Open Generated Letters in Drive and confirm three letters, with the title style kept from the template and the right names and dates. Confirm the template still shows {{placeholders}}.",
+      "explain": "Formatting and authorization can only be checked in real Google Docs."
+    }
+  ]
+}

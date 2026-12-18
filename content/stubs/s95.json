@@ -1,0 +1,5 @@
+{"title": "Project 95 — AI-Assisted Learning Content Generator", "stubs": {
+"writeDraft_": "  // Step 2: reuse a file named DRAFT <id> v<version> <topic> in the folder (clear its body) or create the Doc and move it there; write the title, STUDIO.banner, the objectives, outline, examples, quiz, answer key and resources; save and return the Doc ID.\n  throw new Error(\"writeDraft_ is not built yet.\");",
+"lessonProblems_": "  // Step 3: the outline minutes must add up to the requested minutes, every objective needs a quiz question, no question may repeat a choice, and resources and examples may not contain links. Return the list of problems.\n  return [];",
+"applyReviews": "  // Step 4: under a script lock, for each Ready for review row: Approve → replace the banner, drop DRAFT from the name, add one Library row per request and version, status Approved; Revise with a note → Revision requested; Revise without a note → count it to check.\n  console.log(\"applyReviews is not built yet.\");\n  return null;"
+}}

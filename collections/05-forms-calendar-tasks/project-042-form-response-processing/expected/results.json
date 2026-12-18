@@ -1,0 +1,131 @@
+[
+  {
+    "label": "Processing Results after processNewResponses (Result, Problems, Reference)",
+    "function": "processNewResponses",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Processed 6 new response(s): 2 accepted, 4 need review. 1 already processed."
+    ],
+    "sheet": "Processing Results",
+    "values": [
+      [
+        "Response Key",
+        "Received",
+        "Name",
+        "Email",
+        "Team",
+        "Request",
+        "Quantity",
+        "Needed By",
+        "Result",
+        "Problems",
+        "Reference"
+      ],
+      [
+        "2026-03-12T10:15:00|ana.silva@example.com",
+        "2026-03-12T14:15:00.000Z",
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Sales",
+        "Laptop",
+        1,
+        "2026-03-20T04:00:00.000Z",
+        "Accepted",
+        "",
+        "REQ-0001"
+      ],
+      [
+        "2026-03-12T16:40:00|ben.okafor@example.com",
+        "2026-03-12T20:40:00.000Z",
+        "Ben Okafor",
+        "ben.okafor@example.com",
+        "Support",
+        "Headset",
+        4,
+        "2026-03-14T04:00:00.000Z",
+        "Needs review",
+        "Needed By is less than 3 days after the request",
+        "REQ-0002"
+      ],
+      [
+        "2026-03-13T09:05:00|farah@cedar.example",
+        "2026-03-13T13:05:00.000Z",
+        "Farah Haddad",
+        "farah@cedar.example",
+        "Finance",
+        "Monitor",
+        2,
+        "2026-03-27T04:00:00.000Z",
+        "Needs review",
+        "Email must end with @example.com",
+        "REQ-0003"
+      ],
+      [
+        "2026-03-13T11:30:00|george.li@example.com",
+        "2026-03-13T15:30:00.000Z",
+        "George Li",
+        "george.li@example.com",
+        "Operations",
+        "Tablet",
+        1,
+        "2026-03-30T04:00:00.000Z",
+        "Needs review",
+        "Unknown request type \"Tablet\"",
+        "REQ-0004"
+      ],
+      [
+        "2026-03-14T08:20:00|keiko.sato@example.com",
+        "2026-03-14T12:20:00.000Z",
+        "Keiko Sato",
+        "keiko.sato@example.com",
+        "Marketing",
+        "Software licence",
+        12,
+        "2026-03-31T04:00:00.000Z",
+        "Needs review",
+        "Quantity must be a whole number from 1 to 10",
+        "REQ-0005"
+      ],
+      [
+        "2026-03-15T19:45:00|luis.ortega@example.com",
+        "2026-03-15T23:45:00.000Z",
+        "Luis Ortega",
+        "luis.ortega@example.com",
+        "Sales",
+        "Monitor",
+        2,
+        "2026-03-24T04:00:00.000Z",
+        "Accepted",
+        "",
+        "REQ-0006"
+      ],
+      [
+        "2026-03-16T08:10:00|maya.chen@example.com",
+        "2026-03-16T12:10:00.000Z",
+        "Maya Chen",
+        "maya.chen@example.com",
+        "Support",
+        "Headset",
+        3,
+        "2026-03-19T04:00:00.000Z",
+        "Accepted",
+        "",
+        "REQ-0007"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of processNewResponses",
+    "function": "processNewResponses",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Processed 6 new response(s): 2 accepted, 4 need review. 1 already processed."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

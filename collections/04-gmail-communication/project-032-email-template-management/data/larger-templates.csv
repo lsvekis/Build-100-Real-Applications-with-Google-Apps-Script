@@ -1,0 +1,38 @@
+Template,Category,Subject,Body,Status,Owner
+Welcome,Onboarding,"Welcome to Northwind Support, {{first_name}}","Hi {{first_name}},
+
+Thanks for choosing the {{plan}} plan for {{company}}. Reply to this message any time you need help.
+
+{{agent}}, Customer Success",Active,Maya
+Renewal reminder,Billing,Your {{plan}} plan renews on {{renewal_date}},"Hi {{first_name}},
+
+Your {{plan}} plan for {{company}} renews on {{renewal_date}}. Reply if you would like to change plans first.
+
+{{agent}}, Customer Success",Active,Maya
+Late payment,Billing,Payment reminder for {{company}},"Hi {{first_name}},
+
+We have not received {{amount_due}} for your {{plan}} plan yet.
+
+{{agent}}",Active,Omar
+Spring promo,Marketing,Spring offer for {{first_name},"Hi {{first_name}}, our spring offer ends Friday.",Retired,Lena
+Feedback request,Support,,"Hi {{first_name}},
+
+How did we do? Reply with a number from 1 to 5.
+
+{{agent}}",Active,Omar
+welcome,Onboarding,Welcome aboard,"Hi {{first_name}}, welcome!",Active,Lena
+Upgrade offer,Sales,"{{first_name}}, more for {{company}}","Hi {{first_name}},
+
+Teams on {{plan}} often move up. Want a call?
+
+{{agent}}",Draft,Lena
+Password reset help,Support,Help with your account,"Hi {{ first_name }},
+
+Follow the link on the sign-in page.
+
+{{agent}}",Active,Omar
+Holiday hours,Support,Our holiday hours,"Hi {{first_name}},
+
+We close on {{holiday_date}} and {{holiday_date}}.
+
+{{agent}}",Active,Omar

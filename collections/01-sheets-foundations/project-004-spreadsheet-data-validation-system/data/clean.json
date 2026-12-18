@@ -1,0 +1,35 @@
+{
+  "label": "All valid records",
+  "sheets": {
+    "Customers": [
+      [
+        "ID",
+        "Name",
+        "Email",
+        "Amount",
+        "Category"
+      ],
+      [
+        "C001",
+        "Ada Lovelace",
+        "ada@example.com",
+        1200,
+        "Retail"
+      ],
+      [
+        "C002",
+        "Grace Hopper",
+        "grace@example.com",
+        450,
+        "Wholesale"
+      ],
+      [
+        "C003",
+        "Linus Torvalds",
+        "linus@example.com",
+        0,
+        "Online"
+      ]
+    ]
+  }
+}

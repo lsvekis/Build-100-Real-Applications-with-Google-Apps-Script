@@ -1,0 +1,319 @@
+{
+  "project": "p072",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample insights are checked",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateInsights",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Insights",
+          "values": [
+            [
+              "#",
+              "Kind",
+              "Title",
+              "Insight",
+              "Evidence",
+              "Status"
+            ],
+            [
+              1,
+              "trend",
+              "March was the strongest month",
+              "Revenue rose 14.1% from February to March, reaching 14600.",
+              "F2, F3",
+              "Supported"
+            ],
+            [
+              2,
+              "comparison",
+              "East leads every region",
+              "East brought in 18450, 46.1% of all revenue.",
+              "F4",
+              "Supported"
+            ],
+            [
+              3,
+              "risk",
+              "West is shrinking",
+              "West revenue fell 25.6% between January and March.",
+              "F7",
+              "Supported"
+            ],
+            [
+              4,
+              "opportunity",
+              "North is growing fastest",
+              "North grew 68% from January to March, the fastest of any region.",
+              "F7",
+              "Supported"
+            ],
+            [
+              5,
+              "comparison",
+              "The Team plan carries the business",
+              "The Team plan earned 65% of revenue, almost twice the Starter plan.",
+              "F5",
+              "Check: 65 not found in F5"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Wrote 5 insight(s) from 7 facts: 4 supported, 1 to check (561 tokens, Gemini)."
+        }
+      ],
+      "explain": "Four supported, one flagged."
+    },
+    {
+      "id": "t2",
+      "name": "Facts are calculated by the script",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateInsights",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Facts",
+          "values": [
+            [
+              "ID",
+              "Fact",
+              "Value"
+            ],
+            [
+              "F1",
+              "Total revenue (all months)",
+              "'40000"
+            ],
+            [
+              "F2",
+              "Revenue by month",
+              "'2026-01: 12600; 2026-02: 12800; 2026-03: 14600"
+            ],
+            [
+              "F3",
+              "Change from 2026-02 to 2026-03",
+              "'+14.1%"
+            ],
+            [
+              "F4",
+              "Revenue by region (share of total)",
+              "'East: 18450 (46.1%); West: 11950 (29.9%); North: 9600 (24%)"
+            ],
+            [
+              "F5",
+              "Revenue by product (share of total)",
+              "'Team plan: 26100 (65.3%); Starter plan: 13900 (34.8%)"
+            ],
+            [
+              "F6",
+              "Total units",
+              "'365"
+            ],
+            [
+              "F7",
+              "Change by region from 2026-01 to 2026-03",
+              "'East: +25.9%; West: -25.6%; North: +68%"
+            ]
+          ]
+        },
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "F7: Change by region"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Facts only."
+    },
+    {
+      "id": "t3",
+      "name": "A second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateInsights",
+        "generateInsights"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Insights are up to date: the facts have not changed since the last run."
+        },
+        {
+          "type": "requestCount",
+          "count": 1
+        }
+      ],
+      "explain": "Fingerprint."
+    },
+    {
+      "id": "t4",
+      "name": "Bad data stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateInsights",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Sales row 8: Revenue is not a number. Fix the data before asking for insights."
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Insights",
+          "not": true
+        }
+      ],
+      "explain": "Clean data first."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: new month, new insights",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateInsights",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Facts",
+          "values": [
+            [
+              "ID",
+              "Fact",
+              "Value"
+            ],
+            [
+              "F1",
+              "Total revenue (all months)",
+              "'55200"
+            ],
+            [
+              "F2",
+              "Revenue by month",
+              "'2026-01: 12600; 2026-02: 12800; 2026-03: 14600; 2026-04: 15200"
+            ],
+            [
+              "F3",
+              "Change from 2026-03 to 2026-04",
+              "'+4.1%"
+            ],
+            [
+              "F4",
+              "Revenue by region (share of total)",
+              "'East: 25950 (47%); West: 14950 (27.1%); North: 14300 (25.9%)"
+            ],
+            [
+              "F5",
+              "Revenue by product (share of total)",
+              "'Team plan: 36000 (65.2%); Starter plan: 19200 (34.8%)"
+            ],
+            [
+              "F6",
+              "Total units",
+              "'504"
+            ],
+            [
+              "F7",
+              "Change by region from 2026-01 to 2026-04",
+              "'East: +33.9%; West: -33.3%; North: +88%"
+            ]
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Insights",
+          "a1": "F4",
+          "value": "Rejected: cites unknown fact F9"
+        },
+        {
+          "type": "log",
+          "includes": "2 supported, 1 to check"
+        }
+      ],
+      "explain": "The fingerprint changed."
+    },
+    {
+      "id": "t6",
+      "name": "Ask again sends a new request",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateInsights",
+        "refreshInsights"
+      ],
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 2
+        },
+        {
+          "type": "log",
+          "equals": "Wrote 5 insight(s) from 7 facts: 4 supported, 1 to check (561 tokens, Gemini)."
+        }
+      ],
+      "explain": "A manual refresh."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupInsights",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "AI Insights",
+          "items": [
+            "Generate insights→generateInsights",
+            "Ask again (ignore saved facts)→refreshInsights"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Sales",
+          "a1": "C2",
+          "value": "Starter plan"
+        }
+      ],
+      "explain": "Setup never stores a key."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gemini or bring your own AI",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupInsights (or paste the sample Sales rows). Without a key, run generateInsights, paste the AI Exchange prompt into an AI assistant you may use, paste the JSON answer back and run again. With your own key and a current GEMINI_MODEL, run it and allow access. Read every insight against the Facts sheet before you share it.",
+      "explain": "Checked with a real model."
+    }
+  ]
+}

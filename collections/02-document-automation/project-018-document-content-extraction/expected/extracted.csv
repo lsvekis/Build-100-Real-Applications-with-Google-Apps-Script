@@ -1,0 +1,6 @@
+Document,Document ID,Last Updated,Title,Words,Tables,Client,Contract Value,Start Date,Account Owner,Status
+Contract - Blue Harbor Clinic,virtual-doc-blueharbor,2026-03-12,Maintenance Agreement,18,0,Blue Harbor Clinic,4800,,Ben Okafor,Extracted with issues: Start Date is not a date (yyyy-mm-dd)
+Contract - Lakeside Bakery,virtual-doc-lakeside,2026-03-02,Supply Agreement,31,0,Lakeside Bakery,2400,2026-03-15,Cara Nguyen,Unchanged
+Contract - Northwind Traders,virtual-doc-northwind,2026-03-10,Service Agreement,25,1,Northwind Traders,12000,2026-04-01,Ana Silva,Extracted
+Contract - Old Client,virtual-doc-old,2025-12-01,Service Agreement,40,1,Old Client Ltd,9000,2026-01-01,Ana Silva,Removed from folder
+Scanned contract.pdf,virtual-file-scan,2026-03-11,,,,,,,,Skipped: not a Google Doc

@@ -1,0 +1,9 @@
+Welcome to Northwind Learning
+Date: March 16, 2026
+Dear Ana Silva,
+Thank you for choosing the Team plan for Silva Design. Your access starts on March 23, 2026.
+Your next steps
+Sign in with ana@example.com
+Book your onboarding call
+Kind regards,
+The Northwind team

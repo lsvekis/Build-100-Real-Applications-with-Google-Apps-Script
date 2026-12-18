@@ -1,0 +1,7 @@
+Event ID,Title,Date,Start,End,Location,Description,Guests,Approved,Status,Calendar Event ID,Last Synced
+E-101,Onboarding: Week 1,2026-03-17,15:00,16:30,Room 2,Welcome session for new starters.,,Yes,Created,ev-e101@virtual.calendar,2026-03-12 10:00:00
+E-102,Apps Script clinic,2026-03-19,12:00,13:00,Room 1,Bring your questions.,"ana.silva@example.com, ben@lakeside.example",Yes,,,
+E-103,Team retro,2026-03-17,13:30,14:00,Room 3,,,Yes,,,
+E-104,Budget follow-up,2026-03-20,10:00,10:30,Room 1,,,,,,
+E-105,Vendor demo,2026-03-20,11:00,10:00,Room 2,,,Yes,,,
+E-106,Product launch prep,2026-03-19,16:00,17:00,Room 1,,,Cancelled,Created,ev-e106@virtual.calendar,2026-03-12 10:05:00

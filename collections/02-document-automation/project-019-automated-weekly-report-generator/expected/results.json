@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Weekly report for March 9–15 (simulated Google Doc)",
+    "function": "generateWeeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created report for 2026-03-09 to 2026-03-15 · 14 rows this week, 14 last week, 0 skipped"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Weekly Report 2026-03-09 to 2026-03-15",
+      "mimeType": "application/vnd.google-apps.document",
+      "folder": "My Drive / Weekly Reports",
+      "text": "Weekly Report\nMarch 9 – March 15, 2026 · compared with March 2 – March 8\nSummary\nMetric\tThis week\tLast week\tChange\nOrders\t375\t359\t+4.5% ▲\nRevenue\t$18,632\t$17,836\t+4.5% ▲\nSupport tickets\t96\t95\t+1.1% ▲\nSatisfaction\t4.3\t4.3\t-0.5% ▼\nBy team\nTeam\tOrders\tRevenue\tSupport tickets\tSatisfaction\nNorth\t217\t$10,416\t54\t4.4\nSouth\t158\t$8,216\t42\t4.2\nHighlights\nRevenue improved (+4.5%)\nOrders improved (+4.5%)\nSupport tickets got worse (+1.1%)\nSatisfaction got worse (-0.5%)\nData notes\nAll rows were used."
+    }
+  },
+  {
+    "label": "Report Log after the run",
+    "function": "generateWeeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created report for 2026-03-09 to 2026-03-15 · 14 rows this week, 14 last week, 0 skipped"
+    ],
+    "sheet": "Report Log",
+    "values": [
+      [
+        "Week Start",
+        "Week End",
+        "Document URL",
+        "Status"
+      ],
+      [
+        "2026-03-02T05:00:00.000Z",
+        "2026-03-08T05:00:00.000Z",
+        "virtual://docs/earlier-week",
+        "Created"
+      ],
+      [
+        "2026-03-09T04:00:00.000Z",
+        "2026-03-15T04:00:00.000Z",
+        "virtual://docs/virtual-doc-0001",
+        "Created"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "generateWeeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created report for 2026-03-09 to 2026-03-15 · 14 rows this week, 14 last week, 0 skipped"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

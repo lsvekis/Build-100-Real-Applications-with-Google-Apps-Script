@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font: 13px Arial, sans-serif; margin: 12px; color: #202124; }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      ul { list-style: none; padding: 0; }
+      li { border: 1px solid #dadce0; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+      li.overdue { border-color: #d93025; }
+      li.overdue .due { color: #d93025; font-weight: bold; }
+      .meta { color: #5f6368; font-size: 12px; }
+      .High { color: #d93025; font-weight: bold; }
+      textarea { width: 100%; box-sizing: border-box; margin-top: 6px; }
+      button { margin: 6px 6px 0 0; }
+      #msg.error { color: #d93025; }
+      #msg.ok { color: #188038; }
+    </style>
+  </head>
+  <body>
+    <h2><?= title ?></h2>
+    <label for="agent">Show</label>
+    <select id="agent"><option value="">All agents</option></select>
+    <p id="msg" role="status"></p>
+    <ul id="queue"><li class="meta">Loading…</li></ul>
+
+    <script>
+      // Browser-side JavaScript: runs in the sidebar. The server checks every request again.
+      var queue = document.getElementById("queue");
+      var agent = document.getElementById("agent");
+      var msg = document.getElementById("msg");
+
+      function say(text, isError) {
+        msg.textContent = text;
+        msg.className = isError ? "error" : "ok";
+      }
+
+      function load() {
+        google.script.run
+          .withSuccessHandler(render)
+          .withFailureHandler(function (err) { say(err.message, true); })
+          .getQueue(agent.value);
+      }
+
+      function render(data) {
+        var current = agent.value;
+        agent.innerHTML = '<option value="">All agents</option>';
+        data.agents.forEach(function (a) {
+          var opt = document.createElement("option");
+          opt.value = a; opt.textContent = a; opt.selected = a === current;
+          agent.appendChild(opt);
+        });
+        queue.innerHTML = "";
+        if (!data.items.length) { queue.innerHTML = '<li class="meta">No open tickets.</li>'; return; }
+        data.items.forEach(function (t) {
+          var li = document.createElement("li");
+          li.className = t.overdue ? "overdue" : "";
+          var title = document.createElement("div");
+          title.textContent = t.id + " " + t.subject;
+          var meta = document.createElement("div");
+          meta.className = "meta";
+          meta.innerHTML = '<span class="' + t.priority + '"></span> · <span class="cat"></span> · <span class="who"></span> · due <span class="due"></span>';
+          meta.querySelector("." + t.priority).textContent = t.priority;
+          meta.querySelector(".cat").textContent = t.category + " · " + t.status;
+          meta.querySelector(".who").textContent = t.agent || "unassigned";
+          meta.querySelector(".due").textContent = t.due;
+          li.appendChild(title); li.appendChild(meta);
+          if (t.status === "Open") li.appendChild(button("Start", "start", t.id, function () { call("startTicket", [t.id]); }));
+          var note = document.createElement("textarea");
+          note.rows = 2; note.id = "note-" + t.id; note.placeholder = "Resolution (at least 10 characters)";
+          li.appendChild(note);
+          li.appendChild(button("Resolve", "resolve", t.id, function () { call("resolveTicket", [t.id, note.value]); }));
+          queue.appendChild(li);
+        });
+      }
+
+      function button(text, cls, id, onClick) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = text; b.className = cls; b.setAttribute("data-id", id); b.onclick = onClick;
+        return b;
+      }
+
+      function call(fn, args) {
+        say("Saving…");
+        var runner = google.script.run
+          .withSuccessHandler(function (text) { say(text); load(); })
+          .withFailureHandler(function (err) { say(err.message, true); });
+        runner[fn].apply(runner, args);
+      }
+
+      agent.addEventListener("change", load);
+      load();
+    </script>
+  </body>
+</html>

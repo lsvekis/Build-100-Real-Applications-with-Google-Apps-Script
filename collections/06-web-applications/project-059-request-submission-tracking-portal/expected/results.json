@@ -1,0 +1,22 @@
+[
+  {
+    "label": "The portal (simulated web app)",
+    "function": "doGet",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "What learner@example.com's page receives",
+    "function": "getMyRequests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

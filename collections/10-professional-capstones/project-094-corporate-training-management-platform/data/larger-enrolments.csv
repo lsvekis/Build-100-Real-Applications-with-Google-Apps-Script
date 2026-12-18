@@ -1,0 +1,10 @@
+Course ID,Name,Email,Sessions attended,Best score,Status,Certificate ID
+SEC,Ana Silva,ana.silva@riverside.example,2,100,Complete,virtual-cert-ana
+SEC,Ben Okafor,ben.okafor@riverside.example,1,,In progress: 1 of 2 sessions,
+SEC,Keiko Sato,keiko.sato@riverside.example,2,75,"Not passed: best score 75%, pass mark 80%",
+SEC,Dev Patel,dev.patel@riverside.example,0,,In progress: 0 of 2 sessions,
+SHE,Luis Ortega,luis.ortega@riverside.example,1,67,"Not passed: best score 67%, pass mark 70%",
+SHE,Maya Chen,maya.chen@riverside.example,1,100,Complete,
+SHE,Omar Haddad,omar.haddad@riverside.example,0,,In progress: 0 of 1 sessions,
+SHE,Priya Nair,priya.nair@riverside.example,0,,In progress: 0 of 1 sessions,
+SEC,Sam Lee,sam.lee@riverside.example,0,,In progress: 0 of 2 sessions,

@@ -1,0 +1,264 @@
+{
+  "project": "p042",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "New responses get results and references",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processNewResponses",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Processing Results",
+          "range": "I1:K8",
+          "values": [
+            [
+              "Result",
+              "Problems",
+              "Reference"
+            ],
+            [
+              "Accepted",
+              "",
+              "REQ-0001"
+            ],
+            [
+              "Needs review",
+              "Needed By is less than 3 days after the request",
+              "REQ-0002"
+            ],
+            [
+              "Needs review",
+              "Email must end with @example.com",
+              "REQ-0003"
+            ],
+            [
+              "Needs review",
+              "Unknown request type \"Tablet\"",
+              "REQ-0004"
+            ],
+            [
+              "Needs review",
+              "Quantity must be a whole number from 1 to 10",
+              "REQ-0005"
+            ],
+            [
+              "Accepted",
+              "",
+              "REQ-0006"
+            ],
+            [
+              "Accepted",
+              "",
+              "REQ-0007"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Processed 6 new response(s): 2 accepted, 4 need review. 1 already processed."
+        }
+      ],
+      "explain": "Rules and references."
+    },
+    {
+      "id": "t2",
+      "name": "Processing twice adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "processNewResponses",
+        "processNewResponses"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Processing Results",
+          "rows": 8
+        },
+        {
+          "type": "log",
+          "equals": "Processed 0 new response(s): 0 accepted, 0 need review. 7 already processed."
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t3",
+      "name": "The responses sheet is never changed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processNewResponses",
+      "expect": [
+        {
+          "type": "unchanged",
+          "sheet": "Form Responses 1"
+        }
+      ],
+      "explain": "Read only."
+    },
+    {
+      "id": "t4",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "processNewResponses",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Form Responses 1: missing column Request Type."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Processing Results",
+          "rows": 2
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "A submission event is processed once",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "handleFormSubmit",
+        "handleFormSubmit"
+      ],
+      "args": [
+        {
+          "namedValues": {
+            "Timestamp": [
+              "3/16/2026 10:30:00"
+            ],
+            "Email Address": [
+              "omar.haddad@example.com"
+            ],
+            "Full Name": [
+              "Omar Haddad"
+            ],
+            "Team": [
+              "Sales"
+            ],
+            "Request Type": [
+              "monitor"
+            ],
+            "Quantity": [
+              "1"
+            ],
+            "Needed By": [
+              "3/25/2026"
+            ]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Processing Results",
+          "rows": 3
+        },
+        {
+          "type": "cell",
+          "sheet": "Processing Results",
+          "a1": "K3",
+          "value": "REQ-0002"
+        },
+        {
+          "type": "log",
+          "equals": "Already processed: 2026-03-16T10:30:00|omar.haddad@example.com"
+        }
+      ],
+      "explain": "The event path uses the same key."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: spaces, capitals, blank rows",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "processNewResponses",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Processing Results",
+          "a1": "C9",
+          "value": "Priya Nair"
+        },
+        {
+          "type": "cell",
+          "sheet": "Processing Results",
+          "a1": "D9",
+          "value": "priya.nair@example.com"
+        },
+        {
+          "type": "cell",
+          "sheet": "Processing Results",
+          "a1": "F9",
+          "value": "Laptop"
+        },
+        {
+          "type": "cell",
+          "sheet": "Processing Results",
+          "a1": "I9",
+          "value": "Accepted"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Processing Results",
+          "rows": 9
+        }
+      ],
+      "explain": "Messy input still works; rows without a timestamp are skipped."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupRequests",
+        "setupRequests",
+        "onOpen",
+        "processNewResponses"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Requests",
+          "items": [
+            "Process new responses→processNewResponses"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Processing Results",
+          "rows": 3
+        }
+      ],
+      "explain": "Practice data is processed."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Forms: submit and process",
+      "kind": "manual",
+      "manual": "Create a form with the seven questions, link it to the spreadsheet (Responses → Link to Sheets), install the script, fill Processing Rules and submit two answers. Run processNewResponses and check the results. Then run installSubmitTrigger, submit once more and check that a result appears within a minute. Remove the trigger and the practice form afterwards.",
+      "explain": "Checked with real submissions and a real trigger."
+    }
+  ]
+}

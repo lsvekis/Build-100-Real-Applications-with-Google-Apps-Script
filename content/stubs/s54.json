@@ -1,0 +1,4 @@
+{"title": "Project 54 — Apps Script Web Application Starter", "stubs": {
+"pageFrom": "  // Step 2: read e.parameter.page (e may be undefined), trim it and lower-case it. Missing → \"home\";\n  // a key of APP.pages → that key; anything else → \"notfound\".\n  return \"home\";",
+"getSessions": "  // Step 3: Schedule rows with a Date today or later and a session name, sorted with compareSessions(),\n  // turned into plain values with toSession().\n  return [];",
+"navLinks": "  // Step 4: one { key, label, href: url + \"?page=\" + key, current } object for each key of APP.pages.\n  return [];"}}

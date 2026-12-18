@@ -1,0 +1,4 @@
+{"title": "Project 55 — Spreadsheet-Powered Contact Management Application", "stubs": {
+"listContacts": "  // Step 2: rows with an ID and a name that match(r, query), sorted by name, as plain items with toItem(),\n  // plus how many are shown and how many there are in total.\n  return { items: [], shown: 0, total: 0 };",
+"validateContact": "  // Step 3: name (required, at most CM.maxName, single spaces), email (required, lower case, name@domain.tld),\n  // phone (optional, at least 7 digits), company, tags through normalizeTags(). Collect all errors.\n  return { errors: [], value: { id: \"\", name: \"\", email: \"\", phone: \"\", company: \"\", tags: \"\" } };",
+"updateContact_": "  // Step 4: find the row with v.id (refuse unknown IDs), then write Name … Updated in one setValues() call.\n  return { id: v.id, message: \"\" };"}}

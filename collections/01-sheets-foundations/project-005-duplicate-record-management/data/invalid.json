@@ -1,0 +1,16 @@
+{
+  "label": "Missing City column",
+  "hidden": true,
+  "sheets": {
+    "Contacts": [
+      [
+        "Name",
+        "Email"
+      ],
+      [
+        "Ada",
+        "ada@example.com"
+      ]
+    ]
+  }
+}

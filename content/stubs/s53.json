@@ -1,0 +1,4 @@
+{"title": "Project 53 — Spreadsheet Data Entry Dialog", "stubs": {
+"validateExpense": "  // Step 2: check date (yyyy-mm-dd, not in the future, within DE.maxAgeDays), employee, category (in the list),\n  // amount (up to 2 decimals, more than 0, at most DE.maxAmount), description and the receipt rule. Collect all errors.\n  return { errors: [], value: { date: null, employee: \"\", category: \"\", amount: null, description: \"\", receipt: false } };",
+"findDuplicate": "  // Step 3: the row number (2 = first data row) of a claim with the same day, employee (any capitals) and amount, or 0.\n  return 0;",
+"showEntryDialog": "  // Step 4: evaluate the Dialog template (categories, maxAmount, receiptOver, maxDescription, today), set its size\n  // and open it with getUi().showModalDialog(html, DE.title).\n  return;"}}

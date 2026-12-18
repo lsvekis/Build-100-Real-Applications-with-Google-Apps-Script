@@ -1,0 +1,82 @@
+[
+  {
+    "label": "Extracted after extractFiles",
+    "function": "extractFiles",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Read 4 file(s): 2 extracted, 1 to check, 1 unsupported, 0 unchanged, 0 failed (1027 tokens)."
+    ],
+    "sheet": "Extracted",
+    "values": [
+      [
+        "File ID",
+        "File name",
+        "Last updated",
+        "Vendor",
+        "Contract value",
+        "Start date",
+        "End date",
+        "Notice period (days)",
+        "Status"
+      ],
+      [
+        "virtual-file-contoso",
+        "Contoso IT support.txt",
+        "2026-03-11T16:30:00.000Z",
+        "Contoso IT Services",
+        42500,
+        "2026-05-01",
+        "",
+        30,
+        "Extracted"
+      ],
+      [
+        "virtual-doc-fabrikam",
+        "Fabrikam catering quote",
+        "2026-03-12T09:15:00.000Z",
+        "",
+        9600,
+        "2026-04-15",
+        "2026-06-30",
+        "",
+        "Check: Vendor is not in the file"
+      ],
+      [
+        "virtual-doc-northwind",
+        "Northwind cleaning contract",
+        "2026-03-10T15:00:00.000Z",
+        "Northwind Cleaning Ltd.",
+        18000,
+        "2026-04-01",
+        "2027-03-31",
+        60,
+        "Extracted"
+      ],
+      [
+        "virtual-file-lease",
+        "Scanned lease.pdf",
+        "2026-03-09T12:00:00.000Z",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Skipped: application/pdf is not read (save it as a Google Doc first)"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of extractFiles",
+    "function": "extractFiles",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Read 4 file(s): 2 extracted, 1 to check, 1 unsupported, 0 unchanged, 0 failed (1027 tokens)."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

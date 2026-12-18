@@ -1,0 +1,126 @@
+[
+  {
+    "label": "Done, Task ID, Sync Status and Last Synced after syncTasks",
+    "function": "syncTasks",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Synced Team Actions: 3 created, 1 updated, 1 completed in Tasks, 1 unchanged, 2 error(s). Nothing was deleted."
+    ],
+    "sheet": "Task Sheet",
+    "values": [
+      [
+        "Task Key",
+        "Title",
+        "Owner",
+        "Due",
+        "Notes",
+        "Done",
+        "Task ID",
+        "Sync Status",
+        "Last Synced"
+      ],
+      [
+        "T-101",
+        "Book venue for offsite",
+        "Sam Rivera",
+        "2026-03-13T04:00:00.000Z",
+        "",
+        "",
+        "task-t101",
+        "Unchanged",
+        "2026-03-09T14:00:00.000Z"
+      ],
+      [
+        "T-102",
+        "Send agenda",
+        "Dana Kim",
+        "2026-03-18T04:00:00.000Z",
+        "",
+        "Yes",
+        "task-t102",
+        "Completed in Tasks",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "T-103",
+        "Order name badges",
+        "Keiko Sato",
+        "2026-03-20T04:00:00.000Z",
+        "",
+        "",
+        "task-t103",
+        "Updated: due",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "T-104",
+        "Prepare slides",
+        "Dana Kim",
+        "2026-03-17T04:00:00.000Z",
+        "Use the new template",
+        "",
+        "virtual-task-0001",
+        "Created",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "T-105",
+        "Collect feedback",
+        "Priya Nair",
+        "2026-03-23T04:00:00.000Z",
+        "",
+        "",
+        "virtual-task-0002",
+        "Created",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "T-106",
+        "Update budget sheet",
+        "Sam Rivera",
+        "2026-03-12T04:00:00.000Z",
+        "",
+        "Yes",
+        "virtual-task-0003",
+        "Created",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "T-107",
+        "",
+        "Omar Haddad",
+        "2026-03-20T04:00:00.000Z",
+        "",
+        "",
+        "",
+        "Error: Title is empty",
+        ""
+      ],
+      [
+        "T-108",
+        "Call caterer",
+        "Omar Haddad",
+        "next week",
+        "",
+        "",
+        "",
+        "Error: Due must be a date or empty",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of syncTasks",
+    "function": "syncTasks",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Synced Team Actions: 3 created, 1 updated, 1 completed in Tasks, 1 unchanged, 2 error(s). Nothing was deleted."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

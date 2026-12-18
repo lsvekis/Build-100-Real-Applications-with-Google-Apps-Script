@@ -1,0 +1,9 @@
+Time,Employee ID,Event,Detail
+2026-03-16 09:00:00,E-101,Folder created,E-101 Ana Silva
+2026-03-16 09:00:00,E-101,Document created,Welcome pack - Ana Silva
+2026-03-16 09:00:00,E-101,Tasks added,4 new of 4
+2026-03-16 09:00:00,E-101,Draft created,to ana.silva@example.com (not sent)
+2026-03-16 09:00:00,E-101,Complete,
+2026-03-16 09:00:00,E-105,Tasks added,3 new of 4
+2026-03-16 09:00:00,E-105,Draft created,to maya.chen@example.com (not sent)
+2026-03-16 09:00:00,E-105,Complete,

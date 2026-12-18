@@ -1,0 +1,41 @@
+{
+  "label": "Existing Dashboard with notes",
+  "hidden": true,
+  "sheets": {
+    "Sales": [
+      [
+        "Product",
+        "Region",
+        "Sales"
+      ],
+      [
+        "Laptop",
+        "East",
+        1200
+      ],
+      [
+        "Monitor",
+        "West",
+        450
+      ],
+      [
+        "Keyboard",
+        "East",
+        150
+      ],
+      [
+        "Headset",
+        "West",
+        200
+      ]
+    ],
+    "Sales Dashboard": [
+      [
+        "My notes"
+      ],
+      [
+        "Call the West team"
+      ]
+    ]
+  }
+}

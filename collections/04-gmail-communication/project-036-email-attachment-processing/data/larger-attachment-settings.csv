@@ -1,0 +1,4 @@
+Setting,Value
+Search,has:attachment label:Finance
+Allowed Types,"pdf, png, jpg, csv, xlsx"
+Max Size MB,10

@@ -1,0 +1,5 @@
+{"title": "Project 90 — Complete Business Process Automation Platform", "stubs": {
+"validate_": "  // Step 2: for each rule of the workflow, check the field: required, number>0, email or max:N, and return every problem as \"<Field> …\".\n  return [];",
+"nextStep_": "  // Step 3: return the index of the first step after `from` whose condition applies to the request (applies_), or -1 when none is left.\n  return from + 1 < steps.length ? from + 1 : -1;",
+"review_": "  // Step 4: wait without a decision; Rejected → Rejected with a draft to the requester; Approved → moveTo_ the next applicable step; anything else → Check decision. Clear the decision once it is used.\n  return null;"
+}}

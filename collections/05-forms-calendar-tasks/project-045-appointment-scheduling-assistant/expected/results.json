@@ -1,0 +1,125 @@
+[
+  {
+    "label": "Status, options and notes after proposeAppointments",
+    "function": "proposeAppointments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed times for 3 request(s), 1 with no free time, 1 to check. Nothing was booked."
+    ],
+    "sheet": "Appointment Requests",
+    "values": [
+      [
+        "Request ID",
+        "Name",
+        "Email",
+        "Minutes",
+        "Earliest",
+        "Latest",
+        "Preferred",
+        "Status",
+        "Option 1",
+        "Option 2",
+        "Option 3",
+        "Notes"
+      ],
+      [
+        "R-101",
+        "Keiko Sato",
+        "keiko@sato.example",
+        30,
+        "2026-03-17T04:00:00.000Z",
+        "2026-03-20T04:00:00.000Z",
+        "Any",
+        "Proposed",
+        "2026-03-17T14:30:00.000Z",
+        "2026-03-19T20:30:00.000Z",
+        "",
+        ""
+      ],
+      [
+        "R-102",
+        "Dana Kim",
+        "dana.kim@example.com",
+        45,
+        "2026-03-17T04:00:00.000Z",
+        "2026-03-20T04:00:00.000Z",
+        "Any",
+        "Proposed",
+        "2026-03-17T15:30:00.000Z",
+        "2026-03-19T16:00:00.000Z",
+        "2026-03-20T13:00:00.000Z",
+        ""
+      ],
+      [
+        "R-103",
+        "Luis Ortega",
+        "luis.ortega@example.org",
+        60,
+        "2026-03-17T04:00:00.000Z",
+        "2026-03-20T04:00:00.000Z",
+        "Morning",
+        "Proposed",
+        "2026-03-20T14:00:00.000Z",
+        "",
+        "",
+        "Only 1 option(s) found."
+      ],
+      [
+        "R-104",
+        "Priya Nair",
+        "priya.nair@example.com",
+        90,
+        "2026-03-19T04:00:00.000Z",
+        "2026-03-20T04:00:00.000Z",
+        "Afternoon",
+        "Proposed",
+        "2026-03-19T17:00:00.000Z",
+        "",
+        "",
+        "Only 1 option(s) found."
+      ],
+      [
+        "R-105",
+        "Omar Haddad",
+        "omar@cedar.example",
+        30,
+        "2026-03-18T04:00:00.000Z",
+        "2026-03-18T04:00:00.000Z",
+        "Any",
+        "No times available",
+        "",
+        "",
+        "",
+        "No free 30-minute time from Wed 18 Mar to Wed 18 Mar."
+      ],
+      [
+        "R-106",
+        "Ivan Petrov",
+        "ivan@example.com",
+        300,
+        "2026-03-17T04:00:00.000Z",
+        "2026-03-20T04:00:00.000Z",
+        "Any",
+        "Check request",
+        "",
+        "",
+        "",
+        "Minutes must be a whole number from 15 to 240."
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "proposeAppointments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed times for 3 request(s), 1 with no free time, 1 to check. Nothing was booked."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

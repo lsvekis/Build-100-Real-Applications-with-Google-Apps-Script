@@ -1,0 +1,5 @@
+Title,Path,Transform
+Name,name,text
+Email domain,email,domain
+City,address.city,upper
+Latitude,address.geo.lat,number

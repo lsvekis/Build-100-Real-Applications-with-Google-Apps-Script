@@ -1,0 +1,270 @@
+{
+  "project": "p075",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample is extracted and checked",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractFiles",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Extracted",
+          "values": [
+            [
+              "File ID",
+              "File name",
+              "Last updated",
+              "Vendor",
+              "Contract value",
+              "Start date",
+              "End date",
+              "Notice period (days)",
+              "Status"
+            ],
+            [
+              "virtual-file-contoso",
+              "Contoso IT support.txt",
+              {
+                "__date": "2026-03-11T16:30:00Z"
+              },
+              "Contoso IT Services",
+              42500,
+              "'2026-05-01",
+              "",
+              30,
+              "Extracted"
+            ],
+            [
+              "virtual-doc-fabrikam",
+              "Fabrikam catering quote",
+              {
+                "__date": "2026-03-12T09:15:00Z"
+              },
+              "",
+              9600,
+              "'2026-04-15",
+              "'2026-06-30",
+              "",
+              "Check: Vendor is not in the file"
+            ],
+            [
+              "virtual-doc-northwind",
+              "Northwind cleaning contract",
+              {
+                "__date": "2026-03-10T15:00:00Z"
+              },
+              "Northwind Cleaning Ltd.",
+              18000,
+              "'2026-04-01",
+              "'2027-03-31",
+              60,
+              "Extracted"
+            ],
+            [
+              "virtual-file-lease",
+              "Scanned lease.pdf",
+              {
+                "__date": "2026-03-09T12:00:00Z"
+              },
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Skipped: application/pdf is not read (save it as a Google Doc first)"
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "equals": "Read 4 file(s): 2 extracted, 1 to check, 1 unsupported, 0 unchanged, 0 failed (1027 tokens)."
+        }
+      ],
+      "explain": "Two extracted, one check, one skipped."
+    },
+    {
+      "id": "t2",
+      "name": "A second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "extractFiles",
+        "extractFiles"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Read 4 file(s): 0 extracted, 0 to check, 0 unsupported, 4 unchanged, 0 failed (0 tokens)."
+        },
+        {
+          "type": "requestCount",
+          "count": 3
+        }
+      ],
+      "explain": "Last updated."
+    },
+    {
+      "id": "t3",
+      "name": "The key is a header; fields are described",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractFiles",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "- Vendor (text, required): Company that provides the service"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Secrets and the generated prompt."
+    },
+    {
+      "id": "t4",
+      "name": "One bad answer fails one row",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "extractFiles",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "I4",
+          "value": "Failed: The answer for Northwind cleaning contract does not follow the schema: answer.Vendor is missing."
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "D2",
+          "value": "Contoso IT Services"
+        },
+        {
+          "type": "log",
+          "includes": "1 failed"
+        }
+      ],
+      "explain": "Isolation."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: changed, empty, impossible date and Word file",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "extractFiles",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Read 7 file(s): 1 extracted, 2 to check, 2 unsupported, 1 unchanged, 1 failed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "E3",
+          "value": 42500
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "I4",
+          "value": "Failed: the file is empty"
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "I6",
+          "value": "Check: Start date is not a real yyyy-mm-dd date"
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "I8",
+          "value": "Skipped: application/vnd.openxmlformats-officedocument.wordprocessingml.document is not read (save it as a Google Doc first)"
+        }
+      ],
+      "explain": "Each file on its own."
+    },
+    {
+      "id": "t6",
+      "name": "A missing folder ID stops early",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractFiles",
+      "ops": [
+        {
+          "op": "setProp",
+          "key": "EXTRACT_FOLDER_ID",
+          "value": ""
+        }
+      ],
+      "expect": [
+        {
+          "type": "throws",
+          "includes": "Add EXTRACT_FOLDER_ID in Script Properties"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Configuration first."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupExtractor",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "AI Extractor",
+          "items": [
+            "Extract new and changed files→extractFiles"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Fields",
+          "a1": "A2",
+          "value": "Vendor"
+        }
+      ],
+      "explain": "Setup never stores a key."
+    },
+    {
+      "id": "t9",
+      "name": "Real files",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupExtractor and allow access. Make a folder, move the practice Doc into it and save its ID as EXTRACT_FOLDER_ID. Without a key, run extractFiles and use AI Exchange; with your own key and a current GEMINI_MODEL, run it again on a copy. Add a PDF to the folder: it is listed as not read. Only use files you are allowed to send to an AI service.",
+      "explain": "Checked with real Drive files."
+    }
+  ]
+}

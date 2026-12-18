@@ -1,0 +1,77 @@
+{
+  "label": "Larger (spaces and capitals in owners and statuses, an empty row, IDs out of order)",
+  "sheets": {
+    "Actions": [
+      [
+        "ID",
+        "Action",
+        "Owner",
+        "Due",
+        "Status"
+      ],
+      [
+        "A-1",
+        "Book venue",
+        "Ana",
+        "2026-03-18",
+        "Open"
+      ],
+      [
+        "A-2",
+        "Send invitations",
+        "Ben",
+        "2026-03-13",
+        "Open"
+      ],
+      [
+        "A-3",
+        "Order catering",
+        "Keiko",
+        "2026-03-20",
+        "Open"
+      ],
+      [
+        "A-4",
+        "Print name tags",
+        "Ana",
+        "2026-03-12",
+        "Done"
+      ],
+      [
+        "A-5",
+        "Confirm speakers",
+        "Ben",
+        "",
+        "Open"
+      ],
+      [
+        "A-9",
+        "Collect slides",
+        " Keiko ",
+        "2026-03-17",
+        "open"
+      ],
+      [
+        "A-7",
+        "Pay deposit",
+        "Dana",
+        "2026-03-10",
+        "DONE"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "A-8",
+        "Thank volunteers",
+        "Ana",
+        "2026-03-27",
+        " Open "
+      ]
+    ]
+  }
+}

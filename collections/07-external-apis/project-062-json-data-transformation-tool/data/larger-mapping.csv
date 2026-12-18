@@ -1,0 +1,4 @@
+Title,Path,Transform
+User,userId,number
+Task,title,text
+Done,completed,yesno

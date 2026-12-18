@@ -1,0 +1,22 @@
+[
+  {
+    "label": "The sidebar (simulated)",
+    "function": "showSidebar",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "What the sidebar receives from getOpenActions()",
+    "function": "getOpenActions",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

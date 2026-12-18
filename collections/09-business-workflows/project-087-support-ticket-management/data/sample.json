@@ -1,0 +1,323 @@
+{
+  "label": "Sample (four tickets, five new support emails and an old one)",
+  "sheets": {
+    "Tickets": [
+      [
+        "ID",
+        "Thread ID",
+        "Received",
+        "From",
+        "Subject",
+        "Category",
+        "Priority",
+        "Agent",
+        "Status",
+        "Due",
+        "Resolved",
+        "Resolution",
+        "Note"
+      ],
+      [
+        "T-1001",
+        "th-1001",
+        {
+          "__date": "2026-03-13T14:00:00.000Z"
+        },
+        "Farah Haddad <farah@cedar.example>",
+        "Refund for order 881",
+        "Billing",
+        "Normal",
+        "Maya Chen",
+        "In progress",
+        {
+          "__date": "2026-03-14T14:00:00.000Z"
+        },
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1002",
+        "th-1002",
+        {
+          "__date": "2026-03-15T18:00:00.000Z"
+        },
+        "George Li <george@lilogistics.example>",
+        "App error after update",
+        "Technical",
+        "Normal",
+        "Omar Haddad",
+        "Open",
+        {
+          "__date": "2026-03-16T18:00:00.000Z"
+        },
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1003",
+        "th-1003",
+        {
+          "__date": "2026-03-12T15:00:00.000Z"
+        },
+        "Ivy Chan <ivy@chan.example>",
+        "Password reset link expired",
+        "Account",
+        "Normal",
+        "Omar Haddad",
+        "Resolved",
+        {
+          "__date": "2026-03-13T15:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-12T17:00:00.000Z"
+        },
+        "Sent a new reset link from the admin page.",
+        ""
+      ],
+      [
+        "T-1004",
+        "th-1004",
+        {
+          "__date": "2026-03-16T07:30:00.000Z"
+        },
+        "Nora Diaz <nora@diaz.example>",
+        "Booking site down for EU customers",
+        "Technical",
+        "High",
+        "Lena Park",
+        "Open",
+        {
+          "__date": "2026-03-16T11:30:00.000Z"
+        },
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Rules": [
+      [
+        "Keyword",
+        "Category"
+      ],
+      [
+        "invoice",
+        "Billing"
+      ],
+      [
+        "refund",
+        "Billing"
+      ],
+      [
+        "charged",
+        "Billing"
+      ],
+      [
+        "password",
+        "Account"
+      ],
+      [
+        "log in",
+        "Account"
+      ],
+      [
+        "error",
+        "Technical"
+      ],
+      [
+        "crash",
+        "Technical"
+      ]
+    ],
+    "Agents": [
+      [
+        "Agent",
+        "Email",
+        "Categories"
+      ],
+      [
+        "Maya Chen",
+        "maya@northwind.example",
+        "Billing"
+      ],
+      [
+        "Omar Haddad",
+        "omar@northwind.example",
+        "Technical, Account"
+      ],
+      [
+        "Lena Park",
+        "lena@northwind.example",
+        "Technical, General"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "support"
+    ],
+    "threads": [
+      {
+        "id": "th-1001",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-1001",
+            "from": "Farah Haddad <farah@cedar.example>",
+            "to": "support@northwind.example",
+            "subject": "Refund for order 881",
+            "date": "2026-03-13T14:00:00Z",
+            "body": "Please refund order 881, it arrived damaged."
+          }
+        ]
+      },
+      {
+        "id": "th-1002",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-1002",
+            "from": "George Li <george@lilogistics.example>",
+            "to": "support@northwind.example",
+            "subject": "App error after update",
+            "date": "2026-03-15T18:00:00Z",
+            "body": "The app shows an error after the update."
+          }
+        ]
+      },
+      {
+        "id": "th-1003",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-1003",
+            "from": "Ivy Chan <ivy@chan.example>",
+            "to": "support@northwind.example",
+            "subject": "Password reset link expired",
+            "date": "2026-03-12T15:00:00Z",
+            "body": "My reset link expired."
+          }
+        ]
+      },
+      {
+        "id": "th-1004",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-1004",
+            "from": "Nora Diaz <nora@diaz.example>",
+            "to": "support@northwind.example",
+            "subject": "Booking site down for EU customers",
+            "date": "2026-03-16T07:30:00Z",
+            "body": "Customers in Spain see a blank page."
+          }
+        ]
+      },
+      {
+        "id": "th-a",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-a",
+            "from": "Ana Silva <ana@birch.example>",
+            "to": "support@northwind.example",
+            "subject": "Invoice 4410 charged twice",
+            "date": "2026-03-16T12:10:00Z",
+            "body": "Hello, our card was charged twice for invoice 4410. Can you check?"
+          }
+        ]
+      },
+      {
+        "id": "th-b",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-b",
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "support@northwind.example",
+            "subject": "URGENT: checkout is down",
+            "date": "2026-03-16T11:45:00Z",
+            "body": "Since 7am every order ends with an error at checkout."
+          }
+        ]
+      },
+      {
+        "id": "th-c",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-c",
+            "from": "Keiko Sato <keiko@sato.example>",
+            "to": "support@northwind.example",
+            "subject": "Cannot change my password",
+            "date": "2026-03-15T21:00:00Z",
+            "body": "The password page does not accept my new password."
+          }
+        ]
+      },
+      {
+        "id": "th-d",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-d",
+            "from": "Luis Ortega <luis@ortega.example>",
+            "to": "support@northwind.example",
+            "subject": "Do you ship to Iceland?",
+            "date": "2026-03-14T16:20:00Z",
+            "body": "We would like to order for our office in Reykjavik."
+          }
+        ]
+      },
+      {
+        "id": "th-e",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-e",
+            "from": "Cedar Co <noreply@cedar.example>",
+            "to": "support@northwind.example",
+            "subject": "Automatic reply: Out of office",
+            "date": "2026-03-16T12:30:00Z",
+            "body": "I am away until Monday."
+          }
+        ]
+      },
+      {
+        "id": "th-z",
+        "labels": [
+          "support"
+        ],
+        "messages": [
+          {
+            "id": "msg-z",
+            "from": "Raj Patel <raj@patel.example>",
+            "to": "support@northwind.example",
+            "subject": "Old question about invoices",
+            "date": "2026-02-20T16:00:00Z",
+            "body": "From last month."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Time,File,From,To,Result
+2026-03-16 09:00,Invoice Feb - Lakeside.pdf,,Invoices,skipped: no longer in Inbox
+2026-03-16 09:00,Invoice March - Northwind.pdf,Inbox,Invoices,moved
+2026-03-16 09:00,Team photo.jpg,Inbox,Images,moved

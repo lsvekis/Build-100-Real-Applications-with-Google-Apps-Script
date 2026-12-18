@@ -1,0 +1,103 @@
+[
+  {
+    "label": "Clean Data sheet",
+    "function": "cleanData",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"rowsRead\":5,\"blankRows\":1,\"trimmed\":4,\"recased\":6,\"missingRows\":1}"
+    ],
+    "sheet": "Clean Data",
+    "values": [
+      [
+        "Name",
+        "Email",
+        "City",
+        "Phone",
+        "Missing"
+      ],
+      [
+        "Ada Lovelace",
+        "ada@example.com",
+        "London",
+        "555-0101",
+        ""
+      ],
+      [
+        "Grace Hopper",
+        "grace@example.com",
+        "New York",
+        "555-0102",
+        ""
+      ],
+      [
+        "Linus Torvalds",
+        "",
+        "Helsinki",
+        "555-0103",
+        "Email"
+      ],
+      [
+        "Margaret Hamilton",
+        "margaret@example.com",
+        "Boston",
+        "",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Cleaning Report sheet",
+    "function": "cleanData",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"rowsRead\":5,\"blankRows\":1,\"trimmed\":4,\"recased\":6,\"missingRows\":1}"
+    ],
+    "sheet": "Cleaning Report",
+    "values": [
+      [
+        "Metric",
+        "Count"
+      ],
+      [
+        "Rows read",
+        5
+      ],
+      [
+        "Blank rows removed",
+        1
+      ],
+      [
+        "Cells trimmed",
+        4
+      ],
+      [
+        "Cells re-cased",
+        6
+      ],
+      [
+        "Rows with missing values",
+        1
+      ],
+      [
+        "Rows written",
+        4
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "cleanData",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"rowsRead\":5,\"blankRows\":1,\"trimmed\":4,\"recased\":6,\"missingRows\":1}"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

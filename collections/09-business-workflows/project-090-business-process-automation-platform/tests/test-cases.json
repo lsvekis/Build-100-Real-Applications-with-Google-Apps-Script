@@ -1,0 +1,446 @@
+{
+  "project": "p090",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "One run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processAll",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Requests",
+          "values": [
+            [
+              "ID",
+              "Workflow",
+              "Requester",
+              "Title",
+              "Amount",
+              "Details",
+              "Status",
+              "Step",
+              "Approver",
+              "Decision",
+              "Note"
+            ],
+            [
+              "R-1",
+              "Purchase",
+              "ana@northwind.example",
+              "Laptop stand",
+              80,
+              "",
+              "Pending",
+              "Manager",
+              "maya@northwind.example",
+              "",
+              "Waiting for Manager"
+            ],
+            [
+              "R-2",
+              "Purchase",
+              "ben@northwind.example",
+              "Design software licence",
+              1500,
+              "",
+              "Pending",
+              "Finance",
+              "finance@northwind.example",
+              "",
+              "Waiting for Finance"
+            ],
+            [
+              "R-3",
+              "Purchase",
+              "keiko@northwind.example",
+              "Meeting room chairs",
+              900,
+              "",
+              "Approved",
+              "",
+              "",
+              "",
+              "Approved"
+            ],
+            [
+              "R-4",
+              "Leave",
+              "luis@northwind.example",
+              "Holiday",
+              "",
+              "",
+              "Needs changes",
+              "",
+              "",
+              "",
+              "Details is required. Fix it and clear Status to resubmit."
+            ],
+            [
+              "R-5",
+              "Travel",
+              "farah@northwind.example",
+              "Client visit Montreal",
+              6200,
+              "Train and two nights",
+              "Needs changes",
+              "",
+              "",
+              "",
+              "Amount must be at most 5000. Fix it and clear Status to resubmit."
+            ],
+            [
+              "R-6",
+              "Travel",
+              "george@northwind.example",
+              "Conference in Berlin",
+              2400,
+              "Flights and hotel",
+              "Rejected",
+              "Director",
+              "director@northwind.example",
+              "",
+              "Rejected at Director"
+            ],
+            [
+              "R-7",
+              "Leave",
+              "omar@northwind.example",
+              "Day off",
+              "",
+              "20 March",
+              "Approved",
+              "",
+              "",
+              "",
+              "Approved"
+            ],
+            [
+              "R-8",
+              "Purchase",
+              "lena@northwind.example",
+              "Second monitor",
+              300,
+              "",
+              "Pending",
+              "Manager",
+              "maya@northwind.example",
+              "",
+              "Waiting for Manager"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "History",
+          "values": [
+            [
+              "Time",
+              "ID",
+              "Event",
+              "Detail"
+            ],
+            [
+              {
+                "__date": "2026-03-13T15:00:00.000Z"
+              },
+              "R-7",
+              "approved by Manager",
+              "Pending → Approved; final"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "R-1",
+              "submitted",
+              "New → Pending; waiting for Manager"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "R-2",
+              "approved by Manager",
+              "Pending → Pending; waiting for Finance"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "R-3",
+              "approved by Manager",
+              "Pending → Approved; final"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "R-4",
+              "validated",
+              "New → Needs changes; Details is required"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "R-5",
+              "validated",
+              "New → Needs changes; Amount must be at most 5000"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "R-6",
+              "rejected",
+              "Pending → Rejected; by Director"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Processed: 1 started, 1 to the next step, 1 approved, 1 rejected, 2 need changes, 0 to check. 6 draft(s) prepared; nothing was sent."
+        }
+      ],
+      "explain": "Six moves."
+    },
+    {
+      "id": "t2",
+      "name": "Notifications are drafts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processAll",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "finance@northwind.example",
+          "subject": "Approval needed: R-2 Design software licence",
+          "includes": [
+            "ben@northwind.example asks for approval of Purchase request R-2",
+            "(1500)"
+          ]
+        },
+        {
+          "type": "draft",
+          "to": "farah@northwind.example",
+          "subject": "Changes needed: R-5 Client visit Montreal",
+          "includes": "Amount must be at most 5000"
+        },
+        {
+          "type": "draft",
+          "to": "keiko@northwind.example",
+          "subject": "Approved: R-3 Meeting room chairs"
+        },
+        {
+          "type": "draftCount",
+          "count": 6
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Never sent."
+    },
+    {
+      "id": "t3",
+      "name": "A second run changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "processAll",
+        "processAll"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Processed: 0 started, 0 to the next step, 0 approved, 0 rejected, 0 need changes, 0 to check. 0 draft(s) prepared; nothing was sent."
+        },
+        {
+          "type": "draftCount",
+          "count": 6
+        },
+        {
+          "type": "rowCount",
+          "sheet": "History",
+          "rows": 8
+        }
+      ],
+      "explain": "Each step waits for a person."
+    },
+    {
+      "id": "t4",
+      "name": "The daily report",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "processAll",
+        "dailyReport"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Report",
+          "values": [
+            [
+              "Workflow",
+              "New",
+              "Pending",
+              "Needs changes",
+              "Approved",
+              "Rejected"
+            ],
+            [
+              "Purchase",
+              0,
+              3,
+              0,
+              1,
+              0
+            ],
+            [
+              "Leave",
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              "Travel",
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Report: 8 request(s); New 0, Pending 3, Needs changes 2, Approved 2, Rejected 1."
+        }
+      ],
+      "explain": "By workflow and status."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: unknown workflow and unclear decision",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "processAll",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Processed: 2 started, 1 to the next step, 1 approved, 1 rejected, 2 need changes, 2 to check. 7 draft(s) prepared; nothing was sent."
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "K10",
+          "value": "Check: unknown workflow Training"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "K11",
+          "value": "Check decision: write Approved or Rejected"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "J11",
+          "value": "ok"
+        }
+      ],
+      "explain": "Problems stay on their rows."
+    },
+    {
+      "id": "t6",
+      "name": "Invalid configuration changes nothing",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "processAll",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Rules: unknown rule \"below 5000\" for Travel Amount. Nothing was changed."
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        },
+        {
+          "type": "rowCount",
+          "sheet": "History",
+          "rows": 2
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Rules, conditions and templates."
+    },
+    {
+      "id": "t8",
+      "name": "Setup, menu and triggers",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupPlatform",
+        "onOpen",
+        "installTriggers",
+        "installTriggers",
+        "processAll"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Workflows",
+          "items": [
+            "Process requests→processAll",
+            "Daily report→dailyReport",
+            "Install triggers→installTriggers"
+          ]
+        },
+        {
+          "type": "triggerCount",
+          "fn": "processAll",
+          "count": 1
+        },
+        {
+          "type": "triggerCount",
+          "fn": "dailyReport",
+          "count": 1
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H2",
+          "value": "Manager"
+        }
+      ],
+      "explain": "The practice request reaches you."
+    },
+    {
+      "id": "t9",
+      "name": "The real platform",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupPlatform (every role is you). Process requests: an approval draft for R-1 appears. Write Approved in Decision and process again: R-1 (1200) moves to Finance with another draft. Approve again: R-1 is Approved and History has three rows. Install triggers twice and check Triggers: one of each. Sent stays empty.",
+      "explain": "Checked with real Gmail and triggers."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+Receipt ID,Submitted by,Receipt text,Merchant,Date,Currency,Subtotal,Tax,Total,Category,Status
+R-101,Ana Silva,"BLUE HERON CAFE
+2026-03-12 12:41
+2 x Lunch special 13.30 = 26.60
+Iced tea 3.75
+Subtotal 30.35
+HST 13% 3.95
+TOTAL CAD 34.30
+VISA ****1234",Blue Heron Cafe,2026-03-12,CAD,30.35,3.95,34.3,Meals,Ready for review
+R-102,Ben Okafor,"Metro Office Supply
+Invoice 55120  Date: 2026-03-05
+Printer paper (5 boxes) 64.95
+Toner cartridge 89.99
+Subtotal 154.94
+Tax 20.14
+Total 175.08 CAD",Metro Office Supply,2026-03-05,CAD,154.94,20.14,175.8,Office supplies,"Check: subtotal + tax is 175.08, not the total 175.80; total 175.80 is not in the receipt text"
+R-103,Keiko Tanaka,"SKYLINE HOTEL TORONTO
+Arrival 2026-03-02 Departure 2026-03-04
+Room 2 nights x 189.00 = 378.00
+City tax 15.12
+HST 49.14
+Amount paid: CAD 442.26",Skyline Hotel Toronto,2026-03-04,CAD,378,64.26,442.26,Lodging,Ready for review
+R-104,Dana Roy,"Le Petit Bistro, Paris
+2026-02-26
+Menu du jour 2 x 24.00 = 48.00
+TVA incluse 4.36
+Total EUR 48.00",Le Petit Bistro,2026-02-26,EUR,48,0,48,Meals,Check: currency EUR is not accepted
+R-105,Sam Lee,,,,,,,,,Skipped: no receipt text
+R-106,Omar Haddad,"City Parking
+2026-03-20
+Parking 3h 18.00
+Total 18.00",City Parking,2026-03-20,CAD,18,0,18,Parking,Check: date 2026-03-20 is in the future

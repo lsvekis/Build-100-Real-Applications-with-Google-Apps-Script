@@ -1,0 +1,219 @@
+{
+  "label": "Larger (the same, with two copies of the hourly trigger installed)",
+  "sheets": {
+    "Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Manager Email",
+        "ops@northwind.example"
+      ],
+      [
+        "Paused",
+        "No"
+      ]
+    ],
+    "Orders": [
+      [
+        "Message ID",
+        "Received",
+        "Order",
+        "Customer",
+        "Amount",
+        "Status"
+      ],
+      [
+        "msg-o1",
+        {
+          "__date": "2026-03-15T14:00:00.000Z"
+        },
+        "#1040",
+        "Ana Silva <ana@birch.example>",
+        59.9,
+        "New"
+      ],
+      [
+        "msg-o2",
+        {
+          "__date": "2026-03-15T16:30:00.000Z"
+        },
+        "#1041",
+        "Ben Okafor <ben@lakeside.example>",
+        24,
+        "New"
+      ]
+    ],
+    "Runs": [
+      [
+        "Time",
+        "Run ID",
+        "Step",
+        "Result",
+        "Attempts",
+        "Detail"
+      ],
+      [
+        {
+          "__date": "2026-03-16T12:00:00.000Z"
+        },
+        "run-20260316-0800",
+        "collect",
+        "Success",
+        1,
+        "0 new order email(s)"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "orders"
+    ],
+    "threads": [
+      {
+        "id": "msg-o1",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o1",
+            "from": "Ana Silva <ana@birch.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #1040 - 2 items - $59.90",
+            "date": "2026-03-15T14:00:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "msg-o2",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o2",
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #1041 - 1 item - $24.00",
+            "date": "2026-03-15T16:30:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "msg-o3",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o3",
+            "from": "Keiko Sato <keiko@sato.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #1042 - 5 items - $210.75",
+            "date": "2026-03-15T22:10:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "msg-o4",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o4",
+            "from": "Luis Ortega <luis@ortega.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #1043 - 3 items - $1,129.50",
+            "date": "2026-03-16T01:30:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "msg-o5",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o5",
+            "from": "Luis Ortega <luis@ortega.example>",
+            "to": "shop@northwind.example",
+            "subject": "Question about order 1043",
+            "date": "2026-03-16T03:00:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "msg-o6",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o6",
+            "from": "Farah Haddad <farah@cedar.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #1044 - 1 item - $15.00",
+            "date": "2026-03-16T12:15:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "msg-o7",
+        "labels": [
+          "orders"
+        ],
+        "messages": [
+          {
+            "id": "msg-o7",
+            "from": "George Li <george@lilogistics.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #1045 - 2 items - $48.00",
+            "date": "2026-03-16T12:40:00Z",
+            "body": "Order details."
+          }
+        ]
+      },
+      {
+        "id": "th-news",
+        "labels": [],
+        "messages": [
+          {
+            "id": "msg-n1",
+            "from": "News <news@tools.example>",
+            "to": "shop@northwind.example",
+            "subject": "Order #9999 - our newsletter - $0.00",
+            "date": "2026-03-16T10:00:00Z",
+            "body": "Not an order."
+          }
+        ]
+      }
+    ]
+  },
+  "props": {
+    "digest:2026-03-15": "run-20260315-0900"
+  },
+  "triggers": [
+    {
+      "fn": "runJob",
+      "every": "every 1 hour"
+    },
+    {
+      "fn": "runJob",
+      "every": "every 1 hour"
+    },
+    {
+      "fn": "otherJob",
+      "every": "every 1 day"
+    }
+  ]
+}

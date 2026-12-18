@@ -1,0 +1,17 @@
+Proposal for Northwind Traders
+Prepared for Ana Silva · Proposal P-101 · March 16, 2026
+Our understanding
+Northwind Traders wants to reach more customers online and measure the results.
+Services
+Website redesign
+A responsive five-page website with your branding, contact form and analytics.
+Search optimization
+Keyword research and on-page improvements for up to 20 pages.
+Investment
+Service	Price
+Website redesign	$4,800.00
+Search optimization	$1,250.00
+Subtotal	$6,050.00
+Discount (10%)	-$605.00
+Total	$5,445.00
+Total investment: $5,445.00. This proposal is valid until April 15, 2026.

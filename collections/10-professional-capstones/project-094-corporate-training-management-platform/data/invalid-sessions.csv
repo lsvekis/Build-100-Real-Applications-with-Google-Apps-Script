@@ -1,0 +1,6 @@
+Session ID,Course ID,Title,Start,End,Room,Event ID
+S-1,SEC,"Security basics, part 1",2026-03-10 10:00:00,2026-03-10 12:00:00,Room A,ev-s1@virtual.calendar
+S-2,SEC,"Security basics, part 2",2026-03-12 10:00:00,2026-03-12 12:00:00,Room A,ev-s2@virtual.calendar
+S-3,SHE,Sheets for analysts,2026-03-09 09:00:00,2026-03-09 12:00:00,Online,ev-s3@virtual.calendar
+S-4,SHE,Sheets for analysts (repeat),2026-03-18 09:00:00,2026-03-18 12:00:00,Online,
+S-5,SEC,"Security basics, part 1 (repeat)",2026-03-25 12:00:00,2026-03-25 10:00:00,Room B,

@@ -1,0 +1,250 @@
+{
+  "project": "p065",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The report is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "inspectPages",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Page Report",
+          "values": [
+            [
+              "URL",
+              "Status",
+              "Title",
+              "Title length",
+              "Description length",
+              "Canonical",
+              "H1 count",
+              "Issues"
+            ],
+            [
+              "https://www.example.com/",
+              "OK 200",
+              "Northwind Studio & Friends",
+              26,
+              98,
+              "https://www.example.com/",
+              1,
+              ""
+            ],
+            [
+              "https://www.example.com/about",
+              "OK 200",
+              "About Northwind Studio",
+              22,
+              0,
+              "https://www.example.com/about",
+              2,
+              "No meta description; 2 H1 headings"
+            ],
+            [
+              "https://www.example.com/private/report",
+              "Skipped (robots.txt)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "https://shop.example.org/products",
+              "OK 200",
+              "Shop all products - Tailspin Toys outlet store - free shipping on orders over $50",
+              81,
+              77,
+              "",
+              0,
+              "Title longer than 60 characters; No H1 heading"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Inspected 3 page(s), skipped 1 (robots.txt), 4 issue(s) found."
+        }
+      ],
+      "explain": "Three pages, one skipped."
+    },
+    {
+      "id": "t2",
+      "name": "robots.txt once per site, no request for the disallowed page",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "inspectPages",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 5
+        },
+        {
+          "type": "requestCount",
+          "count": 0,
+          "urlIncludes": "/private/"
+        },
+        {
+          "type": "requestCount",
+          "count": 2,
+          "urlIncludes": "robots.txt"
+        }
+      ],
+      "explain": "Polite."
+    },
+    {
+      "id": "t3",
+      "name": "Pauses between pages",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "inspectPages",
+      "expect": [
+        {
+          "type": "traceIncludes",
+          "text": "500 ms"
+        }
+      ],
+      "explain": "Utilities.sleep."
+    },
+    {
+      "id": "t4",
+      "name": "Invalid address and unavailable robots.txt",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "inspectPages",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Page Report",
+          "a1": "B2",
+          "value": "Invalid address (use a full https address)"
+        },
+        {
+          "type": "cell",
+          "sheet": "Page Report",
+          "a1": "B3",
+          "value": "Skipped (robots.txt unavailable)"
+        },
+        {
+          "type": "requestCount",
+          "count": 1
+        }
+      ],
+      "explain": "Reported, not fetched."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: Allow, long description, 404 and PDF",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "inspectPages",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Page Report",
+          "a1": "B6",
+          "value": "OK 200"
+        },
+        {
+          "type": "cell",
+          "sheet": "Page Report",
+          "a1": "H7",
+          "value": "Description longer than 160 characters"
+        },
+        {
+          "type": "cell",
+          "sheet": "Page Report",
+          "a1": "B8",
+          "value": "HTTP 404"
+        },
+        {
+          "type": "cell",
+          "sheet": "Page Report",
+          "a1": "B9",
+          "value": "Not HTML (application/pdf)"
+        },
+        {
+          "type": "log",
+          "equals": "Inspected 5 page(s), skipped 1 (robots.txt), 5 issue(s) found."
+        }
+      ],
+      "explain": "The run continues past errors."
+    },
+    {
+      "id": "t6",
+      "name": "Too many addresses stop before any request",
+      "kind": "local",
+      "dataset": "sample",
+      "patches": [
+        {
+          "file": "Code.gs",
+          "find": "  maxPages: 20,",
+          "replace": "  maxPages: 3,"
+        }
+      ],
+      "run": "inspectPages",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "at most 3 addresses"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "A hard limit."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupPages",
+        "setupPages",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Inspector",
+          "items": [
+            "Inspect pages→inspectPages"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Pages",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real pages: your own site",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupPages, replace the addresses with two or three pages of a site you own, run inspectPages and allow access. Compare the report with each page's source (View page source).",
+      "explain": "Checked on real pages you may inspect."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Project Code,Project Name,Client,Template,Status,Folder URL,Created
+P-099,Old Project,Acme,Standard,Created,virtual://drive/folders/virtual-folder-p099,2026-01-10 10:00
+P-101,Website Redesign,Northwind,Standard,Created,virtual://drive/folders/virtual-folder-0001,2026-03-16 09:00
+P-102,Spring Campaign,Lakeside,Marketing,Created,virtual://drive/folders/virtual-folder-0008,2026-03-16 09:00
+P-103,Office Move,Internal,Standard,Linked existing folder (4 subfolders added),virtual://drive/folders/virtual-folder-p103,2026-03-16 09:00
+P-10,Typo Project,Acme,Standard,Invalid: code must look like P-123,,
+P-104,Annual Report,Acme,Unknown,Invalid: unknown template Unknown,,
+P-105,Draft idea,,Standard,Draft,,

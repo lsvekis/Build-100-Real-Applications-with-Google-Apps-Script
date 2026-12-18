@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Execution log of buildWeeklyReport",
+    "function": "buildWeeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Report for 2026-03-09 to 2026-03-15: 4 metric(s), 2 row(s) skipped, AI summary Checked (503 tokens). Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "The metrics table in the report (simulated Doc)",
+    "function": "buildWeeklyReport",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Report for 2026-03-09 to 2026-03-15: 4 metric(s), 2 row(s) skipped, AI summary Checked (503 tokens). Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

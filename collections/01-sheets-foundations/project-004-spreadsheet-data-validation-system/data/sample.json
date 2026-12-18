@@ -1,0 +1,49 @@
+{
+  "label": "Sample customers (5 rows, 7 problems)",
+  "sheets": {
+    "Customers": [
+      [
+        "ID",
+        "Name",
+        "Email",
+        "Amount",
+        "Category"
+      ],
+      [
+        "C001",
+        "Ada Lovelace",
+        "ada@example.com",
+        1200,
+        "Retail"
+      ],
+      [
+        "C002",
+        "Grace Hopper",
+        "grace@example",
+        450,
+        "wholesale"
+      ],
+      [
+        "C003",
+        "",
+        "linus@example.com",
+        "n/a",
+        "Online"
+      ],
+      [
+        "C001",
+        "Margaret Hamilton",
+        "margaret@example.com",
+        -50,
+        "Retail"
+      ],
+      [
+        "C005",
+        "Alan Turing",
+        "alan@example.com",
+        300,
+        "Partner"
+      ]
+    ]
+  }
+}

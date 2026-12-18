@@ -1,0 +1,104 @@
+[
+  {
+    "label": "New Attendance Log rows after importSignIns (Email, Session, Result)",
+    "function": "importSignIns",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Imported 6 sign-in(s): 4 recorded, 1 duplicate, 1 not on roster, 0 unknown session."
+    ],
+    "sheet": "Attendance Log",
+    "values": [
+      [
+        "Response ID",
+        "Signed In",
+        "Email",
+        "Session",
+        "Result"
+      ],
+      [
+        "resp-0001",
+        "2026-03-09T13:02:00.000Z",
+        "ana.silva@example.com",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0002",
+        "2026-03-09T13:04:00.000Z",
+        "ben@lakeside.example",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0003",
+        "2026-03-09T13:05:00.000Z",
+        "keiko@sato.example",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0004",
+        "2026-03-09T13:07:00.000Z",
+        "maya.chen@example.com",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0005",
+        "2026-03-11T17:01:00.000Z",
+        "ana.silva@example.com",
+        "S2",
+        "Recorded"
+      ],
+      [
+        "resp-0006",
+        "2026-03-11T17:03:00.000Z",
+        "keiko@sato.example",
+        "S2",
+        "Recorded"
+      ],
+      [
+        "resp-0007",
+        "2026-03-11T17:20:00.000Z",
+        "keiko@sato.example",
+        "S2",
+        "Duplicate"
+      ],
+      [
+        "resp-0008",
+        "2026-03-11T17:22:00.000Z",
+        "omar@cedar.example",
+        "S2",
+        "Not on roster"
+      ],
+      [
+        "resp-0009",
+        "2026-03-13T19:00:00.000Z",
+        "ana.silva@example.com",
+        "S3",
+        "Recorded"
+      ],
+      [
+        "resp-0010",
+        "2026-03-11T17:30:00.000Z",
+        "maya.chen@example.com",
+        "S2",
+        "Recorded"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of importSignIns",
+    "function": "importSignIns",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Imported 6 sign-in(s): 4 recorded, 1 duplicate, 1 not on roster, 0 unknown session."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

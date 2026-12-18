@@ -1,0 +1,111 @@
+=== Thread th-build
+From: GitHub <noreply@github.example>
+To: learner@example.com
+Date: 2026-03-12 08:00 UTC
+Subject: [shop-site] Build failed on main   (unread)
+
+The build for commit 4f2a failed.
+
+=== Thread th-invoice
+From: Northwind Billing <billing@northwind.example>
+To: learner@example.com
+Date: 2026-03-12 15:00 UTC
+Subject: Invoice INV-3302
+
+Your invoice is attached. To unsubscribe from billing emails, contact us.
+
+=== Thread th-deals
+From: Shop Deals <news@shop.example>
+To: learner@example.com
+Date: 2026-03-13 11:00 UTC
+Subject: Weekly deals   (unread)
+
+Tents 20% off. Click here to unsubscribe.
+
+=== Thread th-lunch
+From: Ana Silva <ana.silva@example.com>
+To: learner@example.com
+Date: 2026-03-13 16:00 UTC
+Subject: Lunch Thursday?
+
+Are you free for lunch on Thursday?
+
+=== Thread th-benefits
+From: People Team <hr@northwind.example>
+To: learner@example.com
+Date: 2026-03-14 13:00 UTC
+Subject: Benefits enrolment closes Friday
+
+Please choose your plan by Friday.
+
+=== Thread th-lk · labels: Finance
+From: billing@lakeside.example
+To: learner@example.com
+Date: 2026-03-14 15:00 UTC
+Subject: Invoice LK-77
+
+Invoice attached.
+
+=== Thread th-contract
+From: Ben Okafor <ben@lakeside.example>
+To: learner@example.com
+Date: 2026-03-15 10:00 UTC
+Subject: Re: Contract signature
+
+Signed copy attached.
+
+=== Thread th-signin
+From: Bank Alerts <alerts@bank.example>
+To: learner@example.com
+Date: 2026-03-15 19:00 UTC
+Subject: Unusual sign-in to your account   (unread)
+
+We noticed a new sign-in.
+
+=== Thread th-statement
+From: Bank <statements@bank.example>
+To: learner@example.com
+Date: 2026-03-16 06:00 UTC
+Subject: Your March statement
+
+Your statement is ready. Sign-in to view it.
+
+=== Thread th-old · labels: Newsletters · archived
+From: news@travel.example
+To: learner@example.com
+Date: 2026-02-10 09:00 UTC
+Subject: Winter offers
+
+Unsubscribe here.
+
+=== Thread th-caps
+From: GITHUB <NoReply@GitHub.example>
+To: learner@example.com
+Date: 2026-03-15 07:00 UTC
+Subject: [SHOP-SITE] DEPLOY FINISHED
+
+Deployed.
+
+=== Thread th-reply
+From: billing@northwind.example
+To: learner@example.com
+Date: 2026-03-05 15:00 UTC
+Subject: Invoice INV-3290
+
+Invoice attached.
+
+From: learner@example.com
+To: learner@example.com
+Date: 2026-03-06 15:00 UTC
+Subject: Re: Invoice INV-3290
+
+Paid, thanks.
+
+=== Thread th-archived-label · labels: Newsletters
+From: news@shop.example
+To: learner@example.com
+Date: 2026-03-14 08:00 UTC
+Subject: Flash sale
+
+Unsubscribe any time.
+

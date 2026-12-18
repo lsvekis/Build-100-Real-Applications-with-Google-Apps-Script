@@ -1,0 +1,6 @@
+Category,Type,Name Contains,Target Folder
+Invoices,PDF,invoice,Library / Finance / Invoices
+Contracts,PDF,contract,Library / Legal / Contracts
+Reports,Google Docs,report,Library / Reports
+Images,Image,,Library / Images
+Spreadsheets,Google Sheets,,Library / Finance

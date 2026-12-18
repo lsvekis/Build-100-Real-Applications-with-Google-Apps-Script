@@ -1,0 +1,1712 @@
+{
+  "generated": "2026-12-18",
+  "engine": "1.8.0",
+  "projects": {
+    "p001": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p002": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p003": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p004": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p005": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 12,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p006": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p007": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p008": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p009": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p010": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 13,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p011": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p012": {
+      "errors": [],
+      "counts": {
+        "highlights": 7,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 12,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p013": {
+      "errors": [],
+      "counts": {
+        "highlights": 7,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p014": {
+      "errors": [],
+      "counts": {
+        "highlights": 7,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p015": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p016": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p017": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p018": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p019": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p020": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 8,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p021": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p022": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p023": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p024": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p025": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p026": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p027": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p028": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p029": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p030": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 5,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p031": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 5,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p032": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 5,
+        "recordingSteps": 11
+      },
+      "complete": true
+    },
+    "p033": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p034": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p035": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p036": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p037": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p038": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p039": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p040": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p041": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p042": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p043": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p044": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p045": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p046": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p047": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p048": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p049": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p050": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 6,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p051": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p052": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 5,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p053": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p054": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 7,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p055": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p056": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p057": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p058": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p059": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p060": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 13,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 10
+      },
+      "complete": true
+    },
+    "p061": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p062": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p063": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p064": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p065": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p066": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p067": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p068": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p069": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p070": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 9
+      },
+      "complete": true
+    },
+    "p071": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p072": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p073": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p074": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p075": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p076": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p077": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p078": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p079": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p080": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p081": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p082": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p083": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p084": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p085": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p086": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p087": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p088": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p089": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 9,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p090": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p091": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p092": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p093": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 8,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p094": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p095": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p096": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p097": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p098": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 10,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p099": {
+      "errors": [],
+      "counts": {
+        "highlights": 5,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 11,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    },
+    "p100": {
+      "errors": [],
+      "counts": {
+        "highlights": 6,
+        "experiments": 5,
+        "exercises": 5,
+        "investigations": 3,
+        "questions": 10,
+        "prompts": 5,
+        "testsLocal": 12,
+        "testsManual": 1,
+        "glossary": 6,
+        "buildSteps": 4,
+        "recordingSteps": 8
+      },
+      "complete": true
+    }
+  },
+  "summary": {
+    "projects": 100,
+    "complete": 100,
+    "checks": 25818,
+    "failures": 0
+  }
+}

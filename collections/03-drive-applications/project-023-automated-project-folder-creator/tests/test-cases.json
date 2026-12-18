@@ -1,0 +1,272 @@
+{
+  "project": "p023",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Projects after a run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createProjectFolders",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Projects",
+          "values": [
+            [
+              "Project Code",
+              "Project Name",
+              "Client",
+              "Template",
+              "Status",
+              "Folder URL",
+              "Created"
+            ],
+            [
+              "P-099",
+              "Old Project",
+              "Acme",
+              "Standard",
+              "Created",
+              "virtual://drive/folders/virtual-folder-p099",
+              "2026-01-10 10:00"
+            ],
+            [
+              "P-101",
+              "Website Redesign",
+              "Northwind",
+              "Standard",
+              "Created",
+              "virtual://drive/folders/virtual-folder-0001",
+              "2026-03-16 09:00"
+            ],
+            [
+              "P-102",
+              "Spring Campaign",
+              "Lakeside",
+              "Marketing",
+              "Created",
+              "virtual://drive/folders/virtual-folder-0008",
+              "2026-03-16 09:00"
+            ],
+            [
+              "P-103",
+              "Office Move",
+              "Internal",
+              "Standard",
+              "Linked existing folder (4 subfolders added)",
+              "virtual://drive/folders/virtual-folder-p103",
+              "2026-03-16 09:00"
+            ],
+            [
+              "P-10",
+              "Typo Project",
+              "Acme",
+              "Standard",
+              "Invalid: code must look like P-123",
+              "",
+              ""
+            ],
+            [
+              "P-104",
+              "Annual Report",
+              "Acme",
+              "Unknown",
+              "Invalid: unknown template Unknown",
+              "",
+              ""
+            ],
+            [
+              "P-105",
+              "Draft idea",
+              "",
+              "Standard",
+              "Draft",
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "Created, linked, invalid and untouched rows."
+    },
+    {
+      "id": "t2",
+      "name": "New projects get the full structure",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createProjectFolders",
+      "expect": [
+        {
+          "type": "folderCount",
+          "parent": "Projects / P-101 Website Redesign",
+          "count": 3
+        },
+        {
+          "type": "folderExists",
+          "folder": "Projects / P-101 Website Redesign / 02 Design / Final"
+        },
+        {
+          "type": "folderExists",
+          "folder": "Projects / P-102 Spring Campaign / Assets / Images"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Projects / P-101 Website Redesign",
+          "count": 1
+        }
+      ],
+      "explain": "Template paths and a README."
+    },
+    {
+      "id": "t3",
+      "name": "An existing project folder is reused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createProjectFolders",
+      "expect": [
+        {
+          "type": "folderCount",
+          "parent": "Projects",
+          "count": 4
+        },
+        {
+          "type": "folderCount",
+          "parent": "Projects / P-103 Office Move",
+          "count": 3
+        }
+      ],
+      "explain": "No duplicates; only missing subfolders are added."
+    },
+    {
+      "id": "t4",
+      "name": "Log counts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createProjectFolders",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created 2, linked 1, invalid 2, not ready or done 2 · 14 subfolders created"
+        }
+      ],
+      "explain": "Created, linked, invalid, other and subfolders."
+    },
+    {
+      "id": "t5",
+      "name": "A missing template column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "createProjectFolders",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Folder Templates: Path"
+        },
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Fail fast, before Drive is changed."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice creates nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "createProjectFolders",
+        "createProjectFolders"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created 0, linked 0, invalid 0, not ready or done 7 · 0 subfolders created"
+        },
+        {
+          "type": "folderCount",
+          "parent": "Projects",
+          "count": 4
+        },
+        {
+          "type": "fileCount",
+          "folder": "Projects / P-101 Website Redesign",
+          "count": 1
+        }
+      ],
+      "explain": "URLs mark rows as done."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: slashes, empty names and spaces",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "createProjectFolders",
+      "expect": [
+        {
+          "type": "folderExists",
+          "folder": "P-106 Brand - Logo Refresh",
+          "parent": "Projects"
+        },
+        {
+          "type": "cell",
+          "sheet": "Projects",
+          "a1": "E10",
+          "value": "Invalid: project name is empty"
+        },
+        {
+          "type": "folderExists",
+          "folder": "Projects / P-108 Training Days / 03 Delivery"
+        }
+      ],
+      "explain": "Names are cleaned and templates trimmed."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupProjectFolders",
+        "setupProjectFolders"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "folderExists",
+          "folder": "Projects"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Folder Templates",
+          "rows": 9
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: links open the folders",
+      "kind": "manual",
+      "manual": "Install the script, run setupProjectFolders and createProjectFolders. Click the Folder URL for P-101 and confirm the folder opens with 01 Admin, 02 Design (Drafts, Final), 03 Delivery and README.txt. Run again and confirm Drive shows no second P-101 folder.",
+      "explain": "Links and real folders can only be checked in Drive."
+    }
+  ]
+}

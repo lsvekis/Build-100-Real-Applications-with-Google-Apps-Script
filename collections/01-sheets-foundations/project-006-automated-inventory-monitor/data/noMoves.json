@@ -1,0 +1,55 @@
+{
+  "label": "No movements yet",
+  "sheets": {
+    "Products": [
+      [
+        "SKU",
+        "Product",
+        "Opening Stock",
+        "Reorder Point",
+        "Target Stock",
+        "Avg Daily Usage"
+      ],
+      [
+        "P-100",
+        "Printer Paper",
+        40,
+        20,
+        100,
+        5
+      ],
+      [
+        "P-200",
+        "Toner",
+        6,
+        4,
+        12,
+        0.5
+      ],
+      [
+        "P-300",
+        "Pens",
+        120,
+        50,
+        200,
+        10
+      ],
+      [
+        "P-400",
+        "Staples",
+        10,
+        5,
+        30,
+        1
+      ]
+    ],
+    "Movements": [
+      [
+        "Date",
+        "SKU",
+        "Type",
+        "Qty"
+      ]
+    ]
+  }
+}

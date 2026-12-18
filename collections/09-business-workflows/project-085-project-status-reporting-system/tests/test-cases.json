@@ -1,0 +1,396 @@
+{
+  "project": "p085",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Health is updated",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "updateHealth",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Projects",
+          "values": [
+            [
+              "ID",
+              "Project",
+              "Owner",
+              "Due",
+              "Status",
+              "Done %",
+              "Next Milestone",
+              "Next Due",
+              "Overdue",
+              "Health"
+            ],
+            [
+              "P-1",
+              "Website redesign",
+              "Maya Chen",
+              {
+                "__date": "2026-04-30T16:00:00.000Z"
+              },
+              "Active",
+              20,
+              "Visual design",
+              {
+                "__date": "2026-03-20T16:00:00.000Z"
+              },
+              0,
+              "On track"
+            ],
+            [
+              "P-2",
+              "Office move",
+              "Omar Haddad",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              "Active",
+              67,
+              "Move day",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              1,
+              "Overdue"
+            ],
+            [
+              "P-3",
+              "Payroll system upgrade",
+              "Lena Park",
+              {
+                "__date": "2026-05-15T16:00:00.000Z"
+              },
+              "Active",
+              25,
+              "Data migration",
+              {
+                "__date": "2026-03-11T16:00:00.000Z"
+              },
+              1,
+              "At risk"
+            ],
+            [
+              "P-4",
+              "Annual report",
+              "Maya Chen",
+              {
+                "__date": "2026-03-31T16:00:00.000Z"
+              },
+              "Active",
+              100,
+              "",
+              "",
+              0,
+              "Complete"
+            ],
+            [
+              "P-5",
+              "Partner portal",
+              "Omar Haddad",
+              {
+                "__date": "2026-06-30T16:00:00.000Z"
+              },
+              "On hold",
+              0,
+              "Requirements",
+              {
+                "__date": "2026-03-10T16:00:00.000Z"
+              },
+              1,
+              "On hold"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Health updated for 5 project(s): 1 on track, 1 at risk, 1 overdue, 1 complete, 1 on hold, 0 to check."
+        }
+      ],
+      "explain": "Five projects, five health words."
+    },
+    {
+      "id": "t2",
+      "name": "A second update changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "updateHealth",
+        "updateHealth"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Projects",
+          "values": [
+            [
+              "ID",
+              "Project",
+              "Owner",
+              "Due",
+              "Status",
+              "Done %",
+              "Next Milestone",
+              "Next Due",
+              "Overdue",
+              "Health"
+            ],
+            [
+              "P-1",
+              "Website redesign",
+              "Maya Chen",
+              {
+                "__date": "2026-04-30T16:00:00.000Z"
+              },
+              "Active",
+              20,
+              "Visual design",
+              {
+                "__date": "2026-03-20T16:00:00.000Z"
+              },
+              0,
+              "On track"
+            ],
+            [
+              "P-2",
+              "Office move",
+              "Omar Haddad",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              "Active",
+              67,
+              "Move day",
+              {
+                "__date": "2026-03-13T16:00:00.000Z"
+              },
+              1,
+              "Overdue"
+            ],
+            [
+              "P-3",
+              "Payroll system upgrade",
+              "Lena Park",
+              {
+                "__date": "2026-05-15T16:00:00.000Z"
+              },
+              "Active",
+              25,
+              "Data migration",
+              {
+                "__date": "2026-03-11T16:00:00.000Z"
+              },
+              1,
+              "At risk"
+            ],
+            [
+              "P-4",
+              "Annual report",
+              "Maya Chen",
+              {
+                "__date": "2026-03-31T16:00:00.000Z"
+              },
+              "Active",
+              100,
+              "",
+              "",
+              0,
+              "Complete"
+            ],
+            [
+              "P-5",
+              "Partner portal",
+              "Omar Haddad",
+              {
+                "__date": "2026-06-30T16:00:00.000Z"
+              },
+              "On hold",
+              0,
+              "Requirements",
+              {
+                "__date": "2026-03-10T16:00:00.000Z"
+              },
+              1,
+              "On hold"
+            ]
+          ]
+        }
+      ],
+      "explain": "Derived columns are recomputed."
+    },
+    {
+      "id": "t3",
+      "name": "The weekly report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "weeklyReport",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created Status report 2026-03-16: 5 project(s), 2 overdue milestone(s), 1 due in the next 7 days. Nothing was shared or sent."
+        },
+        {
+          "type": "docText",
+          "doc": "Status report 2026-03-16",
+          "includes": [
+            "5 project(s): 1 on track, 1 at risk, 1 overdue, 1 complete, 1 on hold, 0 to check.",
+            "Payroll system upgrade\tLena Park\tAt risk\t25%\tData migration (2026-03-11)",
+            "Office move: Move day (due 2026-03-13, Omar Haddad)",
+            "Website redesign: Visual design (due 2026-03-20, Ana Silva)"
+          ]
+        },
+        {
+          "type": "fileCount",
+          "folder": "Status reports",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Filed and logged."
+    },
+    {
+      "id": "t4",
+      "name": "A second report run creates nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "weeklyReport",
+        "weeklyReport"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Status report 2026-03-16 already exists (virtual-doc-0001); nothing was created."
+        },
+        {
+          "type": "fileCount",
+          "folder": "Status reports",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Keyed by week."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: missing data and an unknown project",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "updateHealth",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Health updated for 7 project(s): 1 on track, 1 at risk, 1 overdue, 1 complete, 1 on hold, 2 to check. 1 milestone row(s) name an unknown project: P-9."
+        },
+        {
+          "type": "cell",
+          "sheet": "Projects",
+          "a1": "J7",
+          "value": "Check: due date missing"
+        },
+        {
+          "type": "cell",
+          "sheet": "Projects",
+          "a1": "J8",
+          "value": "Check: no milestones"
+        }
+      ],
+      "explain": "Problems are reported, not hidden."
+    },
+    {
+      "id": "t6",
+      "name": "Invalid: a missing folder creates nothing",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "weeklyReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Reports folder not found: check Reports Folder ID on the Settings sheet. Nothing was created."
+        },
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Log",
+          "rows": 2
+        }
+      ],
+      "explain": "Checked before creating."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without documents."
+    },
+    {
+      "id": "t8",
+      "name": "Setup, menu and one trigger",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupProjects",
+        "onOpen",
+        "installWeeklyTrigger",
+        "installWeeklyTrigger",
+        "weeklyRun"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Projects",
+          "items": [
+            "Update health→updateHealth",
+            "Create weekly report→weeklyReport",
+            "Install weekly trigger→installWeeklyTrigger"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Projects",
+          "a1": "A2",
+          "value": "P-1"
+        },
+        {
+          "type": "triggerCount",
+          "fn": "weeklyRun",
+          "count": 1
+        },
+        {
+          "type": "fileCount",
+          "folder": "Status reports (practice)",
+          "count": 1
+        }
+      ],
+      "explain": "A practice folder gets one report."
+    },
+    {
+      "id": "t9",
+      "name": "The real tracker",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupProjects. Update health: the practice project is At risk (its first milestone was due two days ago). Create the weekly report: one document appears in Status reports (practice); run again: the log says it already exists. Install the weekly trigger twice and check Triggers in the editor: one weeklyRun trigger on Monday.",
+      "explain": "Checked with real Docs, Drive and triggers."
+    }
+  ]
+}

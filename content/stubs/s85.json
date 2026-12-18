@@ -1,0 +1,9 @@
+{
+"title": "Project 85 — Project Management and Status Reporting System",
+"stubs": {
+"stats_": "  // Step 2: open = milestones without a completed date, sorted by due day. Return { total, percent (rounded), next (earliest open or null), overdue (open, due before today), soon (open, due today … today + horizonDays) }.\n  return { total: milestones.length, percent: 0, next: null, overdue: [], soon: [] };",
+"health_": "  // Step 2: in this order: On hold; Check: due date missing; Check: no milestones; Complete (100%); Overdue (project due before today); At risk (any overdue milestone); On track.\n  return \"Not checked yet\";",
+"weeklyReport": "  // Step 3: skip a week already in Report Log; check the Reports folder first; create \"Status report <Monday>\" with a summary, a table and two lists; move it to the folder; log the week.\n  console.log(\"The weekly report is not built yet.\");\n  return null;",
+"installWeeklyTrigger": "  // Step 4: if a weeklyRun trigger exists, log that and return 0; otherwise create one with timeBased().onWeekDay(ScriptApp.WeekDay[PM.reportDay]).atHour(PM.reportHour) and return 1.\n  console.log(\"The weekly trigger is not built yet.\");\n  return 0;"
+}
+}

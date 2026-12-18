@@ -1,0 +1,300 @@
+{
+  "project": "p041",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview explains every question",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewForm",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Form Preview",
+          "values": [
+            [
+              "#",
+              "Question",
+              "Type",
+              "Choices",
+              "Required",
+              "Check"
+            ],
+            [
+              1,
+              "About you",
+              "SECTION_HEADER",
+              "",
+              "No",
+              "OK"
+            ],
+            [
+              2,
+              "Your name",
+              "TEXT",
+              "",
+              "Yes",
+              "OK"
+            ],
+            [
+              3,
+              "How did you hear about us?",
+              "MULTIPLE_CHOICE",
+              "Search / Friend / Social media / Event",
+              "Yes",
+              "OK"
+            ],
+            [
+              4,
+              "Which products do you use?",
+              "CHECKBOX",
+              "Billing / Scheduling / Reports",
+              "No",
+              "OK"
+            ],
+            [
+              5,
+              "How satisfied are you overall?",
+              "SCALE",
+              "1-5",
+              "Yes",
+              "OK"
+            ],
+            [
+              6,
+              "Best day to contact you",
+              "LIST",
+              "Monday / Tuesday / Wednesday / Thursday / Friday",
+              "No",
+              "OK"
+            ],
+            [
+              7,
+              "Anything else?",
+              "PARAGRAPH_TEXT",
+              "",
+              "No",
+              "OK"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "\"Customer Feedback Survey\": 7 question(s) ready, 0 with problems. Nothing was created."
+        },
+        {
+          "type": "formCount",
+          "count": 0
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t2",
+      "name": "The form matches the table",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildForm",
+      "expect": [
+        {
+          "type": "form",
+          "title": "Customer Feedback Survey",
+          "items": [
+            [
+              "SECTION_HEADER",
+              "About you"
+            ],
+            [
+              "TEXT",
+              "Your name",
+              "required"
+            ],
+            [
+              "MULTIPLE_CHOICE",
+              "How did you hear about us?",
+              "Search / Friend / Social media / Event",
+              "required"
+            ],
+            [
+              "CHECKBOX",
+              "Which products do you use?",
+              "Billing / Scheduling / Reports"
+            ],
+            [
+              "SCALE",
+              "How satisfied are you overall?",
+              "required"
+            ],
+            [
+              "LIST",
+              "Best day to contact you",
+              "Monday / Tuesday / Wednesday / Thursday / Friday"
+            ],
+            [
+              "PARAGRAPH_TEXT",
+              "Anything else?"
+            ]
+          ],
+          "description": "Tell us how we're doing. It takes about two minutes."
+        },
+        {
+          "type": "cell",
+          "sheet": "Form Settings",
+          "a1": "B7",
+          "value": "https://docs.google.com/forms/d/virtual-form-0001/edit"
+        }
+      ],
+      "explain": "Every row becomes an item."
+    },
+    {
+      "id": "t3",
+      "name": "Building twice makes one form",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildForm",
+        "buildForm"
+      ],
+      "expect": [
+        {
+          "type": "formCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Form Log",
+          "rows": 2
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t4",
+      "name": "Invalid questions stop the build",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildForm",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Fix 6 question(s) first: row 3: Unknown type \"Rating\" | row 4: Needs at least 2 choices | row 5: Choice \"monday\" is listed twice | row 6: Scale must look like 1-5 (from 0 or 1, up to 3 to 10) | row 7: Same question as row 2 | row 8: Question is empty"
+        },
+        {
+          "type": "formCount",
+          "count": 0
+        }
+      ],
+      "explain": "Nothing half-built."
+    },
+    {
+      "id": "t5",
+      "name": "The preview lists every problem",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewForm",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Form Preview",
+          "range": "F1:F8",
+          "values": [
+            [
+              "Check"
+            ],
+            [
+              "OK"
+            ],
+            [
+              "Unknown type \"Rating\""
+            ],
+            [
+              "Needs at least 2 choices"
+            ],
+            [
+              "Choice \"monday\" is listed twice"
+            ],
+            [
+              "Scale must look like 1-5 (from 0 or 1, up to 3 to 10)"
+            ],
+            [
+              "Same question as row 2"
+            ],
+            [
+              "Question is empty"
+            ]
+          ]
+        }
+      ],
+      "explain": "Collected, not thrown."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: spaces, capitals, lines, a date and 0–10",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildForm",
+      "expect": [
+        {
+          "type": "form",
+          "title": "Customer Feedback Survey",
+          "itemCount": 7
+        },
+        {
+          "type": "js",
+          "expr": "state.forms && state.forms.list[0] && state.forms.list[0].items[2].choices.length === 4 && state.forms.list[0].items[5].lower === 0 && state.forms.list[0].items[3].type === \"DATE\"",
+          "label": "Choices, scale and date are right"
+        }
+      ],
+      "explain": "Messy input still works."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupFormBuilder",
+        "setupFormBuilder",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Form Builder",
+          "items": [
+            "Check questions→previewForm",
+            "Build the form→buildForm"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Questions",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Forms: build a practice survey",
+      "kind": "manual",
+      "manual": "Install the script, run setupFormBuilder, run previewForm, then buildForm. Open the Edit URL from Form Settings and compare each question with the table. Run buildForm again and check that no second form appears in Drive. Delete the practice form when you are done.",
+      "explain": "Checked in real Google Forms."
+    }
+  ]
+}

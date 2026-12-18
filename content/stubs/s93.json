@@ -1,0 +1,6 @@
+{"title": "Project 93 — AI-Powered Workspace Knowledge Assistant", "stubs": {
+"answer_": "  // Step 2: find the top passages (topPassages_); with none, return Not found without a request; otherwise ask Gemini with the numbered passages fenced as data and answerSchema(ids), review the answer (reviewAnswer_) and return { status, answer, sources } with the cited passages.\n  return { status: \"Not found\", answer: ASSIST.notFound, sources: [] };",
+"topPassages_": "  // Step 3: score each passage that is not flagged by the question words it contains (section and text, words of 3+ letters that are not stop words), keep scores above 0, sort by score then index order, and return the first ASSIST.topK.\n  return passages.filter(p => !p.flag).slice(0, ASSIST.topK);",
+"reviewAnswer_": "  // Step 3: not found → Not found; no citation → Check; a number in the answer that is not in the cited passages → Check; otherwise Answered. Return { status, answer, citations }.\n  return { status: data.found ? \"Answered\" : \"Not found\", answer: data.found ? data.answer : ASSIST.notFound, citations: data.citations };",
+"showAssistant": "  // Step 4: build the Assistant.html template with the title and show it as a sidebar titled ASSIST.title.\n  console.log(\"showAssistant is not built yet.\");"
+}}

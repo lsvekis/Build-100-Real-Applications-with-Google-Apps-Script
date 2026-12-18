@@ -1,0 +1,5 @@
+{"title": "Project 74 — AI Email Writing Assistant", "stubs": {
+"writeRow_": "  // Step 2: refuse a To that is not an email address and an empty Purpose (no request); build the request text from Name, Purpose, Key points and Tone (never the address); ask Gemini with emailSchema(); return the Subject, Body and Status (Ready for review, or Check: and the issues from checkEmail). Catch errors so one row cannot stop the others.\n  return { count: \"skipped\", write: [r[6], r[7], r[8]] };",
+"checkEmail": "  // Step 3: list placeholders ([...] or {{...}}), links and email addresses in the subject or body that do not appear in source.\n  return [];",
+"createApprovedDrafts": "  // Step 4: for each row whose Status is exactly Approved and whose Draft ID is empty, create one Gmail draft, then write Draft created and the draft ID. Never send, never retry a failed draft.\n  console.log(\"Create drafts is not built yet.\");\n  return { created: 0, already: 0, failed: 0 };"
+}}

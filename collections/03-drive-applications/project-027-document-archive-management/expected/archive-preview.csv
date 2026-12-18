@@ -1,0 +1,6 @@
+File,Folder,Modified,Age (Days),Rule,Archive To,Approve,Status,File ID
+Northwind contract 2023.pdf,Projects / Contracts,2023-05-10 11:00:00,1033,Old contracts,Contracts / 2023,Yes,Archived 2026-03-16 09:00,virtual-file-nwc
+Old logo.png,Projects / Active,2023-11-20 10:00:00,839,Anything untouched for two years,Untouched / 2023,,Proposed,virtual-file-logo
+Contract template,Projects / Contracts,2024-01-10 10:00:00,788,Anything untouched for two years,Untouched / 2024,,Protected (starred),virtual-file-tpl
+Weekly report 2025-06-02.pdf,Projects / Reports,2025-06-02 11:00:00,279,Old reports,Reports / 2025,Yes,Archived 2026-03-16 09:00,virtual-file-wk
+Q3 report 2025,Projects / Reports,2025-08-01 11:00:00,220,Old reports,Reports / 2025,Yes,Skipped: changed since the preview,virtual-file-q3

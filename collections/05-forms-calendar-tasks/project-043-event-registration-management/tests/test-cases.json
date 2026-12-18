@@ -1,0 +1,301 @@
+{
+  "project": "p043",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Statuses follow registration order",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncRegistrations",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Participants",
+          "range": "G1:H11",
+          "values": [
+            [
+              "Status",
+              "Waitlist #"
+            ],
+            [
+              "Confirmed",
+              ""
+            ],
+            [
+              "Confirmed",
+              ""
+            ],
+            [
+              "Cancelled",
+              ""
+            ],
+            [
+              "Confirmed",
+              ""
+            ],
+            [
+              "Confirmed",
+              ""
+            ],
+            [
+              "Invalid email",
+              ""
+            ],
+            [
+              "Confirmed",
+              ""
+            ],
+            [
+              "Duplicate",
+              ""
+            ],
+            [
+              "Waitlisted",
+              1
+            ],
+            [
+              "Full",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "6 new registration(s). Morning workshop: 3 of 3 seats, 0 waitlisted. Afternoon workshop: 2 of 2 seats, 1 waitlisted. Registration stays open."
+        },
+        {
+          "type": "js",
+          "expr": "state.forms.list[0].accepting === true",
+          "label": "The form stays open"
+        }
+      ],
+      "explain": "Seats, waiting list, duplicates."
+    },
+    {
+      "id": "t2",
+      "name": "Updating twice adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncRegistrations",
+        "syncRegistrations"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Participants",
+          "rows": 11
+        },
+        {
+          "type": "log",
+          "equals": "0 new registration(s). Morning workshop: 3 of 3 seats, 0 waitlisted. Afternoon workshop: 2 of 2 seats, 1 waitlisted. Registration stays open."
+        },
+        {
+          "type": "formsUnchanged"
+        }
+      ],
+      "explain": "Response IDs remember; the form is unchanged."
+    },
+    {
+      "id": "t3",
+      "name": "Drafts are prepared once",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncRegistrations",
+        "prepareRegistrationDrafts",
+        "prepareRegistrationDrafts"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 3
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Participants",
+          "range": "I1:J11",
+          "values": [
+            [
+              "Confirmation Draft",
+              "Waitlist Draft"
+            ],
+            [
+              "Draft r-0011",
+              ""
+            ],
+            [
+              "Draft r-0012",
+              ""
+            ],
+            [
+              "Draft r-0013",
+              ""
+            ],
+            [
+              "Draft r-0014",
+              ""
+            ],
+            [
+              "Draft r-0101",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "Draft r-0102",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              "Draft r-0103"
+            ],
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Draft columns remember."
+    },
+    {
+      "id": "t4",
+      "name": "A wrong Form ID stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "syncRegistrations",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "No item with the given ID could be found"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Participants",
+          "rows": 5
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "The form closes when every place is taken",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Sessions",
+          "a1": "C2",
+          "value": 0
+        }
+      ],
+      "run": "syncRegistrations",
+      "expect": [
+        {
+          "type": "form",
+          "id": "form-spring-workshop",
+          "accepting": false
+        }
+      ],
+      "explain": "Close When Full."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: spaces, capitals, an unknown session",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "syncRegistrations",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "C12",
+          "value": "Dana Kim"
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "D12",
+          "value": "dana.kim@example.com"
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "G12",
+          "value": "Waitlisted"
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "G13",
+          "value": "Unknown session"
+        }
+      ],
+      "explain": "Messy answers still work."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupRegistration",
+        "setupRegistration",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Registration",
+          "items": [
+            "Update registrations→syncRegistrations",
+            "Prepare confirmation drafts→prepareRegistrationDrafts"
+          ]
+        },
+        {
+          "type": "formCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Sessions",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent setup creates one form."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Forms and Gmail: register yourself",
+      "kind": "manual",
+      "manual": "Install the script, run setupRegistration, open the form's link from the log and register twice with your own address for different sessions. Run syncRegistrations and prepareRegistrationDrafts, then open Gmail Drafts. Type Cancelled for one row and update again. Delete the practice form and drafts afterwards.",
+      "explain": "Checked with a real form and Gmail."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "label": "Review after triageRequests",
+    "function": "triageRequests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Triaged 4 request(s): 2 need a person, 1 high priority, 1 skipped (1410 tokens). Replies wait in Review; nothing was sent."
+    ],
+    "sheet": "Review",
+    "values": [
+      [
+        "Action ID",
+        "Request ID",
+        "To",
+        "Reply subject",
+        "Reply body",
+        "Decision",
+        "Draft ID",
+        "Notes"
+      ],
+      [
+        "A-REQ-0",
+        "REQ-0",
+        "chris.wu@example.com",
+        "Re: Opening hours",
+        "Hi,\n\nThank you for asking. Yes, we are open on Easter Monday.\n\nThe Support Team",
+        "Approved",
+        "",
+        ""
+      ],
+      [
+        "A-REQ-1",
+        "REQ-1",
+        "alex.martin@example.com",
+        "Re: Order 4821 not delivered",
+        "Hi,\n\nThank you for letting us know. We are checking where order 4821 is and will update you as soon as we hear from the carrier.\n\nThe Support Team",
+        "Pending",
+        "",
+        ""
+      ],
+      [
+        "A-REQ-2",
+        "REQ-2",
+        "jamie.lee@example.com",
+        "Re: Site down",
+        "Hi,\n\nThank you for telling us. Our team is looking into the booking site now and we will update you as soon as it is working again.\n\nThe Support Team",
+        "Pending",
+        "",
+        "Needs a person: Outage affects customers"
+      ],
+      [
+        "A-REQ-3",
+        "REQ-3",
+        "sam.ortiz@example.com",
+        "Re: Invoice question",
+        "Hi,\n\nThank you for your message. We are checking your March payments and will get back to you shortly.\n\nThe Support Team",
+        "Pending",
+        "",
+        "Needs a person: rule: mentions refund"
+      ],
+      [
+        "A-REQ-4",
+        "REQ-4",
+        "pat.kim@example.com",
+        "Re: Thanks!",
+        "Hi,\n\nThank you for the kind words about the new dashboard!\n\n[Your name]",
+        "Pending",
+        "",
+        "Check: placeholder [Your name]"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Requests after triageRequests",
+    "function": "triageRequests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Triaged 4 request(s): 2 need a person, 1 high priority, 1 skipped (1410 tokens). Replies wait in Review; nothing was sent."
+    ],
+    "sheet": "Requests",
+    "values": [
+      [
+        "ID",
+        "Received",
+        "From",
+        "Subject",
+        "Message",
+        "Category",
+        "Priority",
+        "Summary",
+        "Needs human",
+        "Status"
+      ],
+      [
+        "REQ-0",
+        "2026-03-13T15:00:00.000Z",
+        "chris.wu@example.com",
+        "Opening hours",
+        "Are you open on Easter Monday?",
+        "Other",
+        "Low",
+        "Asks whether we are open on Easter Monday.",
+        false,
+        "Triaged"
+      ],
+      [
+        "REQ-1",
+        "2026-03-16T11:05:00.000Z",
+        "alex.martin@example.com",
+        "Order 4821 not delivered",
+        "Hi, my order 4821 was due last Friday and has not arrived. Can you check where it is?",
+        "Order",
+        "Normal",
+        "Order 4821 was due last Friday and has not arrived.",
+        false,
+        "Triaged"
+      ],
+      [
+        "REQ-2",
+        "2026-03-16T12:10:00.000Z",
+        "jamie.lee@example.com",
+        "Site down",
+        "Your booking site is down since 8am and our customers cannot book. This is urgent!",
+        "Technical",
+        "High",
+        "The booking site has been down since 8am; customers cannot book.",
+        true,
+        "Triaged"
+      ],
+      [
+        "REQ-3",
+        "2026-03-16T12:20:00.000Z",
+        "sam.ortiz@example.com",
+        "Invoice question",
+        "I was charged twice for March. Please refund the second payment.",
+        "Billing",
+        "Normal",
+        "Charged twice for March; asks for a refund of the second payment.",
+        true,
+        "Triaged"
+      ],
+      [
+        "REQ-4",
+        "2026-03-16T12:40:00.000Z",
+        "pat.kim@example.com",
+        "Thanks!",
+        "Just wanted to say the new dashboard is great.",
+        "Feedback",
+        "Low",
+        "Praises the new dashboard.",
+        false,
+        "Triaged"
+      ],
+      [
+        "REQ-5",
+        "2026-03-16T12:45:00.000Z",
+        "lou.bates@example.com",
+        "(no subject)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Skipped: empty message"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of triageRequests",
+    "function": "triageRequests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Triaged 4 request(s): 2 need a person, 1 high priority, 1 skipped (1410 tokens). Replies wait in Review; nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

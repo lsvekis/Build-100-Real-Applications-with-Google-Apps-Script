@@ -1,0 +1,213 @@
+{
+  "label": "Larger (a Signed subfolder, a look-alike folder name, a photo)",
+  "sheets": {
+    "Archive Rules": [
+      [
+        "Rule",
+        "Folder",
+        "Type",
+        "Name Contains",
+        "Not Modified For (Days)",
+        "Archive To"
+      ],
+      [
+        "Old contracts",
+        "Contracts",
+        "PDF",
+        "",
+        365,
+        "Contracts / {year}"
+      ],
+      [
+        "Old reports",
+        "Reports",
+        "",
+        "report",
+        180,
+        "Reports / {year}"
+      ],
+      [
+        "Anything untouched for two years",
+        "*",
+        "",
+        "",
+        730,
+        "Untouched / {year}"
+      ]
+    ],
+    "Archive Preview": [
+      [
+        "File",
+        "Folder",
+        "Modified",
+        "Age (Days)",
+        "Rule",
+        "Archive To",
+        "Approve",
+        "Status",
+        "File ID"
+      ]
+    ]
+  },
+  "props": {
+    "ARCHIVE_ROOT_ID": "virtual-folder-projects"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-projects",
+        "name": "Projects",
+        "created": "2022-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-active",
+        "name": "Active",
+        "parent": "virtual-folder-projects",
+        "created": "2022-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-contracts",
+        "name": "Contracts",
+        "parent": "virtual-folder-projects",
+        "created": "2022-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-reports",
+        "name": "Reports",
+        "parent": "virtual-folder-projects",
+        "created": "2022-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-archive",
+        "name": "Archive",
+        "parent": "virtual-folder-projects",
+        "created": "2024-12-31T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-archive-2024",
+        "name": "2024",
+        "parent": "virtual-folder-archive",
+        "created": "2024-12-31T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-con-old",
+        "name": "Signed",
+        "parent": "virtual-folder-contracts",
+        "created": "2022-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-con2023",
+        "name": "Contracts 2023",
+        "parent": "virtual-folder-projects",
+        "created": "2023-01-10T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-nwc",
+        "name": "Northwind contract 2023.pdf",
+        "parent": "virtual-folder-contracts",
+        "mimeType": "application/pdf",
+        "size": 312480,
+        "created": "2023-05-01T15:00:00Z",
+        "updated": "2023-05-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-lkc",
+        "name": "Lakeside contract 2025.pdf",
+        "parent": "virtual-folder-contracts",
+        "mimeType": "application/pdf",
+        "size": 298000,
+        "created": "2025-09-01T15:00:00Z",
+        "updated": "2025-09-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-tpl",
+        "name": "Contract template",
+        "parent": "virtual-folder-contracts",
+        "doc": "! Contract\nParties",
+        "created": "2023-01-10T15:00:00Z",
+        "updated": "2024-01-10T15:00:00Z",
+        "starred": true
+      },
+      {
+        "id": "virtual-file-q3",
+        "name": "Q3 report 2025",
+        "parent": "virtual-folder-reports",
+        "doc": "! Q3\nSales",
+        "created": "2025-07-01T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-q4",
+        "name": "Q4 report 2025",
+        "parent": "virtual-folder-reports",
+        "doc": "! Q4\nSales",
+        "created": "2026-01-05T15:00:00Z",
+        "updated": "2026-01-15T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-wk",
+        "name": "Weekly report 2025-06-02.pdf",
+        "parent": "virtual-folder-reports",
+        "mimeType": "application/pdf",
+        "size": 64000,
+        "created": "2025-06-02T15:00:00Z",
+        "updated": "2025-06-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-road",
+        "name": "Roadmap",
+        "parent": "virtual-folder-active",
+        "doc": "! Roadmap",
+        "created": "2025-11-01T15:00:00Z",
+        "updated": "2026-03-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-logo",
+        "name": "Old logo.png",
+        "parent": "virtual-folder-active",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2023-11-20T15:00:00Z",
+        "updated": "2023-11-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b24",
+        "name": "Budget 2024.xlsx",
+        "parent": "virtual-folder-archive-2024",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2024-01-05T15:00:00Z",
+        "updated": "2024-12-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-sig",
+        "name": "Signed Northwind 2022.pdf",
+        "parent": "virtual-folder-con-old",
+        "mimeType": "application/pdf",
+        "size": 100000,
+        "created": "2022-03-01T15:00:00Z",
+        "updated": "2022-03-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-c23",
+        "name": "Draft contract.pdf",
+        "parent": "virtual-folder-con2023",
+        "mimeType": "application/pdf",
+        "size": 90000,
+        "created": "2025-01-10T15:00:00Z",
+        "updated": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-photo",
+        "name": "Team photo 2023.jpg",
+        "parent": "virtual-folder-active",
+        "mimeType": "image/jpeg",
+        "size": 1048576,
+        "created": "2023-06-01T15:00:00Z",
+        "updated": "2023-06-01T15:00:00Z"
+      }
+    ]
+  }
+}

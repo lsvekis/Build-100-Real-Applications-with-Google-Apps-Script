@@ -1,0 +1,64 @@
+=== Thread msg-o1 · labels: orders
+From: Ana Silva <ana@birch.example>
+To: shop@northwind.example
+Date: 2026-03-15 14:00 UTC
+Subject: Order #1040 - 2 items - $59.90
+
+Order details.
+
+=== Thread msg-o2 · labels: orders
+From: Ben Okafor <ben@lakeside.example>
+To: shop@northwind.example
+Date: 2026-03-15 16:30 UTC
+Subject: Order #1041 - 1 item - $24.00
+
+Order details.
+
+=== Thread msg-o3 · labels: orders
+From: Keiko Sato <keiko@sato.example>
+To: shop@northwind.example
+Date: 2026-03-15 22:10 UTC
+Subject: Order #1042 - 5 items - $210.75
+
+Order details.
+
+=== Thread msg-o4 · labels: orders
+From: Luis Ortega <luis@ortega.example>
+To: shop@northwind.example
+Date: 2026-03-16 01:30 UTC
+Subject: Order #1043 - 3 items - $1,129.50
+
+Order details.
+
+=== Thread msg-o5 · labels: orders
+From: Luis Ortega <luis@ortega.example>
+To: shop@northwind.example
+Date: 2026-03-16 03:00 UTC
+Subject: Question about order 1043
+
+Order details.
+
+=== Thread msg-o6 · labels: orders
+From: Farah Haddad <farah@cedar.example>
+To: shop@northwind.example
+Date: 2026-03-16 12:15 UTC
+Subject: Order #1044 - 1 item - $15.00
+
+Order details.
+
+=== Thread msg-o7 · labels: orders
+From: George Li <george@lilogistics.example>
+To: shop@northwind.example
+Date: 2026-03-16 12:40 UTC
+Subject: Order #1045 - 2 items - $48.00
+
+Order details.
+
+=== Thread th-news
+From: News <news@tools.example>
+To: shop@northwind.example
+Date: 2026-03-16 10:00 UTC
+Subject: Order #9999 - our newsletter - $0.00
+
+Not an order.
+

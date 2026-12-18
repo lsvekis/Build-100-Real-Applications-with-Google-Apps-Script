@@ -1,0 +1,302 @@
+{
+  "label": "Larger (eight requests; a stopped run already recorded L-4 in the Library)",
+  "sheets": {
+    "Requests": [
+      [
+        "Request ID",
+        "Topic",
+        "Audience",
+        "Minutes",
+        "Objectives",
+        "Status",
+        "Draft Doc ID",
+        "Version",
+        "Review",
+        "Reviewer note"
+      ],
+      [
+        "L-1",
+        "Spreadsheet formulas basics",
+        "New office staff",
+        30,
+        "Write a SUM formula\nUse relative and absolute references\nFix a #REF! error",
+        "New",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "L-2",
+        "Phishing awareness",
+        "All staff",
+        20,
+        "Spot a phishing email\nReport a suspicious message",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "L-3",
+        "Writing meeting notes",
+        "Team leads",
+        120,
+        "Record decisions and owners\nShare notes within a day",
+        "New",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "L-4",
+        "Giving feedback",
+        "New managers",
+        45,
+        "Prepare specific feedback\nDeliver it in private\nAgree on a next step",
+        "Ready for review",
+        "virtual-doc-l4",
+        1,
+        "Approve",
+        ""
+      ],
+      [
+        "L-5",
+        "Customer service basics",
+        "Store staff",
+        30,
+        "Greet customers warmly\nHandle a complaint calmly",
+        "Ready for review",
+        "virtual-doc-l5",
+        1,
+        "Revise",
+        "Use examples from a retail store."
+      ],
+      [
+        "L-6",
+        "Using shared drives",
+        "All staff",
+        20,
+        "Create a shared drive\nAdd members with the right role",
+        "Approved",
+        "virtual-doc-l6",
+        1,
+        "Approve",
+        ""
+      ],
+      [
+        "L-7",
+        "Project kick-offs",
+        "Project managers",
+        60,
+        "Set goals\nName owners\nAgree on dates\nList risks\nPlan updates\nRecord decisions",
+        "New",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "L-8",
+        "",
+        "Finance staff",
+        15,
+        "Submit a claim\nAttach receipts",
+        "New",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Library": [
+      [
+        "Approved",
+        "Request ID",
+        "Document",
+        "URL",
+        "Version",
+        "Approved by"
+      ],
+      [
+        {
+          "__date": "2026-03-15T17:00:00.000Z"
+        },
+        "L-4",
+        "L-4 v1 Giving feedback",
+        "virtual://docs/virtual-doc-l4",
+        1,
+        "lead@riverside.example"
+      ],
+      [
+        {
+          "__date": "2026-03-11T10:00:00.000Z"
+        },
+        "L-6",
+        "L-6 v1 Using shared drives",
+        "virtual://docs/virtual-doc-l6",
+        1,
+        "lead@riverside.example"
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "Request ID",
+        "Event",
+        "Detail"
+      ],
+      [
+        {
+          "__date": "2026-03-13T15:00:00.000Z"
+        },
+        "L-4",
+        "Draft v1 ready",
+        "First draft"
+      ],
+      [
+        {
+          "__date": "2026-03-13T15:01:00.000Z"
+        },
+        "L-5",
+        "Draft v1 ready",
+        "First draft"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_13nl4b7",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"title\":\"Spreadsheet formulas: a first lesson\",\"outline\":[{\"heading\":\"Why formulas\",\"minutes\":5,\"points\":[\"Formulas update when the numbers change.\"]},{\"heading\":\"SUM and ranges\",\"minutes\":10,\"points\":[\"Type =SUM(B2:B10) to add a column.\",\"A range is a first cell, a colon and a last cell.\"]},{\"heading\":\"Relative and absolute references\",\"minutes\":10,\"points\":[\"A1 changes when the formula is copied; $A$1 stays the same.\"]},{\"heading\":\"Fixing #REF!\",\"minutes\":5,\"points\":[\"#REF! means a cell the formula used was deleted.\",\"Undo, or point the formula at the right cell again.\"]}],\"examples\":[{\"objective\":1,\"text\":\"Monthly costs are in B2:B13. =SUM(B2:B13) in B14 gives the year's total.\"},{\"objective\":2,\"text\":\"A tax rate is in E1. =B2*$E$1 copied down column C keeps pointing at E1.\"},{\"objective\":3,\"text\":\"Column D was deleted, so =C2+D2 shows #REF!. Change it to =C2+E2.\"}],\"quiz\":[{\"objective\":1,\"question\":\"Which formula adds the values in B2 to B10?\",\"choices\":[\"=SUM(B2:B10)\",\"=ADD(B2:B10)\",\"=B2+B10\",\"=TOTAL(B2-B10)\"],\"answer\":0,\"explanation\":\"SUM adds every cell in the range.\"},{\"objective\":2,\"question\":\"Which reference stays the same when a formula is copied?\",\"choices\":[\"A1\",\"$A$1\",\"A$\",\"#A1\"],\"answer\":1,\"explanation\":\"The dollar signs fix the column and the row.\"},{\"objective\":3,\"question\":\"What does #REF! usually mean?\",\"choices\":[\"A cell the formula used was deleted\",\"The number is too big\",\"The sheet is protected\",\"The formula is too long\"],\"answer\":0,\"explanation\":\"The reference no longer points at a cell.\"}],\"resources\":[{\"title\":\"Google Sheets function list\",\"kind\":\"Article\"},{\"title\":\"Your team's spreadsheet guidelines\",\"kind\":\"Internal page\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 380,
+          "total_output_tokens": 421,
+          "total_tokens": 801
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Topic: Spreadsheet formulas basics"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1l8gfy8",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"title\":\"Phishing awareness in 20 minutes\",\"outline\":[{\"heading\":\"What phishing looks like\",\"minutes\":10,\"points\":[\"Urgent requests, unexpected links and odd sender addresses.\"]},{\"heading\":\"What to do\",\"minutes\":15,\"points\":[\"Do not click; use Report phishing.\"]}],\"examples\":[{\"objective\":1,\"text\":\"An email from a look-alike address asks you to confirm your password today.\"},{\"objective\":2,\"text\":\"Use Report phishing in Gmail, then delete the message.\"}],\"quiz\":[{\"objective\":1,\"question\":\"Which sign suggests a phishing email?\",\"choices\":[\"An urgent request to confirm your password\",\"A meeting invite from your manager\",\"A newsletter you subscribed to\",\"A reply to your own email\"],\"answer\":0,\"explanation\":\"Urgency and password requests are common signs.\"},{\"objective\":2,\"question\":\"What should you do with a suspicious message?\",\"choices\":[\"Report it\",\"Forward it to everyone\",\"Reply to ask\",\"Click to check\"],\"answer\":0,\"explanation\":\"Reporting protects everyone.\"}],\"resources\":[{\"title\":\"Your security team's reporting page\",\"kind\":\"Internal page\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 340,
+          "total_output_tokens": 266,
+          "total_tokens": 606
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Topic: Phishing awareness"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1yhimbo",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"title\":\"Customer service basics in a retail store\",\"outline\":[{\"heading\":\"Greeting customers\",\"minutes\":10,\"points\":[\"Look up, smile and greet within ten seconds of someone entering.\"]},{\"heading\":\"Handling a complaint\",\"minutes\":20,\"points\":[\"Listen without interrupting.\",\"Repeat the problem back, then offer what you can do.\"]}],\"examples\":[{\"objective\":1,\"text\":\"A customer walks in while you stock shelves: stop, turn and say Good morning, can I help you find anything?\"},{\"objective\":2,\"text\":\"A customer returns a jacket with a broken zip: listen, apologise, and offer an exchange or a refund under the store policy.\"}],\"quiz\":[{\"objective\":1,\"question\":\"A customer comes in while you are stocking a shelf. What do you do first?\",\"choices\":[\"Greet them\",\"Finish the shelf\",\"Call a manager\",\"Wait for them to ask\"],\"answer\":0,\"explanation\":\"A quick greeting makes people feel welcome.\"},{\"objective\":2,\"question\":\"A customer is upset about a broken zip. What comes first?\",\"choices\":[\"Listen to the whole problem\",\"Quote the policy\",\"Offer a discount\",\"Ask them to come back later\"],\"answer\":0,\"explanation\":\"People calm down when they feel heard.\"}],\"resources\":[{\"title\":\"Store returns policy\",\"kind\":\"Internal page\"},{\"title\":\"A short course on retail customer service\",\"kind\":\"Course\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 360,
+          "total_output_tokens": 325,
+          "total_tokens": 685
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Reviewer note: Use examples from a retail store."
+      ]
+    }
+  ],
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-lessons",
+        "name": "Lesson drafts"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-l4",
+        "name": "L-4 v1 Giving feedback",
+        "parent": "virtual-folder-lessons",
+        "updated": "2026-03-13T15:00:00Z",
+        "doc": "! Giving feedback that helps\nApproved by lead@riverside.example on 15 March 2026.\nFor New managers, 45 minutes. Version 1.\n# Outline\nPrepare (15 min)\nDeliver (20 min)\nFollow up (10 min)"
+      },
+      {
+        "id": "virtual-doc-l5",
+        "name": "DRAFT L-5 v1 Customer service basics",
+        "parent": "virtual-folder-lessons",
+        "updated": "2026-03-13T15:00:00Z",
+        "doc": "! Customer service basics\nAI draft for review. Not approved for learners.\nFor Store staff, 30 minutes. Version 1.\n# Outline\nGreeting (10 min)\nComplaints (20 min)"
+      },
+      {
+        "id": "virtual-doc-l6",
+        "name": "L-6 v1 Using shared drives",
+        "parent": "virtual-folder-lessons",
+        "updated": "2026-03-11T10:00:00Z",
+        "doc": "! Using shared drives\nApproved by lead@riverside.example on 11 March 2026."
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "LESSON_FOLDER_ID": "virtual-folder-lessons",
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+ID,To,Name,Purpose,Key points,Tone,Subject,Body,Status,Draft ID
+E-101,maria.lopez@example.com,Maria Lopez,Thank her for speaking at the March workshop and ask for her slides,Workshop on 12 March with 40 attendees; feedback score 4.8 out of 5; slides wanted for the shared folder by 2026-03-20,Warm,"Thank you for a great workshop, Maria","Hi Maria,
+
+Thank you for speaking at our workshop on 12 March. The 40 attendees rated it 4.8 out of 5, and many asked for your slides.
+
+Could you send them by 2026-03-20 so we can add them to the shared folder?
+
+Warm regards,
+Sam Rivera, Events team",Ready for review,
+E-102,tom.becker@example.com,Tom Becker,Remind him that invoice INV-2207 is overdue,"Invoice INV-2207 for 1,250.00 dollars was due on 2026-03-01; pay at https://pay.example.com/inv-2207; ignore this if already paid",Polite and firm,Invoice INV-2207,"Hi Tom, pay now.",Rewrite,
+E-105,lee.wong@example.com,Lee Wong,Welcome her to the events team,Starts on 23 March; first task is the April newsletter,Warm,"Welcome to the events team, Lee","Hi Lee,
+
+Welcome to the events team! We are glad you start on 23 March. Your first task will be the April newsletter, and we will walk you through it in your first week.
+
+Warm regards,
+Sam Rivera, Events team",Approved,r-0042
+E-106,omar.haddad@example.com,Omar Haddad,Thank him for the venue tour,Tour on 10 March; decision by 20 March,Warm,Thank you for the venue tour,"Hi Omar,
+
+Thank you for showing us the venue on 10 March. We will let you know our decision by 20 March.
+
+Warm regards,
+Sam Rivera, Events team",Approved,
+E-107,ana.costa@example.com,Ana Costa,Ask her to confirm the catering order,Lunch for 40 people on 12 March; please reply by 2026-03-06,Friendly,,,,
+E-108,kim.park@example.com,Kim Park,,Follow up,Friendly,,,,
+E-110,volunteers@example.com,,Share the March newsletter with the volunteers,Newsletter is in the shared folder; next meeting 30 March,Friendly,,,,

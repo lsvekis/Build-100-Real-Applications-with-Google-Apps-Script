@@ -1,0 +1,11 @@
+Weekly Product Sync
+Date: Monday, March 16, 2026 · Attendees: Ana Silva, Ben Okafor, Cara Nguyen
+Discussion
+Release 2.3 is on track for April.
+Customers asked for CSV export.
+Decisions
+Move the beta to March 30.
+Action items
+Action	Owner	Due
+Book the demo room	Cara Nguyen	Mar 19
+Update the release notes	Ben Okafor	Mar 20

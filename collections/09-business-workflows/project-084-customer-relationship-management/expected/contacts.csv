@@ -1,0 +1,7 @@
+ID,Name,Company,Email,Stage,Owner,Last Contact,Next Follow-up,Task ID,Follow-up Status
+C-101,Ana Silva,Birch Ltd,ana.silva@example.com,Proposal,Maya Chen,2026-03-02 11:00:00,2026-03-16 12:00:00,virtual-task-0001,Task due 2026-03-16
+C-102,Ben Okafor,Lakeside Studio,ben@lakeside.example,Qualified,Maya Chen,2026-03-09 12:00:00,2026-03-16 12:00:00,virtual-task-0002,Task due 2026-03-16
+C-103,Keiko Sato,Sato Design,keiko@sato.example,Lead,Omar Haddad,,2026-03-30 12:00:00,,Scheduled 2026-03-30
+C-104,Luis Ortega,Ortega Build,luis@ortega.example,Won,Omar Haddad,2026-02-20 11:00:00,,,Closed (Won)
+C-105,Farah Haddad,Cedar Co,farah@cedar.example,Proposal,Maya Chen,2026-03-05 11:00:00,2026-03-19 11:00:00,virtual-task-0003,Task due 2026-03-19
+C-106,George Li,Li Logistics,george.li@lilogistics.example,Lead,Omar Haddad,2026-03-12 12:00:00,2026-03-18 12:00:00,task-c106,Task due 2026-03-18

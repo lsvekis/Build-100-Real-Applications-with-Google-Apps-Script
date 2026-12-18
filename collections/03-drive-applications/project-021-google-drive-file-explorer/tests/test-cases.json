@@ -1,0 +1,380 @@
+{
+  "project": "p021",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Drive Explorer after a run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "exploreDrive",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Drive Explorer",
+          "values": [
+            [
+              "Path",
+              "Name",
+              "Type",
+              "Size (KB)",
+              "Modified",
+              "Owner",
+              "ID"
+            ],
+            [
+              "Team Drive Practice",
+              "Budget 2026.xlsx",
+              "Excel",
+              48,
+              "2026-02-20 09:10",
+              "learner@example.com",
+              "virtual-file-budget"
+            ],
+            [
+              "Team Drive Practice",
+              "logo.png",
+              "PNG image",
+              20,
+              "2025-11-12 11:45",
+              "learner@example.com",
+              "virtual-file-logo"
+            ],
+            [
+              "Team Drive Practice",
+              "Team Handbook",
+              "Google Docs",
+              0,
+              "2026-03-02 10:30",
+              "learner@example.com",
+              "virtual-file-handbook"
+            ],
+            [
+              "Team Drive Practice",
+              "Projects",
+              "Folder",
+              "",
+              "2026-03-10 11:00",
+              "learner@example.com",
+              "virtual-folder-projects"
+            ],
+            [
+              "Team Drive Practice / Projects",
+              "Launch Plan.pdf",
+              "PDF",
+              150,
+              "2026-01-15 15:00",
+              "learner@example.com",
+              "virtual-file-launch"
+            ],
+            [
+              "Team Drive Practice / Projects",
+              "Website Brief",
+              "Google Docs",
+              0,
+              "2026-03-10 09:20",
+              "learner@example.com",
+              "virtual-file-brief"
+            ],
+            [
+              "Team Drive Practice / Projects",
+              "Archive 2025",
+              "Folder",
+              "",
+              "2025-12-19 12:00",
+              "learner@example.com",
+              "virtual-folder-archive"
+            ],
+            [
+              "Team Drive Practice",
+              "Shared with clients",
+              "Folder",
+              "",
+              "2026-03-12 14:00",
+              "ana@example.com",
+              "virtual-folder-clients"
+            ],
+            [
+              "Team Drive Practice / Shared with clients",
+              "Price List.csv",
+              "CSV",
+              2,
+              "2026-03-12 14:00",
+              "ana@example.com",
+              "virtual-file-prices"
+            ]
+          ]
+        }
+      ],
+      "explain": "Paths, types, sizes, times, owners and IDs."
+    },
+    {
+      "id": "t2",
+      "name": "File Types summary",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "exploreDrive",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "File Types",
+          "values": [
+            [
+              "Type",
+              "Files",
+              "Size (KB)"
+            ],
+            [
+              "Google Docs",
+              2,
+              0
+            ],
+            [
+              "CSV",
+              1,
+              2
+            ],
+            [
+              "Excel",
+              1,
+              48
+            ],
+            [
+              "PDF",
+              1,
+              150
+            ],
+            [
+              "PNG image",
+              1,
+              20
+            ]
+          ]
+        }
+      ],
+      "explain": "Folders are not counted."
+    },
+    {
+      "id": "t3",
+      "name": "Drive is not changed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "exploreDrive",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t4",
+      "name": "Files outside the folder are not listed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "exploreDrive",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "!vals('Drive Explorer').some(r => r[1] === 'Personal notes')",
+          "expected": "Personal notes not listed"
+        }
+      ],
+      "explain": "Only the starting folder."
+    },
+    {
+      "id": "t5",
+      "name": "A missing property stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "exploreDrive",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Script Property EXPLORER_FOLDER_ID is missing"
+        }
+      ],
+      "explain": "Fail fast with a clear message."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice gives the same report",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "exploreDrive",
+        "exploreDrive"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Drive Explorer",
+          "values": [
+            [
+              "Path",
+              "Name",
+              "Type",
+              "Size (KB)",
+              "Modified",
+              "Owner",
+              "ID"
+            ],
+            [
+              "Team Drive Practice",
+              "Budget 2026.xlsx",
+              "Excel",
+              48,
+              "2026-02-20 09:10",
+              "learner@example.com",
+              "virtual-file-budget"
+            ],
+            [
+              "Team Drive Practice",
+              "logo.png",
+              "PNG image",
+              20,
+              "2025-11-12 11:45",
+              "learner@example.com",
+              "virtual-file-logo"
+            ],
+            [
+              "Team Drive Practice",
+              "Team Handbook",
+              "Google Docs",
+              0,
+              "2026-03-02 10:30",
+              "learner@example.com",
+              "virtual-file-handbook"
+            ],
+            [
+              "Team Drive Practice",
+              "Projects",
+              "Folder",
+              "",
+              "2026-03-10 11:00",
+              "learner@example.com",
+              "virtual-folder-projects"
+            ],
+            [
+              "Team Drive Practice / Projects",
+              "Launch Plan.pdf",
+              "PDF",
+              150,
+              "2026-01-15 15:00",
+              "learner@example.com",
+              "virtual-file-launch"
+            ],
+            [
+              "Team Drive Practice / Projects",
+              "Website Brief",
+              "Google Docs",
+              0,
+              "2026-03-10 09:20",
+              "learner@example.com",
+              "virtual-file-brief"
+            ],
+            [
+              "Team Drive Practice / Projects",
+              "Archive 2025",
+              "Folder",
+              "",
+              "2025-12-19 12:00",
+              "learner@example.com",
+              "virtual-folder-archive"
+            ],
+            [
+              "Team Drive Practice",
+              "Shared with clients",
+              "Folder",
+              "",
+              "2026-03-12 14:00",
+              "ana@example.com",
+              "virtual-folder-clients"
+            ],
+            [
+              "Team Drive Practice / Shared with clients",
+              "Price List.csv",
+              "CSV",
+              2,
+              "2026-03-12 14:00",
+              "ana@example.com",
+              "virtual-file-prices"
+            ]
+          ]
+        }
+      ],
+      "explain": "The sheet is cleared and rewritten."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: shared drive items and unknown types",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "exploreDrive",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Listed 9 files and 5 folders · 6 file types · 2 folder(s) below the depth limit not opened"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Drive Explorer').some(r => r[1] === 'Imported from shared drive' && r[5] === '(shared drive)')",
+          "expected": "shared drive folder marked"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Drive Explorer').some(r => r[1] === 'onboarding.mp4' && r[2] === 'video/mp4' && r[3] === 1024)",
+          "expected": "video listed with its MIME type"
+        }
+      ],
+      "explain": "Null owners and unknown types."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup is safe to run twice",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupExplorer",
+        "setupExplorer"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "prop",
+          "key": "EXPLORER_FOLDER_ID",
+          "value": "root"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "File Types"
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: read-only scopes",
+      "kind": "manual",
+      "manual": "Install the script with the provided appsscript.json and run exploreDrive. In the authorization dialog, confirm Google asks only to see your Drive files and the current spreadsheet. Then open a folder you can only view and confirm it is listed.",
+      "explain": "Scopes and permissions can only be checked in a real account."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Invoice #,Client,Issue Date,Due Days,Total,Status,PDF URL
+INV-1001,Acme Co,2026-03-02,30,,,
+INV-1002,Birch Ltd,2026-03-09,14,,,
+INV-1003,Cedar Inc,2026-03-10,30,,,
+INV-1004,Delta LLC,2026-03-12,30,1412.5,PDF created,virtual://drive/earlier-inv-1004
+INV-1005,Echo Arts,2026-03-16,7,,,

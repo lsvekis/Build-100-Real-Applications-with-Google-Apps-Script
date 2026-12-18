@@ -1,0 +1,221 @@
+{
+  "label": "Invalid settings (Query is empty)",
+  "sheets": {
+    "Analytics Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Query",
+        ""
+      ],
+      [
+        "Team Domain",
+        "northwind.example"
+      ],
+      [
+        "Max Threads",
+        100
+      ]
+    ]
+  },
+  "gmail": {
+    "threads": [
+      {
+        "id": "thread-login",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "support@northwind.example",
+            "subject": "Login problem",
+            "date": "2026-03-09T14:00:00Z",
+            "body": "I cannot sign in since this morning."
+          },
+          {
+            "from": "Maya Chen <maya@northwind.example>",
+            "to": "ben@lakeside.example",
+            "subject": "Re: Login problem",
+            "date": "2026-03-09T16:30:00Z",
+            "body": "Please try the reset link."
+          }
+        ]
+      },
+      {
+        "id": "thread-invoice",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "Ana Silva <ana.silva@example.com>",
+            "to": "support@northwind.example",
+            "subject": "Invoice question",
+            "date": "2026-03-10T13:30:00Z",
+            "body": "Line 3 looks doubled.",
+            "attachments": [
+              {
+                "name": "invoice-0310.pdf",
+                "mimeType": "application/pdf",
+                "text": "INVOICE"
+              }
+            ]
+          },
+          {
+            "from": "Omar Haddad <omar@northwind.example>",
+            "to": "ana.silva@example.com",
+            "subject": "Re: Invoice question",
+            "date": "2026-03-11T13:30:00Z",
+            "body": "You are right; a corrected invoice is attached."
+          }
+        ]
+      },
+      {
+        "id": "thread-export",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "Farah Haddad <farah@cedar.example>",
+            "to": "support@northwind.example",
+            "subject": "Cannot export report",
+            "date": "2026-03-12T19:00:00Z",
+            "body": "Export button does nothing.",
+            "unread": true
+          }
+        ]
+      },
+      {
+        "id": "thread-dark",
+        "labels": [
+          "Support",
+          "Ideas"
+        ],
+        "messages": [
+          {
+            "from": "george.li@lilogistics.example",
+            "to": "support@northwind.example",
+            "subject": "Feature request: dark mode",
+            "date": "2026-03-12T15:00:00Z",
+            "body": "Please add dark mode."
+          },
+          {
+            "from": "Maya Chen <maya@northwind.example>",
+            "to": "george.li@lilogistics.example",
+            "subject": "Re: Feature request: dark mode",
+            "date": "2026-03-12T18:00:00Z",
+            "body": "Thanks, noted."
+          },
+          {
+            "from": "george.li@lilogistics.example",
+            "to": "maya@northwind.example",
+            "subject": "Re: Feature request: dark mode",
+            "date": "2026-03-12T18:20:00Z",
+            "body": "Thank you!"
+          }
+        ]
+      },
+      {
+        "id": "thread-reset",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "support@northwind.example",
+            "subject": "Password reset",
+            "date": "2026-03-13T12:00:00Z",
+            "body": "The reset link expired."
+          },
+          {
+            "from": "Maya Chen <maya@northwind.example>",
+            "to": "ben@lakeside.example",
+            "subject": "Re: Password reset",
+            "date": "2026-03-13T12:30:00Z",
+            "body": "New link sent."
+          }
+        ]
+      },
+      {
+        "id": "thread-damaged",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "Emma Wong <emma@harborfoods.example>",
+            "to": "support@northwind.example",
+            "subject": "Order damaged",
+            "date": "2026-03-14T15:00:00Z",
+            "body": "The box arrived crushed.",
+            "unread": true,
+            "attachments": [
+              {
+                "name": "box.jpg",
+                "mimeType": "image/jpeg",
+                "text": "JPEG"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "thread-login2",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "support@northwind.example",
+            "subject": "Login problem again",
+            "date": "2026-03-15T20:00:00Z",
+            "body": "Same problem again.",
+            "unread": true
+          }
+        ]
+      },
+      {
+        "id": "thread-old",
+        "labels": [
+          "Support"
+        ],
+        "messages": [
+          {
+            "from": "lena@harbor.example",
+            "to": "support@northwind.example",
+            "subject": "Old question",
+            "date": "2026-02-01T15:00:00Z",
+            "body": "Do you ship to Canada?"
+          },
+          {
+            "from": "Omar Haddad <omar@northwind.example>",
+            "to": "lena@harbor.example",
+            "subject": "Re: Old question",
+            "date": "2026-02-02T15:00:00Z",
+            "body": "Yes."
+          }
+        ]
+      },
+      {
+        "id": "thread-news",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Deals <news@shop.example>",
+            "to": "learner@example.com",
+            "subject": "Weekly deals",
+            "date": "2026-03-15T11:00:00Z",
+            "body": "Sale!",
+            "unread": true
+          }
+        ]
+      }
+    ]
+  }
+}

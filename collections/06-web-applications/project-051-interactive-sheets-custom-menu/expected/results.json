@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Highlighted overdue tasks",
+    "function": "highlightOverdue",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "The summary alert",
+    "function": "showSummary",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,374 @@
+{
+  "project": "p033",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Thread Data has one metadata row per customer thread",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "analyzeMailbox",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Thread Data",
+          "values": [
+            [
+              "Thread ID",
+              "Subject",
+              "From",
+              "Domain",
+              "Received",
+              "Weekday",
+              "Messages",
+              "Unread",
+              "Attachments",
+              "First Reply (h)",
+              "Status"
+            ],
+            [
+              "thread-login",
+              "Login problem",
+              "ben@lakeside.example",
+              "lakeside.example",
+              {
+                "__date": "2026-03-09T14:00:00Z"
+              },
+              "Monday",
+              2,
+              "No",
+              0,
+              2.5,
+              "Answered"
+            ],
+            [
+              "thread-invoice",
+              "Invoice question",
+              "ana.silva@example.com",
+              "example.com",
+              {
+                "__date": "2026-03-10T13:30:00Z"
+              },
+              "Tuesday",
+              2,
+              "No",
+              1,
+              24,
+              "Answered"
+            ],
+            [
+              "thread-dark",
+              "Feature request: dark mode",
+              "george.li@lilogistics.example",
+              "lilogistics.example",
+              {
+                "__date": "2026-03-12T15:00:00Z"
+              },
+              "Thursday",
+              3,
+              "No",
+              0,
+              3,
+              "Answered"
+            ],
+            [
+              "thread-export",
+              "Cannot export report",
+              "farah@cedar.example",
+              "cedar.example",
+              {
+                "__date": "2026-03-12T19:00:00Z"
+              },
+              "Thursday",
+              1,
+              "Yes",
+              0,
+              "",
+              "Waiting"
+            ],
+            [
+              "thread-reset",
+              "Password reset",
+              "ben@lakeside.example",
+              "lakeside.example",
+              {
+                "__date": "2026-03-13T12:00:00Z"
+              },
+              "Friday",
+              2,
+              "No",
+              0,
+              0.5,
+              "Answered"
+            ],
+            [
+              "thread-damaged",
+              "Order damaged",
+              "emma@harborfoods.example",
+              "harborfoods.example",
+              {
+                "__date": "2026-03-14T15:00:00Z"
+              },
+              "Saturday",
+              1,
+              "Yes",
+              1,
+              "",
+              "Waiting"
+            ],
+            [
+              "thread-login2",
+              "Login problem again",
+              "ben@lakeside.example",
+              "lakeside.example",
+              {
+                "__date": "2026-03-15T20:00:00Z"
+              },
+              "Sunday",
+              1,
+              "Yes",
+              0,
+              "",
+              "Waiting"
+            ]
+          ]
+        }
+      ],
+      "explain": "Search, rows and order."
+    },
+    {
+      "id": "t2",
+      "name": "Metrics and senders are correct",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "analyzeMailbox",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Email Metrics",
+          "values": [
+            [
+              "Metric",
+              "Value"
+            ],
+            [
+              "Threads",
+              7
+            ],
+            [
+              "Messages",
+              12
+            ],
+            [
+              "Unread threads",
+              3
+            ],
+            [
+              "Threads with attachments",
+              2
+            ],
+            [
+              "Answered",
+              4
+            ],
+            [
+              "Waiting for a reply",
+              3
+            ],
+            [
+              "Average first reply (hours)",
+              7.5
+            ],
+            [
+              "Busiest weekday",
+              "Thursday (2)"
+            ],
+            [
+              "Top sender domain",
+              "lakeside.example (3)"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Senders",
+          "values": [
+            [
+              "Domain",
+              "Threads"
+            ],
+            [
+              "lakeside.example",
+              3
+            ],
+            [
+              "cedar.example",
+              1
+            ],
+            [
+              "example.com",
+              1
+            ],
+            [
+              "harborfoods.example",
+              1
+            ],
+            [
+              "lilogistics.example",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Analyzed 7 threads (12 messages) for \"label:support newer_than:30d\". Gmail was not changed."
+        }
+      ],
+      "explain": "The dashboard."
+    },
+    {
+      "id": "t3",
+      "name": "The mailbox is never changed",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "analyzeMailbox",
+        "analyzeMailbox"
+      ],
+      "expect": [
+        {
+          "type": "gmailUnchanged"
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t4",
+      "name": "An empty query stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "analyzeMailbox",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Analytics Settings: Query is empty."
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Max Threads limits the search and says so",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Analytics Settings",
+          "a1": "B4",
+          "value": 3
+        }
+      ],
+      "run": "analyzeMailbox",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Thread Data",
+          "rows": 4
+        },
+        {
+          "type": "log",
+          "includes": "stopped at Max Threads"
+        }
+      ],
+      "explain": "Visible limits."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: team announcements and capitals",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "analyzeMailbox",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Email Metrics",
+          "a1": "B2",
+          "value": 10
+        },
+        {
+          "type": "js",
+          "expr": "!vals('Thread Data').some(r => r[0] === 'thread-announce')",
+          "expected": "announcement left out"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Thread Data').some(r => r[0] === 'thread-shipping' && r[2] === 'lena@harbor.example' && r[9] === 8)",
+          "expected": "capitals cleaned, 8 h reply"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Thread Data').some(r => r[0] === 'thread-api' && r[9] === 72)",
+          "expected": "72 h reply"
+        }
+      ],
+      "explain": "Real mailboxes are messy."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupAnalytics",
+        "setupAnalytics",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Email Analytics",
+          "items": [
+            "Refresh dashboard→analyzeMailbox"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Analytics Settings",
+          "rows": 4
+        },
+        {
+          "type": "cell",
+          "sheet": "Analytics Settings",
+          "a1": "B3",
+          "value": "example.com"
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: numbers match a search in Gmail",
+      "kind": "manual",
+      "manual": "Install the script, run setupAnalytics, set the Query to a search you use, run analyzeMailbox, then type the same query into Gmail's search box and compare the thread count with Email Metrics. Check that no labels or read states changed.",
+      "explain": "Only real Gmail can confirm the search."
+    }
+  ]
+}

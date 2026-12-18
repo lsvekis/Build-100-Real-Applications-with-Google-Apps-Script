@@ -1,0 +1,520 @@
+{
+  "project": "p084",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Emails are logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "logEmails",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Interactions",
+          "values": [
+            [
+              "Message ID",
+              "Date",
+              "Contact ID",
+              "Direction",
+              "Subject"
+            ],
+            [
+              "msg-a1",
+              {
+                "__date": "2026-03-02T16:00:00.000Z"
+              },
+              "C-101",
+              "In",
+              "Proposal questions"
+            ],
+            [
+              "msg-b1",
+              {
+                "__date": "2026-03-09T16:00:00.000Z"
+              },
+              "C-102",
+              "In",
+              "Pricing for 20 seats"
+            ],
+            [
+              "msg-a2",
+              {
+                "__date": "2026-03-03T15:00:00.000Z"
+              },
+              "C-101",
+              "Out",
+              "Re: Proposal questions"
+            ],
+            [
+              "msg-b2",
+              {
+                "__date": "2026-03-13T14:00:00.000Z"
+              },
+              "C-102",
+              "Out",
+              "Re: Pricing for 20 seats"
+            ],
+            [
+              "msg-b3",
+              {
+                "__date": "2026-03-14T15:30:00.000Z"
+              },
+              "C-102",
+              "In",
+              "Re: Pricing for 20 seats"
+            ],
+            [
+              "msg-f1",
+              {
+                "__date": "2026-03-11T18:00:00.000Z"
+              },
+              "C-105",
+              "In",
+              "Contract draft"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Contacts",
+          "values": [
+            [
+              "ID",
+              "Name",
+              "Company",
+              "Email",
+              "Stage",
+              "Owner",
+              "Last Contact",
+              "Next Follow-up",
+              "Task ID",
+              "Follow-up Status"
+            ],
+            [
+              "C-101",
+              "Ana Silva",
+              "Birch Ltd",
+              "ana.silva@example.com",
+              "Proposal",
+              "Maya Chen",
+              {
+                "__date": "2026-03-03T15:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-16T16:00:00.000Z"
+              },
+              "",
+              ""
+            ],
+            [
+              "C-102",
+              "Ben Okafor",
+              "Lakeside Studio",
+              "ben@lakeside.example",
+              "Qualified",
+              "Maya Chen",
+              {
+                "__date": "2026-03-14T15:30:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "C-103",
+              "Keiko Sato",
+              "Sato Design",
+              "keiko@sato.example",
+              "Lead",
+              "Omar Haddad",
+              "",
+              {
+                "__date": "2026-03-30T16:00:00.000Z"
+              },
+              "",
+              ""
+            ],
+            [
+              "C-104",
+              "Luis Ortega",
+              "Ortega Build",
+              "luis@ortega.example",
+              "Won",
+              "Omar Haddad",
+              {
+                "__date": "2026-02-20T16:00:00.000Z"
+              },
+              "",
+              "",
+              ""
+            ],
+            [
+              "C-105",
+              "Farah Haddad",
+              "Cedar Co",
+              "farah@cedar.example",
+              "Proposal",
+              "Maya Chen",
+              {
+                "__date": "2026-03-11T18:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-10T16:00:00.000Z"
+              },
+              "task-c105",
+              "Task due 2026-03-10"
+            ],
+            [
+              "C-106",
+              "George Li",
+              "Li Logistics",
+              "george.li@lilogistics.example",
+              "Lead",
+              "Omar Haddad",
+              {
+                "__date": "2026-03-12T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-18T16:00:00.000Z"
+              },
+              "task-c106",
+              "Task due 2026-03-18"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Logged 4 new email(s) for 3 contact(s). Gmail was only read."
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "Gmail is only read."
+    },
+    {
+      "id": "t2",
+      "name": "A second log adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "logEmails",
+        "logEmails"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Logged 0 new email(s) for 0 contact(s). Gmail was only read."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Interactions",
+          "rows": 7
+        }
+      ],
+      "explain": "Keyed by message ID."
+    },
+    {
+      "id": "t3",
+      "name": "Follow-ups are scheduled",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "scheduleFollowUps",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Contacts",
+          "values": [
+            [
+              "ID",
+              "Name",
+              "Company",
+              "Email",
+              "Stage",
+              "Owner",
+              "Last Contact",
+              "Next Follow-up",
+              "Task ID",
+              "Follow-up Status"
+            ],
+            [
+              "C-101",
+              "Ana Silva",
+              "Birch Ltd",
+              "ana.silva@example.com",
+              "Proposal",
+              "Maya Chen",
+              {
+                "__date": "2026-03-02T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-16T16:00:00.000Z"
+              },
+              "virtual-task-0001",
+              "Task due 2026-03-16"
+            ],
+            [
+              "C-102",
+              "Ben Okafor",
+              "Lakeside Studio",
+              "ben@lakeside.example",
+              "Qualified",
+              "Maya Chen",
+              {
+                "__date": "2026-03-09T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-16T16:00:00.000Z"
+              },
+              "virtual-task-0002",
+              "Task due 2026-03-16"
+            ],
+            [
+              "C-103",
+              "Keiko Sato",
+              "Sato Design",
+              "keiko@sato.example",
+              "Lead",
+              "Omar Haddad",
+              "",
+              {
+                "__date": "2026-03-30T16:00:00.000Z"
+              },
+              "",
+              "Scheduled 2026-03-30"
+            ],
+            [
+              "C-104",
+              "Luis Ortega",
+              "Ortega Build",
+              "luis@ortega.example",
+              "Won",
+              "Omar Haddad",
+              {
+                "__date": "2026-02-20T16:00:00.000Z"
+              },
+              "",
+              "",
+              "Closed (Won)"
+            ],
+            [
+              "C-105",
+              "Farah Haddad",
+              "Cedar Co",
+              "farah@cedar.example",
+              "Proposal",
+              "Maya Chen",
+              {
+                "__date": "2026-03-05T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-19T15:00:00.000Z"
+              },
+              "virtual-task-0003",
+              "Task due 2026-03-19"
+            ],
+            [
+              "C-106",
+              "George Li",
+              "Li Logistics",
+              "george.li@lilogistics.example",
+              "Lead",
+              "Omar Haddad",
+              {
+                "__date": "2026-03-12T16:00:00.000Z"
+              },
+              {
+                "__date": "2026-03-18T16:00:00.000Z"
+              },
+              "task-c106",
+              "Task due 2026-03-18"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Follow-ups: 3 task(s) created, 1 completed and rescheduled, 1 date(s) set, 0 error(s). Nothing was sent."
+        },
+        {
+          "type": "taskCount",
+          "list": "CRM follow-ups",
+          "count": 5
+        },
+        {
+          "type": "task",
+          "id": "virtual-task-0003",
+          "status": "needsAction",
+          "due": "2026-03-19"
+        }
+      ],
+      "explain": "Three created, one rescheduled."
+    },
+    {
+      "id": "t4",
+      "name": "A second scheduling run creates nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "scheduleFollowUps",
+        "scheduleFollowUps"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Follow-ups: 0 task(s) created, 0 completed and rescheduled, 0 date(s) set, 0 error(s). Nothing was sent."
+        },
+        {
+          "type": "taskCount",
+          "list": "CRM follow-ups",
+          "count": 5
+        }
+      ],
+      "explain": "One open task per contact."
+    },
+    {
+      "id": "t5",
+      "name": "The pipeline summary",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "pipelineSummary",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Pipeline",
+          "values": [
+            [
+              "Stage",
+              "Contacts",
+              "Follow-ups due"
+            ],
+            [
+              "Lead",
+              2,
+              0
+            ],
+            [
+              "Qualified",
+              1,
+              0
+            ],
+            [
+              "Proposal",
+              2,
+              2
+            ],
+            [
+              "Won",
+              1,
+              0
+            ],
+            [
+              "Lost",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Pipeline: Lead 2 · Qualified 1 · Proposal 2 · Won 1 · Lost 0; 2 follow-up(s) due today or overdue."
+        }
+      ],
+      "explain": "Counts per stage."
+    },
+    {
+      "id": "t6",
+      "name": "Larger: typo, lost and new contacts",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "logEmails",
+        "scheduleFollowUps",
+        "pipelineSummary"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Pipeline: Lead 3 · Qualified 2 · Proposal 2 · Won 1 · Lost 1; 1 follow-up(s) due today or overdue."
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "J9",
+          "value": "Closed (Lost)"
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "J10",
+          "value": "Task due 2026-03-23"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Interactions",
+          "rows": 7
+        }
+      ],
+      "explain": "Nora's email is not logged; Ivy starts from today."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without Gmail or Tasks."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupCrm",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "CRM",
+          "items": [
+            "Log emails→logEmails",
+            "Schedule follow-ups→scheduleFollowUps",
+            "Pipeline summary→pipelineSummary"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Contacts",
+          "a1": "A2",
+          "value": "C-1"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Interactions"
+        },
+        {
+          "type": "taskCount",
+          "list": "CRM follow-ups (practice)",
+          "count": 0
+        }
+      ],
+      "explain": "A practice list, no tasks yet."
+    },
+    {
+      "id": "t9",
+      "name": "The real CRM",
+      "kind": "manual",
+      "manual": "In a test spreadsheet add the Tasks service and run setupCrm (the practice contact is you). Send yourself an email, run Log emails: it appears once in Interactions; run again: nothing new. Run Schedule follow-ups: one task in CRM follow-ups (practice). Complete it in Google Tasks and run again: the next follow-up is 7 days later.",
+      "explain": "Checked with real Gmail and Tasks."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "project": "p054",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The Home page opens without a query",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Home · Team Hub",
+          "includes": [
+            "<h1>Welcome to Team Hub</h1>",
+            "Signed in as learner@example.com",
+            "https://script.google.com/macros/s/VIRTUAL-DEPLOYMENT/exec?page=schedule",
+            "google.script.run"
+          ]
+        }
+      ],
+      "explain": "Default page."
+    },
+    {
+      "id": "t2",
+      "name": "?page=schedule shows four upcoming sessions",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "query": "page=schedule",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Schedule · Team Hub",
+          "includes": [
+            "<p id=\"count\">4 upcoming sessions</p>",
+            "<td>Mon 16 Mar</td><td>15:30</td><td>Weekly stand-up</td>",
+            "<td>To be confirmed</td>",
+            "class=\"current\">Schedule</a>"
+          ],
+          "notIncludes": "Planning kickoff"
+        }
+      ],
+      "explain": "Server-rendered table."
+    },
+    {
+      "id": "t3",
+      "name": "Unknown pages show Page not found",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "query": "page=constructor",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Page not found · Team Hub",
+          "includes": [
+            "<h1>Page not found</h1>",
+            "id=\"home-link\" href=\"https://script.google.com/macros/s/VIRTUAL-DEPLOYMENT/exec\""
+          ]
+        }
+      ],
+      "explain": "hasOwnProperty."
+    },
+    {
+      "id": "t4",
+      "name": "The Home page's server call answers with text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getNextSession",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": "Next: Weekly stand-up, Mon 16 Mar 15:30, Room 1"
+        }
+      ],
+      "explain": "google.script.run."
+    },
+    {
+      "id": "t5",
+      "name": "The visitor's email appears when available",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "user": "dana@example.com",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "includes": "Signed in as dana@example.com"
+        }
+      ],
+      "explain": "Session.getActiveUser()."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: blanks, a text date and spaces",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "getSessions",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Coffee with new starters",
+            "Quarterly review"
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": [
+            "Retrospective",
+            "\"session\":\"\""
+          ],
+          "not": true
+        }
+      ],
+      "explain": "Only real, named, upcoming sessions."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: same day sorts by time",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "doGet",
+      "query": "page=schedule",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "includes": [
+            "<p id=\"count\">6 upcoming sessions</p>",
+            "<td>Tue 17 Mar</td><td>09:00</td><td>Coffee with new starters</td>"
+          ]
+        }
+      ],
+      "explain": "Date, then time."
+    },
+    {
+      "id": "t8",
+      "name": "A missing sheet gives a clear error on the Schedule page",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "doGet",
+      "query": "page=schedule",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Schedule. Run setupSchedule() first."
+        }
+      ],
+      "explain": "Apps Script shows the error page."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates the schedule once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSchedule",
+        "setupSchedule"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Schedule",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real deployment: /dev and /exec",
+      "kind": "manual",
+      "manual": "Install the files, run setupSchedule, then Deploy → Test deployments and open the /dev URL: try Home, Schedule, About, ?page=admin and What's next?. Then Deploy → New deployment (Web app, Execute as Me, Who has access: Only myself), open the /exec URL, change APP.title, save, and confirm /exec only changes after Manage deployments → New version.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

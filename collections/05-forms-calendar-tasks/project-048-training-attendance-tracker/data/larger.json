@@ -1,0 +1,306 @@
+{
+  "label": "Larger (a session renamed in the form, a learner who has not started)",
+  "sheets": {
+    "Training Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Pass Score",
+        70
+      ],
+      [
+        "Form ID",
+        "form-training-signin"
+      ]
+    ],
+    "Roster": [
+      [
+        "Email",
+        "Name",
+        "Team"
+      ],
+      [
+        "ana.silva@example.com",
+        "Ana Silva",
+        "Sales"
+      ],
+      [
+        "ben@lakeside.example",
+        "Ben Okafor",
+        "Support"
+      ],
+      [
+        "keiko@sato.example",
+        "Keiko Sato",
+        "Sales"
+      ],
+      [
+        "luis.ortega@example.org",
+        "Luis Ortega",
+        "Finance"
+      ],
+      [
+        "maya.chen@example.com",
+        "Maya Chen",
+        "Support"
+      ],
+      [
+        "dana.kim@example.com",
+        "Dana Kim",
+        "Finance"
+      ]
+    ],
+    "Sessions": [
+      [
+        "Code",
+        "Title",
+        "Date",
+        "Required"
+      ],
+      [
+        "S1",
+        "Kick-off",
+        "2026-03-09",
+        "Yes"
+      ],
+      [
+        "S2",
+        "Formulas lab",
+        "2026-03-11",
+        "Yes"
+      ],
+      [
+        "S3",
+        "Office hours",
+        "2026-03-13",
+        "No"
+      ],
+      [
+        "S4",
+        "Q&A",
+        "2026-03-18",
+        "No"
+      ]
+    ],
+    "Assignments": [
+      [
+        "Assignment",
+        "Due"
+      ],
+      [
+        "Quiz 1",
+        "2026-03-12"
+      ],
+      [
+        "Project",
+        "2026-03-20"
+      ]
+    ],
+    "Scores": [
+      [
+        "Email",
+        "Assignment",
+        "Score",
+        "Submitted"
+      ],
+      [
+        "ana.silva@example.com",
+        "Quiz 1",
+        92,
+        "2026-03-12"
+      ],
+      [
+        "ana.silva@example.com",
+        "Project",
+        85,
+        "2026-03-15"
+      ],
+      [
+        "ben@lakeside.example",
+        "Quiz 1",
+        64,
+        "2026-03-12"
+      ],
+      [
+        "keiko@sato.example",
+        "Quiz 1",
+        88,
+        "2026-03-11"
+      ],
+      [
+        "keiko@sato.example",
+        "Project",
+        74,
+        "2026-03-16"
+      ],
+      [
+        "maya.chen@example.com",
+        "Quiz 1",
+        78,
+        "2026-03-12"
+      ]
+    ],
+    "Attendance Log": [
+      [
+        "Response ID",
+        "Signed In",
+        "Email",
+        "Session",
+        "Result"
+      ],
+      [
+        "resp-0001",
+        {
+          "__date": "2026-03-09T13:02:00.000Z"
+        },
+        "ana.silva@example.com",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0002",
+        {
+          "__date": "2026-03-09T13:04:00.000Z"
+        },
+        "ben@lakeside.example",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0003",
+        {
+          "__date": "2026-03-09T13:05:00.000Z"
+        },
+        "keiko@sato.example",
+        "S1",
+        "Recorded"
+      ],
+      [
+        "resp-0004",
+        {
+          "__date": "2026-03-09T13:07:00.000Z"
+        },
+        "maya.chen@example.com",
+        "S1",
+        "Recorded"
+      ]
+    ]
+  },
+  "forms": [
+    {
+      "id": "form-training-signin",
+      "title": "Training sign-in",
+      "accepting": true,
+      "items": [
+        {
+          "type": "TEXT",
+          "title": "Email",
+          "required": true
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Session",
+          "choices": [
+            "Kick-off",
+            "Formulas lab",
+            "Office hours",
+            "Q&A"
+          ],
+          "required": true
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp-0001",
+          "timestamp": "2026-03-09T13:02:00Z",
+          "answers": {
+            "Email": "ana.silva@example.com",
+            "Session": "Kick-off"
+          }
+        },
+        {
+          "id": "resp-0002",
+          "timestamp": "2026-03-09T13:04:00Z",
+          "answers": {
+            "Email": "ben@lakeside.example",
+            "Session": "Kick-off"
+          }
+        },
+        {
+          "id": "resp-0003",
+          "timestamp": "2026-03-09T13:05:00Z",
+          "answers": {
+            "Email": "keiko@sato.example",
+            "Session": "Kick-off"
+          }
+        },
+        {
+          "id": "resp-0004",
+          "timestamp": "2026-03-09T13:07:00Z",
+          "answers": {
+            "Email": "maya.chen@example.com",
+            "Session": "Kick-off"
+          }
+        },
+        {
+          "id": "resp-0005",
+          "timestamp": "2026-03-11T17:01:00Z",
+          "answers": {
+            "Email": "ana.silva@example.com",
+            "Session": "Formulas lab"
+          }
+        },
+        {
+          "id": "resp-0006",
+          "timestamp": "2026-03-11T17:03:00Z",
+          "answers": {
+            "Email": "keiko@sato.example",
+            "Session": "Formulas lab"
+          }
+        },
+        {
+          "id": "resp-0007",
+          "timestamp": "2026-03-11T17:20:00Z",
+          "answers": {
+            "Email": "keiko@sato.example",
+            "Session": "Formulas lab"
+          }
+        },
+        {
+          "id": "resp-0008",
+          "timestamp": "2026-03-11T17:22:00Z",
+          "answers": {
+            "Email": "omar@cedar.example",
+            "Session": "Formulas lab"
+          }
+        },
+        {
+          "id": "resp-0009",
+          "timestamp": "2026-03-13T19:00:00Z",
+          "answers": {
+            "Email": "ana.silva@example.com",
+            "Session": "Office hours"
+          }
+        },
+        {
+          "id": "resp-0010",
+          "timestamp": "2026-03-11T17:30:00Z",
+          "answers": {
+            "Email": " MAYA.CHEN@Example.com ",
+            "Session": "Formulas lab"
+          }
+        },
+        {
+          "id": "resp-0011",
+          "timestamp": "2026-03-13T19:05:00Z",
+          "answers": {
+            "Email": "luis.ortega@example.org",
+            "Session": "Office hour"
+          }
+        }
+      ]
+    }
+  ]
+}

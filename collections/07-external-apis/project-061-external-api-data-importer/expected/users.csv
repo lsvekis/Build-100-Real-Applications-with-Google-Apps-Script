@@ -1,0 +1,6 @@
+id,name,email,address.city,company.name
+1,Ana Silva,ana@example.com,Toronto,Northwind Studio
+2,Ben Okafor,ben@example.org,Ottawa,Contoso Supplies
+3,Keiko Tanaka,keiko@example.net,Montreal,Fabrikam Labs
+4,Dana Roy,dana@example.com,Halifax,Northwind Studio
+5,Omar Haddad,omar@example.org,Calgary,Tailspin Toys

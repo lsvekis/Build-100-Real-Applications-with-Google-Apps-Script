@@ -1,0 +1,4 @@
+Rule,Folder,Type,Name Contains,Not Modified For (Days),Archive To
+Old contracts,Contracts,PDF,,365,Contracts / {year}
+Old reports,Reports,,report,half a year,Reports / {year}
+Anything untouched for two years,*,,,730,Untouched / {year}

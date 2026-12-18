@@ -1,0 +1,22 @@
+[
+  {
+    "label": "The portal (simulated web app)",
+    "function": "doGet",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "What a staff member's page receives",
+    "function": "searchResources",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

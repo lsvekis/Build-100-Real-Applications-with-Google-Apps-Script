@@ -1,0 +1,135 @@
+{
+  "label": "Invalid Folder Templates sheet (Path column missing)",
+  "sheets": {
+    "Projects": [
+      [
+        "Project Code",
+        "Project Name",
+        "Client",
+        "Template",
+        "Status",
+        "Folder URL",
+        "Created"
+      ],
+      [
+        "P-099",
+        "Old Project",
+        "Acme",
+        "Standard",
+        "Created",
+        "virtual://drive/folders/virtual-folder-p099",
+        "2026-01-10 10:00"
+      ],
+      [
+        "P-101",
+        "Website Redesign",
+        "Northwind",
+        "Standard",
+        "Ready",
+        "",
+        ""
+      ],
+      [
+        "P-102",
+        "Spring Campaign",
+        "Lakeside",
+        "Marketing",
+        "Ready",
+        "",
+        ""
+      ],
+      [
+        "P-103",
+        "Office Move",
+        "Internal",
+        "Standard",
+        "Ready",
+        "",
+        ""
+      ],
+      [
+        "P-10",
+        "Typo Project",
+        "Acme",
+        "Standard",
+        "Ready",
+        "",
+        ""
+      ],
+      [
+        "P-104",
+        "Annual Report",
+        "Acme",
+        "Unknown",
+        "Ready",
+        "",
+        ""
+      ],
+      [
+        "P-105",
+        "Draft idea",
+        "",
+        "Standard",
+        "Draft",
+        "",
+        ""
+      ]
+    ],
+    "Folder Templates": [
+      [
+        "Template"
+      ],
+      [
+        "Standard"
+      ],
+      [
+        "Standard"
+      ],
+      [
+        "Standard"
+      ],
+      [
+        "Standard"
+      ],
+      [
+        "Marketing"
+      ],
+      [
+        "Marketing"
+      ],
+      [
+        "Marketing"
+      ],
+      [
+        "Marketing"
+      ]
+    ]
+  },
+  "props": {
+    "PROJECTS_ROOT_ID": "virtual-folder-projects"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-projects",
+        "name": "Projects"
+      },
+      {
+        "id": "virtual-folder-p103",
+        "name": "P-103 Office Move",
+        "parent": "virtual-folder-projects"
+      },
+      {
+        "id": "virtual-folder-p103-admin",
+        "name": "01 Admin",
+        "parent": "virtual-folder-p103"
+      },
+      {
+        "id": "virtual-folder-p099",
+        "name": "P-099 Old Project",
+        "parent": "virtual-folder-projects"
+      }
+    ],
+    "files": []
+  }
+}

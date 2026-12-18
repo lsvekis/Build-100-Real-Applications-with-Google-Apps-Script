@@ -1,0 +1,11 @@
+Proposal for {{Client}}
+Prepared for {{Contact}} · Proposal {{Proposal ID}} · {{Date}}
+Our understanding
+{{Client}} wants to reach more customers online and measure the results.
+Services
+{{SERVICES}}
+Service levels
+A dedicated account manager and a 4-hour response time on business days.
+Investment
+{{PRICING}}
+Total investment: {{Total}}. This proposal is valid until {{Valid Until}}.

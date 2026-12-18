@@ -1,0 +1,49 @@
+{
+  "label": "Invalid (the sheet is called Action Items)",
+  "sheets": {
+    "Action Items": [
+      [
+        "ID",
+        "Action",
+        "Owner",
+        "Due",
+        "Status"
+      ],
+      [
+        "A-1",
+        "Book venue",
+        "Ana",
+        "2026-03-18",
+        "Open"
+      ],
+      [
+        "A-2",
+        "Send invitations",
+        "Ben",
+        "2026-03-13",
+        "Open"
+      ],
+      [
+        "A-3",
+        "Order catering",
+        "Keiko",
+        "2026-03-20",
+        "Open"
+      ],
+      [
+        "A-4",
+        "Print name tags",
+        "Ana",
+        "2026-03-12",
+        "Done"
+      ],
+      [
+        "A-5",
+        "Confirm speakers",
+        "Ben",
+        "",
+        "Open"
+      ]
+    ]
+  }
+}

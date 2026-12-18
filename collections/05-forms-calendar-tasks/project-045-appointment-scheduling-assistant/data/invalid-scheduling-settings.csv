@@ -1,0 +1,8 @@
+Setting,Value
+Calendar ID,learner@example.com
+Day Start,09:00
+Day End,08:00
+Slot Minutes,30
+Buffer Minutes,15
+Days Ahead,5
+Working Days,"Mon, Tue, Wed, Thu, Fri"

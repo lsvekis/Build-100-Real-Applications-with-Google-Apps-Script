@@ -1,0 +1,4 @@
+{"title": "Project 57 — Spreadsheet-Powered Data Dashboard", "stubs": {
+"summarize": "  // Step 2: total revenue (money), total units, number of orders and the average order (money; $0 when there are none).\n  return { revenue: money(0), units: 0, orders: 0, average: money(0) };",
+"groupTotals": "  // Step 3: revenue per keyFn(r), each { key, label: labelFn(key), value, text: money(value), pct } where pct is\n  // the whole-number percent of the largest total (0 when there is none).\n  return [];",
+"getDashboardData": "  // Step 4: filter readSales_().rows by f.region (any capitals) and f.month (\"yyyy-MM\"), then return kpis, byRegion\n  // (largest first), byMonth (in time order), byProduct (top DB.topProducts), regions, months, skipped and asOf.\n  return null;"}}

@@ -1,0 +1,11 @@
+INVOICE
+{{Business}}
+Invoice number: {{Invoice}}
+Billed to: {{Client}}
+Issue date: {{Issue Date}}
+Due date: {{Due Date}}
+{{ITEMS}}
+Subtotal: {{Subtotal}}
+{{Tax Label}} ({{Tax Rate}}): {{Tax}}
+Total due: {{Total}}
+Thank you for your business.

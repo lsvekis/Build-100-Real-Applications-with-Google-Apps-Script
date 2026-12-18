@@ -1,0 +1,262 @@
+{
+  "label": "Invalid (the answer for Q-1 cites a chunk that was not sent)",
+  "sheets": {
+    "Sources": [
+      [
+        "Key",
+        "Doc ID"
+      ],
+      [
+        "HB",
+        "virtual-doc-handbook"
+      ],
+      [
+        "IT",
+        "virtual-doc-it-guide"
+      ]
+    ],
+    "Chunks": [
+      [
+        "Chunk ID",
+        "Source",
+        "Section",
+        "Text",
+        "Flag"
+      ],
+      [
+        "HB-1",
+        "Employee handbook",
+        "Leave",
+        "Full-time staff get 20 days of paid vacation per year. Unused vacation days can be carried over up to 5 days into the next year. Sick days do not need a doctor's note for absences of up to 3 days.",
+        ""
+      ],
+      [
+        "HB-2",
+        "Employee handbook",
+        "Remote work",
+        "Staff may work from home up to two days a week with their manager's agreement. Equipment for home offices is reimbursed up to 300 dollars once.",
+        ""
+      ],
+      [
+        "HB-3",
+        "Employee handbook",
+        "Expenses",
+        "Meals while travelling are reimbursed up to 60 dollars a day. Submit receipts within 30 days of the trip.",
+        ""
+      ],
+      [
+        "IT-1",
+        "IT help guide",
+        "Passwords",
+        "Passwords must be at least 12 characters long. Reset your password at the self-service portal or ask the IT desk.",
+        ""
+      ],
+      [
+        "IT-2",
+        "IT help guide",
+        "Laptops",
+        "Report a lost laptop to the IT desk within 24 hours. Laptops are replaced every 4 years.",
+        ""
+      ],
+      [
+        "IT-3",
+        "IT help guide",
+        "Wi-Fi",
+        "The guest Wi-Fi password changes every Monday. Staff use the Office network with their own login.",
+        ""
+      ]
+    ],
+    "Questions": [
+      [
+        "ID",
+        "Question",
+        "Answer",
+        "Sources",
+        "Status"
+      ],
+      [
+        "Q-1",
+        "How many vacation days do full-time staff get?",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Q-2",
+        "How long must a password be?",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Q-3",
+        "Can I bring my dog to the office?",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Q-4",
+        "What is the meal allowance when travelling?",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Q-5",
+        "Who won the football match yesterday?",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_kfmn0r",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"found\":true,\"answer\":\"Full-time staff get 20 days of paid vacation per year.\",\"citations\":[\"HB-7\"]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 300,
+          "total_output_tokens": 26,
+          "total_tokens": 326
+        }
+      },
+      "note": "Prepared Gemini answer citing a source that was not sent (written for the lesson)",
+      "payloadIncludes": [
+        "Question: How many vacation days do full-time staff get?"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_s3t8u0",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"found\":true,\"answer\":\"At least 12 characters.\",\"citations\":[\"IT-1\"]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 300,
+          "total_output_tokens": 18,
+          "total_tokens": 318
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Question: How long must a password be?"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_n1cthk",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"found\":false,\"answer\":\"\",\"citations\":[]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 300,
+          "total_output_tokens": 11,
+          "total_tokens": 311
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Question: Can I bring my dog to the office?"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_a1eb6b",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"found\":true,\"answer\":\"Meals while travelling are reimbursed up to 75 dollars a day.\",\"citations\":[\"HB-3\"]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 300,
+          "total_output_tokens": 27,
+          "total_tokens": 327
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Question: What is the meal allowance when travelling?"
+      ]
+    }
+  ],
+  "drive": {
+    "files": [
+      {
+        "id": "virtual-doc-handbook",
+        "name": "Employee handbook",
+        "updated": "2026-03-12T16:00:00Z",
+        "doc": "# Leave\nFull-time staff get 20 days of paid vacation per year.\nUnused vacation days can be carried over up to 5 days into the next year.\nSick days do not need a doctor's note for absences of up to 3 days.\n# Remote work\nStaff may work from home up to two days a week with their manager's agreement.\nEquipment for home offices is reimbursed up to 300 dollars once.\n# Expenses\nMeals while travelling are reimbursed up to 60 dollars a day.\nSubmit receipts within 30 days of the trip."
+      },
+      {
+        "id": "virtual-doc-it-guide",
+        "name": "IT help guide",
+        "updated": "2026-03-12T16:00:00Z",
+        "doc": "# Passwords\nPasswords must be at least 12 characters long.\nReset your password at the self-service portal or ask the IT desk.\n# Laptops\nReport a lost laptop to the IT desk within 24 hours.\nLaptops are replaced every 4 years.\n# Wi-Fi\nThe guest Wi-Fi password changes every Monday.\nStaff use the Office network with their own login."
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

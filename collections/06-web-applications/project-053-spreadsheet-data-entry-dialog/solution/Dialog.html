@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("DialogCss") ?></style>
+  </head>
+  <body>
+    <form id="entry" novalidate>
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" value="<?= today ?>" max="<?= today ?>">
+      <label for="employee">Employee</label>
+      <input id="employee" name="employee" autocomplete="off">
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="">Choose…</option>
+        <? for (var i = 0; i < categories.length; i++) { ?>
+        <option><?= categories[i] ?></option>
+        <? } ?>
+      </select>
+      <label for="amount">Amount (at most <?= maxAmount ?>)</label>
+      <input id="amount" name="amount" inputmode="decimal" autocomplete="off">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="2" maxlength="<?= maxDescription ?>"></textarea>
+      <label class="inline"><input id="receipt" name="receipt" type="checkbox" value="yes"> I have a receipt (required over <?= receiptOver ?>)</label>
+      <p id="msg" role="status"></p>
+      <div class="buttons">
+        <button id="save-next" type="submit" value="next">Save and add another</button>
+        <button id="save-close" type="submit" value="close" class="primary">Save and close</button>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+    </form>
+
+    <script>
+      // Browser-side JavaScript: runs in the dialog, not on Google's servers.
+      var form = document.getElementById("entry");
+      var msg = document.getElementById("msg");
+      var REQUIRED = [["date", "Date"], ["employee", "Employee"], ["category", "Category"], ["amount", "Amount"], ["description", "Description"]];
+
+      function say(text, isError) {
+        msg.textContent = text;
+        msg.className = isError ? "error" : "ok";
+      }
+
+      // A quick check for convenience only: the server checks everything again.
+      function missingFields() {
+        return REQUIRED.filter(function (f) { return !form.elements[f[0]].value.trim(); })
+          .map(function (f) { return f[1]; });
+      }
+
+      function setBusy(busy) {
+        Array.prototype.forEach.call(form.querySelectorAll("button"), function (b) { b.disabled = busy; });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var closeAfter = e.submitter && e.submitter.value === "close";
+        var missing = missingFields();
+        if (missing.length) { say("Please fill in: " + missing.join(", ") + ".", true); return; }
+        setBusy(true);
+        say("Saving…");
+        google.script.run
+          .withSuccessHandler(function (res) {
+            setBusy(false);
+            if (closeAfter) { google.script.host.close(); return; }
+            var date = form.elements.date.value;
+            form.reset();
+            form.elements.date.value = date;
+            say(res.message);
+            form.elements.employee.focus();
+          })
+          .withFailureHandler(function (err) { setBusy(false); say(err.message, true); })
+          .submitExpense(form);
+      });
+
+      document.getElementById("cancel").addEventListener("click", function () {
+        google.script.host.close();
+      });
+    </script>
+  </body>
+</html>

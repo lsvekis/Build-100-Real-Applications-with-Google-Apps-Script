@@ -1,0 +1,6 @@
+Workflow,Field,Rule
+Purchase,Title,required
+Purchase,Amount,number>0
+Leave,Details,required
+Travel,Amount,number>0
+Travel,Amount,below 5000

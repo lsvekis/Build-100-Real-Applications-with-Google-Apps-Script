@@ -1,0 +1,57 @@
+{
+  "label": "Orders with LINE_TOTAL formulas",
+  "sheets": {
+    "Orders": [
+      [
+        "Item",
+        "Qty",
+        "Unit Price",
+        "Discount %",
+        "Customer",
+        "Line Total",
+        "",
+        "All totals"
+      ],
+      [
+        "Laptop",
+        2,
+        1200,
+        10,
+        "  ada   lovelace ",
+        "=LINE_TOTAL(B2, C2, D2)",
+        "",
+        "=LINE_TOTAL(B2:B5, C2:C5, D2:D5)"
+      ],
+      [
+        "Monitor",
+        3,
+        450,
+        0,
+        "GRACE HOPPER",
+        "=LINE_TOTAL(B3, C3, D3)",
+        "",
+        ""
+      ],
+      [
+        "Keyboard",
+        5,
+        30,
+        20,
+        "linus torvalds",
+        "=LINE_TOTAL(B4, C4, D4)",
+        "",
+        ""
+      ],
+      [
+        "Headset",
+        1,
+        199.99,
+        5,
+        "margaret hamilton",
+        "=LINE_TOTAL(B5, C5, D5)",
+        "",
+        ""
+      ]
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "label": "Documents after summarizeDocuments",
+    "function": "summarizeDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Summarized 2 document(s), 0 unchanged, 1 not shared, 0 failed (859 tokens)."
+    ],
+    "sheet": "Documents",
+    "values": [
+      [
+        "Document ID",
+        "Title",
+        "Share with AI",
+        "Summary",
+        "Key points",
+        "Action items",
+        "Fingerprint",
+        "Status"
+      ],
+      [
+        "virtual-doc-meeting",
+        "Team meeting notes — 12 March",
+        true,
+        "The team reviewed the first-quarter budget: travel is 15% over plan and the new booking tool saves about four hours a week. Travel requests above 500 dollars now need approval, and spring training runs in April.",
+        "• Travel spending is 15% over plan.\n• The booking tool saves about four hours a week.\n• Travel above 500 dollars needs Keiko Tanaka's approval.",
+        "Send the updated budget — Ana Silva (2026-03-20)\nBook the training room for April — Ben Okafor\nCheck whether the printer contract renews automatically",
+        "Pd183557c",
+        "Summarized: owner Dana Roy is not in the document"
+      ],
+      [
+        "virtual-doc-brief",
+        "Website refresh brief",
+        true,
+        "Keiko Tanaka leads a website refresh that makes prices and booking easier to find. Drafts are due 2026-04-10 and the site launches 2026-05-04; the blog is out of scope.",
+        "• Scope: home page, pricing page and booking form.\n• The blog is out of scope.\n• Risk: the calendar integration behind the booking form is untested.",
+        "Prepare the page drafts — Keiko Tanaka (2026-04-10)\nTest the calendar integration",
+        "P75f825b7",
+        "Summarized: due date 2026-04-15 is not in the document"
+      ],
+      [
+        "virtual-doc-contract",
+        "Supplier contract draft",
+        false,
+        "",
+        "",
+        "",
+        "",
+        "Not shared: tick Share with AI to summarize"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of summarizeDocuments",
+    "function": "summarizeDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Summarized 2 document(s), 0 unchanged, 1 not shared, 0 failed (859 tokens)."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

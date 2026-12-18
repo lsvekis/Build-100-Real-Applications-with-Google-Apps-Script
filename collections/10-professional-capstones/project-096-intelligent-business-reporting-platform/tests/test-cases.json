@@ -1,0 +1,297 @@
+{
+  "project": "p096",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The weekly report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildWeeklyReport",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Report for 2026-03-09 to 2026-03-15: 4 metric(s), 2 row(s) skipped, AI summary Checked (503 tokens). Nothing was sent."
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-0001",
+          "includes": [
+            "Revenue\t56,500\t41,500\t+36%\t50,000\tOn target",
+            "Units sold\t225\t170\t+32%\t250\tBelow target",
+            "Average order\t7,063\t6,917\t+2%",
+            "South\t23,000",
+            "Drafted by AI from the numbers above and checked"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Reports",
+          "a1": "B3",
+          "value": "virtual-doc-0001"
+        },
+        {
+          "type": "fileCount",
+          "folder": "virtual-folder-reports",
+          "count": 2
+        }
+      ],
+      "explain": "Tables and a checked summary."
+    },
+    {
+      "id": "t2",
+      "name": "A second run does nothing",
+      "kind": "local",
+      "runs": [
+        "buildWeeklyReport",
+        "buildWeeklyReport"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "The report for 2026-03-09 to 2026-03-15 is already built (virtual-doc-0001). Nothing was changed."
+        },
+        {
+          "type": "requestCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Reports",
+          "rows": 3
+        }
+      ],
+      "explain": "Built once."
+    },
+    {
+      "id": "t3",
+      "name": "An invented number withholds the summary",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildWeeklyReport",
+      "ops": [
+        {
+          "op": "addFixture",
+          "fixture": {
+            "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+            "method": "POST",
+            "body": {
+              "id": "v1_lesson_fcijn7",
+              "object": "interaction",
+              "model": "gemini-3.8-flash",
+              "status": "completed",
+              "created": "2026-03-16T13:00:00Z",
+              "steps": [
+                {
+                  "type": "model_output",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"summary\":\"Revenue reached 60,000, up 36% on the previous week.\",\"highlights\":[\"North brought in 33,500 of the revenue.\",\"Orders rose from 6 to 8.\",\"The average order grew 2% to 7,063.\"],\"watch\":[\"Units sold are below the target.\"]}"
+                    }
+                  ]
+                }
+              ],
+              "usage": {
+                "total_input_tokens": 420,
+                "total_output_tokens": 59,
+                "total_tokens": 479
+              }
+            },
+            "note": "Prepared Gemini summary that quotes a number not in the tables (written for the lesson)",
+            "payloadIncludes": [
+              "Week: 2026-03-09 to 2026-03-15"
+            ]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Reports",
+          "a1": "C3",
+          "value": "Withheld: quoted 60,000, which is not in the tables"
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-0001",
+          "notIncludes": "Revenue reached 60,000"
+        }
+      ],
+      "explain": "Never shown; only named as the reason."
+    },
+    {
+      "id": "t4",
+      "name": "Only calculated numbers are sent",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildWeeklyReport",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "Region North revenue: 33500"
+        },
+        {
+          "type": "js",
+          "expr": "state.http.requests.every(function (r) { return r.payload.indexOf('Laptops') < 0 && r.payload.indexOf('n/a') < 0; })",
+          "label": "No sales row is sent"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Raw rows stay in the sheet."
+    },
+    {
+      "id": "t5",
+      "name": "A built week is skipped",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildWeeklyReport",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 0
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Reports",
+          "rows": 4
+        }
+      ],
+      "explain": "Even when the week key is stored as a date."
+    },
+    {
+      "id": "t6",
+      "name": "A failed week is rebuilt into the same Doc and row",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildWeeklyReport",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Reports",
+          "a1": "C4",
+          "value": "Failed: Gemini answered 503 for the summary"
+        }
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Reports",
+          "rows": 4
+        },
+        {
+          "type": "cell",
+          "sheet": "Reports",
+          "a1": "C4",
+          "value": "Checked"
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-0309",
+          "includes": "Revenue\t56,500\t41,500\t+36%\t50,000\tOn target"
+        },
+        {
+          "type": "fileCount",
+          "folder": "virtual-folder-reports",
+          "count": 2
+        }
+      ],
+      "explain": "Reused by name, row updated."
+    },
+    {
+      "id": "t7",
+      "name": "An unsupported aggregate stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildWeeklyReport",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Metrics: M3 has the aggregate median. Use sum, average or count."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Reports",
+          "rows": 2
+        }
+      ],
+      "explain": "Checked first."
+    },
+    {
+      "id": "t8",
+      "name": "One weekly trigger",
+      "kind": "local",
+      "runs": [
+        "installWeeklyTrigger",
+        "installWeeklyTrigger"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "triggerCount",
+          "fn": "buildWeeklyReport",
+          "count": 1
+        }
+      ],
+      "explain": "Old triggers are removed first."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 9
+        }
+      ],
+      "explain": "Rules tested without requests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "runs": [
+        "setupReporting",
+        "onOpen"
+      ],
+      "dataset": "empty",
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Reports",
+          "items": [
+            "Build this week's report→buildWeeklyReport",
+            "Install the weekly trigger→installWeeklyTrigger"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Metrics",
+          "a1": "A2",
+          "value": "M1"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Reports"
+        }
+      ],
+      "explain": "Practice rows and metrics."
+    },
+    {
+      "id": "t11",
+      "name": "The real report",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupReporting, create a reports folder and save its ID as REPORT_FOLDER_ID. Without a key, build the report and use AI Exchange; with your own key and a current GEMINI_MODEL, build it and read the summary. Change a target, delete the week's Reports row and build again. Install the weekly trigger and check Triggers shows one.",
+      "explain": "Checked with real Sheets, Drive, Docs and Gemini."
+    }
+  ]
+}

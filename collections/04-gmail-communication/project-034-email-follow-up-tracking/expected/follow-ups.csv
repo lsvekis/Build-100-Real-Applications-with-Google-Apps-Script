@@ -1,0 +1,7 @@
+Contact,Email,Topic,Thread ID,Last Contact,Last From,Follow-Up Days,Due,Status,Follow-Up Draft
+Ana Silva,ana.silva@example.com,the Q2 proposal,thread-proposal,2026-03-09 11:00:00,Me,3,2026-03-12,Overdue,
+Ben Okafor,ben@lakeside.example,the contract,thread-contract,2026-03-12 12:00:00,Contact,3,2026-03-15,Replied,
+Farah Haddad,farah@cedar.example,workshop dates,thread-workshop,2026-03-13 11:00:00,Me,5,2026-03-18,Waiting,
+George Li,george.li@lilogistics.example,invoice 0042,thread-invoice,2026-03-11 10:00:00,Me,5,2026-03-16,Due today,
+Emma Wong,emma@harborfoods.example,the catalog,thread-catalog,2026-03-02 10:00:00,Me,7,2026-03-09,Done,
+Lena Berg,lena@harbor.example,Partnership idea,thread-partner,2026-03-13 12:00:00,Me,3,2026-03-16,Due today,

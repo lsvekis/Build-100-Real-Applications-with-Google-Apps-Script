@@ -1,0 +1,11 @@
+Response ID,Registered At,Name,Email,Session,Dietary Needs,Status,Waitlist #,Confirmation Draft,Waitlist Draft
+resp-0001,2026-03-09 10:00:00,Ana Silva,ana.silva@example.com,Morning workshop,,Confirmed,,Draft r-0011,
+resp-0002,2026-03-09 11:20:00,Ben Okafor,ben@lakeside.example,Afternoon workshop,Vegetarian,Confirmed,,Draft r-0012,
+resp-0003,2026-03-10 09:15:00,Farah Haddad,farah@cedar.example,Morning workshop,,Cancelled,,Draft r-0013,
+resp-0004,2026-03-10 14:00:00,George Li,george.li@example.com,Afternoon workshop,,Confirmed,,Draft r-0014,
+resp-0005,2026-03-11 08:30:00,Keiko Sato,keiko@sato.example,Morning workshop,No nuts,Confirmed,,,
+resp-0006,2026-03-11 16:45:00,Luis Ortega,luis.ortega(at)example.org,Afternoon workshop,,Invalid email,,,
+resp-0007,2026-03-12 12:00:00,Maya Chen,maya.chen@example.com,Morning workshop,,Confirmed,,,
+resp-0008,2026-03-13 09:00:00,Ana Silva,ana.silva@example.com,Morning workshop,,Duplicate,,,
+resp-0009,2026-03-14 10:30:00,Priya Nair,priya.nair@example.com,Afternoon workshop,,Waitlisted,1,,
+resp-0010,2026-03-15 18:00:00,Omar Haddad,omar@cedar.example,Afternoon workshop,,Full,,,

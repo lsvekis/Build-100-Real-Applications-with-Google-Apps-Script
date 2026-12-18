@@ -1,0 +1,268 @@
+{
+  "label": "Sample (8 contacts, 2 templates, 3 campaigns, an Outbox from last winter)",
+  "sheets": {
+    "Contacts": [
+      [
+        "Email",
+        "First Name",
+        "Last Name",
+        "Company",
+        "Segment",
+        "Opted Out"
+      ],
+      [
+        "ana.silva@example.com",
+        "Ana",
+        "Silva",
+        "Lakeside Foods",
+        "Customers",
+        ""
+      ],
+      [
+        "ben@lakeside.example",
+        "Ben",
+        "Okafor",
+        "Lakeside Legal",
+        "Partners",
+        ""
+      ],
+      [
+        "farah@cedar.example",
+        "Farah",
+        "Haddad",
+        "Cedar Studio",
+        "Customers",
+        ""
+      ],
+      [
+        "george.li@lilogistics.example",
+        "George",
+        "Li",
+        "Li Logistics",
+        "Customers",
+        "Yes"
+      ],
+      [
+        "keiko@sato.example",
+        "Keiko",
+        "Sato",
+        "Sato Design",
+        "Customers",
+        ""
+      ],
+      [
+        "luis.ortega example.org",
+        "Luis",
+        "Ortega",
+        "Ortega & Co",
+        "Customers",
+        ""
+      ],
+      [
+        "maya.chen@example.com",
+        "Maya",
+        "Chen",
+        "Chen Bakery",
+        "Customers",
+        ""
+      ],
+      [
+        "priya.nair@example.com",
+        "",
+        "Nair",
+        "Nair Travel",
+        "Customers",
+        ""
+      ]
+    ],
+    "Templates": [
+      [
+        "Template ID",
+        "Subject",
+        "Body",
+        "Approved"
+      ],
+      [
+        "T-SPRING",
+        "Spring update for {{Company}}",
+        "Hi {{First Name}},\n\nOur spring catalogue is ready, with new options for {{Company}}.\n\nReply to this email if you would like a copy.\n\nSam Rivera\nNorthwind",
+        "Yes"
+      ],
+      [
+        "T-PARTNER",
+        "Partner meeting in April",
+        "Hi {{First Name}},\n\nCan we meet in April to plan the next quarter?\n\nSam",
+        ""
+      ]
+    ],
+    "Campaigns": [
+      [
+        "Campaign",
+        "Template",
+        "Segment",
+        "Status",
+        "Approved By"
+      ],
+      [
+        "SPRING-26",
+        "T-SPRING",
+        "Customers",
+        "Approved",
+        "Dana Fox"
+      ],
+      [
+        "PARTNER-Q2",
+        "T-PARTNER",
+        "Partners",
+        "Approved",
+        "Dana Fox"
+      ],
+      [
+        "NEWS-APR",
+        "T-SPRING",
+        "Customers",
+        "Draft",
+        ""
+      ]
+    ],
+    "Outbox": [
+      [
+        "Campaign",
+        "Email",
+        "Name",
+        "Subject",
+        "Draft ID",
+        "Status",
+        "Prepared At",
+        "Last Checked"
+      ],
+      [
+        "WINTER-25",
+        "ana.silva@example.com",
+        "Ana Silva",
+        "Winter offers for Lakeside Foods",
+        "r-0070",
+        "Prepared",
+        "2026-02-02",
+        ""
+      ],
+      [
+        "WINTER-25",
+        "keiko@sato.example",
+        "Keiko Sato",
+        "Winter offers for Sato Design",
+        "r-0071",
+        "Prepared",
+        "2026-02-02",
+        ""
+      ],
+      [
+        "WINTER-25",
+        "farah@cedar.example",
+        "Farah Haddad",
+        "Winter offers for Cedar Studio",
+        "r-0072",
+        "Prepared",
+        "2026-02-02",
+        ""
+      ],
+      [
+        "SPRING-26",
+        "maya.chen@example.com",
+        "Maya Chen",
+        "Spring update for Chen Bakery",
+        "r-0090",
+        "Prepared",
+        "2026-03-13",
+        ""
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "User",
+        "Action",
+        "Campaign",
+        "Details"
+      ],
+      [
+        "2026-03-13",
+        "dana.fox@northwind.example",
+        "Approved",
+        "SPRING-26",
+        "Template T-SPRING approved"
+      ]
+    ],
+    "Workflow Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Max Drafts Per Run",
+        20
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": [
+      {
+        "id": "w-ana",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Sam Rivera <learner@example.com>",
+            "to": "ana.silva@example.com",
+            "subject": "Winter offers for Lakeside Foods",
+            "date": "2026-02-03T15:00:00Z",
+            "body": "Hi Ana, …",
+            "unread": false
+          },
+          {
+            "from": "Ana Silva <ana.silva@example.com>",
+            "to": "learner@example.com",
+            "subject": "Re: Winter offers for Lakeside Foods",
+            "date": "2026-02-04T10:00:00Z",
+            "body": "Yes please, send the price list."
+          }
+        ]
+      },
+      {
+        "id": "w-keiko",
+        "labels": [],
+        "messages": [
+          {
+            "from": "learner@example.com",
+            "to": "keiko@sato.example",
+            "subject": "Winter offers for Sato Design",
+            "date": "2026-02-03T15:05:00Z",
+            "body": "Hi Keiko, …"
+          }
+        ]
+      },
+      {
+        "id": "w-other",
+        "labels": [],
+        "messages": [
+          {
+            "from": "farah@cedar.example",
+            "to": "learner@example.com",
+            "subject": "Winter offers for Cedar Studio?",
+            "date": "2026-02-05T10:00:00Z",
+            "body": "Did you send something?"
+          }
+        ]
+      }
+    ],
+    "drafts": [
+      {
+        "id": "r-0090",
+        "to": "maya.chen@example.com",
+        "subject": "Spring update for Chen Bakery",
+        "body": "Hi Maya,\n\nOur spring catalogue is ready…",
+        "date": "2026-03-13T15:00:00Z"
+      }
+    ]
+  }
+}

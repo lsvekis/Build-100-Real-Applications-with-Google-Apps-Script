@@ -1,0 +1,352 @@
+{
+  "project": "p025",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The inventory lists every file that is not trashed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Drive Inventory",
+          "values": [
+            [
+              "Name",
+              "Type",
+              "Folder",
+              "Owner",
+              "Modified",
+              "Size (KB)",
+              "Age (Days)",
+              "Status",
+              "Link",
+              "ID"
+            ],
+            [
+              "Northwind meeting notes",
+              "Google Docs",
+              "My Drive / Clients / Northwind",
+              "learner@example.com",
+              {
+                "__date": "2026-03-12T14:20:00Z"
+              },
+              0,
+              3,
+              "Active",
+              "virtual://docs/virtual-file-notes",
+              "virtual-file-notes"
+            ],
+            [
+              "Budget 2026",
+              "Google Sheets",
+              "My Drive / Finance",
+              "learner@example.com",
+              {
+                "__date": "2026-03-09T18:00:00Z"
+              },
+              0,
+              6,
+              "Active",
+              "virtual://drive/virtual-file-budget",
+              "virtual-file-budget"
+            ],
+            [
+              "Invoice Northwind 2026-03-02.pdf",
+              "PDF",
+              "My Drive / Clients / Northwind",
+              "learner@example.com",
+              {
+                "__date": "2026-03-02T15:30:00Z"
+              },
+              82.3,
+              13,
+              "Active",
+              "virtual://drive/virtual-file-inv",
+              "virtual-file-inv"
+            ],
+            [
+              "Invoice Lakeside 2026-02-15.pdf",
+              "PDF",
+              "My Drive / Clients / Lakeside",
+              "learner@example.com",
+              {
+                "__date": "2026-02-15T15:10:00Z"
+              },
+              77.2,
+              28,
+              "Active",
+              "virtual://drive/virtual-file-inv2",
+              "virtual-file-inv2"
+            ],
+            [
+              "Expenses 2025.xlsx",
+              "Excel",
+              "My Drive / Finance",
+              "(shared drive)",
+              {
+                "__date": "2025-08-30T15:00:00Z"
+              },
+              20,
+              197,
+              "Stale",
+              "virtual://drive/virtual-file-exp",
+              "virtual-file-exp"
+            ],
+            [
+              "Lakeside's proposal.docx",
+              "Word",
+              "My Drive / Clients / Lakeside",
+              "learner@example.com",
+              {
+                "__date": "2025-06-20T13:00:00Z"
+              },
+              44.2,
+              269,
+              "Stale",
+              "virtual://drive/virtual-file-prop",
+              "virtual-file-prop"
+            ],
+            [
+              "Northwind contract 2025.pdf",
+              "PDF",
+              "My Drive / Clients / Northwind",
+              "learner@example.com",
+              {
+                "__date": "2025-02-03T16:00:00Z"
+              },
+              305.2,
+              405,
+              "Stale",
+              "virtual://drive/virtual-file-contract",
+              "virtual-file-contract"
+            ],
+            [
+              "Logo.png",
+              "PNG image",
+              "My Drive",
+              "design@example.com",
+              {
+                "__date": "2024-10-01T15:00:00Z"
+              },
+              15,
+              530,
+              "Stale",
+              "virtual://drive/virtual-file-logo",
+              "virtual-file-logo"
+            ]
+          ]
+        }
+      ],
+      "explain": "Paths, ages, status, newest first."
+    },
+    {
+      "id": "t2",
+      "name": "The summary lists every folder",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Inventory Summary",
+          "values": [
+            [
+              "Folder",
+              "Files",
+              "Stale",
+              "Size (KB)"
+            ],
+            [
+              "My Drive",
+              1,
+              1,
+              15
+            ],
+            [
+              "My Drive / Clients",
+              0,
+              0,
+              0
+            ],
+            [
+              "My Drive / Clients / Lakeside",
+              2,
+              1,
+              121.4
+            ],
+            [
+              "My Drive / Clients / Northwind",
+              3,
+              1,
+              387.5
+            ],
+            [
+              "My Drive / Finance",
+              2,
+              1,
+              20
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "includes": "Inventory: 8 files in 5 folders · 4 stale"
+        }
+      ],
+      "explain": "Empty folders too."
+    },
+    {
+      "id": "t3",
+      "name": "Running the inventory never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t4",
+      "name": "Names with apostrophes are searched safely",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Inventory Search",
+          "a1": "B2",
+          "value": "Lakeside's"
+        }
+      ],
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Drive Inventory",
+          "rows": 2
+        },
+        {
+          "type": "log",
+          "includes": "title contains 'Lakeside\\'s'"
+        }
+      ],
+      "explain": "Escaping."
+    },
+    {
+      "id": "t5",
+      "name": "An unknown type stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Inventory Search: unknown Type \"Spreadsheet\""
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "A folder ID searches that folder tree only",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Inventory Search",
+          "a1": "B5",
+          "value": "virtual-folder-clients"
+        }
+      ],
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Drive Inventory",
+          "rows": 6
+        },
+        {
+          "type": "js",
+          "expr": "vals('Drive Inventory').slice(1).every(r => String(r[2]).indexOf('My Drive / Clients') === 0)",
+          "expected": "every path is under Clients"
+        }
+      ],
+      "explain": "Queue of folders."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: deeper folders and other types",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "runInventory",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Drive Inventory",
+          "rows": 13
+        },
+        {
+          "type": "js",
+          "expr": "vals('Drive Inventory').some(r => r[0] === 'Northwind Q1 review' && r[1] === 'Google Slides' && r[2] === 'My Drive / Clients / Northwind / 2026')",
+          "expected": "Slides file in a third-level folder"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Drive Inventory').some(r => r[0] === 'Brand assets.zip' && r[1] === 'application/zip' && r[5] === 2048)",
+          "expected": "unknown types shown as MIME type"
+        }
+      ],
+      "explain": "Edge cases."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup creates the search sheet once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupInventory",
+        "setupInventory"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Inventory Search",
+          "rows": 6
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: read-only scopes",
+      "kind": "manual",
+      "manual": "Install the script with the provided appsscript.json, run runInventory and read the authorization screen: it must list read-only Drive access only. Then compare five rows with the files in Drive.",
+      "explain": "Scopes and real metadata can only be checked in Google."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Group,Name,Folder,Size (KB),Created,Modified,Match,Suggestion,Move to Review,Status,File ID
+1,Budget 2026.xlsx,Team Share / Reports,20,2026-01-05 10:00:00,2026-01-20 10:00:00,"Same name, type and size",Keep (oldest),,Candidate,virtual-file-b1
+1,Copy of Budget 2026.xlsx,Team Share / Old,20,2026-02-01 10:00:00,2026-02-01 10:00:00,"Same name, type and size",Review,Yes,Moved to review 2026-03-16 09:00,virtual-file-b2
+1,Budget 2026 (1).xlsx,Team Share,20,2026-02-10 10:00:00,2026-02-10 10:00:00,"Same name, type and size",Review,Yes,Moved to review 2026-03-16 09:00,virtual-file-b3
+2,Logo.png,Team Share / Reports,15,2025-07-01 11:00:00,2025-07-01 11:00:00,"Same name, type and size",Keep (oldest),,Candidate,virtual-file-l1
+2,logo.PNG,Team Share / Old,15,2025-09-12 11:00:00,2025-09-12 11:00:00,"Same name, type and size",Review,Yes,Skipped: changed since the list was made,virtual-file-l2
+3,Meeting notes,Team Share / Reports,0,2026-01-12 10:00:00,2026-03-02 10:00:00,Same name and type (Google file: compare the content),Keep (oldest),,Candidate,virtual-file-m1
+3,Copy of Meeting notes,Team Share / Old,0,2026-02-03 10:00:00,2026-02-03 10:00:00,Same name and type (Google file: compare the content),Review,,Candidate,virtual-file-m2
+4,Proposal.docx,Team Share / Reports,44.2,2025-11-03 10:00:00,2025-11-03 10:00:00,"Same name and type, different size",Keep (oldest),,Candidate,virtual-file-p1
+4,Proposal (1).docx,Team Share,44.9,2025-11-20 10:00:00,2025-11-20 10:00:00,"Same name and type, different size",Review,,Candidate,virtual-file-p2

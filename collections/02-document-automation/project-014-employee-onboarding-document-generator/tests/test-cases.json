@@ -1,0 +1,234 @@
+{
+  "project": "p014",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Ana's remote pack has the exact expected text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Onboarding - Ana Silva",
+          "equals": "Welcome to the team, Ana\nYour first day\nStart date: Monday, March 23, 2026\nRole: Developer in Engineering\nManager: Priya Shah\nBuddy: Lena Fischer\nYour first-week checklist\nSet up your laptop\nRequest code repository access\nRead the engineering handbook\nPair with your buddy on a small fix\nRemote setup\nYour laptop will be shipped to your home address by Monday, March 16, 2026.\nJoin the team video call at 9:30 on your first day.\nQuestions\nContact Priya Shah or the People team at any time."
+        }
+      ],
+      "explain": "Fields, dates, checklist and remote section."
+    },
+    {
+      "id": "t2",
+      "name": "Ben's office pack has no Remote setup but keeps Questions",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Onboarding - Ben Okafor",
+          "equals": "Welcome to the team, Ben\nYour first day\nStart date: Monday, March 23, 2026\nRole: Account Executive in Sales\nManager: Tom Reyes\nBuddy: Omar Haddad\nYour first-week checklist\nComplete CRM training\nShadow two client calls\nReview the price list\nQuestions\nContact Tom Reyes or the People team at any time."
+        }
+      ],
+      "explain": "Section removal stops at the next heading."
+    },
+    {
+      "id": "t3",
+      "name": "Checklist items are numbered and in order",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "(() => { const d = state.drive.items.filter(i => i.name === \"Onboarding - Ana Silva\").pop(); return !!d && d.doc.body.filter(e => e.t === \"li\" && e.glyph === \"NUMBER\").length === 4; })()",
+          "label": "Ana has 4 numbered items"
+        },
+        {
+          "type": "docText",
+          "doc": "Onboarding - Ana Silva",
+          "includes": "Set up your laptop\nRequest code repository access\nRead the engineering handbook\nPair with your buddy on a small fix"
+        }
+      ],
+      "explain": "insertListItem at index + n."
+    },
+    {
+      "id": "t4",
+      "name": "Status and links are recorded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Employees",
+          "range": "H1:I6",
+          "values": [
+            [
+              "Status",
+              "Document URL"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0001"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0002"
+            ],
+            [
+              "Created",
+              "virtual://docs/virtual-doc-0003"
+            ],
+            [
+              "Created",
+              "virtual://docs/earlier-dev-patel"
+            ],
+            [
+              "Skipped: unknown department",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Created 3, skipped 1, already created 1"
+        }
+      ],
+      "explain": "Created, skipped and already created."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Departments: Checklist"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice creates nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "generateOnboardingDocs",
+        "generateOnboardingDocs"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Onboarding Packs",
+          "mime": "doc",
+          "count": 3
+        },
+        {
+          "type": "log",
+          "equals": "Created 0, skipped 1, already created 4"
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t7",
+      "name": "The template is never modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Onboarding Template"
+        }
+      ],
+      "explain": "Copy then fill."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: \" remote \", missing name, TBD date and empty checklist",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "generateOnboardingDocs",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created 5, skipped 3, already created 1"
+        },
+        {
+          "type": "docText",
+          "doc": "Onboarding - Gus Lee",
+          "includes": "Remote setup"
+        },
+        {
+          "type": "cell",
+          "sheet": "Employees",
+          "a1": "H10",
+          "value": "Skipped: invalid start date"
+        },
+        {
+          "type": "docText",
+          "doc": "Onboarding - Jo Park",
+          "includes": "Your first-week checklist\nYour manager will share your checklist on your first day."
+        }
+      ],
+      "explain": "Normalized location, validation order and the default checklist."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupOnboarding",
+        "setupOnboarding"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "docText",
+          "doc": "Onboarding Template",
+          "includes": [
+            "{{CHECKLIST}}",
+            "Remote setup",
+            "{{Ship By}}"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Employees",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Docs: numbered list and headings",
+      "kind": "manual",
+      "manual": "Install the script, run setupOnboarding and generateOnboardingDocs, then open Onboarding Packs in Drive. Confirm Ana's pack has a numbered checklist and Remote setup, and Ben's pack has no Remote setup but ends with Questions.",
+      "explain": "List numbering and heading styles can only be checked in real Google Docs."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+ID,Received,Message,Category,Confidence,Reason,Status
+M-101,2026-03-12 09:00,I was charged twice for my March invoice. Can you refund one of them?,Billing,0.95,Charged twice for the March invoice and asks for a refund.,Ready
+M-102,2026-03-12 09:00,The app logs me out every time I open the reports page.,Technical,0.92,Logged out every time the reports page opens.,Ready
+M-103,2026-03-13 09:00,Please update my delivery address to 14 King Street West.,Account,0.9,Asks to update the delivery address.,Ready
+M-107,2026-03-16 09:00,Where can I download last year's receipts?,,,,
+M-108,2026-03-16 09:00,Error 500 when I upload a CSV file larger than 2 MB.,,,,
+M-109,2026-03-16 09:00,Please close my account at the end of the month.,,,,
+M-110,2026-03-16 09:00,"Great webinar yesterday, very clear.",,,,
+M-111,2026-03-16 09:00,,,,,
+M-112,2026-03-16 09:00,Can I pay by bank transfer instead of card?,,,,

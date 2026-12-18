@@ -1,0 +1,310 @@
+{
+  "project": "p007",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected Grade Report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Grade Report",
+          "values": [
+            [
+              "Student ID",
+              "Name",
+              "Weighted Grade",
+              "Letter",
+              "Performance"
+            ],
+            [
+              "S01",
+              "Ada Lovelace",
+              93.3,
+              "A",
+              "Excellent"
+            ],
+            [
+              "S02",
+              "Ben Ortiz",
+              76.6,
+              "C",
+              "On track"
+            ],
+            [
+              "S03",
+              "Chen Wei",
+              59.5,
+              "F",
+              "At risk"
+            ],
+            [
+              "S04",
+              "Dana Price",
+              86.1,
+              "B",
+              "On track"
+            ],
+            [
+              "S05",
+              "Eli Novak",
+              "",
+              "INC",
+              "Incomplete"
+            ]
+          ]
+        }
+      ],
+      "explain": "Weighted grades, letters and categories."
+    },
+    {
+      "id": "t2",
+      "name": "Grade Summary matches the report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Grade Summary",
+          "values": [
+            [
+              "Metric",
+              "Value"
+            ],
+            [
+              "Students",
+              5
+            ],
+            [
+              "Graded",
+              4
+            ],
+            [
+              "Class average",
+              78.9
+            ],
+            [
+              "Highest",
+              93.3
+            ],
+            [
+              "Lowest",
+              59.5
+            ],
+            [
+              "At risk",
+              1
+            ],
+            [
+              "Incomplete",
+              1
+            ],
+            [
+              "Check scores",
+              0
+            ],
+            [
+              "Letter A",
+              1
+            ],
+            [
+              "Letter B",
+              1
+            ],
+            [
+              "Letter C",
+              1
+            ],
+            [
+              "Letter D",
+              0
+            ],
+            [
+              "Letter F",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"students\":5,\"graded\":4,\"incomplete\":1,\"invalid\":0,\"average\":78.9}"
+        }
+      ],
+      "explain": "Counts, average and distribution."
+    },
+    {
+      "id": "t3",
+      "name": "A renamed column stops the run with its name",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Scores: Final"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Grade Report",
+          "not": true
+        }
+      ],
+      "explain": "No grades are written from the wrong columns."
+    },
+    {
+      "id": "t4",
+      "name": "Missing Scores sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noScores",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Scores sheet not found."
+        }
+      ],
+      "explain": "Missing input."
+    },
+    {
+      "id": "t5",
+      "name": "Header only: zero students, blank average",
+      "kind": "local",
+      "dataset": "empty",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"students\":0,\"graded\":0,\"incomplete\":0,\"invalid\":0,\"average\":\"\"}"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Grade Report",
+          "rows": 1
+        }
+      ],
+      "explain": "Boundary condition: no division by zero."
+    },
+    {
+      "id": "t6",
+      "name": "Larger dataset: blank row skipped, invalid scores flagged, inputs unchanged",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"students\":10,\"graded\":6,\"incomplete\":2,\"invalid\":2,\"average\":80.4}"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Grade Report",
+          "range": "A9:E9",
+          "values": [
+            [
+              "S08",
+              "Hana Ito",
+              "",
+              "",
+              "Check scores"
+            ]
+          ]
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Scores"
+        }
+      ],
+      "explain": "105 and \"absent\" are flagged; the blank row is ignored."
+    },
+    {
+      "id": "t7",
+      "name": "Running twice gives the same result",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "calculateGrades",
+        "calculateGrades"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Grade Report",
+          "rows": 6
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Grade Summary",
+          "rows": 14
+        }
+      ],
+      "explain": "Repeated execution."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 6
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Header rows are bold",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "calculateGrades",
+      "expect": [
+        {
+          "type": "format",
+          "sheet": "Grade Report",
+          "a1": "A1",
+          "key": "fontWeight",
+          "value": "bold"
+        },
+        {
+          "type": "format",
+          "sheet": "Grade Summary",
+          "a1": "B1",
+          "key": "fontWeight",
+          "value": "bold"
+        }
+      ],
+      "explain": "Presentation."
+    },
+    {
+      "id": "t10",
+      "name": "Setup does not overwrite an existing Scores sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupScores",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Scores"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t11",
+      "name": "Real Sheets: blank cells and text numbers",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, run calculateGrades with the sample data and compare with the expected report. Type '88 (with an apostrophe) in a score cell and confirm the student shows Check scores. Delete a score and confirm INC.",
+      "explain": "Value parsing is platform behavior."
+    }
+  ]
+}

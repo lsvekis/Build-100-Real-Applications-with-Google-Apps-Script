@@ -1,0 +1,340 @@
+{
+  "project": "p028",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The queue is rebuilt",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewConversions",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Conversion Queue",
+          "values": [
+            [
+              "File",
+              "Type",
+              "Converts To",
+              "New Name",
+              "Approve",
+              "Status",
+              "File ID",
+              "Modified"
+            ],
+            [
+              "Agenda.docx",
+              "Word",
+              "Google Docs",
+              "Agenda",
+              "",
+              "Already converted",
+              "virtual-file-agenda",
+              {
+                "__date": "2026-02-01T15:00:00Z"
+              }
+            ],
+            [
+              "Brochure.pdf",
+              "application/pdf",
+              "",
+              "",
+              "",
+              "Not supported: kept as it is",
+              "virtual-file-brochure",
+              {
+                "__date": "2026-02-20T15:00:00Z"
+              }
+            ],
+            [
+              "Budget 2026.xlsx",
+              "Excel",
+              "Google Sheets",
+              "Budget 2026",
+              "Yes",
+              "Proposed",
+              "virtual-file-budget",
+              {
+                "__date": "2026-03-10T15:00:00Z"
+              }
+            ],
+            [
+              "Logo.png",
+              "image/png",
+              "",
+              "",
+              "",
+              "Not supported: kept as it is",
+              "virtual-file-logo",
+              {
+                "__date": "2026-01-10T15:00:00Z"
+              }
+            ],
+            [
+              "notes.txt",
+              "Text",
+              "Google Docs",
+              "notes",
+              "",
+              "Proposed",
+              "virtual-file-notes",
+              {
+                "__date": "2026-03-11T15:00:00Z"
+              }
+            ],
+            [
+              "Price list.csv",
+              "CSV",
+              "Google Sheets",
+              "Price list",
+              "",
+              "Proposed",
+              "virtual-file-prices",
+              {
+                "__date": "2026-03-13T15:00:00Z"
+              }
+            ],
+            [
+              "Proposal.docx",
+              "Word",
+              "Google Docs",
+              "Proposal",
+              "Yes",
+              "Proposed",
+              "virtual-file-prop",
+              {
+                "__date": "2026-03-09T15:00:00Z"
+              }
+            ]
+          ]
+        }
+      ],
+      "explain": "Plans, already converted, not supported, kept approvals."
+    },
+    {
+      "id": "t2",
+      "name": "Previewing never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewConversions",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "log",
+          "equals": "Proposed 4 conversions, 1 already converted, 2 not supported. Drive was not changed."
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t3",
+      "name": "Approved files are converted into Converted",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "convertApproved",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Conversion Queue",
+          "range": "F1:F8",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Already converted"
+            ],
+            [
+              "Not supported: kept as it is"
+            ],
+            [
+              "Converted 2026-03-16 09:00"
+            ],
+            [
+              "Not supported: kept as it is"
+            ],
+            [
+              "Proposed"
+            ],
+            [
+              "Skipped: changed since the preview"
+            ],
+            [
+              "Converted 2026-03-16 09:00"
+            ]
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "state.drive.items.some(i => i.name === 'Budget 2026' && i.mimeType === 'application/vnd.google-apps.spreadsheet' && i.parent === 'virtual-folder-converted')",
+          "expected": "Google Sheets copy in Converted"
+        }
+      ],
+      "explain": "Copy with a Google type."
+    },
+    {
+      "id": "t4",
+      "name": "Originals are preserved",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "convertApproved",
+      "expect": [
+        {
+          "type": "fileIn",
+          "id": "virtual-file-prop",
+          "folder": "Uploads",
+          "name": "Proposal.docx"
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-budget",
+          "folder": "Uploads",
+          "name": "Budget 2026.xlsx"
+        },
+        {
+          "type": "js",
+          "expr": "state.drive.items.every(i => !i.trashed)",
+          "expected": "nothing trashed"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Conversion Log",
+          "values": [
+            [
+              "Time",
+              "Original ID",
+              "Original",
+              "New File ID",
+              "New Name",
+              "Format"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-budget",
+              "Budget 2026.xlsx",
+              "virtual-sheet-0001",
+              "Budget 2026",
+              "Google Sheets"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-prop",
+              "Proposal.docx",
+              "virtual-doc-0002",
+              "Proposal",
+              "Google Docs"
+            ]
+          ]
+        }
+      ],
+      "explain": "Nothing moved, renamed or deleted."
+    },
+    {
+      "id": "t5",
+      "name": "A missing folder ID stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewConversions",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Script Property CONVERT_SOURCE_ID is missing"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Converting twice converts nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "convertApproved",
+        "convertApproved"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Converted 0, failed 0, skipped 0, waiting for approval 1. Originals were not changed."
+        },
+        {
+          "type": "fileCount",
+          "folder": "Uploads / Converted",
+          "count": 3
+        }
+      ],
+      "explain": "Closed rows stay closed."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: Rich Text, HTML, capitals and ZIP",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "previewConversions",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Conversion Queue').some(r => r[0] === 'Terms.rtf' && r[2] === 'Google Docs' && r[5] === 'Proposed')",
+          "expected": "Rich Text proposed"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Conversion Queue').some(r => r[0] === 'SCAN 0042.DOCX' && r[3] === 'SCAN 0042')",
+          "expected": "upper-case extension removed"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Conversion Queue').some(r => r[0] === 'Photos.zip' && r[5] === 'Not supported: kept as it is')",
+          "expected": "ZIP not supported"
+        }
+      ],
+      "explain": "Edge cases."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup creates the practice folder once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupConversion",
+        "setupConversion"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Upload Practice",
+          "count": 3
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: a Word file converts",
+      "kind": "manual",
+      "manual": "Enable the Drive API advanced service, upload a real .docx and .xlsx to the practice folder, run previewConversions, approve both and run convertApproved. Open the Google copies, compare them with the originals, and confirm the originals are unchanged.",
+      "explain": "Real conversion quality can only be checked in Google Drive."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "label": "Larger (blank row, missing ID, text date, \" M-104 \", ACTION, lower-case prefix)",
+  "sheets": {
+    "Meetings": [
+      [
+        "Meeting ID",
+        "Title",
+        "Date",
+        "Attendees",
+        "Status",
+        "Minutes URL"
+      ],
+      [
+        "M-101",
+        "Weekly Product Sync",
+        "2026-03-16",
+        "Ana Silva, Ben Okafor, Cara Nguyen",
+        "",
+        ""
+      ],
+      [
+        "M-102",
+        "Budget Review",
+        "2026-03-17",
+        "Dev Patel; Eve Martin",
+        "",
+        ""
+      ],
+      [
+        "M-103",
+        "Hiring Plan",
+        "2026-03-18",
+        "Ana Silva, Fay Ortiz",
+        "",
+        ""
+      ],
+      [
+        "M-100",
+        "Project Kickoff",
+        "2026-03-09",
+        "Ana Silva, Ben Okafor",
+        "Created",
+        "virtual://docs/earlier-kickoff"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-104",
+        "Design Review",
+        "2026-03-19",
+        "Gus Lee, Jo Park",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Untitled",
+        "2026-03-19",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-105",
+        "Retro",
+        "next Tuesday",
+        "Ana Silva",
+        "",
+        ""
+      ]
+    ],
+    "Notes": [
+      [
+        "Meeting ID",
+        "Type",
+        "Text",
+        "Owner",
+        "Due"
+      ],
+      [
+        "M-101",
+        "Discussion",
+        "Release 2.3 is on track for April.",
+        "",
+        ""
+      ],
+      [
+        "M-101",
+        "Decision",
+        "Move the beta to March 30.",
+        "",
+        ""
+      ],
+      [
+        "M-101",
+        "Action",
+        "Update the release notes",
+        "Ben Okafor",
+        "2026-03-20"
+      ],
+      [
+        "M-101",
+        "",
+        "Action: Book the demo room",
+        "Cara Nguyen",
+        "2026-03-19"
+      ],
+      [
+        "M-101",
+        "",
+        "Customers asked for CSV export.",
+        "",
+        ""
+      ],
+      [
+        "M-102",
+        "Discussion",
+        "Travel costs are 12% over plan.",
+        "",
+        ""
+      ],
+      [
+        "M-102",
+        "",
+        "Decision: Freeze new travel until April.",
+        "",
+        ""
+      ],
+      [
+        "M-102",
+        "Action",
+        "Send the revised forecast",
+        "Eve Martin",
+        "2026-03-24"
+      ],
+      [
+        "M-102",
+        "Action",
+        "Review vendor contracts",
+        "",
+        ""
+      ],
+      [
+        " M-104 ",
+        "ACTION",
+        "Share the mockups",
+        "Jo Park",
+        "2026-03-23"
+      ],
+      [
+        "M-104",
+        "",
+        "decision: Use the blue theme",
+        "",
+        ""
+      ],
+      [
+        "M-104",
+        "Discussion",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-105",
+        "Discussion",
+        "The sprint went well.",
+        "",
+        ""
+      ]
+    ],
+    "Action Items": [
+      [
+        "Meeting ID",
+        "Action",
+        "Owner",
+        "Due",
+        "Status"
+      ],
+      [
+        "M-100",
+        "Draft the project charter",
+        "Ana Silva",
+        "2026-03-13",
+        "Done"
+      ]
+    ]
+  }
+}

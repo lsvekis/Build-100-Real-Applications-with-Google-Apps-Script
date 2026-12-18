@@ -1,0 +1,5 @@
+{"title": "Project 96 — Intelligent Business Reporting Platform", "stubs": {
+"metricsFor_": "  // Step 2: for each metric, aggregate its column over this week's days and the previous week's days, the change in whole percent (null without a previous value), and On target / Below target when there is a target. Return [{ id, label, value, previous, change, target, status }].\n  return [];",
+"numbersNotIn_": "  // Step 3: find every number in the texts (digits with commas and decimals), remove the commas, and return the ones (as written) that are not in allowed, each once.\n  return [];",
+"writeReport_": "  // Step 4: reuse the Doc named Weekly report <startDay> in the folder (clear it) or create it and move it there; write the title, the note about skipped rows, the Metrics and Revenue by region tables, and the checked AI summary or the reason there is none. Return the Doc ID.\n  console.log(\"writeReport_ is not built yet.\");\n  return \"\";"
+}}

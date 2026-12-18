@@ -1,0 +1,5 @@
+{"title": "Project 77 — AI Receipt and Expense Extractor", "stubs": {
+"extractRow_": "  // Step 2: skip empty receipt text (no request); ask Gemini with receiptSchema(); return the eight values for columns D–K with Status Ready for review, or Check: and the problems from checkReceipt(). Catch errors so one receipt cannot stop the others.\n  return { count: \"failed\", write: [\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"Failed: not built yet\"] };",
+"checkReceipt": "  // Step 3: compare in cents: items = subtotal, subtotal + tax = total, the total is printed in the text; the date is real, not in the future, not older than maxAgeDays; the currency is accepted; totals over reviewAbove need a manager.\n  return [];",
+"expenseSummary": "  // Step 4: group Approved rows by category and currency; count them and add their totals in cents; write Category | Currency | Receipts | Total to Expense Summary.\n  console.log(\"Expense Summary is not built yet.\");\n  return [];"
+}}

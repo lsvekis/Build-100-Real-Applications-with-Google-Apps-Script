@@ -1,0 +1,331 @@
+{
+  "project": "p044",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Question statistics are right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildSurveyDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Survey Dashboard",
+          "range": "A1:H8",
+          "values": [
+            [
+              "Category",
+              "Question",
+              "Type",
+              "Responses",
+              "Average",
+              "Top-2 %",
+              "Top Answer",
+              "Note"
+            ],
+            [
+              "Content",
+              "The content was relevant to my work",
+              "Scale",
+              8,
+              4,
+              75,
+              "5 (3 of 8)",
+              ""
+            ],
+            [
+              "Content",
+              "The examples were clear",
+              "Scale",
+              8,
+              3.88,
+              75,
+              "4 (4 of 8)",
+              ""
+            ],
+            [
+              "Delivery",
+              "The pace was right",
+              "Scale",
+              8,
+              2.75,
+              25,
+              "3 (3 of 8)",
+              ""
+            ],
+            [
+              "Delivery",
+              "Questions were answered well",
+              "Scale",
+              8,
+              4.13,
+              75,
+              "5 (3 of 8)",
+              ""
+            ],
+            [
+              "Venue",
+              "The room and equipment worked",
+              "Scale",
+              2,
+              2.5,
+              0,
+              "3 (1 of 2)",
+              "Too few responses (2 of 3)"
+            ],
+            [
+              "Overall",
+              "Would you recommend this workshop?",
+              "Choice",
+              8,
+              "",
+              "",
+              "Yes (6 of 8)",
+              ""
+            ],
+            [
+              "Next steps",
+              "Topics for the next session",
+              "Checkbox",
+              7,
+              "",
+              "",
+              "Apps Script (5 of 7)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "Averages, top-2 %, top answers and the flag."
+    },
+    {
+      "id": "t2",
+      "name": "Categories and the log are right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildSurveyDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Category Summary",
+          "range": "A1:F6",
+          "values": [
+            [
+              "Category",
+              "Questions",
+              "Scored Answers",
+              "Average",
+              "Top-2 %",
+              "Status"
+            ],
+            [
+              "Content",
+              2,
+              16,
+              3.94,
+              75,
+              "Good"
+            ],
+            [
+              "Delivery",
+              2,
+              16,
+              3.44,
+              50,
+              "Needs attention"
+            ],
+            [
+              "Venue",
+              1,
+              2,
+              2.5,
+              0,
+              "Too few responses"
+            ],
+            [
+              "Overall",
+              1,
+              0,
+              "",
+              "",
+              "Not scored"
+            ],
+            [
+              "Next steps",
+              1,
+              0,
+              "",
+              "",
+              "Not scored"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Spreadsheet Skills Workshop feedback: 8 responses, 7 questions in 5 categories. Lowest: Delivery 3.44. Not on the map: Other comments."
+        }
+      ],
+      "explain": "Pooled scores and statuses."
+    },
+    {
+      "id": "t3",
+      "name": "Rebuilding gives the same result and leaves the form alone",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildSurveyDashboard",
+        "buildSurveyDashboard"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Survey Dashboard",
+          "rows": 8
+        },
+        {
+          "type": "formsUnchanged"
+        }
+      ],
+      "explain": "Derived sheets."
+    },
+    {
+      "id": "t4",
+      "name": "A map row without a category stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildSurveyDashboard",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Question Map row 4 has no category: The pace was right"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Survey Dashboard",
+          "not": true
+        }
+      ],
+      "explain": "Fail before writing."
+    },
+    {
+      "id": "t5",
+      "name": "Larger data: trimmed choices and more venue answers",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildSurveyDashboard",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Survey Dashboard",
+          "a1": "G7",
+          "value": "Yes (9 of 12)"
+        },
+        {
+          "type": "cell",
+          "sheet": "Survey Dashboard",
+          "a1": "D6",
+          "value": 5
+        },
+        {
+          "type": "cell",
+          "sheet": "Survey Dashboard",
+          "a1": "E6",
+          "value": 3.6
+        },
+        {
+          "type": "cell",
+          "sheet": "Category Summary",
+          "a1": "F4",
+          "value": "Good"
+        }
+      ],
+      "explain": "Extra spaces do not create a second Yes."
+    },
+    {
+      "id": "t6",
+      "name": "A missing question is flagged",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Question Map",
+          "a1": "A4",
+          "value": "Pace"
+        }
+      ],
+      "run": "buildSurveyDashboard",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Survey Dashboard",
+          "a1": "C4",
+          "value": "Missing"
+        },
+        {
+          "type": "cell",
+          "sheet": "Survey Dashboard",
+          "a1": "H4",
+          "value": "Not found in the form"
+        },
+        {
+          "type": "log",
+          "includes": "Not on the map: The pace was right, Other comments."
+        }
+      ],
+      "explain": "Visible, not silent."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSurvey",
+        "setupSurvey",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Survey",
+          "items": [
+            "Build dashboard→buildSurveyDashboard"
+          ]
+        },
+        {
+          "type": "formCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Question Map",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup creates one form."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Forms: answer your own survey",
+      "kind": "manual",
+      "manual": "Install the script, run setupSurvey, open the form's link from the log and answer it three or four times with different ratings, leaving some questions blank. Run buildSurveyDashboard and compare the numbers with the Responses tab in Google Forms. Delete the practice form afterwards.",
+      "explain": "Checked with a real form."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "label": "Larger (blank row, a duplicate registration, an unknown category)",
+  "sheets": {
+    "Template Library": [
+      [
+        "Name",
+        "Category",
+        "Document ID",
+        "Status",
+        "Placeholders",
+        "Issues",
+        "Last Checked"
+      ],
+      [
+        "Welcome Letter",
+        "Letters",
+        "virtual-template-welcome",
+        "Active",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Invoice",
+        "Invoices",
+        "virtual-template-invoice",
+        "Active",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Proposal - Standard",
+        "Proposals",
+        "virtual-template-proposal",
+        "Active",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Old Letter 2024",
+        "Letters",
+        "virtual-template-old",
+        "Retired",
+        "Name",
+        "OK",
+        "2025-11-03"
+      ],
+      [
+        "Certificate",
+        "Certificates",
+        "virtual-template-deleted",
+        "Active",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Welcome Letter (copy)",
+        "Letters",
+        "virtual-template-welcome",
+        "Active",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Brochure",
+        "Marketing",
+        "virtual-template-brochure",
+        "Active",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Categories": [
+      [
+        "Category",
+        "Required"
+      ],
+      [
+        "Letters",
+        "Name; Date"
+      ],
+      [
+        "Invoices",
+        "Client; ITEMS; Total"
+      ],
+      [
+        "Proposals",
+        "Client; SERVICES; PRICING"
+      ],
+      [
+        "Certificates",
+        "Name; Course"
+      ]
+    ]
+  },
+  "props": {
+    "TEMPLATES_FOLDER_ID": "virtual-folder-templates"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-templates",
+        "name": "Templates"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-welcome",
+        "name": "Welcome Letter",
+        "parent": "virtual-folder-templates",
+        "doc": "! Welcome, {{Name}}\nYour first day is {{Date}}.\nYour manager is {{ Manager }}."
+      },
+      {
+        "id": "virtual-template-invoice",
+        "name": "Invoice",
+        "parent": "virtual-folder-templates",
+        "doc": "! Invoice {{Invoice Number}}\nBill to: {{Client}}\n{{ITEMS}}\nThank you for your business, {{Client}}."
+      },
+      {
+        "id": "virtual-template-proposal",
+        "name": "Proposal - Standard",
+        "parent": "virtual-folder-templates",
+        "doc": "! Proposal for {Client}}\n# Services\n{{SERVICES}}\n# Investment\n{{PRICING}}"
+      },
+      {
+        "id": "virtual-template-old",
+        "name": "Old Letter 2024",
+        "parent": "virtual-folder-templates",
+        "doc": "! Dear {{Name}}"
+      },
+      {
+        "id": "virtual-template-notes",
+        "name": "Meeting Notes Template",
+        "parent": "virtual-folder-templates",
+        "doc": "! Notes for {{Meeting}}\nDate: {{Date}}"
+      },
+      {
+        "id": "virtual-template-brochure",
+        "name": "Brochure",
+        "parent": "virtual-folder-templates",
+        "doc": "! {{Product}}\n{{Tagline}}"
+      }
+    ]
+  }
+}

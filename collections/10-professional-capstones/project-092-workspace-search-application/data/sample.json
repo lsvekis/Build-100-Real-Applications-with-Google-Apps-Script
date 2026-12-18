@@ -1,0 +1,159 @@
+{
+  "label": "Sample (HR policies and Client email allowed; Finance and Personal not)",
+  "sheets": {
+    "Sources": [
+      [
+        "Kind",
+        "Source",
+        "Name",
+        "Allowed"
+      ],
+      [
+        "Drive folder",
+        "virtual-folder-hr",
+        "HR policies",
+        "Yes"
+      ],
+      [
+        "Gmail label",
+        "clients",
+        "Client email",
+        "Yes"
+      ],
+      [
+        "Drive folder",
+        "virtual-folder-finance",
+        "Finance",
+        "No"
+      ],
+      [
+        "Gmail label",
+        "personal",
+        "Personal",
+        "No"
+      ]
+    ],
+    "Search Log": [
+      [
+        "Time",
+        "User",
+        "Words",
+        "Results"
+      ]
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-hr",
+        "name": "HR policies"
+      },
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-leave",
+        "name": "Leave policy",
+        "parent": "virtual-folder-hr",
+        "updated": "2026-03-10T12:00:00Z",
+        "doc": "Leave policy\nEvery employee has 20 days of paid vacation each year.\nParental leave: up to 18 weeks of paid parental leave for each parent.\nSick leave: tell your manager before 9:00 on the first day.\nRequests go through the HR portal."
+      },
+      {
+        "id": "virtual-doc-remote",
+        "name": "Remote work policy",
+        "parent": "virtual-folder-hr",
+        "updated": "2026-03-10T12:00:00Z",
+        "doc": "Remote work policy\nYou may work from home up to three days a week.\nHome office equipment is covered by the expenses guide.\nDays on leave do not count as remote days."
+      },
+      {
+        "id": "virtual-file-expenses",
+        "name": "Expenses guide.txt",
+        "parent": "virtual-folder-hr",
+        "updated": "2026-03-05T12:00:00Z",
+        "text": "Expenses guide\nSubmit receipts within 30 days.\nHome office equipment: up to 300 dollars per year.\nTravel is booked through the travel desk."
+      },
+      {
+        "id": "virtual-file-benefits",
+        "name": "Parental benefits overview.pdf",
+        "parent": "virtual-folder-hr",
+        "updated": "2026-03-01T12:00:00Z",
+        "mimeType": "application/pdf",
+        "text": "(PDF)"
+      },
+      {
+        "id": "virtual-doc-salary",
+        "name": "Salary bands",
+        "parent": "virtual-folder-finance",
+        "updated": "2026-03-10T12:00:00Z",
+        "doc": "Salary bands 2026\nParental leave is paid through payroll code PL-1."
+      }
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "clients",
+      "personal"
+    ],
+    "threads": [
+      {
+        "id": "th-cover",
+        "labels": [
+          "clients"
+        ],
+        "messages": [
+          {
+            "id": "msg-c1",
+            "from": "Sam Rivera <sam@riverside.example>",
+            "to": "team@riverside.example",
+            "subject": "Contoso account cover during parental leave",
+            "date": "2026-03-12T14:00:00Z",
+            "body": "While I am on parental leave from April, Priya covers the Contoso account."
+          },
+          {
+            "id": "msg-c2",
+            "from": "Priya Nair <priya@riverside.example>",
+            "to": "team@riverside.example",
+            "subject": "Re: Contoso account cover during parental leave",
+            "date": "2026-03-12T15:00:00Z",
+            "body": "Thanks Sam, I have the handover notes."
+          }
+        ]
+      },
+      {
+        "id": "th-invoice",
+        "labels": [
+          "clients"
+        ],
+        "messages": [
+          {
+            "id": "msg-i1",
+            "from": "Ana Silva <ana@birch.example>",
+            "to": "team@riverside.example",
+            "subject": "Invoice 4821 question",
+            "date": "2026-03-13T10:00:00Z",
+            "body": "Can you resend invoice 4821?"
+          }
+        ]
+      },
+      {
+        "id": "th-personal",
+        "labels": [
+          "personal"
+        ],
+        "messages": [
+          {
+            "id": "msg-p1",
+            "from": "Me <me@riverside.example>",
+            "to": "team@riverside.example",
+            "subject": "Leave plans",
+            "date": "2026-03-11T09:00:00Z",
+            "body": "My parental leave starts in April."
+          }
+        ]
+      }
+    ]
+  }
+}

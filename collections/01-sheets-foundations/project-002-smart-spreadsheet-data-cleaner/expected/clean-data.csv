@@ -1,0 +1,5 @@
+Name,Email,City,Phone,Missing
+Ada Lovelace,ada@example.com,London,555-0101,
+Grace Hopper,grace@example.com,New York,555-0102,
+Linus Torvalds,,Helsinki,555-0103,Email
+Margaret Hamilton,margaret@example.com,Boston,,

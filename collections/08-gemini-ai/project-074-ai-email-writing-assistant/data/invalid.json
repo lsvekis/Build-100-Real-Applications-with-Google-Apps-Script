@@ -1,0 +1,181 @@
+{
+  "label": "Invalid (the subject for E-101 is too long)",
+  "sheets": {
+    "Email Requests": [
+      [
+        "ID",
+        "To",
+        "Name",
+        "Purpose",
+        "Key points",
+        "Tone",
+        "Subject",
+        "Body",
+        "Status",
+        "Draft ID"
+      ],
+      [
+        "E-101",
+        "maria.lopez@example.com",
+        "Maria Lopez",
+        "Thank her for speaking at the March workshop and ask for her slides",
+        "Workshop on 12 March with 40 attendees; feedback score 4.8 out of 5; slides wanted for the shared folder by 2026-03-20",
+        "Warm",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-102",
+        "tom.becker@example.com",
+        "Tom Becker",
+        "Remind him that invoice INV-2207 is overdue",
+        "Invoice INV-2207 for 1,250.00 dollars was due on 2026-03-01; pay at https://pay.example.com/inv-2207; ignore this if already paid",
+        "Polite and firm",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-103",
+        "priya.nair@example.com",
+        "Priya Nair",
+        "Confirm the new date for the quarterly review",
+        "Moved from 18 March to 25 March at 10:00; same room; agenda unchanged",
+        "Friendly",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-104",
+        "sam at example dot com",
+        "Sam Lee",
+        "Invite him to the spring social",
+        "Friday 27 March at 17:00 in the lobby",
+        "Friendly",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-105",
+        "lee.wong@example.com",
+        "Lee Wong",
+        "Welcome her to the events team",
+        "Starts on 23 March; first task is the April newsletter",
+        "Warm",
+        "Welcome to the events team, Lee",
+        "Hi Lee,\n\nWelcome to the events team! We are glad you start on 23 March. Your first task will be the April newsletter, and we will walk you through it in your first week.\n\nWarm regards,\nSam Rivera, Events team",
+        "Approved",
+        ""
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_121age6",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"subject\":\"Thank you so much for speaking at our March workshop, Maria, and could you please send your slides\",\"body\":\"Hi Maria,\\n\\nThank you for speaking at our workshop on 12 March. The 40 attendees rated it 4.8 out of 5, and many asked for your slides.\\n\\nCould you send them by 2026-03-20 so we can add them to the shared folder?\\n\\nWarm regards,\\nSam Rivera, Events team\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 240,
+          "total_output_tokens": 95,
+          "total_tokens": 335
+        }
+      },
+      "note": "Prepared Gemini answer with a subject that is too long (written for the lesson)",
+      "payloadIncludes": [
+        "Recipient name: Maria Lopez"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_aqndn",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"subject\":\"Reminder: invoice INV-2207 is overdue\",\"body\":\"Hi Tom,\\n\\nThis is a reminder that invoice INV-2207 for 1,250.00 dollars was due on 2026-03-01 and is now overdue. We would be grateful if you could arrange payment this week.\\n\\nYou can pay online at https://pay.example.com/inv-2207. If you have already paid, please ignore this message, and thank you.\\n\\nIf anything about the invoice is unclear, just reply to this email and we will help.\\n\\nBest regards,\\nSam Rivera, Events team\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 250,
+          "total_output_tokens": 124,
+          "total_tokens": 374
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Recipient name: Tom Becker"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1be2ms2",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"subject\":\"Quarterly review moved to 25 March\",\"body\":\"Hi Priya,\\n\\nA quick note to confirm that the quarterly review has moved from 18 March to 25 March at 10:00. It is in the same room and the agenda is unchanged. You can add it to your calendar here: https://calendar.example.com/review-25-march.\\n\\nSee you there,\\n[Your name]\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 230,
+          "total_output_tokens": 84,
+          "total_tokens": 314
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Recipient name: Priya Nair"
+      ]
+    }
+  ],
+  "gmail": {},
+  "props": {
+    "script": {
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

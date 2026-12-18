@@ -1,0 +1,9 @@
+Proposal for {{Client}}
+Prepared for {{Contact}} · Proposal {{Proposal ID}} · {{Date}}
+Our understanding
+{{Client}} wants to reach more customers online and measure the results.
+Services
+{{SERVICES}}
+Investment
+{{PRICING}}
+Total investment: {{Total}}. This proposal is valid until {{Valid Until}}.

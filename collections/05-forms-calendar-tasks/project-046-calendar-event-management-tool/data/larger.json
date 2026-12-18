@@ -1,0 +1,213 @@
+{
+  "label": "Larger (spaces and capitals in guests, a time typed 9:00, a bad guest)",
+  "sheets": {
+    "Event Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Calendar ID",
+        "learner@example.com"
+      ]
+    ],
+    "Event Requests": [
+      [
+        "Event ID",
+        "Title",
+        "Date",
+        "Start",
+        "End",
+        "Location",
+        "Description",
+        "Guests",
+        "Approved",
+        "Status",
+        "Calendar Event ID",
+        "Last Synced"
+      ],
+      [
+        "E-101",
+        "Onboarding: Week 1",
+        "2026-03-17",
+        "15:00",
+        "16:30",
+        "Room 2",
+        "Welcome session for new starters.",
+        "",
+        "Yes",
+        "Created",
+        "ev-e101@virtual.calendar",
+        {
+          "__date": "2026-03-12T14:00:00.000Z"
+        }
+      ],
+      [
+        "E-102",
+        "Apps Script clinic",
+        "2026-03-19",
+        "12:00",
+        "13:00",
+        "Room 1",
+        "Bring your questions.",
+        "ana.silva@example.com, ben@lakeside.example",
+        "Yes",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-103",
+        "Team retro",
+        "2026-03-17",
+        "13:30",
+        "14:00",
+        "Room 3",
+        "",
+        "",
+        "Yes",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-104",
+        "Budget follow-up",
+        "2026-03-20",
+        "10:00",
+        "10:30",
+        "Room 1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-105",
+        "Vendor demo",
+        "2026-03-20",
+        "11:00",
+        "10:00",
+        "Room 2",
+        "",
+        "",
+        "Yes",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-106",
+        "Product launch prep",
+        "2026-03-19",
+        "16:00",
+        "17:00",
+        "Room 1",
+        "",
+        "",
+        "Cancelled",
+        "Created",
+        "ev-e106@virtual.calendar",
+        {
+          "__date": "2026-03-12T14:05:00.000Z"
+        }
+      ],
+      [
+        "E-107",
+        "  Mentoring  ",
+        "2026-03-20",
+        "9:00",
+        "9:30",
+        "Room 4",
+        "",
+        " MAYA.CHEN@example.com ; keiko@sato.example ",
+        "Yes",
+        "",
+        "",
+        ""
+      ],
+      [
+        "E-108",
+        "Interview",
+        "2026-03-19",
+        "14:00",
+        "14:45",
+        "Room 2",
+        "",
+        "hr(at)example.com",
+        "Yes",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "calendar": {
+    "calendars": [
+      {
+        "id": "learner@example.com",
+        "name": "Learner",
+        "owned": true,
+        "events": [
+          {
+            "title": "Team stand-up",
+            "start": "2026-03-17 09:00",
+            "end": "2026-03-17 10:00"
+          },
+          {
+            "title": "Client review",
+            "start": "2026-03-17 13:00",
+            "end": "2026-03-17 14:30"
+          },
+          {
+            "title": "Spring Product Workshop",
+            "date": "2026-03-18"
+          },
+          {
+            "title": "Budget planning",
+            "start": "2026-03-19 09:30",
+            "end": "2026-03-19 11:30"
+          },
+          {
+            "title": "1:1 with Sam",
+            "start": "2026-03-19 15:00",
+            "end": "2026-03-19 16:00"
+          },
+          {
+            "title": "Lunch and learn",
+            "start": "2026-03-20 12:00",
+            "end": "2026-03-20 13:00"
+          },
+          {
+            "title": "Quarter close",
+            "start": "2026-03-20 14:00",
+            "end": "2026-03-20 17:00"
+          },
+          {
+            "title": "Onboarding: Week 1",
+            "start": "2026-03-17 15:00",
+            "end": "2026-03-17 16:00",
+            "id": "ev-e101@virtual.calendar",
+            "location": "Room 2",
+            "description": "Welcome session for new starters.",
+            "tags": {
+              "sheetEventId": "E-101"
+            }
+          },
+          {
+            "title": "Product launch prep",
+            "start": "2026-03-19 16:00",
+            "end": "2026-03-19 17:00",
+            "id": "ev-e106@virtual.calendar",
+            "location": "Room 1",
+            "tags": {
+              "sheetEventId": "E-106"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

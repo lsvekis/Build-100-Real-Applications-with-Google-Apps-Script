@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("DashboardCss") ?></style>
+  </head>
+  <body>
+    <header>
+      <h1><?= title ?></h1>
+      <form id="filters">
+        <label for="region">Region</label>
+        <select id="region" name="region" data-initial="<?= region ?>"><option value="">All regions</option></select>
+        <label for="month">Month</label>
+        <select id="month" name="month"><option value="">All months</option></select>
+        <button id="refresh" type="button">Refresh</button>
+      </form>
+    </header>
+    <main>
+      <p id="status" class="muted" role="status">Loading…</p>
+      <section class="tiles">
+        <div class="tile"><span>Revenue</span><strong id="kpi-revenue">–</strong></div>
+        <div class="tile"><span>Units</span><strong id="kpi-units">–</strong></div>
+        <div class="tile"><span>Orders</span><strong id="kpi-orders">–</strong></div>
+        <div class="tile"><span>Average order</span><strong id="kpi-average">–</strong></div>
+      </section>
+      <p id="empty" hidden>No sales match these filters.</p>
+      <section class="charts">
+        <div><h2>Revenue by region</h2><div id="by-region" class="bars"></div></div>
+        <div><h2>Revenue by month</h2><div id="by-month" class="bars"></div></div>
+        <div><h2>Top products</h2><div id="by-product" class="bars"></div></div>
+      </section>
+    </main>
+    <?!= include("DashboardJs") ?>
+  </body>
+</html>

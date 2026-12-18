@@ -1,0 +1,9 @@
+Service Agreement
+Client: Northwind Traders
+Account owner: Ana Silva
+Terms
+Start date: 2026-04-01
+Item	Amount
+Contract value	$12,000.00
+Payment	Monthly
+Includes onboarding for two teams

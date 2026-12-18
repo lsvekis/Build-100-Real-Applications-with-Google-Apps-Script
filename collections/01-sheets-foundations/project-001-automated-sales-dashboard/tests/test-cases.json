@@ -1,0 +1,278 @@
+{
+  "project": "p001",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected Dashboard",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildSalesDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "values": [
+            [
+              "Region",
+              "Total Sales"
+            ],
+            [
+              "East",
+              1350
+            ],
+            [
+              "West",
+              650
+            ],
+            [
+              "Grand Total",
+              2000
+            ]
+          ]
+        }
+      ],
+      "explain": "Normal input: totals by region and a grand total."
+    },
+    {
+      "id": "t2",
+      "name": "Execution log reports processed and grandTotal",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildSalesDashboard",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"processed\":4,\"grandTotal\":2000}"
+        }
+      ],
+      "explain": "The log is how you verify a run without opening the sheet."
+    },
+    {
+      "id": "t3",
+      "name": "Invalid rows are skipped",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildSalesDashboard",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"processed\":3,\"grandTotal\":1610}"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "values": [
+            [
+              "Region",
+              "Total Sales"
+            ],
+            [
+              "East",
+              1350
+            ],
+            [
+              "West",
+              260
+            ],
+            [
+              "Grand Total",
+              1610
+            ]
+          ]
+        }
+      ],
+      "explain": "Text amounts, blank products, blank regions and blank amounts must not affect totals."
+    },
+    {
+      "id": "t4",
+      "name": "Missing Sales sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noSales",
+      "run": "buildSalesDashboard",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Sales sheet not found."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Dashboard",
+          "not": true
+        }
+      ],
+      "explain": "Missing configuration must fail early and change nothing."
+    },
+    {
+      "id": "t5",
+      "name": "Empty input gives a zero Grand Total",
+      "kind": "local",
+      "dataset": "headersOnly",
+      "run": "buildSalesDashboard",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Dashboard",
+          "values": [
+            [
+              "Region",
+              "Total Sales"
+            ],
+            [
+              "Grand Total",
+              0
+            ]
+          ]
+        }
+      ],
+      "explain": "Boundary condition: a header with no records."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice does not duplicate rows",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildSalesDashboard",
+        "buildSalesDashboard"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Dashboard",
+          "rows": 4
+        }
+      ],
+      "explain": "Repeated execution: clearContents() makes the run idempotent."
+    },
+    {
+      "id": "t7",
+      "name": "The Sales sheet is never modified",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildSalesDashboard",
+      "expect": [
+        {
+          "type": "unchanged",
+          "sheet": "Sales"
+        },
+        {
+          "type": "cell",
+          "sheet": "Dashboard",
+          "a1": "B6",
+          "value": 6160
+        }
+      ],
+      "explain": "The source data must be preserved; the larger dataset totals 6160."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 4
+        }
+      ],
+      "explain": "Unit tests for the pure summarizeSales() function."
+    },
+    {
+      "id": "t9",
+      "name": "Production variation refuses a sheet it did not create",
+      "kind": "local",
+      "dataset": "userDashboard",
+      "run": "buildSalesDashboardSafe",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "was not created by this application"
+        },
+        {
+          "type": "cell",
+          "sheet": "Sales Dashboard",
+          "a1": "A2",
+          "value": "Call the West team"
+        }
+      ],
+      "explain": "Safe resource updates: the managed variant never overwrites a person's sheet."
+    },
+    {
+      "id": "t10",
+      "name": "Production variation only clears its own columns",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildSalesDashboardSafe",
+        "buildSalesDashboardSafe"
+      ],
+      "between": [
+        {
+          "op": "setCell",
+          "sheet": "Sales Dashboard",
+          "a1": "D1",
+          "value": "Reviewer note"
+        }
+      ],
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Sales Dashboard",
+          "a1": "D1",
+          "value": "Reviewer note"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Sales Dashboard",
+          "range": "A1:B4",
+          "values": [
+            [
+              "Region",
+              "Total Sales"
+            ],
+            [
+              "East",
+              1350
+            ],
+            [
+              "West",
+              650
+            ],
+            [
+              "Grand Total",
+              2000
+            ]
+          ]
+        }
+      ],
+      "explain": "Failure recovery and repeat runs: notes outside A:B survive."
+    },
+    {
+      "id": "t11",
+      "name": "Setup does not overwrite an existing Sales sheet",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "setupSalesSheet",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Sales"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t12",
+      "name": "Real Apps Script: authorization prompt and Dashboard creation",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, run buildSalesDashboard once, accept the authorization prompt (it asks only for this spreadsheet because of @OnlyCurrentDoc) and confirm the Dashboard sheet matches the expected table.",
+      "explain": "Platform behavior that the simulator cannot verify."
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "project": "p064",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Latest rates are recorded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "recordRates",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Rate History",
+          "values": [
+            [
+              "Date",
+              "Base",
+              "Currency",
+              "Rate"
+            ],
+            [
+              "'2026-03-13",
+              "CAD",
+              "USD",
+              0.6991
+            ],
+            [
+              "'2026-03-13",
+              "CAD",
+              "EUR",
+              0.6428
+            ],
+            [
+              "'2026-03-13",
+              "CAD",
+              "GBP",
+              0.5402
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Recorded 3 new rate(s) for 2026-03-13 (0 already recorded)."
+        }
+      ],
+      "explain": "Three rows."
+    },
+    {
+      "id": "t2",
+      "name": "Running twice adds nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "recordRates",
+        "recordRates"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Rate History",
+          "values": [
+            [
+              "Date",
+              "Base",
+              "Currency",
+              "Rate"
+            ],
+            [
+              "'2026-03-13",
+              "CAD",
+              "USD",
+              0.6991
+            ],
+            [
+              "'2026-03-13",
+              "CAD",
+              "EUR",
+              0.6428
+            ],
+            [
+              "'2026-03-13",
+              "CAD",
+              "GBP",
+              0.5402
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 2
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t3",
+      "name": "Backfill and summary",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "backfillRates",
+        "buildSummary"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Rate History",
+          "rows": 16
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Rate Summary",
+          "values": [
+            [
+              "Currency",
+              "Latest date",
+              "Latest",
+              "Previous",
+              "Change %",
+              "Low",
+              "High",
+              "Days"
+            ],
+            [
+              "USD",
+              "'2026-03-13",
+              0.6991,
+              0.6964,
+              0.39,
+              0.6964,
+              0.7002,
+              5
+            ],
+            [
+              "EUR",
+              "'2026-03-13",
+              0.6428,
+              0.641,
+              0.28,
+              0.641,
+              0.6433,
+              5
+            ],
+            [
+              "GBP",
+              "'2026-03-13",
+              0.5402,
+              0.5387,
+              0.28,
+              0.5387,
+              0.5405,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "request",
+          "urlIncludes": "/2026-03-09..2026-03-13?base=CAD&symbols=USD%2CEUR%2CGBP"
+        }
+      ],
+      "explain": "One range request."
+    },
+    {
+      "id": "t4",
+      "name": "A bad code stops before any request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "recordRates",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "EURO is not a three-letter currency code"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: existing history is respected",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "recordRates",
+        "backfillRates"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Rate History",
+          "rows": 16
+        },
+        {
+          "type": "log",
+          "includes": "Backfilled 0 new rate(s) for 5 day(s) from 2026-03-09 to 2026-03-13 (15 already recorded)."
+        }
+      ],
+      "explain": "Date cells and text keys match."
+    },
+    {
+      "id": "t6",
+      "name": "One trigger, removed again",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "installDailyTrigger",
+        "installDailyTrigger",
+        "removeDailyTrigger"
+      ],
+      "expect": [
+        {
+          "type": "triggerCount",
+          "count": 0
+        },
+        {
+          "type": "log",
+          "equals": "Removed 1 trigger(s)."
+        }
+      ],
+      "explain": "Install once, remove cleanly."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupFx",
+        "setupFx",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Exchange Rates",
+          "items": [
+            "Record latest rates→recordRates",
+            "Backfill history→backfillRates",
+            "Build summary→buildSummary",
+            "Install daily trigger→installDailyTrigger",
+            "Remove daily trigger→removeDailyTrigger"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "FX Settings",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real API: Frankfurter",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupFx, change the backfill dates to last week, run backfillRates, recordRates and buildSummary, and allow access. Then run installDailyTrigger and check Triggers (the clock icon) shows one daily trigger. Remove it when you are done.",
+      "explain": "Checked against the real API and real triggers."
+    }
+  ]
+}

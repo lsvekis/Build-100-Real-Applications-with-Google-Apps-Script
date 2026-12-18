@@ -1,0 +1,292 @@
+{
+  "project": "p036",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The plan gives every attachment a folder or a reason",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "planAttachments",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Attachment Plan",
+          "range": "F1:I8",
+          "values": [
+            [
+              "Folder",
+              "Folder ID",
+              "Save As",
+              "Status"
+            ],
+            [
+              "Receipts",
+              "virtual-folder-receipts",
+              "2026-03-01 receipt-0301.pdf",
+              "Skipped: already saved on 2026-03-02"
+            ],
+            [
+              "Invoices",
+              "virtual-folder-invoices",
+              "2026-03-12 Invoice-INV-3301.pdf",
+              "Proposed"
+            ],
+            [
+              "Receipts",
+              "virtual-folder-receipts",
+              "2026-03-13 receipt-0313.png",
+              "Proposed"
+            ],
+            [
+              "Contracts",
+              "virtual-folder-contracts",
+              "2026-03-14 Contract-Lakeside-signed.pdf",
+              "Proposed"
+            ],
+            [
+              "",
+              "",
+              "",
+              "Skipped: no matching rule"
+            ],
+            [
+              "Invoices",
+              "virtual-folder-invoices",
+              "2026-03-15 Invoice-INV-3301.pdf",
+              "Skipped: same file as Invoice-INV-3301.pdf above"
+            ],
+            [
+              "Documents",
+              "virtual-folder-documents",
+              "2026-03-15 Annual-report-draft.pdf",
+              "Skipped: larger than 10 MB"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Attachment Plan",
+          "range": "D1:E8",
+          "values": [
+            [
+              "File",
+              "Size KB"
+            ],
+            [
+              "receipt-0301.pdf",
+              22
+            ],
+            [
+              "Invoice-INV-3301.pdf",
+              48
+            ],
+            [
+              "receipt-0313.png",
+              120
+            ],
+            [
+              "Contract-Lakeside-signed.pdf",
+              300
+            ],
+            [
+              "logo.png",
+              8
+            ],
+            [
+              "Invoice-INV-3301.pdf",
+              48
+            ],
+            [
+              "Annual-report-draft.pdf",
+              25600
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Proposed 3 attachment(s) to save; 4 skipped. Set Approve? to Yes, then run Save approved. Nothing was saved yet."
+        }
+      ],
+      "explain": "Rules, types, sizes, history."
+    },
+    {
+      "id": "t2",
+      "name": "Planning keeps approvals and changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "planAttachments",
+        "planAttachments"
+      ],
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Attachment Plan",
+          "a1": "A3",
+          "value": "Yes"
+        },
+        {
+          "type": "cell",
+          "sheet": "Attachment Plan",
+          "a1": "A4",
+          "value": ""
+        },
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "Read-only planning."
+    },
+    {
+      "id": "t3",
+      "name": "Only approved rows are saved, once",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "saveApprovedAttachments",
+        "saveApprovedAttachments"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Invoices",
+          "count": 1
+        },
+        {
+          "type": "fileCount",
+          "folder": "Contracts",
+          "count": 1
+        },
+        {
+          "type": "fileCount",
+          "folder": "Receipts",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Attachment Log",
+          "rows": 4
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Approval and idempotency."
+    },
+    {
+      "id": "t4",
+      "name": "Saving without a plan explains what to do",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "deleteSheet",
+          "sheet": "Attachment Plan"
+        }
+      ],
+      "run": "saveApprovedAttachments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Run Plan attachments first."
+        }
+      ],
+      "explain": "Clear order of steps."
+    },
+    {
+      "id": "t5",
+      "name": "A missing folder stops the plan",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "planAttachments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Attachment Rules row 3: folder virtual-folder-old-receipts was not found"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: several dots, an .htm file, two messages in one thread",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "planAttachments",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Attachment Plan').find(r => r[3] === 'statement.march.2026.PDF')[8] === 'Proposed' && vals('Attachment Plan').find(r => r[3] === 'statement.march.2026.PDF')[5] === 'Documents'",
+          "expected": "statement.march.2026.PDF → Documents"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Attachment Plan').find(r => r[3] === 'terms.htm')[8] === 'Skipped: .htm is not an allowed type'",
+          "expected": ".htm skipped by type"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Attachment Plan').filter(r => ['receipt-A.jpg', 'receipt-B.jpg'].indexOf(r[3]) >= 0 && r[5] === 'Receipts').length === 2",
+          "expected": "both receipts in the thread → Receipts"
+        }
+      ],
+      "explain": "Real mail is messy."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupAttachments",
+        "setupAttachments",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Attachments",
+          "items": [
+            "Plan attachments→planAttachments",
+            "Save approved to Drive→saveApprovedAttachments"
+          ]
+        },
+        {
+          "type": "folderExists",
+          "folder": "Attachment Practice"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Attachment Rules",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail and Drive: an approved attachment is saved",
+      "kind": "manual",
+      "manual": "Install the script, run setupAttachments, set Search to an email of yours with a PDF attachment (for example has:attachment from:yourself), run planAttachments, type Yes on one row, run saveApprovedAttachments and open the Attachment Practice folder in Drive. Delete the practice file afterwards if you like.",
+      "explain": "Attachments and folders are checked in real Gmail and Drive."
+    }
+  ]
+}

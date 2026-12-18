@@ -1,0 +1,11 @@
+Field,Value
+Template,Renewal reminder
+To,ben@lakeside.example
+Subject,"Your Basic plan renews on April 15, 2026"
+Body,"Hi Ben,
+
+Your Basic plan for your team renews on April 15, 2026. Reply if you would like to change plans first.
+
+Maya, Customer Success"
+Defaults used,company
+Issues,

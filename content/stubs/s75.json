@@ -1,0 +1,5 @@
+{"title": "Project 75 — AI File Information Extractor", "stubs": {
+"extractFile_": "  // Step 2: skip types other than Google Docs and plain text (no request); read the text; fail empty files; ask Gemini with the fields described by describe_() and fieldSchema(fields); return the checked values and Status. Catch errors so one file cannot stop the others.\n  return { count: \"failed\", values: fields.map(() => \"\"), status: \"Failed: not built yet\" };",
+"checkValues": "  // Step 3: for each field: missing (report only when required), a date that is not a real yyyy-mm-dd date, or a value that is not in the file (ignoring case and commas) gives an empty cell and an issue.\n  return { values: fields.map(f => data[f.name] === undefined ? \"\" : data[f.name]), issues: [] };",
+"fieldSchema": "  // Step 4: one property per field (number → number, text and date → string, with the description); required fields in required.\n  return { type: \"object\" };"
+}}

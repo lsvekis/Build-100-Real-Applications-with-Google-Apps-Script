@@ -1,0 +1,346 @@
+{
+  "label": "Larger (April added; the March insights are already in the sheet)",
+  "sheets": {
+    "Sales": [
+      [
+        "Month",
+        "Region",
+        "Product",
+        "Units",
+        "Revenue"
+      ],
+      [
+        "'2026-01",
+        "East",
+        "Starter plan",
+        40,
+        2000
+      ],
+      [
+        "'2026-01",
+        "East",
+        "Team plan",
+        12,
+        3600
+      ],
+      [
+        "'2026-01",
+        "West",
+        "Starter plan",
+        30,
+        1500
+      ],
+      [
+        "'2026-01",
+        "West",
+        "Team plan",
+        10,
+        3000
+      ],
+      [
+        "'2026-01",
+        "North",
+        "Starter plan",
+        20,
+        1000
+      ],
+      [
+        "'2026-01",
+        "North",
+        "Team plan",
+        5,
+        1500
+      ],
+      [
+        "'2026-02",
+        "East",
+        "Starter plan",
+        38,
+        1900
+      ],
+      [
+        "'2026-02",
+        "East",
+        "Team plan",
+        13,
+        3900
+      ],
+      [
+        "'2026-02",
+        "West",
+        "Starter plan",
+        28,
+        1400
+      ],
+      [
+        "'2026-02",
+        "West",
+        "Team plan",
+        9,
+        2700
+      ],
+      [
+        "'2026-02",
+        "North",
+        "Starter plan",
+        22,
+        1100
+      ],
+      [
+        "'2026-02",
+        "North",
+        "Team plan",
+        6,
+        1800
+      ],
+      [
+        "'2026-03",
+        "East",
+        "Starter plan",
+        45,
+        2250
+      ],
+      [
+        "'2026-03",
+        "East",
+        "Team plan",
+        16,
+        4800
+      ],
+      [
+        "'2026-03",
+        "West",
+        "Starter plan",
+        25,
+        1250
+      ],
+      [
+        "'2026-03",
+        "West",
+        "Team plan",
+        7,
+        2100
+      ],
+      [
+        "'2026-03",
+        "North",
+        "Starter plan",
+        30,
+        1500
+      ],
+      [
+        "'2026-03",
+        "North",
+        "Team plan",
+        9,
+        2700
+      ],
+      [
+        "'2026-04",
+        "East",
+        "Starter plan",
+        48,
+        2400
+      ],
+      [
+        "'2026-04",
+        "East",
+        "Team plan",
+        17,
+        5100
+      ],
+      [
+        "'2026-04",
+        "West",
+        "Starter plan",
+        24,
+        1200
+      ],
+      [
+        "'2026-04",
+        "West",
+        "Team plan",
+        6,
+        1800
+      ],
+      [
+        "'2026-04",
+        "North",
+        "Starter plan",
+        34,
+        1700
+      ],
+      [
+        "'2026-04",
+        "North",
+        "Team plan",
+        10,
+        3000
+      ]
+    ],
+    "Facts": [
+      [
+        "ID",
+        "Fact",
+        "Value"
+      ],
+      [
+        "F1",
+        "Total revenue (all months)",
+        "'40000"
+      ],
+      [
+        "F2",
+        "Revenue by month",
+        "'2026-01: 12600; 2026-02: 12800; 2026-03: 14600"
+      ],
+      [
+        "F3",
+        "Change from 2026-02 to 2026-03",
+        "'+14.1%"
+      ],
+      [
+        "F4",
+        "Revenue by region (share of total)",
+        "'East: 18450 (46.1%); West: 11950 (29.9%); North: 9600 (24%)"
+      ],
+      [
+        "F5",
+        "Revenue by product (share of total)",
+        "'Team plan: 26100 (65.3%); Starter plan: 13900 (34.8%)"
+      ],
+      [
+        "F6",
+        "Total units",
+        "'365"
+      ],
+      [
+        "F7",
+        "Change by region from 2026-01 to 2026-03",
+        "'East: +25.9%; West: -25.6%; North: +68%"
+      ]
+    ],
+    "Insights": [
+      [
+        "#",
+        "Kind",
+        "Title",
+        "Insight",
+        "Evidence",
+        "Status"
+      ],
+      [
+        1,
+        "trend",
+        "March was the strongest month",
+        "Revenue rose 14.1% from February to March, reaching 14600.",
+        "F2, F3",
+        "Supported"
+      ],
+      [
+        2,
+        "comparison",
+        "East leads every region",
+        "East brought in 18450, 46.1% of all revenue.",
+        "F4",
+        "Supported"
+      ],
+      [
+        3,
+        "risk",
+        "West is shrinking",
+        "West revenue fell 25.6% between January and March.",
+        "F7",
+        "Supported"
+      ],
+      [
+        4,
+        "opportunity",
+        "North is growing fastest",
+        "North grew 68% from January to March, the fastest of any region.",
+        "F7",
+        "Supported"
+      ],
+      [
+        5,
+        "comparison",
+        "The Team plan carries the business",
+        "The Team plan earned 65% of revenue, almost twice the Starter plan.",
+        "F5",
+        "Check: 65 not found in F5"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1e2icx",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"insights\":[{\"kind\":\"trend\",\"title\":\"March was the strongest month\",\"text\":\"Revenue rose 14.1% from February to March, reaching 14600.\",\"evidence\":[\"F2\",\"F3\"]},{\"kind\":\"comparison\",\"title\":\"East leads every region\",\"text\":\"East brought in 18450, 46.1% of all revenue.\",\"evidence\":[\"F4\"]},{\"kind\":\"risk\",\"title\":\"West is shrinking\",\"text\":\"West revenue fell 25.6% between January and March.\",\"evidence\":[\"F7\"]},{\"kind\":\"opportunity\",\"title\":\"North is growing fastest\",\"text\":\"North grew 68% from January to March, the fastest of any region.\",\"evidence\":[\"F7\"]},{\"kind\":\"comparison\",\"title\":\"The Team plan carries the business\",\"text\":\"The Team plan earned 65% of revenue, almost twice the Starter plan.\",\"evidence\":[\"F5\"]}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 380,
+          "total_output_tokens": 181,
+          "total_tokens": 561
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "F1:",
+        "East: 18450"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_65e1y7",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"insights\":[{\"kind\":\"trend\",\"title\":\"April set a new high\",\"text\":\"Revenue reached 15200 in 2026-04, up 4.1% on March.\",\"evidence\":[\"F2\",\"F3\"]},{\"kind\":\"risk\",\"title\":\"West keeps falling\",\"text\":\"West fell 33.3% from January to April.\",\"evidence\":[\"F7\"]},{\"kind\":\"opportunity\",\"title\":\"Grow the Team plan in North\",\"text\":\"North Team plan sales reached 3000 in April.\",\"evidence\":[\"F9\"]}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 395,
+          "total_output_tokens": 98,
+          "total_tokens": 493
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "2026-04: 15200"
+      ]
+    }
+  ],
+  "props": {
+    "script": {
+      "insightsFacts": "Pbd3b584d",
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "label": "Larger (10 rows: unknown template, 50% discount, no services, duplicates, missing client)",
+  "sheets": {
+    "Proposals": [
+      [
+        "Proposal ID",
+        "Client",
+        "Contact",
+        "Template",
+        "Services",
+        "Discount",
+        "Status",
+        "Proposal URL"
+      ],
+      [
+        "P-101",
+        "Northwind Traders",
+        "Ana Silva",
+        "Standard",
+        "WEB; SEO",
+        0.1,
+        "",
+        ""
+      ],
+      [
+        "P-102",
+        "Blue Harbor Clinic",
+        "Ben Okafor",
+        "Enterprise",
+        "web, seo, ads",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P-103",
+        "Lakeside Bakery",
+        "Cara Nguyen",
+        "Standard",
+        "SEO; SOCIAL",
+        0,
+        "",
+        ""
+      ],
+      [
+        "P-100",
+        "Summit Legal",
+        "Dev Patel",
+        "Standard",
+        "SEO",
+        0,
+        "Draft $1,250.00",
+        "virtual://docs/earlier-summit"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P-104",
+        "Harbor Freight Co",
+        "Eve Martin",
+        "Premium",
+        "WEB",
+        0,
+        "",
+        ""
+      ],
+      [
+        "P-105",
+        "Maple Dental",
+        "Fay Ortiz",
+        "Standard",
+        "SEO",
+        0.5,
+        "",
+        ""
+      ],
+      [
+        "P-106",
+        "Granite Gym",
+        "Gus Lee",
+        "Standard",
+        "",
+        0,
+        "",
+        ""
+      ],
+      [
+        "P-107",
+        "Ridgeway School",
+        "Hana Ito",
+        "Standard",
+        "SEO; seo; ADS",
+        0.05,
+        "",
+        ""
+      ],
+      [
+        "P-108",
+        "",
+        "Ivan Ross",
+        "Standard",
+        "WEB",
+        0,
+        "",
+        ""
+      ]
+    ],
+    "Services": [
+      [
+        "Code",
+        "Service",
+        "Description",
+        "Price"
+      ],
+      [
+        "WEB",
+        "Website redesign",
+        "A responsive five-page website with your branding, contact form and analytics.",
+        4800
+      ],
+      [
+        "SEO",
+        "Search optimization",
+        "Keyword research and on-page improvements for up to 20 pages.",
+        1250
+      ],
+      [
+        "ADS",
+        "Ad campaign setup",
+        "One search campaign with three ad groups, conversion tracking and a launch report.",
+        900
+      ]
+    ],
+    "Templates": [
+      [
+        "Template",
+        "Document ID"
+      ],
+      [
+        "Standard",
+        "virtual-template-standard"
+      ],
+      [
+        "Enterprise",
+        "virtual-template-enterprise"
+      ]
+    ]
+  },
+  "props": {
+    "PROPOSALS_FOLDER_ID": "virtual-folder-proposals"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-proposals",
+        "name": "Proposals"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-standard",
+        "name": "Proposal Template - Standard",
+        "doc": "! Proposal for {{Client}}\nPrepared for {{Contact}} · Proposal {{Proposal ID}} · {{Date}}\n# Our understanding\n{{Client}} wants to reach more customers online and measure the results.\n# Services\n{{SERVICES}}\n# Investment\n{{PRICING}}\nTotal investment: {{Total}}. This proposal is valid until {{Valid Until}}."
+      },
+      {
+        "id": "virtual-template-enterprise",
+        "name": "Proposal Template - Enterprise",
+        "doc": "! Proposal for {{Client}}\nPrepared for {{Contact}} · Proposal {{Proposal ID}} · {{Date}}\n# Our understanding\n{{Client}} wants to reach more customers online and measure the results.\n# Services\n{{SERVICES}}\n# Service levels\nA dedicated account manager and a 4-hour response time on business days.\n# Investment\n{{PRICING}}\nTotal investment: {{Total}}. This proposal is valid until {{Valid Until}}."
+      }
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+[
+  {
+    "label": "Queue rebuilt",
+    "function": "previewConversions",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed 4 conversions, 1 already converted, 2 not supported. Drive was not changed."
+    ],
+    "sheet": "Conversion Queue",
+    "values": [
+      [
+        "File",
+        "Type",
+        "Converts To",
+        "New Name",
+        "Approve",
+        "Status",
+        "File ID",
+        "Modified"
+      ],
+      [
+        "Agenda.docx",
+        "Word",
+        "Google Docs",
+        "Agenda",
+        "",
+        "Already converted",
+        "virtual-file-agenda",
+        "2026-02-01T15:00:00.000Z"
+      ],
+      [
+        "Brochure.pdf",
+        "application/pdf",
+        "",
+        "",
+        "",
+        "Not supported: kept as it is",
+        "virtual-file-brochure",
+        "2026-02-20T15:00:00.000Z"
+      ],
+      [
+        "Budget 2026.xlsx",
+        "Excel",
+        "Google Sheets",
+        "Budget 2026",
+        "Yes",
+        "Proposed",
+        "virtual-file-budget",
+        "2026-03-10T15:00:00.000Z"
+      ],
+      [
+        "Logo.png",
+        "image/png",
+        "",
+        "",
+        "",
+        "Not supported: kept as it is",
+        "virtual-file-logo",
+        "2026-01-10T15:00:00.000Z"
+      ],
+      [
+        "notes.txt",
+        "Text",
+        "Google Docs",
+        "notes",
+        "",
+        "Proposed",
+        "virtual-file-notes",
+        "2026-03-11T15:00:00.000Z"
+      ],
+      [
+        "Price list.csv",
+        "CSV",
+        "Google Sheets",
+        "Price list",
+        "",
+        "Proposed",
+        "virtual-file-prices",
+        "2026-03-13T15:00:00.000Z"
+      ],
+      [
+        "Proposal.docx",
+        "Word",
+        "Google Docs",
+        "Proposal",
+        "Yes",
+        "Proposed",
+        "virtual-file-prop",
+        "2026-03-09T15:00:00.000Z"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Status after converting",
+    "function": "convertApproved",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Converted 2, failed 0, skipped 1, waiting for approval 1. Originals were not changed."
+    ],
+    "sheet": "Conversion Queue",
+    "values": [
+      [
+        "File",
+        "Type",
+        "Converts To",
+        "New Name",
+        "Approve",
+        "Status",
+        "File ID",
+        "Modified"
+      ],
+      [
+        "Agenda.docx",
+        "Word",
+        "Google Docs",
+        "Agenda",
+        "",
+        "Already converted",
+        "virtual-file-agenda",
+        "2026-02-01T15:00:00.000Z"
+      ],
+      [
+        "Brochure.pdf",
+        "application/pdf",
+        "",
+        "",
+        "",
+        "Not supported: kept as it is",
+        "virtual-file-brochure",
+        "2026-02-20T15:00:00.000Z"
+      ],
+      [
+        "Budget 2026.xlsx",
+        "Excel",
+        "Google Sheets",
+        "Budget 2026",
+        "Yes",
+        "Converted 2026-03-16 09:00",
+        "virtual-file-budget",
+        "2026-03-10T15:00:00.000Z"
+      ],
+      [
+        "Logo.png",
+        "image/png",
+        "",
+        "",
+        "",
+        "Not supported: kept as it is",
+        "virtual-file-logo",
+        "2026-01-10T15:00:00.000Z"
+      ],
+      [
+        "notes.txt",
+        "Text",
+        "Google Docs",
+        "notes",
+        "",
+        "Proposed",
+        "virtual-file-notes",
+        "2026-03-11T15:00:00.000Z"
+      ],
+      [
+        "Price list.csv",
+        "CSV",
+        "Google Sheets",
+        "Price list",
+        "Yes",
+        "Skipped: changed since the preview",
+        "virtual-file-prices",
+        "2026-03-02T15:00:00.000Z"
+      ],
+      [
+        "Proposal.docx",
+        "Word",
+        "Google Docs",
+        "Proposal",
+        "Yes",
+        "Converted 2026-03-16 09:00",
+        "virtual-file-prop",
+        "2026-03-09T15:00:00.000Z"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Conversion Log",
+    "function": "convertApproved",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Converted 2, failed 0, skipped 1, waiting for approval 1. Originals were not changed."
+    ],
+    "sheet": "Conversion Log",
+    "values": [
+      [
+        "Time",
+        "Original ID",
+        "Original",
+        "New File ID",
+        "New Name",
+        "Format"
+      ],
+      [
+        "2026-03-16 09:00",
+        "virtual-file-budget",
+        "Budget 2026.xlsx",
+        "virtual-sheet-0001",
+        "Budget 2026",
+        "Google Sheets"
+      ],
+      [
+        "2026-03-16 09:00",
+        "virtual-file-prop",
+        "Proposal.docx",
+        "virtual-doc-0002",
+        "Proposal",
+        "Google Docs"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of convertApproved",
+    "function": "convertApproved",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Converted 2, failed 0, skipped 1, waiting for approval 1. Originals were not changed."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

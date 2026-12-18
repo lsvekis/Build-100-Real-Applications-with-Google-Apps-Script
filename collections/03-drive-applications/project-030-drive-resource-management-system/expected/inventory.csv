@@ -1,0 +1,10 @@
+Name,Type,Folder,Modified,Size (KB),Category,Target Folder,In Place,ID
+Readme,Google Docs,Shared Workspace,2025-01-10 10:00:00,0,Uncategorized,,,virtual-file-readme
+Budget 2026,Google Sheets,Shared Workspace / Inbox,2026-03-09 11:00:00,0,Spreadsheets,Library / Finance,No,virtual-file-b26
+invoice lakeside feb.pdf,PDF,Shared Workspace / Inbox,2026-02-15 10:00:00,77.2,Invoices,Library / Finance / Invoices,No,virtual-file-inv2
+Invoice Northwind 2026-03-02.pdf,PDF,Shared Workspace / Inbox,2026-03-02 10:00:00,82.3,Invoices,Library / Finance / Invoices,No,virtual-file-inv1
+Meeting notes,Google Docs,Shared Workspace / Inbox,2026-03-10 11:00:00,0,Uncategorized,,,virtual-file-notes
+Northwind contract.pdf,PDF,Shared Workspace / Inbox,2026-03-12 11:00:00,305.2,Contracts,Library / Legal / Contracts,No,virtual-file-con
+Q1 report,Google Docs,Shared Workspace / Inbox,2026-03-11 11:00:00,0,Reports,Library / Reports,No,virtual-file-q1
+Team photo.jpg,Image,Shared Workspace / Inbox,2025-09-20 11:00:00,1024,Images,Library / Images,No,virtual-file-photo
+Budget 2025,Google Sheets,Shared Workspace / Library / Finance,2025-12-20 10:00:00,0,Spreadsheets,Library / Finance,Yes,virtual-file-b25

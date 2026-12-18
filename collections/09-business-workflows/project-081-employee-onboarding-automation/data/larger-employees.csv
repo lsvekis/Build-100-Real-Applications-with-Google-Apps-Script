@@ -1,0 +1,9 @@
+ID,Name,Email,Role,Manager,Start Date,Approved,Status,Folder ID,Doc ID,Tasks,Draft ID
+E-101,Ana Silva,ana.silva@example.com,Data Analyst,Sam Rivera,2026-03-23,true,,,,,
+E-102,Ben Okafor,ben.okafor@example.com,Support Specialist,Dana Kim,2026-03-30,false,,,,,
+E-103,Keiko Sato,keiko.sato(at)example.com,Designer,Sam Rivera,2026-03-23,true,,,,,
+E-104,Luis Ortega,luis.ortega@example.com,Developer,Dana Kim,2026-03-09,true,Complete,virtual-folder-e104,virtual-doc-e104,4 tasks,r-0031
+E-105,Maya Chen,maya.chen@example.com,Product Manager,Omar Haddad,2026-04-06,true,Stopped at tasks: API call to tasks.tasks.list failed with error: Not Found (task list list-old). Fix it and run again; finished steps are kept.,virtual-folder-e105,virtual-doc-e105,,
+E-106,Dev Patel,dev.patel@example.com,Sales Associate,,2026-03-23,true,,,,,
+E-107,Lena Fischer,lena.fischer@example.com,,Dana Kim,2026-03-23,true,,,,,
+E-108,Tom Reid,tom.reid@example.com,Accountant,Sam Rivera,next Monday,true,,,,,

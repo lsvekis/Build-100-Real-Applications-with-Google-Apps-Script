@@ -1,0 +1,238 @@
+{
+  "label": "Invalid (metric M3 uses the aggregate median)",
+  "sheets": {
+    "Sales": [
+      [
+        "Date",
+        "Region",
+        "Product",
+        "Units",
+        "Revenue"
+      ],
+      [
+        "2026-03-02",
+        "North",
+        "Laptops",
+        18,
+        16200
+      ],
+      [
+        "2026-03-03",
+        "South",
+        "Laptops",
+        12,
+        10800
+      ],
+      [
+        "2026-03-04",
+        "North",
+        "Monitors",
+        30,
+        6000
+      ],
+      [
+        "2026-03-05",
+        "South",
+        "Keyboards",
+        40,
+        2000
+      ],
+      [
+        "2026-03-06",
+        "North",
+        "Keyboards",
+        50,
+        2500
+      ],
+      [
+        "2026-03-07",
+        "South",
+        "Monitors",
+        20,
+        4000
+      ],
+      [
+        "2026-03-09",
+        "North",
+        "Laptops",
+        20,
+        18000
+      ],
+      [
+        "2026-03-10",
+        "South",
+        "Laptops",
+        15,
+        13500
+      ],
+      [
+        "2026-03-11",
+        "North",
+        "Monitors",
+        40,
+        8000
+      ],
+      [
+        "2026-03-11",
+        "North",
+        "Laptops",
+        3,
+        "n/a"
+      ],
+      [
+        "2026-03-12",
+        "South",
+        "Monitors",
+        25,
+        5000
+      ],
+      [
+        "2026-03-12",
+        "North",
+        "Keyboards",
+        60,
+        3000
+      ],
+      [
+        "2026-03-13",
+        "South",
+        "Keyboards",
+        50,
+        2500
+      ],
+      [
+        "next week",
+        "South",
+        "Monitors",
+        5,
+        1000
+      ],
+      [
+        "2026-03-14",
+        "North",
+        "Laptops",
+        5,
+        4500
+      ],
+      [
+        "2026-03-15",
+        "South",
+        "Monitors",
+        10,
+        2000
+      ]
+    ],
+    "Metrics": [
+      [
+        "Metric ID",
+        "Label",
+        "Column",
+        "Aggregate",
+        "Target"
+      ],
+      [
+        "M1",
+        "Revenue",
+        "Revenue",
+        "sum",
+        50000
+      ],
+      [
+        "M2",
+        "Units sold",
+        "Units",
+        "sum",
+        250
+      ],
+      [
+        "M3",
+        "Average order",
+        "Revenue",
+        "median",
+        ""
+      ],
+      [
+        "M4",
+        "Orders",
+        "Revenue",
+        "count",
+        ""
+      ]
+    ],
+    "Reports": [
+      [
+        "Week starting",
+        "Doc ID",
+        "AI summary",
+        "Tokens",
+        "Built"
+      ],
+      [
+        "2026-03-02",
+        "virtual-doc-week0302",
+        "Checked",
+        690,
+        {
+          "__date": "2026-03-09T11:00:00.000Z"
+        }
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_fz9oay",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"Revenue reached 56,500, up 36% on the previous week and above the 50,000 target. Units sold rose 32% to 225 but stayed below the target of 250.\",\"highlights\":[\"North brought in 33,500 of the revenue.\",\"Orders rose from 6 to 8.\",\"The average order grew 2% to 7,063.\"],\"watch\":[\"Units sold are below the target of 250.\"]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 420,
+          "total_output_tokens": 83,
+          "total_tokens": 503
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Week: 2026-03-09 to 2026-03-15"
+      ]
+    }
+  ],
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-reports",
+        "name": "Weekly reports"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-week0302",
+        "name": "Weekly report 2026-03-02",
+        "parent": "virtual-folder-reports",
+        "updated": "2026-03-09T11:00:00Z",
+        "doc": "! Weekly business report: 2026-03-02 to 2026-03-08\nNumbers are calculated by the script from the Sales sheet."
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "REPORT_FOLDER_ID": "virtual-folder-reports",
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+Request ID,Topic,Audience,Minutes,Objectives,Status,Draft Doc ID,Version,Review,Reviewer note
+L-1,Spreadsheet formulas basics,New office staff,30,"Write a SUM formula
+Use relative and absolute references
+Fix a #REF! error",New,,,,
+L-2,Phishing awareness,All staff,20,"Spot a phishing email
+Report a suspicious message",,,,,
+L-3,Writing meeting notes,Team leads,120,"Record decisions and owners
+Share notes within a day",New,,,,
+L-4,Giving feedback,New managers,45,"Prepare specific feedback
+Deliver it in private
+Agree on a next step",Ready for review,virtual-doc-l4,1,Approve,
+L-5,Customer service basics,Store staff,30,"Greet customers warmly
+Handle a complaint calmly",Ready for review,virtual-doc-l5,1,Revise,Use examples from a retail store.
+L-6,Using shared drives,All staff,20,"Create a shared drive
+Add members with the right role",Approved,virtual-doc-l6,1,Approve,
+L-7,Project kick-offs,Project managers,60,"Set goals
+Name owners
+Agree on dates
+List risks
+Plan updates
+Record decisions",New,,,,
+L-8,,Finance staff,15,"Submit a claim
+Attach receipts",New,,,,

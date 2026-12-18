@@ -1,0 +1,257 @@
+{
+  "project": "p031",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Drafts are created for valid rows only",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createDrafts",
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 4
+        },
+        {
+          "type": "draft",
+          "to": "ana.silva@example.com",
+          "subject": "Your Pro plan renews on April 1, 2026",
+          "includes": "Hi Ana,\n\nYour Pro plan for Northwind Traders renews on April 1, 2026. Reply to this email if you would like to change plans before then.\n\nThanks,\nMaya from Customer Success"
+        },
+        {
+          "type": "draftCount",
+          "count": 0,
+          "to": "chloe.martin@example"
+        }
+      ],
+      "explain": "Three new drafts plus Dev's old one."
+    },
+    {
+      "id": "t2",
+      "name": "Statuses and IDs are written back",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createDrafts",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Recipients",
+          "range": "F1:G7",
+          "values": [
+            [
+              "Draft Status",
+              "Draft ID"
+            ],
+            [
+              "Draft created 2026-03-16 09:00",
+              "r-0101"
+            ],
+            [
+              "Draft created 2026-03-16 09:00",
+              "r-0102"
+            ],
+            [
+              "Skipped: invalid email address",
+              ""
+            ],
+            [
+              "Draft created 2026-03-10 14:00",
+              "r-0099"
+            ],
+            [
+              "Skipped: Name is empty",
+              ""
+            ],
+            [
+              "Draft created 2026-03-16 09:00",
+              "r-0103"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Created 3 drafts, skipped 3 (1 already drafted). Nothing was sent."
+        }
+      ],
+      "explain": "The record of each row."
+    },
+    {
+      "id": "t3",
+      "name": "Nothing is ever sent",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "previewDrafts",
+        "createDrafts"
+      ],
+      "expect": [
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Draft-first."
+    },
+    {
+      "id": "t4",
+      "name": "Preview does not touch Gmail",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewDrafts",
+      "expect": [
+        {
+          "type": "gmailUnchanged"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Draft Preview",
+          "range": "E1:E7",
+          "values": [
+            [
+              "Problem"
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              "invalid email address"
+            ],
+            [
+              ""
+            ],
+            [
+              "Name is empty"
+            ],
+            [
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "Look before creating."
+    },
+    {
+      "id": "t5",
+      "name": "A second run creates no duplicates",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "createDrafts",
+        "createDrafts"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 4
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t6",
+      "name": "An empty subject stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "createDrafts",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Message Settings: Subject is empty."
+        },
+        {
+          "type": "gmailUnchanged"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: capitals, spaces, duplicates and the limit",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "createDrafts",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "george.li@example.com",
+          "includes": "Hi George,"
+        },
+        {
+          "type": "cell",
+          "sheet": "Recipients",
+          "a1": "F11",
+          "value": "Skipped: invalid email address"
+        },
+        {
+          "type": "cell",
+          "sheet": "Recipients",
+          "a1": "F10",
+          "value": "Skipped: duplicate of row 2"
+        },
+        {
+          "type": "cell",
+          "sheet": "Recipients",
+          "a1": "F12",
+          "value": "Waiting: limit of 5 drafts per run"
+        }
+      ],
+      "explain": "Real data is messy."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupDraftBuilder",
+        "setupDraftBuilder",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Drafts",
+          "items": [
+            "Preview messages→previewDrafts",
+            "Create Gmail drafts→createDrafts"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Recipients",
+          "rows": 4
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Message Settings",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Gmail: drafts appear in Drafts",
+      "kind": "manual",
+      "manual": "Install the script with your own address in the practice rows, run createDrafts, open Gmail → Drafts, check the subject, body and date of one draft, and delete the practice drafts yourself. Do not click Send on practice drafts addressed to anyone else.",
+      "explain": "Drafts can only be checked in real Gmail."
+    }
+  ]
+}

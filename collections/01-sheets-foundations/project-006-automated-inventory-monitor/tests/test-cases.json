@@ -1,0 +1,307 @@
+{
+  "project": "p006",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected Stock Status",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Stock Status",
+          "values": [
+            [
+              "SKU",
+              "Product",
+              "Current Stock",
+              "Days of Cover",
+              "Status",
+              "Reorder Qty"
+            ],
+            [
+              "P-100",
+              "Printer Paper",
+              35,
+              7,
+              "OK",
+              0
+            ],
+            [
+              "P-200",
+              "Toner",
+              3,
+              6,
+              "Reorder",
+              9
+            ],
+            [
+              "P-300",
+              "Pens",
+              40,
+              4,
+              "Reorder",
+              160
+            ],
+            [
+              "P-400",
+              "Staples",
+              0,
+              0,
+              "Out of stock",
+              30
+            ]
+          ]
+        }
+      ],
+      "explain": "Stock, cover, status and reorder quantity."
+    },
+    {
+      "id": "t2",
+      "name": "Execution log counts statuses and skipped movements",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"products\":4,\"reorder\":2,\"outOfStock\":1,\"skippedMovements\":2}"
+        }
+      ],
+      "explain": "Unknown SKU and RETURN are counted."
+    },
+    {
+      "id": "t3",
+      "name": "Status cells are colored",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "format",
+          "sheet": "Stock Status",
+          "a1": "E2",
+          "key": "background",
+          "value": "#d9ead3"
+        },
+        {
+          "type": "format",
+          "sheet": "Stock Status",
+          "a1": "E3",
+          "key": "background",
+          "value": "#fff2cc"
+        },
+        {
+          "type": "format",
+          "sheet": "Stock Status",
+          "a1": "E5",
+          "key": "background",
+          "value": "#f4cccc"
+        }
+      ],
+      "explain": "Green, yellow and red."
+    },
+    {
+      "id": "t4",
+      "name": "A duplicate SKU stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Duplicate SKU in Products: P-200"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Stock Status",
+          "not": true
+        }
+      ],
+      "explain": "Ambiguous master data is not guessed."
+    },
+    {
+      "id": "t5",
+      "name": "Missing Products sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noProducts",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Products sheet not found."
+        }
+      ],
+      "explain": "Missing input."
+    },
+    {
+      "id": "t6",
+      "name": "No movements: stock equals opening stock",
+      "kind": "local",
+      "dataset": "noMoves",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Stock Status",
+          "range": "C1:C5",
+          "values": [
+            [
+              "Current Stock"
+            ],
+            [
+              40
+            ],
+            [
+              6
+            ],
+            [
+              120
+            ],
+            [
+              10
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"products\":4,\"reorder\":0,\"outOfStock\":0,\"skippedMovements\":0}"
+        }
+      ],
+      "explain": "Boundary condition."
+    },
+    {
+      "id": "t7",
+      "name": "Running twice gives the same result and colors",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "updateStockStatus",
+        "updateStockStatus"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Stock Status",
+          "rows": 5
+        },
+        {
+          "type": "format",
+          "sheet": "Stock Status",
+          "a1": "E4",
+          "key": "background",
+          "value": "#fff2cc"
+        }
+      ],
+      "explain": "Repeated execution."
+    },
+    {
+      "id": "t8",
+      "name": "Larger dataset: lower-case types, zero usage, inputs unchanged",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "updateStockStatus",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"products\":8,\"reorder\":3,\"outOfStock\":2,\"skippedMovements\":2}"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Stock Status",
+          "range": "C7:F7",
+          "values": [
+            [
+              20,
+              "",
+              "OK",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Products"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Movements"
+        }
+      ],
+      "explain": "\"in\" is accepted; daily usage 0 gives a blank days of cover."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 5
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Old colors are removed when a status changes",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "updateStockStatus",
+        "updateStockStatus"
+      ],
+      "between": [
+        {
+          "op": "appendRow",
+          "sheet": "Movements",
+          "row": [
+            "2026-03-15",
+            "P-400",
+            "IN",
+            25
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "type": "format",
+          "sheet": "Stock Status",
+          "a1": "E5",
+          "key": "background",
+          "value": "#d9ead3"
+        }
+      ],
+      "explain": "Staples moves from red to green on the second run."
+    },
+    {
+      "id": "t11",
+      "name": "Setup does not overwrite existing sheets",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupInventory",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Products"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t12",
+      "name": "Real Sheets: colors and number formats",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, run updateStockStatus and confirm the Status colors. Type '15 (with an apostrophe) in a Qty cell and confirm it is skipped. Check that dates in Movements are recognized as dates (right-aligned).",
+      "explain": "Rendering and value parsing are platform behavior."
+    }
+  ]
+}

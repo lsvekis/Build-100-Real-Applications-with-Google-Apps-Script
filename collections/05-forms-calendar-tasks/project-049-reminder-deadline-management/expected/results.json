@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Dana's reminder draft",
+    "function": "prepareReminders",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Prepared 3 reminder draft(s) for 4 deadline(s): 1 overdue, 3 due within 7 days. Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of markDeadlinesInCalendar",
+    "function": "markDeadlinesInCalendar",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Calendar markers: 3 created, 1 moved, 1 marked done, 0 unchanged. Nothing was deleted and no invitations were sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

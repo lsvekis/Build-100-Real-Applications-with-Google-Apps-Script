@@ -1,0 +1,155 @@
+{
+  "label": "Sample (two weeks of sales, one cancelled order, one sale this Monday)",
+  "sheets": {
+    "Sales": [
+      [
+        "Date",
+        "Region",
+        "Rep",
+        "Product",
+        "Amount",
+        "Status"
+      ],
+      [
+        "2026-03-02",
+        "East",
+        "Ana",
+        "Widget",
+        1200,
+        "Paid"
+      ],
+      [
+        "2026-03-04",
+        "West",
+        "Ben",
+        "Gadget",
+        800,
+        "Paid"
+      ],
+      [
+        "2026-03-06",
+        "East",
+        "Ana",
+        "Gadget",
+        400,
+        "Paid"
+      ],
+      [
+        "2026-03-08",
+        "North",
+        "Cara",
+        "Widget",
+        600,
+        "Paid"
+      ],
+      [
+        "2026-03-09",
+        "East",
+        "Ana",
+        "Widget",
+        1500,
+        "Paid"
+      ],
+      [
+        "2026-03-10",
+        "West",
+        "Ben",
+        "Widget",
+        900,
+        "Paid"
+      ],
+      [
+        "2026-03-11",
+        "North",
+        "Cara",
+        "Gadget",
+        450.5,
+        "Paid"
+      ],
+      [
+        "2026-03-12",
+        "East",
+        "Dev",
+        "Gadget",
+        700,
+        "Paid"
+      ],
+      [
+        "2026-03-12",
+        "West",
+        "Ben",
+        "Gadget",
+        300,
+        "Cancelled"
+      ],
+      [
+        "2026-03-13",
+        "West",
+        "Ben",
+        "Service",
+        650,
+        "Paid"
+      ],
+      [
+        "2026-03-15",
+        "North",
+        "Cara",
+        "Widget",
+        250,
+        "Paid"
+      ],
+      [
+        "2026-03-16",
+        "East",
+        "Ana",
+        "Widget",
+        999,
+        "Paid"
+      ]
+    ],
+    "Report Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Recipients",
+        "team@northwind.example, manager@northwind.example"
+      ],
+      [
+        "Subject",
+        "Weekly sales — week of {{Week}}"
+      ],
+      [
+        "Greeting",
+        "Hi team,"
+      ],
+      [
+        "Skip Empty Weeks",
+        "Yes"
+      ],
+      [
+        "Week Of",
+        ""
+      ]
+    ],
+    "Report Log": [
+      [
+        "Week",
+        "Draft ID",
+        "Created At",
+        "Total"
+      ],
+      [
+        "2026-03-02",
+        "r-0042",
+        "2026-03-09",
+        3000
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": []
+  }
+}

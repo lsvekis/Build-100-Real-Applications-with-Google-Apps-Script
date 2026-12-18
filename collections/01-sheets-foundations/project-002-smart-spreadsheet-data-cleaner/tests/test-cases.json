@@ -1,0 +1,382 @@
+{
+  "project": "p002",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Sample data produces the expected Clean Data",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Clean Data",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "City",
+              "Phone",
+              "Missing"
+            ],
+            [
+              "Ada Lovelace",
+              "ada@example.com",
+              "London",
+              "555-0101",
+              ""
+            ],
+            [
+              "Grace Hopper",
+              "grace@example.com",
+              "New York",
+              "555-0102",
+              ""
+            ],
+            [
+              "Linus Torvalds",
+              "",
+              "Helsinki",
+              "555-0103",
+              "Email"
+            ],
+            [
+              "Margaret Hamilton",
+              "margaret@example.com",
+              "Boston",
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "Normal input: trimming, casing, blank row removal and the Missing flag."
+    },
+    {
+      "id": "t2",
+      "name": "Cleaning Report counts every change",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Cleaning Report",
+          "values": [
+            [
+              "Metric",
+              "Count"
+            ],
+            [
+              "Rows read",
+              5
+            ],
+            [
+              "Blank rows removed",
+              1
+            ],
+            [
+              "Cells trimmed",
+              4
+            ],
+            [
+              "Cells re-cased",
+              6
+            ],
+            [
+              "Rows with missing values",
+              1
+            ],
+            [
+              "Rows written",
+              4
+            ]
+          ]
+        }
+      ],
+      "explain": "The report must match what the cleaner actually did."
+    },
+    {
+      "id": "t3",
+      "name": "Execution log contains the stats",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "{\"rowsRead\":5,\"blankRows\":1,\"trimmed\":4,\"recased\":6,\"missingRows\":1}"
+        }
+      ],
+      "explain": "A quick check without opening the sheets."
+    },
+    {
+      "id": "t4",
+      "name": "Unexpected values: numbers, spaces-only cells and padded headers",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Clean Data",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "City",
+              "Phone",
+              "Missing"
+            ],
+            [
+              12345,
+              "x@y.com",
+              "Paris",
+              "",
+              ""
+            ],
+            [
+              "Bob",
+              "",
+              "Rome",
+              "",
+              "Email"
+            ],
+            [
+              "Cy Young",
+              "cy@example.com",
+              "",
+              5550199,
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "{\"rowsRead\":4,\"blankRows\":1,\"trimmed\":2,\"recased\":4,\"missingRows\":1}"
+        }
+      ],
+      "explain": "Numbers pass through, a spaces-only email becomes empty and is flagged, a padded header still matches."
+    },
+    {
+      "id": "t5",
+      "name": "Missing Raw Data sheet stops with a clear error",
+      "kind": "local",
+      "dataset": "noRaw",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Raw Data sheet not found."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Clean Data",
+          "not": true
+        }
+      ],
+      "explain": "Missing input must fail early and create nothing."
+    },
+    {
+      "id": "t6",
+      "name": "Headers only gives an empty clean table",
+      "kind": "local",
+      "dataset": "headersOnly",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Clean Data",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "City",
+              "Phone",
+              "Missing"
+            ]
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Cleaning Report",
+          "a1": "B2",
+          "value": 0
+        }
+      ],
+      "explain": "Boundary condition: no records."
+    },
+    {
+      "id": "t7",
+      "name": "Raw Data is never modified (larger dataset)",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "cleanData",
+      "expect": [
+        {
+          "type": "unchanged",
+          "sheet": "Raw Data"
+        },
+        {
+          "type": "cell",
+          "sheet": "Cleaning Report",
+          "a1": "B3",
+          "value": 2
+        },
+        {
+          "type": "cell",
+          "sheet": "Cleaning Report",
+          "a1": "B7",
+          "value": 10
+        }
+      ],
+      "explain": "12 rows, 2 blank, 10 written; the source is preserved."
+    },
+    {
+      "id": "t8",
+      "name": "Running twice gives the same output",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "cleanData",
+        "cleanData"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Clean Data",
+          "rows": 5
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Cleaning Report",
+          "values": [
+            [
+              "Metric",
+              "Count"
+            ],
+            [
+              "Rows read",
+              5
+            ],
+            [
+              "Blank rows removed",
+              1
+            ],
+            [
+              "Cells trimmed",
+              4
+            ],
+            [
+              "Cells re-cased",
+              6
+            ],
+            [
+              "Rows with missing values",
+              1
+            ],
+            [
+              "Rows written",
+              4
+            ]
+          ]
+        }
+      ],
+      "explain": "Repeated execution is safe."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 5
+        }
+      ],
+      "explain": "Unit tests for cleanRows()."
+    },
+    {
+      "id": "t10",
+      "name": "Setup does not overwrite an existing Raw Data sheet",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setupRawData",
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Raw Data"
+        }
+      ],
+      "explain": "Setup functions must detect existing resources."
+    },
+    {
+      "id": "t11",
+      "name": "Setup then clean produces the expected result",
+      "kind": "local",
+      "dataset": "noRaw",
+      "runs": [
+        "setupRawData",
+        "cleanData"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Clean Data",
+          "values": [
+            [
+              "Name",
+              "Email",
+              "City",
+              "Phone",
+              "Missing"
+            ],
+            [
+              "Ada Lovelace",
+              "ada@example.com",
+              "London",
+              "555-0101",
+              ""
+            ],
+            [
+              "Grace Hopper",
+              "grace@example.com",
+              "New York",
+              "555-0102",
+              ""
+            ],
+            [
+              "Linus Torvalds",
+              "",
+              "Helsinki",
+              "555-0103",
+              "Email"
+            ],
+            [
+              "Margaret Hamilton",
+              "margaret@example.com",
+              "Boston",
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "explain": "The setup data is the same messy sample."
+    },
+    {
+      "id": "t12",
+      "name": "Real Apps Script: authorization and outputs",
+      "kind": "manual",
+      "manual": "In a real Google Sheet, paste the sample CSV into Raw Data (or run setupRawData), run cleanData, accept the authorization prompt and confirm Clean Data and the Cleaning Report match the expected tables. Check that pasted cells such as 555-0101 were not converted to dates or numbers by Sheets.",
+      "explain": "Platform behavior, including how Sheets parses pasted text, cannot be verified by the simulator."
+    }
+  ]
+}

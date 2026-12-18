@@ -1,0 +1,67 @@
+[
+  {
+    "label": "Validation Report after checkEndpoints",
+    "function": "checkEndpoints",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Checked 4 endpoint(s): 2 passed, 2 failed (3 problem(s))."
+    ],
+    "sheet": "Validation Report",
+    "values": [
+      [
+        "Endpoint",
+        "Result",
+        "HTTP",
+        "Records",
+        "Problems",
+        "Details"
+      ],
+      [
+        "Users",
+        "Passed",
+        200,
+        5,
+        0,
+        ""
+      ],
+      [
+        "Todos",
+        "Passed",
+        200,
+        8,
+        0,
+        ""
+      ],
+      [
+        "Orders",
+        "Failed",
+        200,
+        3,
+        2,
+        "Record 2: total is missing; Record 3: total should be number but is text"
+      ],
+      [
+        "Inventory",
+        "Failed",
+        500,
+        "",
+        1,
+        "HTTP 500"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of checkEndpoints",
+    "function": "checkEndpoints",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Checked 4 endpoint(s): 2 passed, 2 failed (3 problem(s))."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

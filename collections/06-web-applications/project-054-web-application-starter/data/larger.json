@@ -1,0 +1,84 @@
+{
+  "label": "Larger (spaces, an empty row, a session without a name, a text date)",
+  "sheets": {
+    "Schedule": [
+      [
+        "Date",
+        "Time",
+        "Session",
+        "Room",
+        "Host"
+      ],
+      [
+        "2026-03-12",
+        "'14:00",
+        "Planning kickoff",
+        "Room 1",
+        "Ana"
+      ],
+      [
+        "2026-03-17",
+        "'10:00",
+        "Design review",
+        "Room 2",
+        "Ben"
+      ],
+      [
+        "2026-03-16",
+        "'15:30",
+        "Weekly stand-up",
+        "Room 1",
+        "Keiko"
+      ],
+      [
+        "2026-03-24",
+        "'09:30",
+        "Customer interviews",
+        "Online",
+        "Ana"
+      ],
+      [
+        "2026-03-19",
+        "'13:00",
+        "Accessibility workshop",
+        "",
+        "Dana"
+      ],
+      [
+        "2026-03-17",
+        "'09:00",
+        " Coffee with new starters ",
+        "Kitchen",
+        "Ben"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "2026-03-20",
+        "'11:00",
+        "",
+        "Room 2",
+        "Ana"
+      ],
+      [
+        "next week",
+        "'10:00",
+        "Retrospective",
+        "Room 1",
+        "Keiko"
+      ],
+      [
+        "2026-04-02",
+        "'16:00",
+        "Quarterly review",
+        "Room 3",
+        "Dana"
+      ]
+    ]
+  }
+}

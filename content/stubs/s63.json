@@ -1,0 +1,6 @@
+{"title": "Project 63 — Public Weather Data Dashboard", "stubs": {
+"forecastUrl": "  // Step 2: WEATHER.api + \"?\" + latitude, longitude, daily (joined with commas), timezone and forecast_days, each value encoded.\n  return WEATHER.api;",
+"forecastRows": "  // Step 3: check data.daily.time is a list; one row per day: name, date, high, low, rain, describeCode(code), alertFor(high, rain).\n  return [];",
+"describeCode": "  // Step 4: WMO codes in words (0 Clear sky, 3 Overcast, 63 Rain …); unknown codes as \"Code N\".\n  return \"Code \" + code;",
+"alertFor": "  // Step 4: \"Heavy rain\" at WEATHER.rainAlertMm or more, \"Heat\" at WEATHER.heatAlertC or more, joined with \", \".\n  return \"\";"
+}}

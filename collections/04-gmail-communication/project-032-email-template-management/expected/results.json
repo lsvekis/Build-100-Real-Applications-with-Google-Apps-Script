@@ -1,0 +1,151 @@
+[
+  {
+    "label": "Template Audit",
+    "function": "auditTemplates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Audited 6 templates: 2 ready, 4 not ready."
+    ],
+    "sheet": "Template Audit",
+    "values": [
+      [
+        "Template",
+        "Category",
+        "Status",
+        "Variables",
+        "Issues",
+        "Ready"
+      ],
+      [
+        "Welcome",
+        "Onboarding",
+        "Active",
+        "first_name, plan, company, agent",
+        "",
+        "Yes"
+      ],
+      [
+        "Renewal reminder",
+        "Billing",
+        "Active",
+        "plan, renewal_date, first_name, company, agent",
+        "",
+        "Yes"
+      ],
+      [
+        "Late payment",
+        "Billing",
+        "Active",
+        "company, first_name, amount_due, plan, agent",
+        "unknown variable {{amount_due}}",
+        "No"
+      ],
+      [
+        "Spring promo",
+        "Marketing",
+        "Retired",
+        "first_name",
+        "unbalanced braces",
+        "No"
+      ],
+      [
+        "Feedback request",
+        "Support",
+        "Active",
+        "first_name, agent",
+        "Subject is empty",
+        "No"
+      ],
+      [
+        "welcome",
+        "Onboarding",
+        "Active",
+        "first_name",
+        "duplicate name of row 2",
+        "No"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Template Preview",
+    "function": "previewTemplate",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Preview of Renewal reminder for ben@lakeside.example · ready. No draft was created."
+    ],
+    "sheet": "Template Preview",
+    "values": [
+      [
+        "Field",
+        "Value"
+      ],
+      [
+        "Template",
+        "Renewal reminder"
+      ],
+      [
+        "To",
+        "ben@lakeside.example"
+      ],
+      [
+        "Subject",
+        "Your Basic plan renews on April 15, 2026"
+      ],
+      [
+        "Body",
+        "Hi Ben,\n\nYour Basic plan for your team renews on April 15, 2026. Reply if you would like to change plans first.\n\nMaya, Customer Success"
+      ],
+      [
+        "Defaults used",
+        "company"
+      ],
+      [
+        "Issues",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Template Log after createTemplateDraft",
+    "function": "createTemplateDraft",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Draft r-0101 created from Renewal reminder for ben@lakeside.example. Nothing was sent."
+    ],
+    "sheet": "Template Log",
+    "values": [
+      [
+        "Time",
+        "Template",
+        "To",
+        "Subject",
+        "Draft ID"
+      ],
+      [
+        "2026-03-16 09:00",
+        "Renewal reminder",
+        "ben@lakeside.example",
+        "Your Basic plan renews on April 15, 2026",
+        "r-0101"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of auditTemplates",
+    "function": "auditTemplates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Audited 6 templates: 2 ready, 4 not ready."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

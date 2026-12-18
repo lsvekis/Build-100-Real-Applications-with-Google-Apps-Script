@@ -1,0 +1,5 @@
+{"title": "Project 99 — Complete AI-Powered Google Workspace Application", "stubs": {
+"analyze": "  // Step 2: under a script lock, find the item; return the stored result if it is Needs review, Check… or Approved; otherwise ask Gemini with the feedback fenced as data and triageSchema(); write Failed or Waiting when there is no answer; check the reply with replyProblems_ (Check: … or Needs review), write the fields, add an Audit Log row and return resultOf_.\n  throw new Error(\"analyze is not built yet.\");",
+"replyProblems_": "  // Step 3: for each banned phrase in the policy (case-insensitive, at the start of a word) add: the reply mentions <phrase> (<reason>); add one problem if the reply contains an email address or phone number. Return the list.\n  return [];",
+"approve": "  // Step 4: only reviewers; the reply must be 20 to 800 characters and pass replyProblems_ (throw otherwise); under a lock, an Approved item is returned as it is, an item without a draft is refused; write Approved, the reply and the approver, audit and return resultOf_.\n  throw new Error(\"approve is not built yet.\");"
+}}

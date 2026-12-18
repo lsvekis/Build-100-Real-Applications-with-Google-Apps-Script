@@ -1,0 +1,5 @@
+Category,Required
+Letters,Name; Date
+Invoices,Client; ITEMS; Total
+Proposals,Client; SERVICES; PRICING
+Certificates,Name; Course

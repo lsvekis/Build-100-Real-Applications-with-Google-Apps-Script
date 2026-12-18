@@ -1,0 +1,605 @@
+{
+  "project": "p082",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "New requests are checked and routed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "reviewNew",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Requests",
+          "values": [
+            [
+              "ID",
+              "Submitted",
+              "Requester",
+              "Item",
+              "Supplier",
+              "Amount",
+              "Cost Center",
+              "Status",
+              "Approver",
+              "Decision",
+              "Approver Draft",
+              "Requester Draft"
+            ],
+            [
+              "PR-1001",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "ana.silva@example.com",
+              "Standing desk",
+              "Deskworks",
+              420,
+              "OPS",
+              "Awaiting approval",
+              "lead@example.com",
+              "",
+              "r-0101",
+              ""
+            ],
+            [
+              "PR-1002",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "ben.okafor@example.com",
+              "Conference booth",
+              "Expo Partners",
+              2400,
+              "MKT",
+              "Awaiting approval",
+              "finance@example.com",
+              "",
+              "r-0102",
+              ""
+            ],
+            [
+              "PR-1003",
+              {
+                "__date": "2026-03-15T13:00:00.000Z"
+              },
+              "keiko.sato@example.com",
+              "Laptop",
+              "TechSource",
+              "1,250",
+              "IT",
+              "Fix: amount is not a number",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "PR-1004",
+              {
+                "__date": "2026-03-10T13:00:00.000Z"
+              },
+              "luis.ortega@example.com",
+              "Annual software licences",
+              "CloudSoft",
+              6000,
+              "IT",
+              "Awaiting approval",
+              "director@example.com",
+              "Approved",
+              "r-0040",
+              ""
+            ],
+            [
+              "PR-1005",
+              {
+                "__date": "2026-03-11T13:00:00.000Z"
+              },
+              "maya.chen@example.com",
+              "Trade show travel",
+              "Skyways",
+              1500,
+              "MKT",
+              "Awaiting approval",
+              "finance@example.com",
+              "Approved",
+              "r-0041",
+              ""
+            ],
+            [
+              "PR-1006",
+              {
+                "__date": "2026-03-12T13:00:00.000Z"
+              },
+              "dev.patel@example.com",
+              "Printer toner",
+              "Inkline",
+              180,
+              "OPS",
+              "Awaiting approval",
+              "lead@example.com",
+              "Rejected",
+              "r-0042",
+              ""
+            ],
+            [
+              "PR-1007",
+              {
+                "__date": "2026-03-09T13:00:00.000Z"
+              },
+              "lena.fischer@example.com",
+              "Team offsite venue",
+              "Lakeside Lodge",
+              3200,
+              "OPS",
+              "Awaiting approval",
+              "finance@example.com",
+              "",
+              "r-0043",
+              ""
+            ],
+            [
+              "PR-1008",
+              {
+                "__date": "2026-03-14T13:00:00.000Z"
+              },
+              "tom.reid@example.com",
+              "Projector",
+              "AV Hub",
+              900,
+              "OPS",
+              "Awaiting approval",
+              "finance@example.com",
+              "",
+              "r-0044",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Audit Log",
+          "values": [
+            [
+              "Time",
+              "Request ID",
+              "Event",
+              "Detail"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "PR-1001",
+              "Sent for approval",
+              "approver lead@example.com (draft, not sent)"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "PR-1002",
+              "Sent for approval",
+              "approver finance@example.com (draft, not sent)"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Reviewed 3 new request(s): 2 awaiting approval, 1 to fix. Approval requests are drafts; nothing was sent."
+        },
+        {
+          "type": "draftCount",
+          "count": 2
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Two routed, one to fix."
+    },
+    {
+      "id": "t2",
+      "name": "Decisions commit the budget",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "processDecisions",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Requests",
+          "values": [
+            [
+              "ID",
+              "Submitted",
+              "Requester",
+              "Item",
+              "Supplier",
+              "Amount",
+              "Cost Center",
+              "Status",
+              "Approver",
+              "Decision",
+              "Approver Draft",
+              "Requester Draft"
+            ],
+            [
+              "PR-1001",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "ana.silva@example.com",
+              "Standing desk",
+              "Deskworks",
+              420,
+              "OPS",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "PR-1002",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "ben.okafor@example.com",
+              "Conference booth",
+              "Expo Partners",
+              2400,
+              "MKT",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "PR-1003",
+              {
+                "__date": "2026-03-15T13:00:00.000Z"
+              },
+              "keiko.sato@example.com",
+              "Laptop",
+              "TechSource",
+              "1,250",
+              "IT",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "PR-1004",
+              {
+                "__date": "2026-03-10T13:00:00.000Z"
+              },
+              "luis.ortega@example.com",
+              "Annual software licences",
+              "CloudSoft",
+              6000,
+              "IT",
+              "On hold: over budget ($1,000.00 left in IT)",
+              "director@example.com",
+              "Approved",
+              "r-0040",
+              ""
+            ],
+            [
+              "PR-1005",
+              {
+                "__date": "2026-03-11T13:00:00.000Z"
+              },
+              "maya.chen@example.com",
+              "Trade show travel",
+              "Skyways",
+              1500,
+              "MKT",
+              "Approved",
+              "finance@example.com",
+              "Approved",
+              "r-0041",
+              "r-0101"
+            ],
+            [
+              "PR-1006",
+              {
+                "__date": "2026-03-12T13:00:00.000Z"
+              },
+              "dev.patel@example.com",
+              "Printer toner",
+              "Inkline",
+              180,
+              "OPS",
+              "Rejected",
+              "lead@example.com",
+              "Rejected",
+              "r-0042",
+              "r-0102"
+            ],
+            [
+              "PR-1007",
+              {
+                "__date": "2026-03-09T13:00:00.000Z"
+              },
+              "lena.fischer@example.com",
+              "Team offsite venue",
+              "Lakeside Lodge",
+              3200,
+              "OPS",
+              "Awaiting approval",
+              "finance@example.com",
+              "",
+              "r-0043",
+              ""
+            ],
+            [
+              "PR-1008",
+              {
+                "__date": "2026-03-14T13:00:00.000Z"
+              },
+              "tom.reid@example.com",
+              "Projector",
+              "AV Hub",
+              900,
+              "OPS",
+              "Awaiting approval",
+              "finance@example.com",
+              "",
+              "r-0044",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Budget",
+          "values": [
+            [
+              "Cost Center",
+              "Budget",
+              "Committed"
+            ],
+            [
+              "MKT",
+              10000,
+              9700
+            ],
+            [
+              "OPS",
+              20000,
+              4500
+            ],
+            [
+              "IT",
+              15000,
+              14000
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Audit Log",
+          "values": [
+            [
+              "Time",
+              "Request ID",
+              "Event",
+              "Detail"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "PR-1005",
+              "Approved",
+              "$1,500.00 committed to MKT"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "PR-1006",
+              "Rejected",
+              "by lead@example.com"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Decisions: 1 approved, 1 rejected, 1 on hold, 0 unclear. Nothing was ordered or sent."
+        },
+        {
+          "type": "draft",
+          "to": "maya.chen@example.com",
+          "subject": "Purchase request PR-1005: approved"
+        }
+      ],
+      "explain": "Approved, rejected, on hold."
+    },
+    {
+      "id": "t3",
+      "name": "A second run commits nothing more",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "processDecisions",
+        "processDecisions"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Decisions: 0 approved, 0 rejected, 1 on hold, 0 unclear. Nothing was ordered or sent."
+        },
+        {
+          "type": "cell",
+          "sheet": "Budget",
+          "a1": "C2",
+          "value": 9700
+        },
+        {
+          "type": "draftCount",
+          "count": 2
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H6",
+          "value": "Approved"
+        }
+      ],
+      "explain": "Final states are skipped."
+    },
+    {
+      "id": "t4",
+      "name": "One reminder per approver per day",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "remindApprovers",
+        "remindApprovers"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Reminders: 0 draft(s) for 1 approver(s) with requests older than 3 days. Nothing was sent."
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "prop",
+          "key": "reminded:finance@example.com",
+          "value": "2026-03-16"
+        }
+      ],
+      "explain": "The marker in Script Properties."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: every kind of problem",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "reviewNew",
+        "processDecisions"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Decisions: 2 approved, 1 rejected, 1 on hold, 1 unclear. Nothing was ordered or sent."
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H10",
+          "value": "Fix: unknown cost center HR"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H11",
+          "value": "Fix: amount must be more than 0"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H12",
+          "value": "Approved"
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H13",
+          "value": "Check decision: write Approved or Rejected"
+        }
+      ],
+      "explain": "\" approved \" counts; Maybe does not."
+    },
+    {
+      "id": "t6",
+      "name": "No rule, no approver",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "reviewNew",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "H3",
+          "value": "Fix: no approver rule covers $7,200.00"
+        },
+        {
+          "type": "log",
+          "equals": "Reviewed 3 new request(s): 1 awaiting approval, 2 to fix. Approval requests are drafts; nothing was sent."
+        }
+      ],
+      "explain": "A missing rule is reported, not guessed."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without side effects."
+    },
+    {
+      "id": "t8",
+      "name": "Setup, menu and one trigger",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupPurchasing",
+        "onOpen",
+        "installReminderTrigger",
+        "installReminderTrigger"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Purchasing",
+          "items": [
+            "Review new requests→reviewNew",
+            "Process decisions→processDecisions",
+            "Prepare reminders→remindApprovers",
+            "Install daily reminders→installReminderTrigger"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Requests",
+          "a1": "A2",
+          "value": "PR-1"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Budget"
+        },
+        {
+          "type": "triggerCount",
+          "fn": "remindApprovers",
+          "count": 1
+        }
+      ],
+      "explain": "Installing twice still leaves one trigger."
+    },
+    {
+      "id": "t9",
+      "name": "The real workflow",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupPurchasing (every approver is you). Review new requests: an approval draft appears in Gmail Drafts. Write Approved in Decision and process decisions: Budget Committed grows once, a draft to you appears, Sent stays empty. Process again: nothing changes. Install daily reminders and check Triggers in the editor shows one.",
+      "explain": "Checked with real Gmail and triggers."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "label": "Sample data (4 sales)",
+  "sheets": {
+    "Sales": [
+      [
+        "Product",
+        "Region",
+        "Sales"
+      ],
+      [
+        "Laptop",
+        "East",
+        1200
+      ],
+      [
+        "Monitor",
+        "West",
+        450
+      ],
+      [
+        "Keyboard",
+        "East",
+        150
+      ],
+      [
+        "Headset",
+        "West",
+        200
+      ]
+    ]
+  }
+}

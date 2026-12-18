@@ -1,0 +1,77 @@
+[
+  {
+    "label": "Page Report after inspectPages",
+    "function": "inspectPages",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Inspected 3 page(s), skipped 1 (robots.txt), 4 issue(s) found."
+    ],
+    "sheet": "Page Report",
+    "values": [
+      [
+        "URL",
+        "Status",
+        "Title",
+        "Title length",
+        "Description length",
+        "Canonical",
+        "H1 count",
+        "Issues"
+      ],
+      [
+        "https://www.example.com/",
+        "OK 200",
+        "Northwind Studio & Friends",
+        26,
+        98,
+        "https://www.example.com/",
+        1,
+        ""
+      ],
+      [
+        "https://www.example.com/about",
+        "OK 200",
+        "About Northwind Studio",
+        22,
+        0,
+        "https://www.example.com/about",
+        2,
+        "No meta description; 2 H1 headings"
+      ],
+      [
+        "https://www.example.com/private/report",
+        "Skipped (robots.txt)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "https://shop.example.org/products",
+        "OK 200",
+        "Shop all products - Tailspin Toys outlet store - free shipping on orders over $50",
+        81,
+        77,
+        "",
+        0,
+        "Title longer than 60 characters; No H1 heading"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of inspectPages",
+    "function": "inspectPages",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Inspected 3 page(s), skipped 1 (robots.txt), 4 issue(s) found."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

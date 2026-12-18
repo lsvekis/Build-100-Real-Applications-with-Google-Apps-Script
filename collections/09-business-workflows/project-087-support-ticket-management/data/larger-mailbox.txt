@@ -1,0 +1,96 @@
+=== Thread th-1001 · labels: support
+From: Farah Haddad <farah@cedar.example>
+To: support@northwind.example
+Date: 2026-03-13 14:00 UTC
+Subject: Refund for order 881
+
+Please refund order 881, it arrived damaged.
+
+=== Thread th-1002 · labels: support
+From: George Li <george@lilogistics.example>
+To: support@northwind.example
+Date: 2026-03-15 18:00 UTC
+Subject: App error after update
+
+The app shows an error after the update.
+
+=== Thread th-1003 · labels: support
+From: Ivy Chan <ivy@chan.example>
+To: support@northwind.example
+Date: 2026-03-12 15:00 UTC
+Subject: Password reset link expired
+
+My reset link expired.
+
+=== Thread th-1004 · labels: support
+From: Nora Diaz <nora@diaz.example>
+To: support@northwind.example
+Date: 2026-03-16 07:30 UTC
+Subject: Booking site down for EU customers
+
+Customers in Spain see a blank page.
+
+=== Thread th-a · labels: support
+From: Ana Silva <ana@birch.example>
+To: support@northwind.example
+Date: 2026-03-16 12:10 UTC
+Subject: Invoice 4410 charged twice
+
+Hello, our card was charged twice for invoice 4410. Can you check?
+
+=== Thread th-b · labels: support
+From: Ben Okafor <ben@lakeside.example>
+To: support@northwind.example
+Date: 2026-03-16 11:45 UTC
+Subject: URGENT: checkout is down
+
+Since 7am every order ends with an error at checkout.
+
+=== Thread th-c · labels: support
+From: Keiko Sato <keiko@sato.example>
+To: support@northwind.example
+Date: 2026-03-15 21:00 UTC
+Subject: Cannot change my password
+
+The password page does not accept my new password.
+
+=== Thread th-d · labels: support
+From: Luis Ortega <luis@ortega.example>
+To: support@northwind.example
+Date: 2026-03-14 16:20 UTC
+Subject: Do you ship to Iceland?
+
+We would like to order for our office in Reykjavik.
+
+=== Thread th-e · labels: support
+From: Cedar Co <noreply@cedar.example>
+To: support@northwind.example
+Date: 2026-03-16 12:30 UTC
+Subject: Automatic reply: Out of office
+
+I am away until Monday.
+
+=== Thread th-z · labels: support
+From: Raj Patel <raj@patel.example>
+To: support@northwind.example
+Date: 2026-02-20 16:00 UTC
+Subject: Old question about invoices
+
+From last month.
+
+=== Thread th-f · labels: support
+From: Dev Patel <dev@patelfoods.example>
+To: support@northwind.example
+Date: 2026-03-16 10:00 UTC
+Subject: Contract renewal terms
+
+Can we change the contract renewal date?
+
+=== Thread th-g · labels: support
+From: Mail Delivery Subsystem <mailer-daemon@googlemail.example>
+To: support@northwind.example
+Date: 2026-03-16 09:00 UTC
+Subject: Delivery Status Notification (Failure)
+
+Address not found.
+

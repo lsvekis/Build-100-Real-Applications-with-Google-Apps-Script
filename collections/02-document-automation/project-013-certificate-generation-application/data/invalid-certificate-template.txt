@@ -1,0 +1,8 @@
+Certificate of Completion
+This certifies that
+{{Name}}
+has successfully completed
+{{Course}}
+({{Hours}} hours) on {{Completed On}}
+Instructor: {{Instructor}}
+Certificate ID: {{Certificate ID}}

@@ -1,0 +1,301 @@
+{
+  "project": "p027",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview is rebuilt",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewArchive",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Archive Preview",
+          "values": [
+            [
+              "File",
+              "Folder",
+              "Modified",
+              "Age (Days)",
+              "Rule",
+              "Archive To",
+              "Approve",
+              "Status",
+              "File ID"
+            ],
+            [
+              "Northwind contract 2023.pdf",
+              "Projects / Contracts",
+              {
+                "__date": "2023-05-10T15:00:00Z"
+              },
+              1040,
+              "Old contracts",
+              "Contracts / 2023",
+              "Yes",
+              "Proposed",
+              "virtual-file-nwc"
+            ],
+            [
+              "Old logo.png",
+              "Projects / Active",
+              {
+                "__date": "2023-11-20T15:00:00Z"
+              },
+              846,
+              "Anything untouched for two years",
+              "Untouched / 2023",
+              "",
+              "Proposed",
+              "virtual-file-logo"
+            ],
+            [
+              "Contract template",
+              "Projects / Contracts",
+              {
+                "__date": "2024-01-10T15:00:00Z"
+              },
+              795,
+              "Anything untouched for two years",
+              "Untouched / 2024",
+              "",
+              "Protected (starred)",
+              "virtual-file-tpl"
+            ],
+            [
+              "Weekly report 2025-06-02.pdf",
+              "Projects / Reports",
+              {
+                "__date": "2025-06-02T15:00:00Z"
+              },
+              286,
+              "Old reports",
+              "Reports / 2025",
+              "Yes",
+              "Proposed",
+              "virtual-file-wk"
+            ]
+          ]
+        }
+      ],
+      "explain": "Matches, targets, protection, kept approvals."
+    },
+    {
+      "id": "t2",
+      "name": "Previewing never changes Drive",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewArchive",
+      "expect": [
+        {
+          "type": "driveUnchanged"
+        },
+        {
+          "type": "log",
+          "equals": "Proposed 3 files for the archive, 1 protected by a star. Drive was not changed."
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t3",
+      "name": "Only approved, unchanged files are archived",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedArchive",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Archive Preview",
+          "range": "H1:H6",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Archived 2026-03-16 09:00"
+            ],
+            [
+              "Proposed"
+            ],
+            [
+              "Protected (starred)"
+            ],
+            [
+              "Archived 2026-03-16 09:00"
+            ],
+            [
+              "Skipped: changed since the preview"
+            ]
+          ]
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-wk",
+          "folder": "Projects / Archive / Reports / 2025"
+        },
+        {
+          "type": "fileIn",
+          "id": "virtual-file-logo",
+          "folder": "Projects / Active"
+        }
+      ],
+      "explain": "Approval plus a change check."
+    },
+    {
+      "id": "t4",
+      "name": "Moves are logged and nothing is trashed",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedArchive",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Archive Log",
+          "values": [
+            [
+              "Time",
+              "File ID",
+              "File",
+              "From Folder",
+              "Archived To",
+              "Rule"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-nwc",
+              "Northwind contract 2023.pdf",
+              "Projects / Contracts",
+              "Archive / Contracts / 2023",
+              "Old contracts"
+            ],
+            [
+              "2026-03-16 09:00",
+              "virtual-file-wk",
+              "Weekly report 2025-06-02.pdf",
+              "Projects / Reports",
+              "Archive / Reports / 2025",
+              "Old reports"
+            ]
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "state.drive.items.every(i => !i.trashed)",
+          "expected": "no file in the trash"
+        }
+      ],
+      "explain": "Reversible."
+    },
+    {
+      "id": "t5",
+      "name": "An invalid rule stops the preview",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewArchive",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Archive Rules row 3: Not Modified For (Days) must be a positive number."
+        }
+      ],
+      "explain": "Fail fast with the row."
+    },
+    {
+      "id": "t6",
+      "name": "Archiving twice moves nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "applyApprovedArchive",
+        "applyApprovedArchive"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Archived 0, skipped 0, waiting for approval 1. Nothing was deleted."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Archive Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Closed rows stay closed."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: subfolders, look-alike folders, images",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "previewArchive",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Archive Preview').some(r => r[0] === 'Signed Northwind 2022.pdf' && r[4] === 'Old contracts' && r[5] === 'Contracts / 2022')",
+          "expected": "subfolder of Contracts matched"
+        },
+        {
+          "type": "js",
+          "expr": "!vals('Archive Preview').some(r => r[0] === 'Draft contract.pdf')",
+          "expected": "Contracts 2023 is not Contracts"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Archive Preview').some(r => r[0] === 'Team photo 2023.jpg' && r[5] === 'Untouched / 2023')",
+          "expected": "photo matched by the general rule"
+        }
+      ],
+      "explain": "Edge cases of the rules."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t9",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupArchive",
+        "setupArchive"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Archive Practice / Contracts",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Archive Rules",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t10",
+      "name": "Real Drive: a starred file stays",
+      "kind": "manual",
+      "manual": "Install the script, run setupArchive, set every rule to 0 days, star Weekly report.txt and run previewArchive. Confirm the report is Protected (starred), approve the contract, run applyApprovedArchive and check the Archive folder in Drive.",
+      "explain": "Stars and real moves can only be checked in Drive."
+    }
+  ]
+}

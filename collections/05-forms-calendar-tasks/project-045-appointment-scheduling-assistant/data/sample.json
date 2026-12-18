@@ -1,0 +1,188 @@
+{
+  "label": "Sample (7 events, 6 requests, 1 already proposed)",
+  "sheets": {
+    "Scheduling Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Calendar ID",
+        "learner@example.com"
+      ],
+      [
+        "Day Start",
+        "09:00"
+      ],
+      [
+        "Day End",
+        "17:00"
+      ],
+      [
+        "Slot Minutes",
+        30
+      ],
+      [
+        "Buffer Minutes",
+        15
+      ],
+      [
+        "Days Ahead",
+        5
+      ],
+      [
+        "Working Days",
+        "Mon, Tue, Wed, Thu, Fri"
+      ]
+    ],
+    "Appointment Requests": [
+      [
+        "Request ID",
+        "Name",
+        "Email",
+        "Minutes",
+        "Earliest",
+        "Latest",
+        "Preferred",
+        "Status",
+        "Option 1",
+        "Option 2",
+        "Option 3",
+        "Notes"
+      ],
+      [
+        "R-101",
+        "Keiko Sato",
+        "keiko@sato.example",
+        30,
+        "2026-03-17",
+        "2026-03-20",
+        "Any",
+        "Proposed",
+        {
+          "__date": "2026-03-17T14:30:00.000Z"
+        },
+        {
+          "__date": "2026-03-19T20:30:00.000Z"
+        },
+        "",
+        ""
+      ],
+      [
+        "R-102",
+        "Dana Kim",
+        "dana.kim@example.com",
+        45,
+        "2026-03-17",
+        "2026-03-20",
+        "Any",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-103",
+        "Luis Ortega",
+        "luis.ortega@example.org",
+        60,
+        "2026-03-17",
+        "2026-03-20",
+        "Morning",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-104",
+        "Priya Nair",
+        "priya.nair@example.com",
+        90,
+        "2026-03-19",
+        "2026-03-20",
+        "Afternoon",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-105",
+        "Omar Haddad",
+        "omar@cedar.example",
+        30,
+        "2026-03-18",
+        "2026-03-18",
+        "Any",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-106",
+        "Ivan Petrov",
+        "ivan@example.com",
+        300,
+        "2026-03-17",
+        "2026-03-20",
+        "Any",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "calendar": {
+    "calendars": [
+      {
+        "id": "learner@example.com",
+        "name": "Learner",
+        "owned": true,
+        "events": [
+          {
+            "title": "Team stand-up",
+            "start": "2026-03-17 09:00",
+            "end": "2026-03-17 10:00"
+          },
+          {
+            "title": "Client review",
+            "start": "2026-03-17 13:00",
+            "end": "2026-03-17 14:30"
+          },
+          {
+            "title": "Spring Product Workshop",
+            "date": "2026-03-18"
+          },
+          {
+            "title": "Budget planning",
+            "start": "2026-03-19 09:30",
+            "end": "2026-03-19 11:30"
+          },
+          {
+            "title": "1:1 with Sam",
+            "start": "2026-03-19 15:00",
+            "end": "2026-03-19 16:00"
+          },
+          {
+            "title": "Lunch and learn",
+            "start": "2026-03-20 12:00",
+            "end": "2026-03-20 13:00"
+          },
+          {
+            "title": "Quarter close",
+            "start": "2026-03-20 14:00",
+            "end": "2026-03-20 17:00"
+          }
+        ]
+      }
+    ]
+  }
+}

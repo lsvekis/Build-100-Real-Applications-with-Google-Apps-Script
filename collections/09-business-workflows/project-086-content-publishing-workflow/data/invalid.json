@@ -1,0 +1,240 @@
+{
+  "label": "Invalid (Settings points to a template that no longer exists)",
+  "sheets": {
+    "Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Drafts Folder ID",
+        "folder-drafts"
+      ],
+      [
+        "Template Doc ID",
+        "doc-old-template"
+      ],
+      [
+        "Reviewer Email",
+        "editor@northwind.example"
+      ],
+      [
+        "Announce To",
+        "newsletter@northwind.example"
+      ],
+      [
+        "Minimum words",
+        50
+      ]
+    ],
+    "Content": [
+      [
+        "ID",
+        "Title",
+        "Author",
+        "Author Email",
+        "Stage",
+        "Ready",
+        "Doc ID",
+        "Decision",
+        "Comments",
+        "Published URL",
+        "Note"
+      ],
+      [
+        "C-201",
+        "Spring product guide",
+        "Ana Silva",
+        "ana@northwind.example",
+        "Idea",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-202",
+        "Five ways to cut shipping costs",
+        "Ben Okafor",
+        "ben@northwind.example",
+        "Accepted",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-203",
+        "Customer story: Cedar Co",
+        "Keiko Sato",
+        "keiko@northwind.example",
+        "Drafting",
+        "Yes",
+        "doc-203",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-204",
+        "How we test our software",
+        "Luis Ortega",
+        "luis@northwind.example",
+        "Drafting",
+        "Yes",
+        "doc-204",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "C-205",
+        "Office move update",
+        "Farah Haddad",
+        "farah@northwind.example",
+        "In review",
+        "Yes",
+        "doc-205",
+        "Changes requested",
+        "Add the new address and the opening date.",
+        "",
+        "Waiting for the reviewer"
+      ],
+      [
+        "C-206",
+        "March newsletter",
+        "George Li",
+        "george@northwind.example",
+        "In review",
+        "Yes",
+        "doc-206",
+        "Approved",
+        "",
+        "",
+        "Waiting for the reviewer"
+      ],
+      [
+        "C-207",
+        "Holiday opening hours",
+        "Maya Chen",
+        "maya@northwind.example",
+        "Approved",
+        "Yes",
+        "doc-207",
+        "Approved",
+        "",
+        "https://www.northwind.example/blog/holiday-hours",
+        "Publish it, then paste the Published URL"
+      ],
+      [
+        "C-208",
+        "Pricing update",
+        "Omar Haddad",
+        "omar@northwind.example",
+        "Published",
+        "Yes",
+        "doc-208",
+        "Approved",
+        "",
+        "https://www.northwind.example/blog/pricing-2026",
+        "Announcement draft ready to review"
+      ]
+    ],
+    "History": [
+      [
+        "Time",
+        "ID",
+        "From",
+        "To",
+        "Detail"
+      ],
+      [
+        {
+          "__date": "2026-03-12T15:00:00.000Z"
+        },
+        "C-208",
+        "Approved",
+        "Published",
+        "https://www.northwind.example/blog/pricing-2026"
+      ]
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "folder-drafts",
+        "name": "Content drafts"
+      },
+      {
+        "id": "folder-templates",
+        "name": "Templates"
+      }
+    ],
+    "files": [
+      {
+        "id": "doc-template",
+        "name": "Content template",
+        "parent": "folder-templates",
+        "doc": "{{TITLE}}\nBy {{AUTHOR}}\nTODO: write the article here."
+      },
+      {
+        "id": "doc-203",
+        "name": "C-203 Customer story: Cedar Co",
+        "parent": "folder-drafts",
+        "doc": "Customer story: Cedar Co\nBy Keiko Sato\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      },
+      {
+        "id": "doc-204",
+        "name": "C-204 How we test our software",
+        "parent": "folder-drafts",
+        "doc": "How we test our software\nBy Luis Ortega\nEvery release runs our automated tests first. We will explain the three levels of tests here."
+      },
+      {
+        "id": "doc-205",
+        "name": "C-205 Office move update",
+        "parent": "folder-drafts",
+        "doc": "Office move update\nBy Farah Haddad\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      },
+      {
+        "id": "doc-206",
+        "name": "C-206 March newsletter",
+        "parent": "folder-drafts",
+        "doc": "March newsletter\nBy George Li\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      },
+      {
+        "id": "doc-207",
+        "name": "C-207 Holiday opening hours",
+        "parent": "folder-drafts",
+        "doc": "Holiday opening hours\nBy Maya Chen\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      },
+      {
+        "id": "doc-208",
+        "name": "C-208 Pricing update",
+        "parent": "folder-drafts",
+        "doc": "Pricing update\nBy Omar Haddad\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      },
+      {
+        "id": "doc-211",
+        "name": "C-211 Team spotlight",
+        "parent": "folder-drafts",
+        "doc": "Team spotlight\nBy Dev Patel\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      },
+      {
+        "id": "doc-212",
+        "name": "C-212 New partner programme",
+        "parent": "folder-drafts",
+        "doc": "New partner programme\nBy Ivy Chan\nCedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead."
+      }
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": []
+  }
+}

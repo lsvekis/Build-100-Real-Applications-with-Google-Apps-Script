@@ -1,0 +1,6 @@
+Field,Type,Required,Description
+Vendor,text,true,"Company that provides the service, as written in the file"
+Contract value,number,true,"Total value in dollars, digits only"
+Start date,date,true,"Date the service starts, yyyy-mm-dd"
+End date,date,false,"Date the service ends, yyyy-mm-dd; leave out if there is none"
+Notice period (days),number,false,Days of notice needed to cancel

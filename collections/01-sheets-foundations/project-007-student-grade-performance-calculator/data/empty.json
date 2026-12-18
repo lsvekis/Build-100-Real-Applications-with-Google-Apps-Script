@@ -1,0 +1,15 @@
+{
+  "label": "Header only",
+  "sheets": {
+    "Scores": [
+      [
+        "Student ID",
+        "Name",
+        "Assignments",
+        "Quizzes",
+        "Midterm",
+        "Final"
+      ]
+    ]
+  }
+}

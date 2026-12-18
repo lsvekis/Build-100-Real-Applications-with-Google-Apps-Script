@@ -1,0 +1,337 @@
+{
+  "project": "p012",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "INV-1001's PDF has the exact expected text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Invoice INV-1001 - Acme Co.pdf",
+          "equals": "INVOICE\nNorthwind Studio\nInvoice number: INV-1001\nBilled to: Acme Co\nIssue date: March 2, 2026\nDue date: April 1, 2026\nDescription\tQty\tUnit price\tAmount\nWebsite design\t1\t$1,200.00\t$1,200.00\nHosting (months)\t12\t$15.00\t$180.00\nSubtotal: $1,380.00\nHST (13%): $179.40\nTotal due: $1,559.40\nThank you for your business."
+        }
+      ],
+      "explain": "Fields, dates, money formatting and the table."
+    },
+    {
+      "id": "t2",
+      "name": "Total, Status and PDF URL are recorded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Invoices",
+          "range": "E1:G6",
+          "values": [
+            [
+              "Total",
+              "Status",
+              "PDF URL"
+            ],
+            [
+              1559.4,
+              "PDF created",
+              "virtual://drive/virtual-pdf-0002"
+            ],
+            [
+              644.07,
+              "PDF created",
+              "virtual://drive/virtual-pdf-0004"
+            ],
+            [
+              "",
+              "Skipped: no line items",
+              ""
+            ],
+            [
+              1412.5,
+              "PDF created",
+              "virtual://drive/earlier-inv-1004"
+            ],
+            [
+              1001.75,
+              "PDF created",
+              "virtual://drive/virtual-pdf-0006"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "PDFs created 3, skipped 1, already done 1"
+        }
+      ],
+      "explain": "Created, skipped and already exported rows."
+    },
+    {
+      "id": "t3",
+      "name": "Export Log lists each new PDF",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Export Log",
+          "values": [
+            [
+              "Exported",
+              "Invoice #",
+              "Client",
+              "Total",
+              "PDF"
+            ],
+            [
+              "2026-03-16 09:00",
+              "INV-1001",
+              "Acme Co",
+              1559.4,
+              "Invoice INV-1001 - Acme Co.pdf"
+            ],
+            [
+              "2026-03-16 09:00",
+              "INV-1002",
+              "Birch Ltd",
+              644.07,
+              "Invoice INV-1002 - Birch Ltd.pdf"
+            ],
+            [
+              "2026-03-16 09:00",
+              "INV-1005",
+              "Echo Arts",
+              1001.75,
+              "Invoice INV-1005 - Echo Arts.pdf"
+            ]
+          ]
+        }
+      ],
+      "explain": "Audit trail."
+    },
+    {
+      "id": "t4",
+      "name": "The line-item table is built correctly",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "docTable",
+          "doc": "Invoice INV-1002 - Birch Ltd",
+          "values": [
+            [
+              "Description",
+              "Qty",
+              "Unit price",
+              "Amount"
+            ],
+            [
+              "Logo refresh",
+              "1",
+              "$450.00",
+              "$450.00"
+            ],
+            [
+              "Business cards (boxes)",
+              "3",
+              "$39.99",
+              "$119.97"
+            ]
+          ]
+        },
+        {
+          "type": "fileCount",
+          "folder": "Invoices",
+          "mime": "doc",
+          "count": 3
+        }
+      ],
+      "explain": "insertTable() at the marker."
+    },
+    {
+      "id": "t5",
+      "name": "An invalid tax rate stops the run before any file is made",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Invoice Settings: Tax Rate must be a number between 0 and 1 (for example 0.13)."
+        },
+        {
+          "type": "fileCount",
+          "folder": "Invoices",
+          "count": 0
+        }
+      ],
+      "explain": "Settings validation."
+    },
+    {
+      "id": "t6",
+      "name": "A template without {{ITEMS}} gives a clear message",
+      "kind": "local",
+      "dataset": "noMarker",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Invoice Template: the {{ITEMS}} line is missing."
+        }
+      ],
+      "explain": "Template contract."
+    },
+    {
+      "id": "t7",
+      "name": "Running twice exports nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildInvoices",
+        "buildInvoices"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Invoices",
+          "mime": "pdf",
+          "count": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Export Log",
+          "rows": 4
+        },
+        {
+          "type": "log",
+          "equals": "PDFs created 0, skipped 1, already done 4"
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t8",
+      "name": "The template is never modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Invoice Template"
+        }
+      ],
+      "explain": "Copy then fill."
+    },
+    {
+      "id": "t9",
+      "name": "Larger data: blank row, lower-case number, bad quantity, missing due days",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "PDFs created 4, skipped 3, already done 1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Invoices",
+          "a1": "E8",
+          "value": 429.4
+        },
+        {
+          "type": "cell",
+          "sheet": "Invoices",
+          "a1": "F9",
+          "value": "Skipped: line 1 is invalid"
+        },
+        {
+          "type": "cell",
+          "sheet": "Invoices",
+          "a1": "F10",
+          "value": "Skipped: invalid due days"
+        },
+        {
+          "type": "unchanged",
+          "sheet": "Line Items"
+        }
+      ],
+      "explain": "Normalizing and validation."
+    },
+    {
+      "id": "t10",
+      "name": "A missing Line Items sheet stops the run",
+      "kind": "local",
+      "dataset": "noItems",
+      "run": "buildInvoices",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Line Items sheet not found."
+        }
+      ],
+      "explain": "Missing input."
+    },
+    {
+      "id": "t11",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t12",
+      "name": "Setup creates everything in a new spreadsheet and skips when it exists",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupInvoiceBuilder",
+        "setupInvoiceBuilder"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "docText",
+          "doc": "Invoice Template",
+          "includes": [
+            "{{ITEMS}}",
+            "Total due: {{Total}}"
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "!!state.props.script.TEMPLATE_ID && !!state.props.script.INVOICE_FOLDER_ID",
+          "label": "Script Properties saved"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Line Items",
+          "rows": 7
+        }
+      ],
+      "explain": "Setup is idempotent."
+    },
+    {
+      "id": "t13",
+      "name": "Real Docs: PDF layout",
+      "kind": "manual",
+      "manual": "Install the script, run setupInvoiceBuilder and buildInvoices, and open Invoice INV-1001 - Acme Co.pdf from the Invoices folder. Confirm the table sits between Due date and Subtotal, the amounts are right-aligned enough to read, and the PDF matches the Google Doc.",
+      "explain": "PDF rendering can only be checked in real Google Drive."
+    }
+  ]
+}

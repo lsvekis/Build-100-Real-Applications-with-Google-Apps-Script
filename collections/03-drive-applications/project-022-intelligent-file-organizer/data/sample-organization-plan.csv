@@ -1,0 +1,7 @@
+File,Type,Proposed Folder,Rule,Approve,Status,File ID
+Invoice Feb - Lakeside.pdf,PDF,Invoices,"keyword ""invoice"", type PDF",Yes,Proposed,virtual-file-inv-lk
+Invoice March - Northwind.pdf,PDF,Invoices,"keyword ""invoice"", type PDF",Yes,Proposed,virtual-file-inv-nw
+Meeting notes 2026-03-10,Google Docs,Meeting Notes,"keyword ""notes"", type Google Docs",,Proposed · new folder,virtual-file-notes
+Q1 Budget.xlsx,Excel,Finance,"keyword ""budget""",,Proposed,virtual-file-budget
+random.txt,Text,,,,No match,virtual-file-random
+Team photo.jpg,JPEG image,Images,type JPEG image,Yes,Proposed,virtual-file-photo

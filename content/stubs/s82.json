@@ -1,0 +1,5 @@
+{"title": "Project 82 — Purchase Request Approval Workflow", "stubs": {
+"checkRequest_": "  // Step 2: return \"invalid requester email\", \"missing item\", \"amount is not a number\", \"amount must be more than 0\" or \"unknown cost center <X>\" for the first problem, or \"\" when the request is complete.\n  return \"\";",
+"decide_": "  // Step 3: \"rejected\" → Rejected with a message; anything other than \"approved\" → \"Check decision: write Approved or Rejected\"; approved but more than the cost center has left → \"On hold: over budget (<left> left in <center>)\"; otherwise Approved with a message.\n  return { status: \"Check decision: write Approved or Rejected\" };",
+"remindApprovers": "  // Step 4: group Awaiting approval requests without a decision and older than reminderDays by approver; create one reminder draft per approver per day (Script Property reminded:<approver> = today).\n  console.log(\"Reminders are not built yet.\");\n  return 0;"
+}}

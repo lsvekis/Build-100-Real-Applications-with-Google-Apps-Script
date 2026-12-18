@@ -1,0 +1,6 @@
+Kind,Source,Name,Allowed
+Drive folder,virtual-folder-hr,HR policies,Yes
+Gmail label,clients,Client email,Yes
+Drive folder,virtual-folder-finance,Finance,No
+Gmail label,personal,Personal,No
+Shared drive,virtual-drive-team,Team drive,Yes

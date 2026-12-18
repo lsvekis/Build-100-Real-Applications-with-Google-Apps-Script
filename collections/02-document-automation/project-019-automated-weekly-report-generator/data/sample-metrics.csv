@@ -1,0 +1,5 @@
+Metric,Column,Aggregation,Format,Higher Is Better
+Orders,Orders,sum,number,yes
+Revenue,Revenue,sum,money,yes
+Support tickets,Tickets,sum,number,no
+Satisfaction,Satisfaction,average,decimal,yes

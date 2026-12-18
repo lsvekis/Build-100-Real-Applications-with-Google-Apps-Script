@@ -1,0 +1,11 @@
+ID,Workflow,Name,Email,Amount,Route,Status,Done steps,Log
+I-1,purchase,Desk lamp,ana.silva@riverside.example,45,,,0,
+I-2,purchase,Laptop,ben.okafor@riverside.example,1800,,,0,
+I-3,onboarding,Maya Chen,maya.chen@riverside.example,,,,0,
+I-4,purchase,Headset,not-an-email,60,,,0,
+I-5,purchase,Notebooks,luis.ortega@riverside.example,20,Team budget,Done,6,
+I-6,purchase,Office chair,keiko.sato@riverside.example,240,Team budget,,5,
+I-7,purchase,Monitor arm,dev.patel@riverside.example,999,,,0,
+I-8,purchase,Webcam,sam.lee@riverside.example,n/a,,,0,
+I-9,,Desk plant,priya.nair@riverside.example,15,,,0,
+I-10,onboarding,Omar Haddad,omar.haddad@riverside.example,,,,0,

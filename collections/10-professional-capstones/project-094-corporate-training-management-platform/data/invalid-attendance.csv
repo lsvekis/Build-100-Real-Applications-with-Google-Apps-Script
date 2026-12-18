@@ -1,0 +1,9 @@
+Session ID,Email,Present
+S-1,ana.silva@riverside.example,true
+S-1,ben.okafor@riverside.example,true
+S-1,keiko.sato@riverside.example,true
+S-2,ana.silva@riverside.example,true
+S-2,ben.okafor@riverside.example,false
+S-2,keiko.sato@riverside.example,true
+S-3,luis.ortega@riverside.example,true
+S-3,maya.chen@riverside.example,true

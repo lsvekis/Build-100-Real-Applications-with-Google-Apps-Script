@@ -1,0 +1,235 @@
+{
+  "project": "p073",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample is summarized with consent",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "summarizeDocuments",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Documents",
+          "values": [
+            [
+              "Document ID",
+              "Title",
+              "Share with AI",
+              "Summary",
+              "Key points",
+              "Action items",
+              "Fingerprint",
+              "Status"
+            ],
+            [
+              "virtual-doc-meeting",
+              "Team meeting notes — 12 March",
+              true,
+              "The team reviewed the first-quarter budget: travel is 15% over plan and the new booking tool saves about four hours a week. Travel requests above 500 dollars now need approval, and spring training runs in April.",
+              "• Travel spending is 15% over plan.\n• The booking tool saves about four hours a week.\n• Travel above 500 dollars needs Keiko Tanaka's approval.",
+              "Send the updated budget — Ana Silva (2026-03-20)\nBook the training room for April — Ben Okafor\nCheck whether the printer contract renews automatically",
+              "Pd183557c",
+              "Summarized: owner Dana Roy is not in the document"
+            ],
+            [
+              "virtual-doc-brief",
+              "Website refresh brief",
+              true,
+              "Keiko Tanaka leads a website refresh that makes prices and booking easier to find. Drafts are due 2026-04-10 and the site launches 2026-05-04; the blog is out of scope.",
+              "• Scope: home page, pricing page and booking form.\n• The blog is out of scope.\n• Risk: the calendar integration behind the booking form is untested.",
+              "Prepare the page drafts — Keiko Tanaka (2026-04-10)\nTest the calendar integration",
+              "P75f825b7",
+              "Summarized: due date 2026-04-15 is not in the document"
+            ],
+            [
+              "virtual-doc-contract",
+              "Supplier contract draft",
+              false,
+              "",
+              "",
+              "",
+              "",
+              "Not shared: tick Share with AI to summarize"
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 2
+        },
+        {
+          "type": "log",
+          "equals": "Summarized 2 document(s), 0 unchanged, 1 not shared, 0 failed (859 tokens)."
+        }
+      ],
+      "explain": "Two sent, one not."
+    },
+    {
+      "id": "t2",
+      "name": "A second run sends nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "summarizeDocuments",
+        "summarizeDocuments"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Summarized 0 document(s), 2 unchanged, 1 not shared, 0 failed (0 tokens)."
+        },
+        {
+          "type": "requestCount",
+          "count": 2
+        }
+      ],
+      "explain": "Fingerprints."
+    },
+    {
+      "id": "t3",
+      "name": "The key is a header, not in the log",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "summarizeDocuments",
+      "expect": [
+        {
+          "type": "request",
+          "method": "POST",
+          "header": "x-goog-api-key",
+          "payloadIncludes": "Team meeting, 12 March 2026"
+        },
+        {
+          "type": "log",
+          "notIncludes": "practice-gemini-key-not-real"
+        }
+      ],
+      "explain": "Secrets."
+    },
+    {
+      "id": "t4",
+      "name": "One bad answer fails one row",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "summarizeDocuments",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Documents",
+          "a1": "H2",
+          "value": "Failed: The answer for Team meeting notes — 12 March does not follow the schema: answer.keyPoints has more than 5 items."
+        },
+        {
+          "type": "cell",
+          "sheet": "Documents",
+          "a1": "D3",
+          "value": "Keiko Tanaka leads a website refresh that makes prices and booking easier to find. Drafts are due 2026-04-10 and the site launches 2026-05-04; the blog is out of scope."
+        },
+        {
+          "type": "log",
+          "includes": "1 failed"
+        }
+      ],
+      "explain": "Isolation."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: unchanged, wrong ID and a long document",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "summarizeDocuments",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "Summarized 3 document(s), 1 unchanged, 1 not shared, 1 failed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Documents",
+          "a1": "H5",
+          "value": "Failed: cannot open this document"
+        },
+        {
+          "type": "cell",
+          "sheet": "Documents",
+          "a1": "H6",
+          "value": "Summarized: first 6000 characters only"
+        },
+        {
+          "type": "cell",
+          "sheet": "Documents",
+          "a1": "D2",
+          "value": "(last week's summary)"
+        }
+      ],
+      "explain": "Each row on its own."
+    },
+    {
+      "id": "t6",
+      "name": "Forgetting fingerprints sends again",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "summarizeDocuments",
+        "summarizeAllAgain",
+        "summarizeDocuments"
+      ],
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 4
+        }
+      ],
+      "explain": "A manual refresh."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSummarizer",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "AI Summaries",
+          "items": [
+            "Summarize shared documents→summarizeDocuments",
+            "Forget fingerprints (summarize all again)→summarizeAllAgain"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Documents",
+          "a1": "B2",
+          "value": "Practice meeting notes"
+        }
+      ],
+      "explain": "Setup never stores a key."
+    },
+    {
+      "id": "t9",
+      "name": "Real documents",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupSummarizer and allow access; it creates a practice Doc. Without a key, run summarizeDocuments and use AI Exchange; with your own key and a current GEMINI_MODEL, run it again after summarizeAllAgain. Open the practice Doc: it is unchanged. Only tick Share with AI for documents you are allowed to send.",
+      "explain": "Checked with real Docs."
+    }
+  ]
+}

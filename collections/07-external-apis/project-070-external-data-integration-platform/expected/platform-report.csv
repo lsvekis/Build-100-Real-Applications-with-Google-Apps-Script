@@ -1,0 +1,5 @@
+Source,Result,From,Records,Problems,Target,Details
+Users,OK,API,5,0,Users,
+Todos,OK,API,8,0,Todos,
+Places,Skipped,,0,0,Places,Disabled
+Orders,Partial,API,2,1,Orders,Record 3: total should be number but is text

@@ -1,0 +1,21 @@
+Time,Workflow,Run ID,Record,Action,Result,Message
+2026-03-15 09:00:00,Onboarding,on-0315,E-1,create folder,Success,
+2026-03-15 09:00:00,Onboarding,on-0315,E-1,create tasks,Success,
+2026-03-15 09:01:00,Onboarding,on-0315,E-2,create folder,Failed,Folder not found: 1AbC
+2026-03-10 11:00:00,Expenses,ex-0310,X-1,check receipt,Success,
+2026-03-10 11:00:00,Expenses,ex-0310,X-2,check receipt,Failed,Receipt not found: 77a
+2026-03-10 11:01:00,Expenses,ex-0310,X-3,check receipt,Failed,Receipt not found: 91b
+2026-03-16 08:45:00,CRM,cr-0316b,C-105,follow-up,Success,
+2026-03-16 08:45:00,CRM,cr-0316b,C-106,follow-up,Success,
+2026-03-16 07:00:00,CRM,cr-0316a,C-105,follow-up,Failed,Task list not found: list-old
+2026-03-16 07:00:00,CRM,cr-0316a,C-106,follow-up,Failed,Task list not found: list-old
+2026-03-16 08:00:00,Onboarding,on-0316,E-2,create folder,Success,
+2026-03-16 08:01:00,Onboarding,on-0316,E-3,create document,Failed,Template not found: 9XyZ
+2026-03-16 08:30:00,Purchasing,pu-0316,PR-7,decide,Success,
+2026-03-16 08:30:00,Purchasing,pu-0316,PR-8,decide,Success,
+2026-03-16 08:31:00,Purchasing,pu-0316,PR-9,decide,Failed,Budget center missing: OPS
+2026-03-16 08:50:00,Support,su-0316,T-1005,import,Success,
+2026-03-16 08:50:00,Support,su-0316,T-1006,import,Success,
+2026-03-16 08:55:00,,x-1,Z-1,import,Success,
+2026-03-16 08:56:00,Support,su-0316,T-1007,import,Error,Unknown
+2026-03-13 05:00:00,Reports,rp-0313,W-11,weekly report,Success,

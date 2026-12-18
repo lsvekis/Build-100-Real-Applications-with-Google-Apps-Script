@@ -1,0 +1,163 @@
+{
+  "label": "Larger (capital letters, a PNG scan, a Word template, a Google Sheet)",
+  "sheets": {
+    "Organizer Rules": [
+      [
+        "Keyword",
+        "Type",
+        "Target Folder"
+      ],
+      [
+        "invoice",
+        "PDF",
+        "Invoices"
+      ],
+      [
+        "",
+        "JPEG image",
+        "Images"
+      ],
+      [
+        "",
+        "PNG image",
+        "Images"
+      ],
+      [
+        "budget",
+        "",
+        "Finance"
+      ],
+      [
+        "notes",
+        "Google Docs",
+        "Meeting Notes"
+      ],
+      [
+        "",
+        "",
+        "Nowhere"
+      ]
+    ],
+    "Organization Plan": [
+      [
+        "File",
+        "Type",
+        "Proposed Folder",
+        "Rule",
+        "Approve",
+        "Status",
+        "File ID"
+      ]
+    ]
+  },
+  "props": {
+    "ORGANIZER_INBOX_ID": "virtual-folder-inbox",
+    "ORGANIZER_ROOT_ID": "virtual-folder-organized"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-inbox",
+        "name": "Inbox"
+      },
+      {
+        "id": "virtual-folder-organized",
+        "name": "Organized"
+      },
+      {
+        "id": "virtual-folder-invoices",
+        "name": "Invoices",
+        "parent": "virtual-folder-organized"
+      },
+      {
+        "id": "virtual-folder-images",
+        "name": "Images",
+        "parent": "virtual-folder-organized"
+      },
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance",
+        "parent": "virtual-folder-organized"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-inv-nw",
+        "name": "Invoice March - Northwind.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 40960
+      },
+      {
+        "id": "virtual-file-inv-lk",
+        "name": "Invoice Feb - Lakeside.pdf",
+        "parent": "virtual-folder-invoices",
+        "mimeType": "application/pdf",
+        "size": 38912,
+        "updated": "2026-03-15T20:00:00Z"
+      },
+      {
+        "id": "virtual-file-photo",
+        "name": "Team photo.jpg",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "image/jpeg",
+        "size": 819200
+      },
+      {
+        "id": "virtual-file-budget",
+        "name": "Q1 Budget.xlsx",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 51200
+      },
+      {
+        "id": "virtual-file-notes",
+        "name": "Meeting notes 2026-03-10",
+        "parent": "virtual-folder-inbox",
+        "doc": "! Meeting notes\nDecisions and actions."
+      },
+      {
+        "id": "virtual-file-random",
+        "name": "random.txt",
+        "parent": "virtual-folder-inbox",
+        "text": "misc"
+      },
+      {
+        "id": "virtual-file-inv-ap",
+        "name": "INVOICE April - Acme.PDF",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 41984
+      },
+      {
+        "id": "virtual-file-scan",
+        "name": "scan0001.png",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "image/png",
+        "size": 614400
+      },
+      {
+        "id": "virtual-file-invdraft",
+        "name": "Invoice template.docx",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 20480
+      },
+      {
+        "id": "virtual-file-budget2",
+        "name": "budget forecast",
+        "parent": "virtual-folder-inbox",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ],
+          [
+            "April",
+            1200
+          ]
+        ]
+      }
+    ]
+  }
+}

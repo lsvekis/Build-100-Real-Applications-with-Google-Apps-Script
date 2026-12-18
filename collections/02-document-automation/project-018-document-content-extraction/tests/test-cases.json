@@ -1,0 +1,299 @@
+{
+  "project": "p018",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Extracted sheet after the run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Extracted",
+          "values": [
+            [
+              "Document",
+              "Document ID",
+              "Last Updated",
+              "Title",
+              "Words",
+              "Tables",
+              "Client",
+              "Contract Value",
+              "Start Date",
+              "Account Owner",
+              "Status"
+            ],
+            [
+              "Contract - Blue Harbor Clinic",
+              "virtual-doc-blueharbor",
+              "2026-03-12",
+              "Maintenance Agreement",
+              18,
+              0,
+              "Blue Harbor Clinic",
+              4800,
+              "",
+              "Ben Okafor",
+              "Extracted with issues: Start Date is not a date (yyyy-mm-dd)"
+            ],
+            [
+              "Contract - Lakeside Bakery",
+              "virtual-doc-lakeside",
+              "2026-03-02",
+              "Supply Agreement",
+              31,
+              0,
+              "Lakeside Bakery",
+              2400,
+              "2026-03-15",
+              "Cara Nguyen",
+              "Unchanged"
+            ],
+            [
+              "Contract - Northwind Traders",
+              "virtual-doc-northwind",
+              "2026-03-10",
+              "Service Agreement",
+              25,
+              1,
+              "Northwind Traders",
+              12000,
+              "2026-04-01",
+              "Ana Silva",
+              "Extracted"
+            ],
+            [
+              "Contract - Old Client",
+              "virtual-doc-old",
+              "2025-12-01",
+              "Service Agreement",
+              40,
+              1,
+              "Old Client Ltd",
+              9000,
+              "2026-01-01",
+              "Ana Silva",
+              "Removed from folder"
+            ],
+            [
+              "Scanned contract.pdf",
+              "virtual-file-scan",
+              "2026-03-11",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Skipped: not a Google Doc"
+            ]
+          ]
+        }
+      ],
+      "explain": "Metadata, fields, statuses and sort order."
+    },
+    {
+      "id": "t2",
+      "name": "A value in a table is found and converted",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "H4",
+          "value": 12000
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "F4",
+          "value": 1
+        }
+      ],
+      "explain": "Two-column table rows."
+    },
+    {
+      "id": "t3",
+      "name": "A value that cannot be converted is reported",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "I2",
+          "value": ""
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "K2",
+          "value": "Extracted with issues: Start Date is not a date (yyyy-mm-dd)"
+        }
+      ],
+      "explain": "Strict dates."
+    },
+    {
+      "id": "t4",
+      "name": "Log counts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Extracted 2, unchanged 1, removed 1, skipped 1"
+        }
+      ],
+      "explain": "Extracted, unchanged, removed, skipped."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Fields: Type"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice reads nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "extractDocuments",
+        "extractDocuments"
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Extracted 0, unchanged 3, removed 1, skipped 1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "H4",
+          "value": 12000
+        }
+      ],
+      "explain": "Incremental and stable."
+    },
+    {
+      "id": "t7",
+      "name": "No document is modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Contract - Northwind Traders"
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Contract - Blue Harbor Clinic"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Signed Contracts",
+          "count": 4
+        }
+      ],
+      "explain": "Read-only."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: a changed document, fields in a list, a document with no fields",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "extractDocuments",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Extracted 5, unchanged 0, removed 1, skipped 1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "H3",
+          "value": 1200.5
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "H4",
+          "value": 2650
+        },
+        {
+          "type": "cell",
+          "sheet": "Extracted",
+          "a1": "K7",
+          "value": "Extracted with issues: Client not found; Contract Value not found; Start Date not found; Account Owner not found"
+        }
+      ],
+      "explain": "Updated documents are re-read; list items work like paragraphs."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupExtraction",
+        "setupExtraction"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "fileCount",
+          "folder": "Signed Contracts",
+          "mime": "doc",
+          "count": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Fields",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Drive: edit a document and rerun",
+      "kind": "manual",
+      "manual": "Install the script, run setupExtraction and extractDocuments, then edit the Blue Harbor contract (change the value) and run extractDocuments again. Confirm only Blue Harbor is re-read and its new value appears.",
+      "explain": "Real last-updated times can only be checked in Drive."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "label": "Minutes for Weekly Product Sync (simulated Google Doc)",
+    "function": "generateMinutes",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1 · 4 action items"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Minutes - Weekly Product Sync - 2026-03-16",
+      "mimeType": "application/vnd.google-apps.document",
+      "folder": "My Drive",
+      "text": "Weekly Product Sync\nDate: Monday, March 16, 2026 · Attendees: Ana Silva, Ben Okafor, Cara Nguyen\nDiscussion\nRelease 2.3 is on track for April.\nCustomers asked for CSV export.\nDecisions\nMove the beta to March 30.\nAction items\nAction\tOwner\tDue\nBook the demo room\tCara Nguyen\tMar 19\nUpdate the release notes\tBen Okafor\tMar 20"
+    }
+  },
+  {
+    "label": "Minutes for Budget Review",
+    "function": "generateMinutes",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1 · 4 action items"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Minutes - Budget Review - 2026-03-17",
+      "mimeType": "application/vnd.google-apps.document",
+      "folder": "My Drive",
+      "text": "Budget Review\nDate: Tuesday, March 17, 2026 · Attendees: Dev Patel, Eve Martin\nDiscussion\nTravel costs are 12% over plan.\nDecisions\nFreeze new travel until April.\nAction items\nAction\tOwner\tDue\nSend the revised forecast\tEve Martin\tMar 24\nReview vendor contracts\tUnassigned\tNo date"
+    }
+  },
+  {
+    "label": "Action Items after the run",
+    "function": "generateMinutes",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1 · 4 action items"
+    ],
+    "sheet": "Action Items",
+    "values": [
+      [
+        "Meeting ID",
+        "Action",
+        "Owner",
+        "Due",
+        "Status"
+      ],
+      [
+        "M-100",
+        "Draft the project charter",
+        "Ana Silva",
+        "2026-03-13T04:00:00.000Z",
+        "Done"
+      ],
+      [
+        "M-101",
+        "Book the demo room",
+        "Cara Nguyen",
+        "2026-03-19T04:00:00.000Z",
+        "Open"
+      ],
+      [
+        "M-101",
+        "Update the release notes",
+        "Ben Okafor",
+        "2026-03-20T04:00:00.000Z",
+        "Open"
+      ],
+      [
+        "M-102",
+        "Send the revised forecast",
+        "Eve Martin",
+        "2026-03-24T04:00:00.000Z",
+        "Open"
+      ],
+      [
+        "M-102",
+        "Review vendor contracts",
+        "Unassigned",
+        "",
+        "Open"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "generateMinutes",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1 · 4 action items"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

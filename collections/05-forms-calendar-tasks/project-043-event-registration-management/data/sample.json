@@ -1,0 +1,248 @@
+{
+  "label": "Sample (2 sessions, 4 known and 6 new registrations, 1 cancellation)",
+  "sheets": {
+    "Registration Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Event Name",
+        "Spring Product Workshop"
+      ],
+      [
+        "Event Date",
+        "2026-03-18"
+      ],
+      [
+        "Organizer",
+        "Sam Rivera"
+      ],
+      [
+        "Close When Full",
+        "Yes"
+      ],
+      [
+        "Form ID",
+        "form-spring-workshop"
+      ]
+    ],
+    "Sessions": [
+      [
+        "Session",
+        "Capacity",
+        "Waitlist"
+      ],
+      [
+        "Morning workshop",
+        3,
+        2
+      ],
+      [
+        "Afternoon workshop",
+        2,
+        1
+      ]
+    ],
+    "Participants": [
+      [
+        "Response ID",
+        "Registered At",
+        "Name",
+        "Email",
+        "Session",
+        "Dietary Needs",
+        "Status",
+        "Waitlist #",
+        "Confirmation Draft",
+        "Waitlist Draft"
+      ],
+      [
+        "resp-0001",
+        {
+          "__date": "2026-03-09T14:00:00Z"
+        },
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Morning workshop",
+        "",
+        "Confirmed",
+        "",
+        "Draft r-0011",
+        ""
+      ],
+      [
+        "resp-0002",
+        {
+          "__date": "2026-03-09T15:20:00Z"
+        },
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "Afternoon workshop",
+        "Vegetarian",
+        "Confirmed",
+        "",
+        "Draft r-0012",
+        ""
+      ],
+      [
+        "resp-0003",
+        {
+          "__date": "2026-03-10T13:15:00Z"
+        },
+        "Farah Haddad",
+        "farah@cedar.example",
+        "Morning workshop",
+        "",
+        "Cancelled",
+        "",
+        "Draft r-0013",
+        ""
+      ],
+      [
+        "resp-0004",
+        {
+          "__date": "2026-03-10T18:00:00Z"
+        },
+        "George Li",
+        "george.li@example.com",
+        "Afternoon workshop",
+        "",
+        "Confirmed",
+        "",
+        "Draft r-0014",
+        ""
+      ]
+    ]
+  },
+  "forms": [
+    {
+      "id": "form-spring-workshop",
+      "title": "Spring Product Workshop registration",
+      "accepting": true,
+      "items": [
+        {
+          "type": "TEXT",
+          "title": "Full name",
+          "required": true
+        },
+        {
+          "type": "TEXT",
+          "title": "Email",
+          "required": true
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Session",
+          "choices": [
+            "Morning workshop",
+            "Afternoon workshop"
+          ],
+          "required": true
+        },
+        {
+          "type": "PARAGRAPH_TEXT",
+          "title": "Dietary needs"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp-0001",
+          "timestamp": "2026-03-09T14:00:00Z",
+          "answers": {
+            "Full name": "Ana Silva",
+            "Email": "ana.silva@example.com",
+            "Session": "Morning workshop"
+          }
+        },
+        {
+          "id": "resp-0002",
+          "timestamp": "2026-03-09T15:20:00Z",
+          "answers": {
+            "Full name": "Ben Okafor",
+            "Email": "ben@lakeside.example",
+            "Session": "Afternoon workshop",
+            "Dietary needs": "Vegetarian"
+          }
+        },
+        {
+          "id": "resp-0003",
+          "timestamp": "2026-03-10T13:15:00Z",
+          "answers": {
+            "Full name": "Farah Haddad",
+            "Email": "farah@cedar.example",
+            "Session": "Morning workshop"
+          }
+        },
+        {
+          "id": "resp-0004",
+          "timestamp": "2026-03-10T18:00:00Z",
+          "answers": {
+            "Full name": "George Li",
+            "Email": "george.li@example.com",
+            "Session": "Afternoon workshop"
+          }
+        },
+        {
+          "id": "resp-0005",
+          "timestamp": "2026-03-11T12:30:00Z",
+          "answers": {
+            "Full name": "Keiko Sato",
+            "Email": "keiko@sato.example",
+            "Session": "Morning workshop",
+            "Dietary needs": "No nuts"
+          }
+        },
+        {
+          "id": "resp-0006",
+          "timestamp": "2026-03-11T20:45:00Z",
+          "answers": {
+            "Full name": "Luis Ortega",
+            "Email": "luis.ortega(at)example.org",
+            "Session": "Afternoon workshop"
+          }
+        },
+        {
+          "id": "resp-0007",
+          "timestamp": "2026-03-12T16:00:00Z",
+          "answers": {
+            "Full name": "Maya Chen",
+            "Email": "maya.chen@example.com",
+            "Session": "Morning workshop"
+          }
+        },
+        {
+          "id": "resp-0008",
+          "timestamp": "2026-03-13T13:00:00Z",
+          "answers": {
+            "Full name": "Ana Silva",
+            "Email": "ana.silva@example.com",
+            "Session": "Morning workshop"
+          }
+        },
+        {
+          "id": "resp-0009",
+          "timestamp": "2026-03-14T14:30:00Z",
+          "answers": {
+            "Full name": "Priya Nair",
+            "Email": "priya.nair@example.com",
+            "Session": "Afternoon workshop"
+          }
+        },
+        {
+          "id": "resp-0010",
+          "timestamp": "2026-03-15T22:00:00Z",
+          "answers": {
+            "Full name": "Omar Haddad",
+            "Email": "omar@cedar.example",
+            "Session": "Afternoon workshop"
+          }
+        }
+      ]
+    }
+  ],
+  "gmail": {
+    "labels": [],
+    "threads": []
+  }
+}

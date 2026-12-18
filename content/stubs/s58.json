@@ -1,0 +1,4 @@
+{"title": "Project 58 — Searchable Document Resource Portal", "stubs": {
+"isVisible": "  // Step 2: true only for Status Approved (any capitals, trimmed) and Audience \"All staff\",\n  // or Audience \"Managers\" when role is \"manager\".\n  return true;",
+"scoreResource": "  // Step 3: no words → 1. Otherwise add RP.weights.title, .topic and .summary for each word found there;\n  // a word found nowhere makes the score 0.\n  return 1;",
+"safeUrl": "  // Step 4: the trimmed link only when it starts with one of RP.allowedLinks; otherwise \"\".\n  return String(url || \"\");"}}

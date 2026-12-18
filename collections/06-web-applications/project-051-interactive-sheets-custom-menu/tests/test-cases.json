@@ -1,0 +1,282 @@
+{
+  "project": "p051",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Overdue tasks are highlighted and others cleared",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "highlightOverdue",
+      "expect": [
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A2",
+          "key": "background",
+          "value": "#f4c7c3"
+        },
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "E2",
+          "key": "background",
+          "value": "#f4c7c3"
+        },
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A4",
+          "key": "background",
+          "value": "#f4c7c3"
+        },
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A8",
+          "key": "background",
+          "value": "#f4c7c3"
+        },
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A3",
+          "key": "background",
+          "value": null
+        },
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A7",
+          "key": "background",
+          "value": null
+        },
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A5",
+          "key": "background",
+          "value": null
+        },
+        {
+          "type": "toast",
+          "includes": "3 overdue task(s) highlighted."
+        }
+      ],
+      "explain": "One write."
+    },
+    {
+      "id": "t2",
+      "name": "Sorting keeps the header and puts blanks last",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "sortByDue",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Tasks",
+          "range": "A1:A8",
+          "values": [
+            [
+              "Task #"
+            ],
+            [
+              "T-7"
+            ],
+            [
+              "T-4"
+            ],
+            [
+              "T-1"
+            ],
+            [
+              "T-3"
+            ],
+            [
+              "T-6"
+            ],
+            [
+              "T-2"
+            ],
+            [
+              "T-5"
+            ]
+          ]
+        },
+        {
+          "type": "toast",
+          "includes": "Sorted 7 tasks by due date."
+        }
+      ],
+      "explain": "Header stays."
+    },
+    {
+      "id": "t3",
+      "name": "The summary alert",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "showSummary",
+      "expect": [
+        {
+          "type": "alert",
+          "includes": "6 open (3 overdue), 1 done. Open by owner: (nobody): 1, Ana: 2, Ben: 1, Keiko: 2."
+        }
+      ],
+      "explain": "Counts per owner."
+    },
+    {
+      "id": "t4",
+      "name": "Marking the same task twice says it is already done",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "markTaskDone",
+        "markTaskDone"
+      ],
+      "prompts": [
+        "T-3"
+      ],
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Tasks",
+          "a1": "E4",
+          "value": "Done"
+        },
+        {
+          "type": "return",
+          "value": "already done"
+        },
+        {
+          "type": "alert",
+          "includes": "T-3 is already done."
+        }
+      ],
+      "explain": "A second run says so."
+    },
+    {
+      "id": "t5",
+      "name": "A colour setting is checked and used",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "setHighlightColour",
+        "highlightOverdue"
+      ],
+      "prompts": [
+        "#FFD966"
+      ],
+      "expect": [
+        {
+          "type": "format",
+          "sheet": "Tasks",
+          "a1": "A2",
+          "key": "background",
+          "value": "#ffd966"
+        }
+      ],
+      "explain": "Stored per spreadsheet."
+    },
+    {
+      "id": "t6",
+      "name": "A wrong colour is refused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "setHighlightColour",
+      "prompts": [
+        "red"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "invalid"
+        },
+        {
+          "type": "alert",
+          "includes": "That is not a colour."
+        }
+      ],
+      "explain": "Validate input."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: capitals, text dates and spaces",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "showSummary",
+      "expect": [
+        {
+          "type": "alert",
+          "includes": "8 open (4 overdue), 2 done."
+        }
+      ],
+      "explain": "DONE and \" Open \" are handled; a text date is never overdue."
+    },
+    {
+      "id": "t8",
+      "name": "A missing Tasks sheet stops with a clear message",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "highlightOverdue",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Tasks. Run setupTasks() first."
+        }
+      ],
+      "explain": "Fail clearly."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and the menu work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupTasks",
+        "setupTasks",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Task Tools",
+          "items": [
+            "Highlight overdue tasks→highlightOverdue",
+            "Sort by due date→sortByDue",
+            "Mark a task done…→markTaskDone",
+            "Show summary→showSummary",
+            "Set highlight colour…→setHighlightColour",
+            "Clear highlights→clearHighlights"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Tasks",
+          "rows": 6
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Sheets: the menu appears on open",
+      "kind": "manual",
+      "manual": "Install the script, run setupTasks, reload the spreadsheet and wait a few seconds: Task Tools appears next to Help. Try every item, including Cancel in the prompts. Then remove the menu by deleting onOpen and reloading.",
+      "explain": "Simple triggers only run in a real spreadsheet."
+    }
+  ]
+}

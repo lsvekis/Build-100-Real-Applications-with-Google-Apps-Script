@@ -1,0 +1,5 @@
+Response ID,Registered At,Name,Email,Session,Dietary Needs,Status,Waitlist #,Confirmation Draft,Waitlist Draft
+resp-0001,2026-03-09 10:00:00,Ana Silva,ana.silva@example.com,Morning workshop,,Confirmed,,Draft r-0011,
+resp-0002,2026-03-09 11:20:00,Ben Okafor,ben@lakeside.example,Afternoon workshop,Vegetarian,Confirmed,,Draft r-0012,
+resp-0003,2026-03-10 09:15:00,Farah Haddad,farah@cedar.example,Morning workshop,,Cancelled,,Draft r-0013,
+resp-0004,2026-03-10 14:00:00,George Li,george.li@example.com,Afternoon workshop,,Confirmed,,Draft r-0014,

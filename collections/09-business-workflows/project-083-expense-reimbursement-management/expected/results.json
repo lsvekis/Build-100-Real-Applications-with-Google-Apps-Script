@@ -1,0 +1,126 @@
+[
+  {
+    "label": "Expenses after checkExpenses",
+    "function": "checkExpenses",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Checked 7 line(s): 3 OK, 4 to check. Nothing was approved or paid."
+    ],
+    "sheet": "Expenses",
+    "values": [
+      [
+        "Line ID",
+        "Employee",
+        "Date",
+        "Category",
+        "Description",
+        "Amount",
+        "Receipt ID",
+        "Status",
+        "Checked"
+      ],
+      [
+        "EXP-01",
+        "Ana Silva",
+        "2026-03-10T16:00:00.000Z",
+        "Meals",
+        "Client lunch",
+        62.4,
+        "rcpt-01",
+        "OK",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-02",
+        "Ana Silva",
+        "2026-03-11T16:00:00.000Z",
+        "Travel",
+        "Train to Ottawa",
+        148,
+        "rcpt-02",
+        "OK",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-03",
+        "Ben Okafor",
+        "2026-03-09T16:00:00.000Z",
+        "Meals",
+        "Team dinner",
+        180,
+        "rcpt-03",
+        "Check: over the Meals limit of $75.00",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-04",
+        "Ben Okafor",
+        "2026-03-12T16:00:00.000Z",
+        "Office supplies",
+        "Notebooks",
+        38.5,
+        "",
+        "OK",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-05",
+        "Keiko Sato",
+        "2026-03-13T16:00:00.000Z",
+        "Software",
+        "Design plugin",
+        89,
+        "",
+        "Check: receipt needed",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-06",
+        "Keiko Sato",
+        "2026-03-13T16:00:00.000Z",
+        "Travel",
+        "Taxi",
+        42,
+        "rcpt-99",
+        "Check: receipt not found",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-07",
+        "Luis Ortega",
+        "2025-11-20T17:00:00.000Z",
+        "Meals",
+        "Conference lunch",
+        24,
+        "",
+        "Check: older than 90 days",
+        "2026-03-16T13:00:00.000Z"
+      ],
+      [
+        "EXP-08",
+        "Luis Ortega",
+        "2026-03-02T16:00:00.000Z",
+        "Travel",
+        "Hotel",
+        410,
+        "rcpt-08",
+        "Approved",
+        "2026-03-05T14:00:00.000Z"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of checkExpenses",
+    "function": "checkExpenses",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Checked 7 line(s): 3 OK, 4 to check. Nothing was approved or paid."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

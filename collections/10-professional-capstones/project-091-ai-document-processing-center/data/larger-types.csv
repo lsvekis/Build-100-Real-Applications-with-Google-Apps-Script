@@ -1,0 +1,9 @@
+Type,Field,Kind,Required
+Invoice,Vendor,text,true
+Invoice,Invoice number,text,true
+Invoice,Total,number,true
+Invoice,Due date,date,true
+Contract,Party,text,true
+Contract,Start date,date,true
+Contract,End date,date,false
+Contract,Value,number,false

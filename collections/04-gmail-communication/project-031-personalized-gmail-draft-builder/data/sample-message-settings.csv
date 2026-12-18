@@ -1,0 +1,10 @@
+Setting,Value
+Subject,Your {{Plan}} plan renews on {{Renewal Date}}
+Body,"Hi {{First Name}},
+
+Your {{Plan}} plan for {{Company}} renews on {{Renewal Date}}. Reply to this email if you would like to change plans before then.
+
+Thanks,
+Maya from Customer Success"
+Max Drafts,20
+CC,

@@ -1,0 +1,5 @@
+ID,Thread ID,Received,From,Subject,Category,Priority,Agent,Status,Due,Resolved,Resolution,Note
+T-1001,th-1001,2026-03-13 10:00:00,Farah Haddad <farah@cedar.example>,Refund for order 881,Billing,Normal,Maya Chen,In progress,2026-03-14 10:00:00,,,
+T-1002,th-1002,2026-03-15 14:00:00,George Li <george@lilogistics.example>,App error after update,Technical,Normal,Omar Haddad,Open,2026-03-16 14:00:00,,,
+T-1003,th-1003,2026-03-12 11:00:00,Ivy Chan <ivy@chan.example>,Password reset link expired,Account,Normal,Omar Haddad,Resolved,2026-03-13 11:00:00,2026-03-12 13:00:00,Sent a new reset link from the admin page.,
+T-1004,th-1004,2026-03-16 03:30:00,Nora Diaz <nora@diaz.example>,Booking site down for EU customers,Technical,High,Lena Park,Open,2026-03-16 07:30:00,,,

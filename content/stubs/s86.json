@@ -1,0 +1,6 @@
+{"title": "Project 86 — Content Publishing Workflow", "stubs": {
+"fromAccepted_": "  // Step 2: name = \"<ID> <Title>\". Reuse a file with that name in the Drafts folder, otherwise copy the template there and replace {{TITLE}} and {{AUTHOR}}. Write the Doc ID and return { from: \"Accepted\", to: \"Drafting\", detail, note }.\n  return { note: \"Creating drafts is not built yet\" };",
+"fromDrafting_": "  // Step 3: wait unless Ready is Yes; check the draft with draftProblem_(); prepare a review draft email to the reviewer and move to In review.\n  return null;",
+"fromReview_": "  // Step 4: Approved → Approved; Changes requested → draft to the author with the comments, clear Ready and Decision, back to Drafting; anything else → Check decision.\n  return null;",
+"fromApproved_": "  // Step 4: once a https:// Published URL is pasted, prepare the announcement draft and move to Published.\n  return null;"
+}}

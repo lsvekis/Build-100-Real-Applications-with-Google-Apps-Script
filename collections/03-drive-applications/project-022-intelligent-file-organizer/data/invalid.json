@@ -1,0 +1,170 @@
+{
+  "label": "Invalid Organizer Rules (Target Folder column missing)",
+  "sheets": {
+    "Organizer Rules": [
+      [
+        "Keyword",
+        "Type"
+      ],
+      [
+        "invoice",
+        "PDF"
+      ],
+      [
+        "",
+        "JPEG image"
+      ],
+      [
+        "",
+        "PNG image"
+      ],
+      [
+        "budget",
+        ""
+      ],
+      [
+        "notes",
+        "Google Docs"
+      ]
+    ],
+    "Organization Plan": [
+      [
+        "File",
+        "Type",
+        "Proposed Folder",
+        "Rule",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "Invoice Feb - Lakeside.pdf",
+        "PDF",
+        "Invoices",
+        "keyword \"invoice\", type PDF",
+        "Yes",
+        "Proposed",
+        "virtual-file-inv-lk"
+      ],
+      [
+        "Invoice March - Northwind.pdf",
+        "PDF",
+        "Invoices",
+        "keyword \"invoice\", type PDF",
+        "Yes",
+        "Proposed",
+        "virtual-file-inv-nw"
+      ],
+      [
+        "Meeting notes 2026-03-10",
+        "Google Docs",
+        "Meeting Notes",
+        "keyword \"notes\", type Google Docs",
+        "",
+        "Proposed · new folder",
+        "virtual-file-notes"
+      ],
+      [
+        "Q1 Budget.xlsx",
+        "Excel",
+        "Finance",
+        "keyword \"budget\"",
+        "",
+        "Proposed",
+        "virtual-file-budget"
+      ],
+      [
+        "random.txt",
+        "Text",
+        "",
+        "",
+        "",
+        "No match",
+        "virtual-file-random"
+      ],
+      [
+        "Team photo.jpg",
+        "JPEG image",
+        "Images",
+        "type JPEG image",
+        "Yes",
+        "Proposed",
+        "virtual-file-photo"
+      ]
+    ]
+  },
+  "props": {
+    "ORGANIZER_INBOX_ID": "virtual-folder-inbox",
+    "ORGANIZER_ROOT_ID": "virtual-folder-organized"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-inbox",
+        "name": "Inbox"
+      },
+      {
+        "id": "virtual-folder-organized",
+        "name": "Organized"
+      },
+      {
+        "id": "virtual-folder-invoices",
+        "name": "Invoices",
+        "parent": "virtual-folder-organized"
+      },
+      {
+        "id": "virtual-folder-images",
+        "name": "Images",
+        "parent": "virtual-folder-organized"
+      },
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance",
+        "parent": "virtual-folder-organized"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-inv-nw",
+        "name": "Invoice March - Northwind.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 40960
+      },
+      {
+        "id": "virtual-file-inv-lk",
+        "name": "Invoice Feb - Lakeside.pdf",
+        "parent": "virtual-folder-invoices",
+        "mimeType": "application/pdf",
+        "size": 38912,
+        "updated": "2026-03-15T20:00:00Z"
+      },
+      {
+        "id": "virtual-file-photo",
+        "name": "Team photo.jpg",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "image/jpeg",
+        "size": 819200
+      },
+      {
+        "id": "virtual-file-budget",
+        "name": "Q1 Budget.xlsx",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 51200
+      },
+      {
+        "id": "virtual-file-notes",
+        "name": "Meeting notes 2026-03-10",
+        "parent": "virtual-folder-inbox",
+        "doc": "! Meeting notes\nDecisions and actions."
+      },
+      {
+        "id": "virtual-file-random",
+        "name": "random.txt",
+        "parent": "virtual-folder-inbox",
+        "text": "misc"
+      }
+    ]
+  }
+}

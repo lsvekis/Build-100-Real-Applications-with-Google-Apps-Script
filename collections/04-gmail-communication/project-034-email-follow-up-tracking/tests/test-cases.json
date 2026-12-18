@@ -1,0 +1,276 @@
+{
+  "project": "p034",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "A sync adds new threads and computes every row",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncFollowUps",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Follow-Ups",
+          "range": "E1:J7",
+          "values": [
+            [
+              "Last Contact",
+              "Last From",
+              "Follow-Up Days",
+              "Due",
+              "Status",
+              "Follow-Up Draft"
+            ],
+            [
+              {
+                "__date": "2026-03-09T15:00:00Z"
+              },
+              "Me",
+              3,
+              {
+                "__date": "2026-03-12T04:00:00Z"
+              },
+              "Overdue",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-12T16:00:00Z"
+              },
+              "Contact",
+              3,
+              {
+                "__date": "2026-03-15T04:00:00Z"
+              },
+              "Replied",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-13T15:00:00Z"
+              },
+              "Me",
+              5,
+              {
+                "__date": "2026-03-18T04:00:00Z"
+              },
+              "Waiting",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-11T14:00:00Z"
+              },
+              "Me",
+              5,
+              {
+                "__date": "2026-03-16T04:00:00Z"
+              },
+              "Due today",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-02T15:00:00Z"
+              },
+              "Me",
+              7,
+              {
+                "__date": "2026-03-09T04:00:00Z"
+              },
+              "Done",
+              ""
+            ],
+            [
+              {
+                "__date": "2026-03-13T16:00:00Z"
+              },
+              "Me",
+              3,
+              {
+                "__date": "2026-03-16T04:00:00Z"
+              },
+              "Due today",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Follow-Ups",
+          "range": "A7:D7",
+          "values": [
+            [
+              "Lena Berg",
+              "lena@harbor.example",
+              "Partnership idea",
+              "thread-partner"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Tracked 6 follow-ups: 1 overdue, 2 due today, 1 waiting, 1 replied, 1 done · 1 new thread(s) added. Gmail was not changed."
+        }
+      ],
+      "explain": "Last contact, due, status."
+    },
+    {
+      "id": "t2",
+      "name": "Syncing never changes Gmail",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncFollowUps",
+        "syncFollowUps"
+      ],
+      "expect": [
+        {
+          "type": "gmailUnchanged"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Follow-Ups",
+          "rows": 7
+        }
+      ],
+      "explain": "Read-only and idempotent."
+    },
+    {
+      "id": "t3",
+      "name": "Overdue rows get exactly one draft",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncFollowUps",
+        "createFollowUpDrafts",
+        "createFollowUpDrafts"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "draft",
+          "to": "ana.silva@example.com",
+          "subject": "Re: Proposal for Q2",
+          "includes": "Hi Ana,\n\nJust following up on the Q2 proposal. Is there anything you need from me?\n\nThanks,\nSam"
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Draft-first, once."
+    },
+    {
+      "id": "t4",
+      "name": "Done stays Done",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncFollowUps",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Follow-Ups",
+          "a1": "I6",
+          "value": "Done"
+        }
+      ],
+      "explain": "Manual override."
+    },
+    {
+      "id": "t5",
+      "name": "A bad Default Days stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "syncFollowUps",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Default Days must be a number of days"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: commas in names, late evenings, you wrote last",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "syncFollowUps",
+      "expect": [
+        {
+          "type": "js",
+          "expr": "vals('Follow-Ups').some(r => r[0] === 'Murphy, Jo' && r[1] === 'jo@murphy.example')",
+          "expected": "\"Murphy, Jo\" parsed"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Follow-Ups').some(r => r[3] === 'thread-quote' && display('Follow-Ups')[vals('Follow-Ups').findIndex(x => x[3] === 'thread-quote')][7] === '2026-03-08')",
+          "expected": "late evening on 5 March → due 8 March"
+        },
+        {
+          "type": "js",
+          "expr": "vals('Follow-Ups').some(r => r[3] === 'thread-visit' && r[5] === 'Me' && r[8] === 'Overdue')",
+          "expected": "you wrote last on 12 March → Overdue"
+        }
+      ],
+      "explain": "Real data is messy."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupFollowUps",
+        "setupFollowUps",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Follow-Ups",
+          "items": [
+            "Sync with Gmail→syncFollowUps",
+            "Create drafts for overdue→createFollowUpDrafts"
+          ]
+        },
+        {
+          "type": "js",
+          "expr": "state.gmail.labels.indexOf('Follow-up') >= 0",
+          "expected": "label created"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Follow-Up Settings",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: a labelled thread appears and a draft is prepared",
+      "kind": "manual",
+      "manual": "Install the script, run setupFollowUps, label one of your sent messages Follow-up in Gmail, set its row's Follow-Up Days to 0 after the first sync, sync again so it is Overdue, then run createFollowUpDrafts and open Gmail Drafts. Delete the practice draft.",
+      "explain": "Labels and drafts are checked in real Gmail."
+    }
+  ]
+}

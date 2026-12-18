@@ -1,0 +1,150 @@
+{
+  "label": "Invalid Audit Settings (Company Domain is \"our company\")",
+  "sheets": {
+    "Audit Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Company Domain",
+        "our company"
+      ],
+      [
+        "Max Editors",
+        5
+      ]
+    ]
+  },
+  "props": {
+    "AUDIT_FOLDER_ID": "virtual-folder-client"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-client",
+        "name": "Client Work",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance",
+        "parent": "virtual-folder-client",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-partners",
+        "name": "Partners",
+        "parent": "virtual-folder-client",
+        "created": "2025-01-10T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-prices",
+        "name": "Price list.xlsx",
+        "parent": "virtual-folder-client",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "access": "ANYONE_WITH_LINK",
+        "permission": "EDIT"
+      },
+      {
+        "id": "virtual-file-web",
+        "name": "Website copy",
+        "parent": "virtual-folder-client",
+        "doc": "! Website",
+        "access": "ANYONE",
+        "permission": "VIEW"
+      },
+      {
+        "id": "virtual-file-team",
+        "name": "Team notes",
+        "parent": "virtual-folder-client",
+        "doc": "! Notes",
+        "access": "DOMAIN_WITH_LINK",
+        "permission": "VIEW",
+        "editors": [
+          "anna@example.com"
+        ]
+      },
+      {
+        "id": "virtual-file-logo",
+        "name": "Logo.png",
+        "parent": "virtual-folder-client",
+        "mimeType": "image/png",
+        "size": 15360
+      },
+      {
+        "id": "virtual-file-budget",
+        "name": "Budget 2026",
+        "parent": "virtual-folder-finance",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ]
+        ],
+        "editors": [
+          "anna@example.com",
+          "ben@example.com",
+          "chris@example.com",
+          "dana@example.com",
+          "eli@example.com",
+          "fay@example.com"
+        ]
+      },
+      {
+        "id": "virtual-file-contract",
+        "name": "Northwind contract.pdf",
+        "parent": "virtual-folder-finance",
+        "mimeType": "application/pdf",
+        "size": 312480,
+        "editors": [
+          "anna@example.com"
+        ],
+        "viewers": [
+          "buyer@northwind.com"
+        ]
+      },
+      {
+        "id": "virtual-file-mock",
+        "name": "Design mockups",
+        "parent": "virtual-folder-partners",
+        "mimeType": "application/pdf",
+        "size": 900000,
+        "editors": [
+          "studio@freelance.dev"
+        ],
+        "viewers": [
+          "buyer@northwind.com"
+        ]
+      },
+      {
+        "id": "virtual-file-brief",
+        "name": "Lakeside brief",
+        "parent": "virtual-folder-partners",
+        "doc": "! Brief",
+        "owner": "partner@lakeside.com",
+        "editors": [
+          "learner2@lakeside.com"
+        ],
+        "viewers": [
+          "learner@example.com"
+        ],
+        "mine": "view",
+        "access": "PRIVATE"
+      },
+      {
+        "id": "virtual-file-shared",
+        "name": "Shared drive handbook",
+        "parent": "virtual-folder-partners",
+        "doc": "! Handbook",
+        "owner": null,
+        "editors": [
+          "anna@example.com"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "label": "Larger (one unchanged, one changed, a wrong ID, a long and a short document)",
+  "sheets": {
+    "Documents": [
+      [
+        "Document ID",
+        "Title",
+        "Share with AI",
+        "Summary",
+        "Key points",
+        "Action items",
+        "Fingerprint",
+        "Status"
+      ],
+      [
+        "virtual-doc-meeting",
+        "Team meeting notes — 12 March",
+        true,
+        "(last week's summary)",
+        "• (last week's points)",
+        "",
+        "Pd183557c",
+        "Summarized"
+      ],
+      [
+        "virtual-doc-brief",
+        "Website refresh brief",
+        true,
+        "(an older summary)",
+        "• (older points)",
+        "",
+        "P0ld",
+        "Summarized"
+      ],
+      [
+        "virtual-doc-contract",
+        "Supplier contract draft",
+        false,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "virtual-doc-does-not-exist",
+        "Old agenda",
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "virtual-doc-handbook",
+        "Policy handbook",
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "virtual-doc-renewals",
+        "Renewal notes",
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1450dz0",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"The team reviewed the first-quarter budget: travel is 15% over plan and the new booking tool saves about four hours a week. Travel requests above 500 dollars now need approval, and spring training runs in April.\",\"keyPoints\":[\"Travel spending is 15% over plan.\",\"The booking tool saves about four hours a week.\",\"Travel above 500 dollars needs Keiko Tanaka's approval.\"],\"actionItems\":[{\"task\":\"Send the updated budget\",\"owner\":\"Ana Silva\",\"due\":\"2026-03-20\"},{\"task\":\"Book the training room for April\",\"owner\":\"Ben Okafor\",\"due\":\"\"},{\"task\":\"Check whether the printer contract renews automatically\",\"owner\":\"Dana Roy\",\"due\":\"\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 310,
+          "total_output_tokens": 161,
+          "total_tokens": 471
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Team meeting, 12 March 2026"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1tq5mzt",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"Keiko Tanaka leads a website refresh that makes prices and booking easier to find. Drafts are due 2026-04-10 and the site launches 2026-05-04; the blog is out of scope.\",\"keyPoints\":[\"Scope: home page, pricing page and booking form.\",\"The blog is out of scope.\",\"Risk: the calendar integration behind the booking form is untested.\"],\"actionItems\":[{\"task\":\"Prepare the page drafts\",\"owner\":\"Keiko Tanaka\",\"due\":\"2026-04-10\"},{\"task\":\"Test the calendar integration\",\"owner\":\"\",\"due\":\"2026-04-15\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 260,
+          "total_output_tokens": 128,
+          "total_tokens": 388
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Website refresh brief"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1i0kk22",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"The handbook repeats one rule: staff may work from home up to two days a week with their manager's agreement.\",\"keyPoints\":[\"Up to two days a week from home.\",\"The manager must agree.\"],\"actionItems\":[]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 1520,
+          "total_output_tokens": 54,
+          "total_tokens": 1574
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Policy handbook"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_7zcelx",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"Renewals for next year were discussed.\",\"keyPoints\":[\"Renewals were discussed.\"],\"actionItems\":[]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 150,
+          "total_output_tokens": 28,
+          "total_tokens": 178
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Renewal notes"
+      ]
+    }
+  ],
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-team-docs",
+        "name": "Team documents"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-meeting",
+        "name": "Team meeting notes — 12 March",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Team meeting, 12 March 2026\nPresent: Ana Silva, Ben Okafor, Keiko Tanaka.\nWe reviewed the first-quarter budget. Spending on travel is 15% over plan, and the new booking tool saved about four hours a week.\nDecisions: travel requests above 500 dollars now need approval from Keiko Tanaka. The spring training will run in April.\nAna Silva will send the updated budget by 2026-03-20.\nBen Okafor will book the training room for April.\nSomeone should check whether the printer contract renews automatically.",
+        "lines": [
+          "Team meeting, 12 March 2026",
+          "Present: Ana Silva, Ben Okafor, Keiko Tanaka.",
+          "We reviewed the first-quarter budget. Spending on travel is 15% over plan, and the new booking tool saved about four hours a week.",
+          "Decisions: travel requests above 500 dollars now need approval from Keiko Tanaka. The spring training will run in April.",
+          "Ana Silva will send the updated budget by 2026-03-20.",
+          "Ben Okafor will book the training room for April.",
+          "Someone should check whether the printer contract renews automatically."
+        ]
+      },
+      {
+        "id": "virtual-doc-brief",
+        "name": "Website refresh brief",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Website refresh brief\nGoal: make it easier for customers to find prices and book a call.\nKeiko Tanaka leads the project. Page drafts are due on 2026-04-10 and the new site launches on 2026-05-04.\nScope: home page, pricing page and booking form. The blog is out of scope.\nRisks: the booking form depends on the calendar integration, which has not been tested.",
+        "lines": [
+          "Website refresh brief",
+          "Goal: make it easier for customers to find prices and book a call.",
+          "Keiko Tanaka leads the project. Page drafts are due on 2026-04-10 and the new site launches on 2026-05-04.",
+          "Scope: home page, pricing page and booking form. The blog is out of scope.",
+          "Risks: the booking form depends on the calendar integration, which has not been tested."
+        ]
+      },
+      {
+        "id": "virtual-doc-contract",
+        "name": "Supplier contract draft",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Supplier contract draft\nConfidential: prices and terms under negotiation with Contoso Supplies.",
+        "lines": [
+          "Supplier contract draft",
+          "Confidential: prices and terms under negotiation with Contoso Supplies."
+        ]
+      },
+      {
+        "id": "virtual-doc-handbook",
+        "name": "Policy handbook",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Policy handbook\nSection 1: staff may work from home up to two days a week when their manager agrees.\nSection 2: staff may work from home up to two days a week when their manager agrees.\nSection 3: staff may work from home up to two days a week when their manager agrees.\nSection 4: staff may work from home up to two days a week when their manager agrees.\nSection 5: staff may work from home up to two days a week when their manager agrees.\nSection 6: staff may work from home up to two days a week when their manager agrees.\nSection 7: staff may work from home up to two days a week when their manager agrees.\nSection 8: staff may work from home up to two days a week when their manager agrees.\nSection 9: staff may work from home up to two days a week when their manager agrees.\nSection 10: staff may work from home up to two days a week when their manager agrees.\nSection 11: staff may work from home up to two days a week when their manager agrees.\nSection 12: staff may work from home up to two days a week when their manager agrees.\nSection 13: staff may work from home up to two days a week when their manager agrees.\nSection 14: staff may work from home up to two days a week when their manager agrees.\nSection 15: staff may work from home up to two days a week when their manager agrees.\nSection 16: staff may work from home up to two days a week when their manager agrees.\nSection 17: staff may work from home up to two days a week when their manager agrees.\nSection 18: staff may work from home up to two days a week when their manager agrees.\nSection 19: staff may work from home up to two days a week when their manager agrees.\nSection 20: staff may work from home up to two days a week when their manager agrees.\nSection 21: staff may work from home up to two days a week when their manager agrees.\nSection 22: staff may work from home up to two days a week when their manager agrees.\nSection 23: staff may work from home up to two days a week when their manager agrees.\nSection 24: staff may work from home up to two days a week when their manager agrees.\nSection 25: staff may work from home up to two days a week when their manager agrees.\nSection 26: staff may work from home up to two days a week when their manager agrees.\nSection 27: staff may work from home up to two days a week when their manager agrees.\nSection 28: staff may work from home up to two days a week when their manager agrees.\nSection 29: staff may work from home up to two days a week when their manager agrees.\nSection 30: staff may work from home up to two days a week when their manager agrees.\nSection 31: staff may work from home up to two days a week when their manager agrees.\nSection 32: staff may work from home up to two days a week when their manager agrees.\nSection 33: staff may work from home up to two days a week when their manager agrees.\nSection 34: staff may work from home up to two days a week when their manager agrees.\nSection 35: staff may work from home up to two days a week when their manager agrees.\nSection 36: staff may work from home up to two days a week when their manager agrees.\nSection 37: staff may work from home up to two days a week when their manager agrees.\nSection 38: staff may work from home up to two days a week when their manager agrees.\nSection 39: staff may work from home up to two days a week when their manager agrees.\nSection 40: staff may work from home up to two days a week when their manager agrees.\nSection 41: staff may work from home up to two days a week when their manager agrees.\nSection 42: staff may work from home up to two days a week when their manager agrees.\nSection 43: staff may work from home up to two days a week when their manager agrees.\nSection 44: staff may work from home up to two days a week when their manager agrees.\nSection 45: staff may work from home up to two days a week when their manager agrees.\nSection 46: staff may work from home up to two days a week when their manager agrees.\nSection 47: staff may work from home up to two days a week when their manager agrees.\nSection 48: staff may work from home up to two days a week when their manager agrees.\nSection 49: staff may work from home up to two days a week when their manager agrees.\nSection 50: staff may work from home up to two days a week when their manager agrees.\nSection 51: staff may work from home up to two days a week when their manager agrees.\nSection 52: staff may work from home up to two days a week when their manager agrees.\nSection 53: staff may work from home up to two days a week when their manager agrees.\nSection 54: staff may work from home up to two days a week when their manager agrees.\nSection 55: staff may work from home up to two days a week when their manager agrees.\nSection 56: staff may work from home up to two days a week when their manager agrees.\nSection 57: staff may work from home up to two days a week when their manager agrees.\nSection 58: staff may work from home up to two days a week when their manager agrees.\nSection 59: staff may work from home up to two days a week when their manager agrees.\nSection 60: staff may work from home up to two days a week when their manager agrees.\nSection 61: staff may work from home up to two days a week when their manager agrees.\nSection 62: staff may work from home up to two days a week when their manager agrees.\nSection 63: staff may work from home up to two days a week when their manager agrees.\nSection 64: staff may work from home up to two days a week when their manager agrees.\nSection 65: staff may work from home up to two days a week when their manager agrees.\nSection 66: staff may work from home up to two days a week when their manager agrees.\nSection 67: staff may work from home up to two days a week when their manager agrees.\nSection 68: staff may work from home up to two days a week when their manager agrees.\nSection 69: staff may work from home up to two days a week when their manager agrees.\nSection 70: staff may work from home up to two days a week when their manager agrees.\nSection 71: staff may work from home up to two days a week when their manager agrees.\nSection 72: staff may work from home up to two days a week when their manager agrees.\nSection 73: staff may work from home up to two days a week when their manager agrees.\nSection 74: staff may work from home up to two days a week when their manager agrees.\nSection 75: staff may work from home up to two days a week when their manager agrees.",
+        "lines": [
+          "Policy handbook",
+          "Section 1: staff may work from home up to two days a week when their manager agrees.",
+          "Section 2: staff may work from home up to two days a week when their manager agrees.",
+          "Section 3: staff may work from home up to two days a week when their manager agrees.",
+          "Section 4: staff may work from home up to two days a week when their manager agrees.",
+          "Section 5: staff may work from home up to two days a week when their manager agrees.",
+          "Section 6: staff may work from home up to two days a week when their manager agrees.",
+          "Section 7: staff may work from home up to two days a week when their manager agrees.",
+          "Section 8: staff may work from home up to two days a week when their manager agrees.",
+          "Section 9: staff may work from home up to two days a week when their manager agrees.",
+          "Section 10: staff may work from home up to two days a week when their manager agrees.",
+          "Section 11: staff may work from home up to two days a week when their manager agrees.",
+          "Section 12: staff may work from home up to two days a week when their manager agrees.",
+          "Section 13: staff may work from home up to two days a week when their manager agrees.",
+          "Section 14: staff may work from home up to two days a week when their manager agrees.",
+          "Section 15: staff may work from home up to two days a week when their manager agrees.",
+          "Section 16: staff may work from home up to two days a week when their manager agrees.",
+          "Section 17: staff may work from home up to two days a week when their manager agrees.",
+          "Section 18: staff may work from home up to two days a week when their manager agrees.",
+          "Section 19: staff may work from home up to two days a week when their manager agrees.",
+          "Section 20: staff may work from home up to two days a week when their manager agrees.",
+          "Section 21: staff may work from home up to two days a week when their manager agrees.",
+          "Section 22: staff may work from home up to two days a week when their manager agrees.",
+          "Section 23: staff may work from home up to two days a week when their manager agrees.",
+          "Section 24: staff may work from home up to two days a week when their manager agrees.",
+          "Section 25: staff may work from home up to two days a week when their manager agrees.",
+          "Section 26: staff may work from home up to two days a week when their manager agrees.",
+          "Section 27: staff may work from home up to two days a week when their manager agrees.",
+          "Section 28: staff may work from home up to two days a week when their manager agrees.",
+          "Section 29: staff may work from home up to two days a week when their manager agrees.",
+          "Section 30: staff may work from home up to two days a week when their manager agrees.",
+          "Section 31: staff may work from home up to two days a week when their manager agrees.",
+          "Section 32: staff may work from home up to two days a week when their manager agrees.",
+          "Section 33: staff may work from home up to two days a week when their manager agrees.",
+          "Section 34: staff may work from home up to two days a week when their manager agrees.",
+          "Section 35: staff may work from home up to two days a week when their manager agrees.",
+          "Section 36: staff may work from home up to two days a week when their manager agrees.",
+          "Section 37: staff may work from home up to two days a week when their manager agrees.",
+          "Section 38: staff may work from home up to two days a week when their manager agrees.",
+          "Section 39: staff may work from home up to two days a week when their manager agrees.",
+          "Section 40: staff may work from home up to two days a week when their manager agrees.",
+          "Section 41: staff may work from home up to two days a week when their manager agrees.",
+          "Section 42: staff may work from home up to two days a week when their manager agrees.",
+          "Section 43: staff may work from home up to two days a week when their manager agrees.",
+          "Section 44: staff may work from home up to two days a week when their manager agrees.",
+          "Section 45: staff may work from home up to two days a week when their manager agrees.",
+          "Section 46: staff may work from home up to two days a week when their manager agrees.",
+          "Section 47: staff may work from home up to two days a week when their manager agrees.",
+          "Section 48: staff may work from home up to two days a week when their manager agrees.",
+          "Section 49: staff may work from home up to two days a week when their manager agrees.",
+          "Section 50: staff may work from home up to two days a week when their manager agrees.",
+          "Section 51: staff may work from home up to two days a week when their manager agrees.",
+          "Section 52: staff may work from home up to two days a week when their manager agrees.",
+          "Section 53: staff may work from home up to two days a week when their manager agrees.",
+          "Section 54: staff may work from home up to two days a week when their manager agrees.",
+          "Section 55: staff may work from home up to two days a week when their manager agrees.",
+          "Section 56: staff may work from home up to two days a week when their manager agrees.",
+          "Section 57: staff may work from home up to two days a week when their manager agrees.",
+          "Section 58: staff may work from home up to two days a week when their manager agrees.",
+          "Section 59: staff may work from home up to two days a week when their manager agrees.",
+          "Section 60: staff may work from home up to two days a week when their manager agrees.",
+          "Section 61: staff may work from home up to two days a week when their manager agrees.",
+          "Section 62: staff may work from home up to two days a week when their manager agrees.",
+          "Section 63: staff may work from home up to two days a week when their manager agrees.",
+          "Section 64: staff may work from home up to two days a week when their manager agrees.",
+          "Section 65: staff may work from home up to two days a week when their manager agrees.",
+          "Section 66: staff may work from home up to two days a week when their manager agrees.",
+          "Section 67: staff may work from home up to two days a week when their manager agrees.",
+          "Section 68: staff may work from home up to two days a week when their manager agrees.",
+          "Section 69: staff may work from home up to two days a week when their manager agrees.",
+          "Section 70: staff may work from home up to two days a week when their manager agrees.",
+          "Section 71: staff may work from home up to two days a week when their manager agrees.",
+          "Section 72: staff may work from home up to two days a week when their manager agrees.",
+          "Section 73: staff may work from home up to two days a week when their manager agrees.",
+          "Section 74: staff may work from home up to two days a week when their manager agrees.",
+          "Section 75: staff may work from home up to two days a week when their manager agrees."
+        ]
+      },
+      {
+        "id": "virtual-doc-renewals",
+        "name": "Renewal notes",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Renewal notes\nWe discussed renewals for next year.",
+        "lines": [
+          "Renewal notes",
+          "We discussed renewals for next year."
+        ]
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

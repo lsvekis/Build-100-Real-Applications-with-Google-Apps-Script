@@ -1,0 +1,5 @@
+{"title": "Project 94 — Automated Corporate Training Management Platform", "stubs": {
+"score_": "  // Step 2: count the key's questions whose answer matches exactly (trimmed), and return the percentage of correct answers, rounded to a whole number.\n  return 0;",
+"status_": "  // Step 3: fewer sessions than required → In progress: <n> of <required> sessions; no score → In progress: assessment not taken; best below the pass mark → Not passed: best score <best>%, pass mark <pass>%; otherwise Complete.\n  return \"Complete\";",
+"issueCertificates": "  // Step 4: under a script lock, for each Complete enrolment without a Certificate ID: reuse a file with the certificate's name in the folder or copy the template there, replace {{Name}}, {{Course}}, {{Score}} and {{Date}}, save, and write the file ID. Never email or share.\n  console.log(\"issueCertificates is not built yet.\");\n  return null;"
+}}

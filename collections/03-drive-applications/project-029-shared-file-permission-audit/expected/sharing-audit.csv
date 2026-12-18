@@ -1,0 +1,10 @@
+File,Folder,Owner,Link Sharing,Link Permission,Editors,Viewers,Outside People,Risk,Findings,Link,ID
+Price list.xlsx,Client Work,learner@example.com,ANYONE_WITH_LINK,EDIT,,,,High,Anyone with the link can edit,virtual://drive/virtual-file-prices,virtual-file-prices
+Website copy,Client Work,learner@example.com,ANYONE,VIEW,,,,High,Public on the web,virtual://docs/virtual-file-web,virtual-file-web
+Design mockups,Client Work / Partners,learner@example.com,PRIVATE,,studio@freelance.dev,buyer@northwind.com,"studio@freelance.dev, buyer@northwind.com",Medium,1 editor(s) outside example.com · 1 viewer(s) outside example.com,virtual://drive/virtual-file-mock,virtual-file-mock
+Northwind contract.pdf,Client Work / Finance,learner@example.com,PRIVATE,,anna@example.com,buyer@northwind.com,buyer@northwind.com,Medium,1 viewer(s) outside example.com,virtual://drive/virtual-file-contract,virtual-file-contract
+Budget 2026,Client Work / Finance,learner@example.com,PRIVATE,,"anna@example.com, ben@example.com, chris@example.com, dana@example.com, eli@example.com, fay@example.com",,,Low,6 editors (more than 5),virtual://drive/virtual-file-budget,virtual-file-budget
+Lakeside brief,Client Work / Partners,partner@lakeside.com,PRIVATE,,(not visible),(not visible),,Low,Owned outside example.com · Editors and viewers not visible: you can only view this file,virtual://docs/virtual-file-brief,virtual-file-brief
+Logo.png,Client Work,learner@example.com,PRIVATE,,,,,OK,,virtual://drive/virtual-file-logo,virtual-file-logo
+Shared drive handbook,Client Work / Partners,(shared drive),PRIVATE,,anna@example.com,,,OK,,virtual://docs/virtual-file-shared,virtual-file-shared
+Team notes,Client Work,learner@example.com,DOMAIN_WITH_LINK,VIEW,anna@example.com,,,OK,,virtual://docs/virtual-file-team,virtual-file-team

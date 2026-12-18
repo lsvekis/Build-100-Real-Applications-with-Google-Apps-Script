@@ -1,0 +1,230 @@
+{
+  "label": "Sample (two shared documents and one that is not shared)",
+  "sheets": {
+    "Documents": [
+      [
+        "Document ID",
+        "Title",
+        "Share with AI",
+        "Summary",
+        "Key points",
+        "Action items",
+        "Fingerprint",
+        "Status"
+      ],
+      [
+        "virtual-doc-meeting",
+        "Team meeting notes — 12 March",
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "virtual-doc-brief",
+        "Website refresh brief",
+        true,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "virtual-doc-contract",
+        "Supplier contract draft",
+        false,
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1450dz0",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"The team reviewed the first-quarter budget: travel is 15% over plan and the new booking tool saves about four hours a week. Travel requests above 500 dollars now need approval, and spring training runs in April.\",\"keyPoints\":[\"Travel spending is 15% over plan.\",\"The booking tool saves about four hours a week.\",\"Travel above 500 dollars needs Keiko Tanaka's approval.\"],\"actionItems\":[{\"task\":\"Send the updated budget\",\"owner\":\"Ana Silva\",\"due\":\"2026-03-20\"},{\"task\":\"Book the training room for April\",\"owner\":\"Ben Okafor\",\"due\":\"\"},{\"task\":\"Check whether the printer contract renews automatically\",\"owner\":\"Dana Roy\",\"due\":\"\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 310,
+          "total_output_tokens": 161,
+          "total_tokens": 471
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Team meeting, 12 March 2026"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1tq5mzt",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"Keiko Tanaka leads a website refresh that makes prices and booking easier to find. Drafts are due 2026-04-10 and the site launches 2026-05-04; the blog is out of scope.\",\"keyPoints\":[\"Scope: home page, pricing page and booking form.\",\"The blog is out of scope.\",\"Risk: the calendar integration behind the booking form is untested.\"],\"actionItems\":[{\"task\":\"Prepare the page drafts\",\"owner\":\"Keiko Tanaka\",\"due\":\"2026-04-10\"},{\"task\":\"Test the calendar integration\",\"owner\":\"\",\"due\":\"2026-04-15\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 260,
+          "total_output_tokens": 128,
+          "total_tokens": 388
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Website refresh brief"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1i0kk22",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"The handbook repeats one rule: staff may work from home up to two days a week with their manager's agreement.\",\"keyPoints\":[\"Up to two days a week from home.\",\"The manager must agree.\"],\"actionItems\":[]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 1520,
+          "total_output_tokens": 54,
+          "total_tokens": 1574
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Policy handbook"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_7zcelx",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"summary\":\"Renewals for next year were discussed.\",\"keyPoints\":[\"Renewals were discussed.\"],\"actionItems\":[]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 150,
+          "total_output_tokens": 28,
+          "total_tokens": 178
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Renewal notes"
+      ]
+    }
+  ],
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-team-docs",
+        "name": "Team documents"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-meeting",
+        "name": "Team meeting notes — 12 March",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Team meeting, 12 March 2026\nPresent: Ana Silva, Ben Okafor, Keiko Tanaka.\nWe reviewed the first-quarter budget. Spending on travel is 15% over plan, and the new booking tool saved about four hours a week.\nDecisions: travel requests above 500 dollars now need approval from Keiko Tanaka. The spring training will run in April.\nAna Silva will send the updated budget by 2026-03-20.\nBen Okafor will book the training room for April.\nSomeone should check whether the printer contract renews automatically.",
+        "lines": [
+          "Team meeting, 12 March 2026",
+          "Present: Ana Silva, Ben Okafor, Keiko Tanaka.",
+          "We reviewed the first-quarter budget. Spending on travel is 15% over plan, and the new booking tool saved about four hours a week.",
+          "Decisions: travel requests above 500 dollars now need approval from Keiko Tanaka. The spring training will run in April.",
+          "Ana Silva will send the updated budget by 2026-03-20.",
+          "Ben Okafor will book the training room for April.",
+          "Someone should check whether the printer contract renews automatically."
+        ]
+      },
+      {
+        "id": "virtual-doc-brief",
+        "name": "Website refresh brief",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Website refresh brief\nGoal: make it easier for customers to find prices and book a call.\nKeiko Tanaka leads the project. Page drafts are due on 2026-04-10 and the new site launches on 2026-05-04.\nScope: home page, pricing page and booking form. The blog is out of scope.\nRisks: the booking form depends on the calendar integration, which has not been tested.",
+        "lines": [
+          "Website refresh brief",
+          "Goal: make it easier for customers to find prices and book a call.",
+          "Keiko Tanaka leads the project. Page drafts are due on 2026-04-10 and the new site launches on 2026-05-04.",
+          "Scope: home page, pricing page and booking form. The blog is out of scope.",
+          "Risks: the booking form depends on the calendar integration, which has not been tested."
+        ]
+      },
+      {
+        "id": "virtual-doc-contract",
+        "name": "Supplier contract draft",
+        "parent": "virtual-folder-team-docs",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Supplier contract draft\nConfidential: prices and terms under negotiation with Contoso Supplies.",
+        "lines": [
+          "Supplier contract draft",
+          "Confidential: prices and terms under negotiation with Contoso Supplies."
+        ]
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

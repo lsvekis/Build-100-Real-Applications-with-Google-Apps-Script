@@ -1,0 +1,147 @@
+{
+  "label": "Invalid (the API sends todo 3 twice)",
+  "sheets": {
+    "Todos": [
+      [
+        "id",
+        "userId",
+        "title",
+        "completed",
+        "Status",
+        "Last changed"
+      ],
+      [
+        1,
+        1,
+        "Order printer paper",
+        false,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        2,
+        1,
+        "Book the training room",
+        true,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        3,
+        2,
+        "Send the March invoice",
+        true,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        4,
+        2,
+        "Update the price list",
+        false,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        5,
+        3,
+        "Review the lab safety sheet",
+        true,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        6,
+        3,
+        "Archive last year's reports",
+        false,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        7,
+        4,
+        "Plan the team lunch",
+        false,
+        "Active",
+        "'2026-03-15 09:00"
+      ],
+      [
+        8,
+        5,
+        "Check the stock count",
+        true,
+        "Active",
+        "'2026-03-15 09:00"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/todos",
+      "body": [
+        {
+          "userId": 1,
+          "id": 1,
+          "title": "Order printer paper",
+          "completed": false
+        },
+        {
+          "userId": 1,
+          "id": 2,
+          "title": "Book the training room",
+          "completed": true
+        },
+        {
+          "userId": 2,
+          "id": 3,
+          "title": "Send the March invoice",
+          "completed": true
+        },
+        {
+          "userId": 2,
+          "id": 4,
+          "title": "Update the price list",
+          "completed": true
+        },
+        {
+          "userId": 3,
+          "id": 5,
+          "title": "Review the lab safety sheet",
+          "completed": true
+        },
+        {
+          "userId": 3,
+          "id": 6,
+          "title": "Archive last year's reports",
+          "completed": false
+        },
+        {
+          "userId": 5,
+          "id": 8,
+          "title": "Check the stock count",
+          "completed": true
+        },
+        {
+          "userId": 5,
+          "id": 9,
+          "title": "Order new badges",
+          "completed": false
+        },
+        {
+          "userId": 1,
+          "id": 10,
+          "title": "Renew the domain name",
+          "completed": false
+        },
+        {
+          "userId": 2,
+          "id": 3,
+          "title": "Send the March invoice (copy)",
+          "completed": false
+        }
+      ],
+      "note": "JSONPlaceholder /todos (sample values: today's version)"
+    }
+  ]
+}

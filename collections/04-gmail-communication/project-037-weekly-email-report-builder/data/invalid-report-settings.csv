@@ -1,0 +1,6 @@
+Setting,Value
+Recipients,"team@northwind.example, manager@northwind.example"
+Subject,Weekly sales — week of {{Week}}
+Greeting,"Hi team,"
+Skip Empty Weeks,Yes
+Week Of,2026-03-11

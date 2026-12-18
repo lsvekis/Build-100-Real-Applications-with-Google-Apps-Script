@@ -1,0 +1,297 @@
+{
+  "project": "p094",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "New responses are graded once",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "gradeAssessments",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Assessments: 4 graded, 1 already graded, 1 to check."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Scores",
+          "rows": 7
+        },
+        {
+          "type": "cell",
+          "sheet": "Scores",
+          "a1": "F7",
+          "value": "Check: unknown course SECURITY"
+        }
+      ],
+      "explain": "resp-0001 is skipped."
+    },
+    {
+      "id": "t2",
+      "name": "Grading twice adds nothing",
+      "kind": "local",
+      "runs": [
+        "gradeAssessments",
+        "gradeAssessments"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Assessments: 0 graded, 6 already graded, 0 to check."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Scores",
+          "rows": 7
+        }
+      ],
+      "explain": "The response ID is the key."
+    },
+    {
+      "id": "t3",
+      "name": "Sessions are scheduled once, without invitations",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "scheduleSessions",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Sessions: 1 scheduled, 3 already scheduled, 1 to check. No invitations were sent."
+        },
+        {
+          "type": "cell",
+          "sheet": "Sessions",
+          "a1": "G5",
+          "value": "ev0001@virtual.calendar"
+        },
+        {
+          "type": "cell",
+          "sheet": "Sessions",
+          "a1": "G6",
+          "value": "Check: End must be after Start"
+        },
+        {
+          "type": "eventCount",
+          "count": 4
+        },
+        {
+          "type": "noInvites"
+        }
+      ],
+      "explain": "One new event, no guests."
+    },
+    {
+      "id": "t4",
+      "name": "The nightly job explains every status",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "nightly",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Enrolments",
+          "a1": "F2",
+          "value": "Complete"
+        },
+        {
+          "type": "cell",
+          "sheet": "Enrolments",
+          "a1": "F3",
+          "value": "In progress: 1 of 2 sessions"
+        },
+        {
+          "type": "cell",
+          "sheet": "Enrolments",
+          "a1": "F4",
+          "value": "Not passed: best score 75%, pass mark 80%"
+        },
+        {
+          "type": "cell",
+          "sheet": "Enrolments",
+          "a1": "F5",
+          "value": "In progress: 0 of 2 sessions"
+        },
+        {
+          "type": "cell",
+          "sheet": "Enrolments",
+          "a1": "F6",
+          "value": "Not passed: best score 67%, pass mark 70%"
+        },
+        {
+          "type": "cell",
+          "sheet": "Enrolments",
+          "a1": "F7",
+          "value": "Complete"
+        }
+      ],
+      "explain": "Grade, then update."
+    },
+    {
+      "id": "t5",
+      "name": "Certificates are issued once and never sent",
+      "kind": "local",
+      "runs": [
+        "nightly",
+        "issueCertificates",
+        "issueCertificates"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Certificates: 0 issued. Nothing was emailed or shared."
+        },
+        {
+          "type": "fileCount",
+          "folder": "virtual-folder-certs",
+          "count": 2
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-doc-0001",
+          "includes": [
+            "Ana Silva",
+            "Security basics",
+            "100%"
+          ]
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "The second run finds every Certificate ID."
+    },
+    {
+      "id": "t6",
+      "name": "A copy left by a stopped run is reused",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "issueCertificates",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Certificates: 1 issued. Nothing was emailed or shared."
+        },
+        {
+          "type": "fileCount",
+          "folder": "virtual-folder-certs",
+          "count": 2
+        },
+        {
+          "type": "docText",
+          "doc": "virtual-cert-maya",
+          "includes": "Maya Chen"
+        }
+      ],
+      "explain": "Found by name, filled in."
+    },
+    {
+      "id": "t7",
+      "name": "The completion report",
+      "kind": "local",
+      "runs": [
+        "nightly",
+        "completionReport"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Report",
+          "a1": "C2",
+          "value": 4
+        },
+        {
+          "type": "cell",
+          "sheet": "Report",
+          "a1": "G2",
+          "value": 88
+        },
+        {
+          "type": "cell",
+          "sheet": "Report",
+          "a1": "G3",
+          "value": 84
+        }
+      ],
+      "explain": "One row per course."
+    },
+    {
+      "id": "t8",
+      "name": "A text pass mark stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "gradeAssessments",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Courses: SEC has the pass mark 80%. Use a number from 1 to 100."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Scores",
+          "rows": 2
+        }
+      ],
+      "explain": "Configuration is checked first."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Pure rules tested."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "runs": [
+        "setupTraining",
+        "onOpen"
+      ],
+      "dataset": "empty",
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Training",
+          "items": [
+            "Schedule sessions→scheduleSessions",
+            "Grade assessments→gradeAssessments",
+            "Update completion→updateCompletion",
+            "Issue certificates→issueCertificates",
+            "Completion report→completionReport",
+            "Install the nightly trigger→installNightlyTrigger"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Courses",
+          "a1": "A2",
+          "value": "PRA"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Scores"
+        }
+      ],
+      "explain": "One practice course with you as the only participant."
+    },
+    {
+      "id": "t11",
+      "name": "The real platform",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupTraining. Create a form with Email, Course ID and one question, a Certificates folder, and paste their IDs into Settings (the Calendar ID is your own calendar). Add a session tomorrow, run Schedule sessions and check the event has no guests. Answer the form yourself, run Grade assessments twice, mark yourself present, run Update completion and Issue certificates twice. Install the nightly trigger and check Triggers shows one.",
+      "explain": "Checked with real Forms, Calendar, Drive and Docs."
+    }
+  ]
+}

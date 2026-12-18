@@ -1,0 +1,105 @@
+[
+  {
+    "label": "Extracted sheet after the run",
+    "function": "extractDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Extracted 2, unchanged 1, removed 1, skipped 1"
+    ],
+    "sheet": "Extracted",
+    "values": [
+      [
+        "Document",
+        "Document ID",
+        "Last Updated",
+        "Title",
+        "Words",
+        "Tables",
+        "Client",
+        "Contract Value",
+        "Start Date",
+        "Account Owner",
+        "Status"
+      ],
+      [
+        "Contract - Blue Harbor Clinic",
+        "virtual-doc-blueharbor",
+        "2026-03-12T04:00:00.000Z",
+        "Maintenance Agreement",
+        18,
+        0,
+        "Blue Harbor Clinic",
+        4800,
+        "",
+        "Ben Okafor",
+        "Extracted with issues: Start Date is not a date (yyyy-mm-dd)"
+      ],
+      [
+        "Contract - Lakeside Bakery",
+        "virtual-doc-lakeside",
+        "2026-03-02T05:00:00.000Z",
+        "Supply Agreement",
+        31,
+        0,
+        "Lakeside Bakery",
+        2400,
+        "2026-03-15T04:00:00.000Z",
+        "Cara Nguyen",
+        "Unchanged"
+      ],
+      [
+        "Contract - Northwind Traders",
+        "virtual-doc-northwind",
+        "2026-03-10T04:00:00.000Z",
+        "Service Agreement",
+        25,
+        1,
+        "Northwind Traders",
+        12000,
+        "2026-04-01T04:00:00.000Z",
+        "Ana Silva",
+        "Extracted"
+      ],
+      [
+        "Contract - Old Client",
+        "virtual-doc-old",
+        "2025-12-01T05:00:00.000Z",
+        "Service Agreement",
+        40,
+        1,
+        "Old Client Ltd",
+        9000,
+        "2026-01-01T05:00:00.000Z",
+        "Ana Silva",
+        "Removed from folder"
+      ],
+      [
+        "Scanned contract.pdf",
+        "virtual-file-scan",
+        "2026-03-11T04:00:00.000Z",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Skipped: not a Google Doc"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "extractDocuments",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Extracted 2, unchanged 1, removed 1, skipped 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

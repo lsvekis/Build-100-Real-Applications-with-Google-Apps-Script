@@ -1,0 +1,4 @@
+Exported,Invoice #,Client,Total,PDF
+2026-03-16 09:00,INV-1001,Acme Co,1559.4,Invoice INV-1001 - Acme Co.pdf
+2026-03-16 09:00,INV-1002,Birch Ltd,644.07,Invoice INV-1002 - Birch Ltd.pdf
+2026-03-16 09:00,INV-1005,Echo Arts,1001.75,Invoice INV-1005 - Echo Arts.pdf

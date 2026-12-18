@@ -1,0 +1,7 @@
+Metric,Count
+Rows read,5
+Blank rows removed,1
+Cells trimmed,4
+Cells re-cased,6
+Rows with missing values,1
+Rows written,4

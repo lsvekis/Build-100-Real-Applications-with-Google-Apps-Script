@@ -1,0 +1,390 @@
+{
+  "project": "p089",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "One full run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runJob",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Orders",
+          "values": [
+            [
+              "Message ID",
+              "Received",
+              "Order",
+              "Customer",
+              "Amount",
+              "Status"
+            ],
+            [
+              "msg-o1",
+              {
+                "__date": "2026-03-15T14:00:00.000Z"
+              },
+              "#1040",
+              "Ana Silva <ana@birch.example>",
+              59.9,
+              "New"
+            ],
+            [
+              "msg-o2",
+              {
+                "__date": "2026-03-15T16:30:00.000Z"
+              },
+              "#1041",
+              "Ben Okafor <ben@lakeside.example>",
+              24,
+              "New"
+            ],
+            [
+              "msg-o3",
+              {
+                "__date": "2026-03-15T22:10:00.000Z"
+              },
+              "#1042",
+              "Keiko Sato <keiko@sato.example>",
+              210.75,
+              "New"
+            ],
+            [
+              "msg-o4",
+              {
+                "__date": "2026-03-16T01:30:00.000Z"
+              },
+              "#1043",
+              "Luis Ortega <luis@ortega.example>",
+              1129.5,
+              "New"
+            ],
+            [
+              "msg-o5",
+              {
+                "__date": "2026-03-16T03:00:00.000Z"
+              },
+              "",
+              "Luis Ortega <luis@ortega.example>",
+              "",
+              "Check: no order number or amount"
+            ],
+            [
+              "msg-o6",
+              {
+                "__date": "2026-03-16T12:15:00.000Z"
+              },
+              "#1044",
+              "Farah Haddad <farah@cedar.example>",
+              15,
+              "New"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Summary",
+          "values": [
+            [
+              "Day",
+              "Orders",
+              "Total"
+            ],
+            [
+              {
+                "__date": "2026-03-15T04:00:00.000Z"
+              },
+              4,
+              1424.15
+            ],
+            [
+              {
+                "__date": "2026-03-16T04:00:00.000Z"
+              },
+              1,
+              15
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Runs",
+          "values": [
+            [
+              "Time",
+              "Run ID",
+              "Step",
+              "Result",
+              "Attempts",
+              "Detail"
+            ],
+            [
+              {
+                "__date": "2026-03-16T12:00:00.000Z"
+              },
+              "run-20260316-0800",
+              "collect",
+              "Success",
+              1,
+              "0 new order email(s)"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "run-20260316-0900",
+              "collect",
+              "Success",
+              1,
+              "4 new order email(s); 1 left for the next run"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "run-20260316-0900",
+              "summarize",
+              "Success",
+              1,
+              "2 day(s) summarized"
+            ],
+            [
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              },
+              "run-20260316-0900",
+              "digest",
+              "Success",
+              1,
+              "digest draft for 2026-03-15 prepared"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "run-20260316-0900 finished: collect, summarize, digest."
+        }
+      ],
+      "explain": "Three steps."
+    },
+    {
+      "id": "t2",
+      "name": "The digest draft",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runJob",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "ops@northwind.example",
+          "subject": "Orders digest 2026-03-15",
+          "includes": "Yesterday (2026-03-15): 4 order(s), total $1424.15."
+        },
+        {
+          "type": "prop",
+          "key": "digest:2026-03-16",
+          "value": "run-20260316-0900"
+        },
+        {
+          "type": "noSend"
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        }
+      ],
+      "explain": "Gmail is read; one draft."
+    },
+    {
+      "id": "t3",
+      "name": "A second run continues and repeats nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "runJob",
+        "runJob"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 8
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Runs",
+          "rows": 8
+        }
+      ],
+      "explain": "Batch continues; digest once."
+    },
+    {
+      "id": "t4",
+      "name": "Transient errors are retried, then reported",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runJob",
+      "patches": [
+        {
+          "file": "Code.gs",
+          "find": "  const search = withRetry_(() => GmailApp.search(JOB.query));",
+          "replace": "  let flaky = 5;\n  const search = withRetry_(() => { if (flaky-- > 0) throw new Error(\"Service unavailable: try again later\"); return GmailApp.search(JOB.query); });"
+        }
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "run-20260316-0900 stopped at collect: Service unavailable: try again later The next run starts again from the first step; finished work is kept."
+        },
+        {
+          "type": "cell",
+          "sheet": "Runs",
+          "a1": "E3",
+          "value": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Runs",
+          "rows": 3
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 3
+        }
+      ],
+      "explain": "Three attempts, then the run stops."
+    },
+    {
+      "id": "t5",
+      "name": "A failed draft is not retried in the same run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runJob",
+      "patches": [
+        {
+          "file": "Code.gs",
+          "find": "  GmailApp.createDraft(ctx.settings.manager,",
+          "replace": "  if (true) throw new Error(\"Service unavailable: try again later\");\n  GmailApp.createDraft(ctx.settings.manager,"
+        }
+      ],
+      "expect": [
+        {
+          "type": "log",
+          "equals": "run-20260316-0900 stopped at digest: Service unavailable: try again later The next run starts again from the first step; finished work is kept."
+        },
+        {
+          "type": "cell",
+          "sheet": "Runs",
+          "a1": "E5",
+          "value": 1
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "Resumed next run."
+    },
+    {
+      "id": "t6",
+      "name": "Exactly one trigger",
+      "kind": "local",
+      "dataset": "larger",
+      "runs": [
+        "installTrigger",
+        "installTrigger"
+      ],
+      "expect": [
+        {
+          "type": "triggerCount",
+          "fn": "runJob",
+          "count": 1
+        },
+        {
+          "type": "triggerCount",
+          "fn": "otherJob",
+          "count": 1
+        }
+      ],
+      "explain": "Extras removed, others untouched."
+    },
+    {
+      "id": "t7",
+      "name": "Invalid settings stop everything",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "runJob",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Manager Email on the Settings sheet is not a valid address. Nothing was done."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 3
+        }
+      ],
+      "explain": "Nothing half-done."
+    },
+    {
+      "id": "t8",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 8
+        }
+      ],
+      "explain": "Retries without waiting."
+    },
+    {
+      "id": "t9",
+      "name": "Setup starts paused",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupAutomation",
+        "onOpen",
+        "runJob"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Automation",
+          "items": [
+            "Run now→runJob",
+            "Install the hourly trigger→installTrigger",
+            "Remove the trigger→removeTrigger"
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Paused: Settings says Paused = Yes. Nothing was done."
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Runs"
+        }
+      ],
+      "explain": "Nothing runs until you say so."
+    },
+    {
+      "id": "t10",
+      "name": "The real job",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupAutomation. In Gmail label a test email orders with the subject Order #1001 - 2 items - $25.00. Set Paused to No and Run now: one Orders row, a Summary row and Runs rows; after 8:00 one digest draft. Run again: nothing repeated. Install the hourly trigger twice and check Triggers: one runJob. Set Paused to Yes when you are done.",
+      "explain": "Checked with real Gmail, triggers and locks."
+    }
+  ]
+}

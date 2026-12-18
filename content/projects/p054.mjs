@@ -1,0 +1,350 @@
+// Project 54 — Apps Script Web Application Starter. Authored lesson content.
+// Source code lives in collections/06-web-applications/project-054-web-application-starter/.
+import fs from "node:fs";
+import { webInstall, prompts, stubFunctions } from "../kit/common.mjs";
+
+const DIR = "../../collections/06-web-applications/project-054-web-application-starter/";
+const SRC = fs.readFileSync(new URL(DIR + "solution/Code.gs", import.meta.url), "utf8");
+const S = JSON.parse(fs.readFileSync(new URL("../stubs/s54.json", import.meta.url), "utf8")).stubs;
+const STAGE2 = stubFunctions(SRC, { getSessions: S.getSessions, navLinks: S.navLinks });
+const STAGE3 = stubFunctions(SRC, { navLinks: S.navLinks });
+
+const H = ["Date", "Time", "Session", "Room", "Host"];
+const ROWS = [H,
+  ["2026-03-12", "'14:00", "Planning kickoff", "Room 1", "Ana"],
+  ["2026-03-17", "'10:00", "Design review", "Room 2", "Ben"],
+  ["2026-03-16", "'15:30", "Weekly stand-up", "Room 1", "Keiko"],
+  ["2026-03-24", "'09:30", "Customer interviews", "Online", "Ana"],
+  ["2026-03-19", "'13:00", "Accessibility workshop", "", "Dana"]];
+const LARGER = ROWS.concat([
+  ["2026-03-17", "'09:00", " Coffee with new starters ", "Kitchen", "Ben"],
+  ["", "", "", "", ""],
+  ["2026-03-20", "'11:00", "", "Room 2", "Ana"],
+  ["next week", "'10:00", "Retrospective", "Room 1", "Keiko"],
+  ["2026-04-02", "'16:00", "Quarterly review", "Room 3", "Dana"]]);
+const ds = (label, sheets) => ({ label, sheets });
+const URL_ = "https://script.google.com/macros/s/VIRTUAL-DEPLOYMENT/exec";
+const html = (title, includes, extra = {}) => Object.assign({ type: "html", kind: "webapp", title, includes }, extra);
+const HOME = html("Home · Team Hub", ["<h1>Welcome to Team Hub</h1>", "Signed in as learner@example.com", URL_ + "?page=schedule", "google.script.run"]);
+const SCHEDULE = html("Schedule · Team Hub", ["<p id=\"count\">4 upcoming sessions</p>", "<td>Mon 16 Mar</td><td>15:30</td><td>Weekly stand-up</td>", "<td>To be confirmed</td>", "class=\"current\">Schedule</a>"], { notIncludes: "Planning kickoff" });
+const SESSIONS = [
+  { date: "Mon 16 Mar", time: "15:30", session: "Weekly stand-up", room: "Room 1", host: "Keiko" },
+  { date: "Tue 17 Mar", time: "10:00", session: "Design review", room: "Room 2", host: "Ben" },
+  { date: "Thu 19 Mar", time: "13:00", session: "Accessibility workshop", room: "To be confirmed", host: "Dana" },
+  { date: "Tue 24 Mar", time: "09:30", session: "Customer interviews", room: "Online", host: "Ana" }];
+const NEXT = "Next: Weekly stand-up, Mon 16 Mar 15:30, Room 1";
+const CONTACT_BLOCK = "      <? } else if (page === \"contact\") { ?>\n      <h1>Contact</h1>\n      <p>Questions about <?= app ?>? Ask in the team chat.</p>\n      <? } else { ?>\n      <h1>Page not found</h1>";
+const TRACE = JSON.stringify([
+  ["Browser", "Opens …/exec?page=schedule", "Apps Script calls doGet(e) (server)"],
+  ["doGet(e)", "e.parameter.page = \"schedule\"", "pageFrom(e) → \"schedule\""],
+  ["Server", "getSessions()", "4 upcoming sessions as text; Planning kickoff (12 Mar) is in the past"],
+  ["Template", "Page.html evaluated", "Nav links built from ScriptApp.getService().getUrl()"],
+  ["Browser", "HTML arrives", "Title \"Schedule · Team Hub\", a table with 4 rows"],
+  ["Browser", "Home → What's next?", "google.script.run.getNextSession() → \"" + NEXT + "\""],
+]);
+
+export default {
+  number: 54,
+  difficulty: "Intermediate",
+  learningMinutes: 75,
+  quickVideoMinutes: 12,
+  completeVideoMinutes: 28,
+  description: "A first complete Apps Script web app: Team Hub. doGet(e) reads ?page= from the address, evaluates one layout template (Page.html) with shared styles and scripts, and returns Home, Schedule, About or a Page not found page. The Schedule page is built on the server from a sheet; the Home page uses google.script.run to ask the server for the next session. The lesson covers deployment, who the code runs as, who can open it, test deployments and new versions.",
+  problem: "People need a simple page with team information that lives in a spreadsheet, but they should not need access to the spreadsheet itself, and sharing a copy goes out of date.",
+  audience: "Anyone building a first internal web page from Google Sheets data: schedules, handbooks, status pages, small tools.",
+  value: "A reusable web app skeleton with routing, templates, includes, a server call and a safe deployment, ready to grow into the applications of the next projects.",
+  preview: "With the sample data the Schedule sheet has five sessions, one in the past. Opening the web app shows the Home page: \"Welcome to Team Hub\", \"Signed in as learner@example.com\" and a What's next? button that answers \"" + NEXT + "\". The Schedule link (…/exec?page=schedule) shows four upcoming sessions in a table; ?page=admin shows Page not found with a link home.",
+  prerequisites: ["Projects 52 and 53 (HTML Service, templates and google.script.run).", "Basic HTML: links, headings and tables."],
+  services: ["HtmlService", "ScriptApp (web app URL)", "SpreadsheetApp", "Session", "google.script.run (browser side)"],
+  learningObjectives: [
+    "Write doGet(e) and return an evaluated HtmlOutput with a title and a viewport meta tag.",
+    "Route pages with e.parameter and handle missing and unknown values.",
+    "Split a web app into a layout template, a styles file and a script file with include().",
+    "Build links from ScriptApp.getService().getUrl().",
+    "Deploy a web app, choose Execute as and Who has access, test with /dev and publish new versions.",
+    "Explain which code runs in the visitor's browser and which on Google's servers, and why not every Apps Script project needs a deployment.",
+  ],
+  concepts: {
+    js: [
+      { name: "Optional values", text: "e && e.parameter && e.parameter.page handles a run without a request." },
+      { name: "hasOwnProperty", text: "Only real page keys count, not names like constructor." },
+      { name: "Array.prototype.map()", text: "Builds the navigation links." },
+      { name: "Sorting with two keys", text: "Date first, then time." },
+      { name: "Template literals vs scriptlets", text: "Scriptlets run on the server; Script.html runs in the browser." },
+    ],
+    services: [
+      { name: "doGet(e)", text: "Apps Script calls it for every GET request to the web app URL." },
+      { name: "HtmlTemplate.evaluate()", text: "Returns the HtmlOutput that doGet returns." },
+      { name: "HtmlOutput.setTitle() / addMetaTag()", text: "The browser tab title and mobile layout." },
+      { name: "ScriptApp.getService().getUrl()", text: "The deployment's own URL for links." },
+      { name: "Session.getActiveUser()", text: "The visitor's email, when the deployment and domain allow it." },
+    ],
+    classes: [
+      { name: "Event object e", text: "e.parameter (first value of each name), e.parameters (all values), e.queryString." },
+      { name: "Session for the page", text: "{ date, time, session, room, host } as text." },
+    ],
+    methods: [
+      { name: "doGet(e)", returns: "HtmlOutput or TextOutput", params: "Event object", text: "Handles GET requests to a deployed web app.", context: "Web apps", doc: "https://developers.google.com/apps-script/guides/web" },
+      { name: "HtmlService.createTemplateFromFile(filename)", returns: "HtmlTemplate", params: "String", text: "The layout template.", context: "Any", doc: "https://developers.google.com/apps-script/reference/html/html-service#createTemplateFromFile(String)" },
+      { name: "HtmlOutput.addMetaTag(name, content)", returns: "HtmlOutput", params: "String, String", text: "Adds a meta tag such as viewport.", context: "Web apps", doc: "https://developers.google.com/apps-script/reference/html/html-output#addMetaTag(String,String)" },
+      { name: "ScriptApp.getService().getUrl()", returns: "String", params: "", text: "The URL of the deployed web app.", context: "Web apps", doc: "https://developers.google.com/apps-script/reference/script/service#getUrl()" },
+      { name: "Session.getActiveUser()", returns: "User", params: "", text: "The person using the script, when available.", context: "Any", doc: "https://developers.google.com/apps-script/reference/base/session#getActiveUser()" },
+    ],
+    mistakes: [
+      "Expecting saved code to change the /exec URL without a new deployment version.",
+      "Reading e.parameter.page when e is undefined (running doGet from the editor).",
+      "Sharing the /dev URL: only editors can open it.",
+      "Hard-coding the web app URL in links instead of using getUrl().",
+      "Assuming Session.getActiveUser() always returns an email.",
+    ],
+    limitations: [
+      "Not every Apps Script project needs a deployment: menus, sidebars, dialogs and triggers run without one. Only web apps (and add-ons or API executables) are deployed.",
+      "Apps Script web apps are served inside a Google page with a banner for visitors outside your organization.",
+      "In the simulator the web app is shown above the grid with a virtual URL; nothing is deployed and no one else can open it.",
+    ],
+  },
+  requirements: [
+    "Schedule sheet: Date, Time (text), Session, Room, Host.",
+    "doGet(e): Page.html template with app, page, version, links, sessions and user; title \"Page · Team Hub\"; viewport meta tag.",
+    "pageFrom(e): home when missing, a known page in any capitals, notfound otherwise; works when e is undefined.",
+    "navLinks(page, url): one link per page with ?page=, the current one marked.",
+    "getSessions(): today or later, soonest first, text values, an empty room shown as To be confirmed.",
+    "getNextSession(): called from the Home page with google.script.run.",
+  ],
+  entry: "doGet",
+  webQuery: "",
+  functions: [
+    { name: "doGet", label: "Open the web app (?page= in the address)", file: "Code.gs" },
+    { name: "getNextSession", label: "Called by the Home page: the next session", file: "Code.gs" },
+    { name: "getSessions", label: "Upcoming sessions", file: "Code.gs" },
+    { name: "runAllTests", label: "Run Tests.gs", file: "Tests.gs" },
+    { name: "setupSchedule", label: "Create the Schedule sheet", file: "Setup.gs" },
+  ],
+  files: [
+    { name: "Code.gs", path: "solution/Code.gs", role: "Server side: doGet(), routing and data" },
+    { name: "Page.html", path: "solution/Page.html", role: "The layout template for every page" },
+    { name: "Styles.html", path: "solution/Styles.html", role: "Browser side: CSS included in the head" },
+    { name: "Script.html", path: "solution/Script.html", role: "Browser side: JavaScript included at the end of the body" },
+    { name: "Tests.gs", path: "solution/Tests.gs", role: "Unit tests for routing, links and sessions" },
+    { name: "Setup.gs", path: "setup/Setup.gs", role: "Optional: creates a Schedule sheet with practice sessions" },
+    { name: "appsscript.json", path: "solution/appsscript.json", role: "Manifest: scopes and the web app settings", runnable: false },
+  ],
+  starterFiles: [{ name: "Code.gs", path: "starter/Code.gs" }],
+  primarySheet: "Schedule",
+  outputSheet: "Schedule",
+  datasets: {
+    sample: ds("Sample (5 sessions, 1 in the past, 1 without a room)", { Schedule: ROWS }),
+    larger: ds("Larger (spaces, an empty row, a session without a name, a text date)", { Schedule: LARGER }),
+    invalid: ds("Invalid (the sheet is called Sessions)", { Sessions: ROWS }),
+    empty: { label: "New spreadsheet with no setup", hidden: true, sheets: { Sheet1: [] } },
+  },
+  expectedOutputs: [
+    { label: "The Home page (simulated web app)", dataset: "sample", run: "doGet", text: "Welcome to Team Hub, Signed in as learner@example.com, three navigation links and the What's next? button.", expect: [HOME] },
+    { label: "What the Home page's button receives", dataset: "sample", run: "getNextSession", text: NEXT, expect: [{ type: "return", value: NEXT }] },
+  ],
+  uiJourneys: [
+    { name: "the Home page asks the server for the next session", run: "doGet", steps: [{ expect: ["#who", "Signed in as learner@example.com"] }, { click: "#next-btn" }, { expect: ["#next", NEXT] }] },
+    { name: "the Schedule link loads ?page=schedule", run: "doGet", steps: [{ click: "nav a:has-text('Schedule')" }, { expect: ["#count", "4 upcoming sessions"] }, { expectCount: ["tbody tr", 4] }, { expect: ["nav a.current", "Schedule"] }] },
+    { name: "an unknown page links back home", run: "doGet", query: "page=admin", steps: [{ expect: ["h1", "Page not found"] }, { click: "#home-link" }, { expect: ["h1", "Welcome to Team Hub"] }] },
+    { name: "page names ignore capitals", run: "doGet", query: "page=ABOUT", steps: [{ expect: ["h1", "About"] }, { expect: ["main", "version 1.0"] }] },
+    { name: "a server error reaches the failure handler", run: "doGet", dataset: "invalid", steps: [{ click: "#next-btn" }, { expect: ["#next.error", "Missing sheet Schedule. Run setupSchedule() first."] }] },
+  ],
+  config: {
+    sheets: ["Schedule (Date, Time, Session, Room, Host)"],
+    values: [{ key: "title", value: "Team Hub", note: "APP: app name in the header and titles" }, { key: "pages", value: "home, schedule, about", note: "APP: the pages ?page= accepts" }, { key: "dateFormat", value: "EEE d MMM", note: "APP: dates on the page" }, { key: "webapp", value: "USER_DEPLOYING, DOMAIN", note: "appsscript.json: Execute as me, anyone in your organization" }],
+    scriptProperties: [],
+    folderIds: [],
+    api: "None. The web app is served by Apps Script itself; HtmlService, ScriptApp, SpreadsheetApp and Session are built-in services.",
+  },
+  architecture: {
+    stages: [
+      { id: "request", label: "A request arrives", kind: "input", highlight: "h1", input: "…/exec?page=schedule", output: "doGet(e)", methods: ["doGet(e)", "e.parameter"], text: "Apps Script runs doGet for every visit.", errors: "" },
+      { id: "route", label: "Choose the page", kind: "process", highlight: "h2", input: "e.parameter.page", output: "home, schedule, about or notfound", methods: ["Object.prototype.hasOwnProperty()"], text: "Missing and unknown values handled.", errors: "" },
+      { id: "data", label: "Read the schedule", kind: "data", highlight: "h3", input: "Schedule sheet", output: "Text values", methods: ["Range.getValues()", "Utilities.formatDate()"], text: "Only upcoming sessions.", errors: "Missing sheet Schedule" },
+      { id: "render", label: "Render the layout", kind: "output", highlight: "h4", input: "Template values", output: "HTML with links", methods: ["HtmlTemplate.evaluate()", "ScriptApp.getService().getUrl()"], text: "One layout, three includes.", errors: "No HTML file named …" },
+      { id: "browser", label: "Browser calls the server", kind: "process", highlight: "h5", input: "A button click", output: "The next session", methods: ["google.script.run"], text: "After the page loaded.", errors: "" },
+    ],
+  },
+  codeHighlights: [
+    { id: "h1", title: "doGet() returns the page", file: "Code.gs", start: "function doGet(e) {", end: "    .addMetaTag(\"viewport\", \"width=device-width, initial-scale=1\");",
+      explain: "When someone opens the web app URL, Apps Script calls doGet(e) on the server. It picks the page, fills the template's variables (the app name, the links, the sessions and the visitor's email) and returns the evaluated HtmlOutput with a tab title and a viewport tag so the page fits phones.",
+      why: "One function answers every visit; everything the page shows is decided here.",
+      input: "e.parameter.page = \"schedule\"", output: "HtmlOutput titled Schedule · Team Hub",
+      methods: ["HtmlService.createTemplateFromFile()", "HtmlTemplate.evaluate()", "HtmlOutput.setTitle()", "HtmlOutput.addMetaTag()"], concepts: ["web apps", "templates"],
+      risks: "Returning the template itself instead of evaluate()'s result shows nothing.",
+      modify: "Add a favicon with setFaviconUrl()." },
+    { id: "h2", title: "Route with e.parameter", file: "Code.gs", start: "function pageFrom(e) {", end: "  return Object.prototype.hasOwnProperty.call(APP.pages, key) ? key : \"notfound\";",
+      explain: "e.parameter holds the query string: ?page=schedule gives { page: \"schedule\" }. e is undefined when doGet is run from the editor, so every step is guarded. The value is trimmed and lower-cased, and only real keys of APP.pages are accepted; hasOwnProperty() stops names such as constructor from counting as pages.",
+      why: "Anyone can type any address; the app must answer every one sensibly.",
+      input: "?page=ABOUT, ?page=admin, no parameter", output: "about, notfound, home",
+      methods: ["Object.prototype.hasOwnProperty()"], concepts: ["routing", "input handling"],
+      risks: "e.parameter.page without the guard crashes when run from the editor (investigation 3).",
+      modify: "Accept ?p= as a short form." },
+    { id: "h3", title: "Server data as text", file: "Code.gs", start: "function getSessions() {", end: "    .map(r => toSession(r, tz));",
+      explain: "Only rows with a real Date today or later and a session name are kept, sorted by date and time, and turned into plain text values. The same function feeds the Schedule page on the server and getNextSession() for the browser.",
+      why: "Text values are safe to print in a template and to send to the browser.",
+      input: "5 rows", output: "4 sessions; Planning kickoff (12 Mar) is in the past",
+      methods: ["Range.getValues()", "Utilities.formatDate()"], concepts: ["filtering", "sorting"],
+      risks: "> instead of >= hides today's sessions (investigation 2).",
+      modify: "Limit the list to the next 14 days." },
+    { id: "h4", title: "One layout for every page", file: "Page.html", start: "        <? links.forEach(function (link) { ?>", end: "        <? }); ?>",
+      explain: "The navigation is built on the server by a scriptlet loop over links. Each href comes from ScriptApp.getService().getUrl() plus ?page=…, so the links keep working for /dev and /exec URLs. <?= ?> escapes every value; the CSS and the browser script are added with include().",
+      why: "Pages share one header and one style sheet, so a change is made once.",
+      input: "links from navLinks()", output: "Three <a> elements, the current one marked",
+      methods: ["Scriptlets", "ScriptApp.getService().getUrl()"], concepts: ["templates", "navigation"],
+      risks: "A link with the wrong parameter name always shows the home page (investigation 1).",
+      modify: "Show the nav as a list on small screens." },
+    { id: "h5", title: "The browser calls the server", file: "Script.html", start: "    button.addEventListener(\"click\", function () {", end: "        .getNextSession();",
+      explain: "Script.html is browser-side JavaScript included at the end of the page. When the button is clicked it calls the server function getNextSession() with google.script.run. The page is already loaded; only the sentence changes when the answer arrives.",
+      why: "Parts of a web app can update without reloading the whole page.",
+      input: "A click", output: "\"" + NEXT + "\"",
+      methods: ["google.script.run.withSuccessHandler()", "google.script.run.withFailureHandler()"], concepts: ["client and server", "asynchronous calls"],
+      risks: "Any top-level server function can be called like this by visitors, so it must not reveal or change more than intended.",
+      modify: "Refresh the answer every minute with setInterval()." },
+  ],
+  buildSteps: [
+    { title: "Look at the schedule", action: "Open the Data tab and the Schedule sheet. Open Page.html in the Code tab.", control: "Data tab", data: "Five sessions.", expected: "Which session is in the past?", explain: "Planning kickoff on 12 March.", checkpoint: { label: "The schedule is loaded", noCode: true, expect: [{ type: "rowCount", sheet: "Schedule", rows: 6 }] } },
+    { title: "Route the pages", action: "Write pageFrom(). Click Check Step: it opens ?page=About and ?page=admin.", control: "Check Step", code: STAGE2, expected: "The About page, then Page not found.", explain: "e.parameter, trimmed and checked.", checkpoint: { label: "?page= chooses the page", cases: [{ dataset: "sample", run: "doGet", query: "page=About", expect: [html("About · Team Hub", "<h1>About</h1>")] }, { dataset: "sample", run: "doGet", query: "page=admin", expect: [html("Page not found · Team Hub", "<h1>Page not found</h1>")] }] } },
+    { title: "List upcoming sessions", action: "Write getSessions(). Click Check Step: it opens ?page=schedule and calls getNextSession() like the Home page.", control: "Check Step", code: STAGE3, expected: "Four sessions; the stand-up is next.", explain: "Text values only.", checkpoint: { label: "The schedule shows upcoming sessions", cases: [{ dataset: "sample", run: "getSessions", client: true, expect: [{ type: "return", value: SESSIONS }] }, { dataset: "sample", run: "getNextSession", client: true, expect: [{ type: "return", value: NEXT }] }] } },
+    { title: "Build the navigation", action: "Write navLinks(). Click Check Step, then Run Application and click the links in the simulated web app.", control: "Check Step", code: "@solution", expected: "Three links to …/exec?page=….", explain: "Links from getUrl().", checkpoint: { label: "The pages link to each other", cases: [{ dataset: "sample", run: "doGet", query: "page=schedule", expect: [SCHEDULE] }, { dataset: "sample", run: "doGet", expect: [HOME] }] } },
+  ],
+  trace: `function trace(sheets) {
+  const rows = ${TRACE};
+  return rows.map(r => ({ label: r[0], detail: r[1], state: r[2] }));
+}`,
+  experiments: [
+    { id: "e1", title: "A coffee chat this morning", start: "sample", predict: { question: "A session today at 11:00 is added. What does What's next? answer?", choices: ["The coffee chat", "The stand-up"], answer: "The coffee chat" }, change: "Append 2026-03-16, 11:00, Coffee chat, Kitchen, Ben.", ops: [{ op: "appendRow", sheet: "Schedule", row: ["2026-03-16", "'11:00", "Coffee chat", "Kitchen", "Ben"] }], run: "getNextSession", expected: "Next: Coffee chat, Mon 16 Mar 11:00, Kitchen", expect: [{ type: "return", value: "Next: Coffee chat, Mon 16 Mar 11:00, Kitchen" }], explain: "Same day, earlier time." },
+    { id: "e2", title: "Another name", start: "sample", predict: { question: "APP.title becomes Project Hub. What is the Home page's tab title?", choices: ["Home · Project Hub", "Home · Team Hub"], answer: "Home · Project Hub" }, change: "Set APP.title to \"Project Hub\".", patches: [{ file: "Code.gs", find: "  title: \"Team Hub\",", replace: "  title: \"Project Hub\"," }], run: "doGet", expected: "The header and the title change.", expect: [{ type: "html", kind: "webapp", title: "Home · Project Hub", includes: "<strong>Project Hub</strong>" }], explain: "Configuration feeds the template." },
+    { id: "e3", title: "A new page key", start: "sample", predict: { question: "faq: \"FAQ\" is added to APP.pages. What appears on every page?", choices: ["A FAQ link", "Nothing until Page.html changes"], answer: "A FAQ link" }, change: "Add faq: \"FAQ\" to APP.pages.", patches: [{ file: "Code.gs", find: "  pages: { home: \"Home\", schedule: \"Schedule\", about: \"About\" },", replace: "  pages: { home: \"Home\", schedule: \"Schedule\", about: \"About\", faq: \"FAQ\" }," }], run: "doGet", expected: "A link to ?page=faq (its content still needs a block in Page.html).", expect: [{ type: "html", kind: "webapp", includes: "?page=faq\" class=\"\">FAQ</a>" }], explain: "Links come from APP.pages." },
+    { id: "e4", title: "No room for the stand-up", start: "sample", predict: { question: "The stand-up's Room cell is cleared. What does What's next? say for the room?", choices: ["To be confirmed", "Nothing"], answer: "To be confirmed" }, change: "Clear Schedule!D4.", ops: [{ op: "setCell", sheet: "Schedule", a1: "D4", value: "" }], run: "getNextSession", expected: "Next: Weekly stand-up, Mon 16 Mar 15:30, To be confirmed", expect: [{ type: "return", value: "Next: Weekly stand-up, Mon 16 Mar 15:30, To be confirmed" }], explain: "toSession() fills in missing rooms." },
+    { id: "e5", title: "Long dates", start: "sample", predict: { question: "APP.dateFormat becomes \"d MMMM\". How does the stand-up's date read?", choices: ["16 March", "Mon 16 Mar"], answer: "16 March" }, change: "Set APP.dateFormat to \"d MMMM\".", patches: [{ file: "Code.gs", find: "  dateFormat: \"EEE d MMM\",", replace: "  dateFormat: \"d MMMM\"," }], run: "getNextSession", expected: "Next: Weekly stand-up, 16 March 15:30, Room 1", expect: [{ type: "return", value: "Next: Weekly stand-up, 16 March 15:30, Room 1" }], explain: "Formatting lives on the server." },
+  ],
+  exercises: [
+    { id: "x1", kind: "understand", title: "Requests and deployments", objective: "Explain how a web app is reached.", instructions: "Read Code.gs and the Deploy as a web app section of the Install guide, then answer and click Verify.", starter: { dataset: "sample" }, expected: "All three answers correct.", hints: ["Which function has the event object e?", "Where do query string values arrive?", "One URL is for testing by editors."], verify: { answers: [{ q: "Which function runs when someone opens the web app URL?", accept: ["doGet", "doGet()", "doGet(e)"] }, { q: "Where does the value of ?page= arrive? (object path)", accept: ["e.parameter", "e.parameter.page", "parameter.page"] }, { q: "Which URL ending always runs your latest saved code?", accept: ["/dev", "dev"] }] }, solution: { text: "doGet(e); e.parameter.page; /dev (test deployments)." }, explanation: "/exec runs a fixed version; /dev runs the latest saved code for editors only." },
+    { id: "x2", kind: "modify", title: "Rename the hub", objective: "Change the configuration.", instructions: "Call the app Project Hub by changing APP only.", starter: { dataset: "sample", code: "solution" }, expected: "The tab title Home · Project Hub.", hints: ["Look at the top of Code.gs.", "APP.title.", "\"Project Hub\"."], verify: { cases: [{ dataset: "sample", run: "doGet", expect: [{ type: "html", kind: "webapp", title: "Home · Project Hub" }] }] }, solution: { patches: [{ file: "Code.gs", find: "  title: \"Team Hub\",", replace: "  title: \"Project Hub\"," }] }, explanation: "One setting, every page." },
+    { id: "x3", kind: "build", title: "A Contact page", objective: "Add a page to the web app.", instructions: "Add contact: \"Contact\" to APP.pages and a block in Page.html (before the Page not found block) with <h1>Contact</h1> and a sentence.", starter: { dataset: "sample", code: "solution" }, expected: "?page=contact shows Contact · Team Hub.", hints: ["APP.pages controls the links and what pageFrom() accepts.", "Copy the About block in Page.html.", "<? } else if (page === \"contact\") { ?>"], verify: { cases: [{ dataset: "sample", run: "doGet", query: "page=contact", expect: [{ type: "html", kind: "webapp", title: "Contact · Team Hub", includes: "<h1>Contact</h1>" }] }] }, solution: { patches: [{ file: "Code.gs", find: "  pages: { home: \"Home\", schedule: \"Schedule\", about: \"About\" },", replace: "  pages: { home: \"Home\", schedule: \"Schedule\", about: \"About\", contact: \"Contact\" }," }, { file: "Page.html", find: "      <? } else { ?>\n      <h1>Page not found</h1>", replace: CONTACT_BLOCK }] }, explanation: "A page is a key in APP.pages plus a block in the layout." },
+    { id: "x4", kind: "test", title: "Test an empty ?page=", objective: "Protect pageFrom() with a test.", instructions: "Add a test: pageFrom({ parameter: { page: \"\" } }) returns \"home\". Verify runs your tests on the real code and on a version that treats an empty value as unknown.", starter: { dataset: "sample", code: "solution" }, expected: "8 passed, 0 failed; the broken version fails.", hints: ["…/exec?page= sends an empty string.", "assertEqual_(pageFrom({ parameter: { page: \"\" } }), \"home\").", "Put it inside the results list."], verify: { cases: [
+      { dataset: "sample", run: "runAllTests", expect: [{ type: "testsPass", min: 8 }] },
+      { dataset: "sample", run: "runAllTests", patches: [{ file: "Code.gs", find: "  const key = String(value || \"home\").trim().toLowerCase();", replace: "  const key = String(value === undefined ? \"home\" : value).trim().toLowerCase();" }], expect: [{ type: "log", notIncludes: "0 failed", label: "Your test catches an empty page value" }] },
+    ] }, solution: { patches: [{ file: "Tests.gs", find: "    test_(\"page names ignore capitals and spaces\"", replace: "    test_(\"an empty page value means the home page\", () => {\n      assertEqual_(pageFrom({ parameter: { page: \"\" } }), \"home\");\n    }),\n    test_(\"page names ignore capitals and spaces\"" }] }, explanation: "Addresses are typed by people; test the odd ones." },
+    { id: "x5", kind: "extend", title: "Filter by host", objective: "Read a second parameter.", instructions: "?page=schedule&host=Ana shows only Ana's sessions. Give getSessions() a host parameter (any capitals) and pass e.parameter.host from doGet() safely.", starter: { dataset: "sample", code: "solution" }, expected: "1 upcoming sessions for Ana; 4 without host.", hints: ["(e && e.parameter && e.parameter.host).", "Filter before sorting.", "Compare lower-cased, trimmed names."], verify: { cases: [
+      { dataset: "sample", run: "doGet", query: "page=schedule&host=ana", expect: [{ type: "html", kind: "webapp", includes: ["<p id=\"count\">1 upcoming sessions</p>", "Customer interviews"] }] },
+      { dataset: "sample", run: "getNextSession", client: true, expect: [{ type: "return", value: NEXT }] },
+    ] }, solution: { patches: [
+      { file: "Code.gs", find: "  template.sessions = page === \"schedule\" ? getSessions() : [];", replace: "  template.sessions = page === \"schedule\" ? getSessions(e && e.parameter && e.parameter.host) : [];" },
+      { file: "Code.gs", find: "function getSessions() {", replace: "function getSessions(host) {" },
+      { file: "Code.gs", find: "    .filter(r => r[SC.date] instanceof Date && r[SC.date] >= today && String(r[SC.session]).trim())\n", replace: "    .filter(r => r[SC.date] instanceof Date && r[SC.date] >= today && String(r[SC.session]).trim())\n    .filter(r => !host || String(r[SC.host]).trim().toLowerCase() === String(host).trim().toLowerCase())\n" },
+    ] }, explanation: "Query parameters are text from the visitor: tidy them and never trust them." },
+  ],
+  investigations: [
+    { id: "d1", title: "Every link shows the home page", scenario: "After someone tidied navLinks(), clicking Schedule or About always shows the Home page. The address bar changes, but the page does not.", start: "sample", patches: [{ file: "Code.gs", find: "    href: url + \"?page=\" + key,", replace: "    href: url + \"?Page=\" + key," }], run: "doGet", expected: "…/exec?page=schedule shows the schedule", actual: "The links go to …/exec?Page=schedule and the Home page appears every time.", symptoms: ["Typing ?page=schedule by hand works", "Every link shows Home", "No error"], objective: "Find why doGet() never sees the page.", hints: ["Compare the link's parameter name with what pageFrom() reads.", "Are query parameter names case-sensitive?", "Look at e.parameter in the trace."], cause: { question: "What is the cause?", options: ["The links send Page=, but pageFrom() reads e.parameter.page; parameter names are case-sensitive", "doGet() is cached", "The deployment is old", "The template is not evaluated"], answer: 0 }, fix: { solution: true }, verify: { cases: [{ dataset: "sample", run: "doGet", expect: [{ type: "html", kind: "webapp", includes: URL_ + "?page=schedule" }] }] }, explanation: "Query parameter names must match exactly. Build links and read parameters from the same constant or function.", prevention: "Keep the test that checks links[0].href." },
+    { id: "d2", title: "Today's sessions are missing", scenario: "After a change to getSessions(), the stand-up at 15:30 today no longer appears, and What's next? names tomorrow's design review.", start: "sample", patches: [{ file: "Code.gs", find: "r[SC.date] >= today &&", replace: "r[SC.date] > today &&" }], run: "getNextSession", expected: NEXT, actual: "Next: Design review, Tue 17 Mar 10:00, Room 2", symptoms: ["Only sessions dated today disappear", "Tomorrow's sessions are fine", "No error"], objective: "Find why today is excluded.", hints: ["What time is stored in a date-only cell?", "today_() is also midnight.", "Is midnight > midnight?"], cause: { question: "What is the cause?", options: ["Dates are midnight values, so a session today equals today_() and > excludes it; it needs >=", "The time column is text", "The sheet is sorted wrongly", "The time zone"], answer: 0 }, fix: { solution: true }, verify: { cases: [{ dataset: "sample", run: "getNextSession", client: true, expect: [{ type: "return", value: NEXT }] }] }, explanation: "Compare dates at midnight with >= when \"today\" should count.", prevention: "Add a test with a session dated today." },
+    { id: "d3", title: "doGet fails in the editor", scenario: "After a shortcut in pageFrom(), the web app still works, but clicking Run on doGet in the editor stops with a TypeError.", start: "sample", patches: [{ file: "Code.gs", find: "  const value = e && e.parameter && e.parameter.page;", replace: "  const value = e.parameter.page;" }], run: "doGet", expected: "The Home page", actual: "TypeError: Cannot read properties of undefined (reading 'parameter') — an exception when doGet runs without a request.", symptoms: ["Only when run from the editor or a test", "The deployed app works", "The error names parameter"], objective: "Find what e is when there is no request.", hints: ["Who passes e to doGet()?", "What is e when you click Run?", "Look at the guard in the solution."], cause: { question: "What is the cause?", options: ["Only a real request passes an event object; from the editor e is undefined, so e.parameter throws", "doGet() cannot run in the editor", "The page parameter is missing from the URL", "The template file is missing"], answer: 0 }, fix: { solution: true }, verify: { cases: [{ dataset: "sample", run: "doGet", expect: [HOME] }] }, explanation: "Guard every use of e so doGet() can also be run and tested without a request.", prevention: "Keep the test pageFrom(undefined) === \"home\"." },
+  ],
+  questions: [
+    { id: "q1", category: "concept", type: "mc", q: "Which Apps Script projects need a web app deployment?", options: ["Only those that people open by URL, such as doGet() web apps", "Every project", "Every project with a menu", "Every project that uses HtmlService"], answer: 0, explain: "Menus, sidebars, dialogs and triggers work without one.", misconception: "Deployment is not needed to run code.", codeRef: "h1", concept: "Deployment" },
+    { id: "q2", category: "concept", type: "mc", q: "A web app is deployed with Execute as: Me. Whose permissions does the code use?", options: ["The deployer's, for every visitor", "Each visitor's", "Nobody's", "The spreadsheet owner's only when they are online"], answer: 0, explain: "Execute as me.", misconception: "Visitors do not need access to the spreadsheet.", codeRef: "h1", concept: "Execution identity" },
+    { id: "q3", category: "method", type: "mc", q: "How does doGet() read ?page=schedule?", options: ["e.parameter.page", "e.query.page", "location.search", "ScriptApp.getParameter(\"page\")"], answer: 0, explain: "The event object.", misconception: "location belongs to the browser.", codeRef: "h2", concept: "Event object" },
+    { id: "q4", category: "method", type: "mc", q: "Which call gives the web app's own URL for links?", options: ["ScriptApp.getService().getUrl()", "SpreadsheetApp.getUrl()", "HtmlService.getUrl()", "Session.getUrl()"], answer: 0, explain: "The service URL.", misconception: "Not the spreadsheet's URL.", codeRef: "h4", concept: "Links" },
+    { id: "q5", category: "prediction", type: "predict", q: "Someone opens …/exec?page=Constructor. Which page key does pageFrom() return?", answer: "notfound", accept: ["notfound", "Page not found"], explain: "hasOwnProperty ignores inherited names.", misconception: "constructor exists on every object, but not as an own key.", codeRef: "h2", concept: "Routing" },
+    { id: "q6", category: "prediction", type: "predict", q: "You save new code but do not create a new deployment version. Does …/exec show the change?", answer: "No", accept: ["No", "no"], explain: "/exec runs the deployed version; /dev runs saved code.", misconception: "Saving is not publishing.", codeRef: "h1", concept: "Versions" },
+    { id: "q7", category: "debugging", type: "mc", q: "Clicking Run on doGet gives Cannot read properties of undefined (reading 'parameter'). What is wrong?", options: ["e is undefined without a request; the code must guard it", "The deployment is missing", "The sheet is empty", "HtmlService is disabled"], answer: 0, explain: "Guard e.", misconception: "The deployed app may still work.", codeRef: "h2", concept: "Debugging" },
+    { id: "q8", category: "architecture", type: "mc", q: "Why are styles and scripts in Styles.html and Script.html instead of Page.html?", options: ["Each part has one job and can be shared by every page through include()", "Apps Script requires three files", "It runs faster on the server", "CSS cannot be in a template"], answer: 0, explain: "Separation and reuse.", misconception: "One file works, but grows hard to read.", codeRef: "h4", concept: "Structure" },
+    { id: "q9", category: "modification", type: "complete", q: "Complete the line so the tab shows the page title: return template.evaluate().____(pageTitle(page));", answer: "setTitle", accept: ["setTitle"], explain: "HtmlOutput.setTitle().", misconception: "Not <title> in the template; Apps Script sets the tab title.", codeRef: "h1", concept: "HtmlOutput" },
+    { id: "q10", category: "transfer", type: "short", q: "Which page from one of your spreadsheets would you publish as a small web app, and who should have access?", answer: "A room schedule for the whole organization, a status page for one team, a price list for staff only.", rubric: ["Names the data", "Chooses Execute as", "Chooses Who has access"], explain: "The smallest audience that needs it.", misconception: "Anyone is rarely the right choice for internal data.", codeRef: "h1", concept: "Transfer" },
+  ],
+  prompts: prompts({
+    app: "Apps Script web app", focus: "how doGet(e) routes pages, which code runs in the browser and which on the server, and how deployment settings affect who can use it",
+    planVars: { WHAT: "a team handbook" },
+    planTask: "I want a Google Apps Script web app for {{WHAT}}: doGet(e) with ?page= routing and a not-found page, one layout template with include() for CSS and JavaScript, links from ScriptApp.getService().getUrl(), data from a sheet as text, one google.script.run call, and advice on Execute as, Who has access, test deployments and new versions.",
+    modifyVars: { FEATURES: "A Contact page; ?host= filtering on the schedule; a favicon" },
+    modifyTask: "Add these features: {{FEATURES}}. Keep routing in pageFrom(), guard e for runs without a request, escape every value with <?= ?>, and keep browser code in Script.html.",
+    modifyTitle: "Grow the web app", modifyWhen: "When the team asks for more pages.",
+    symptom: "Every link in the web app shows the Home page",
+    constraints: "doGet(e) on the server; guarded e.parameter; one layout template with include(); links from getUrl(); text values only; private helpers end in _; Execute as me with the smallest access group",
+  }),
+  tests: [
+    { id: "t1", name: "The Home page opens without a query", kind: "local", dataset: "sample", run: "doGet", expect: [HOME], explain: "Default page." },
+    { id: "t2", name: "?page=schedule shows four upcoming sessions", kind: "local", dataset: "sample", run: "doGet", query: "page=schedule", expect: [SCHEDULE], explain: "Server-rendered table." },
+    { id: "t3", name: "Unknown pages show Page not found", kind: "local", dataset: "sample", run: "doGet", query: "page=constructor", expect: [html("Page not found · Team Hub", ["<h1>Page not found</h1>", "id=\"home-link\" href=\"" + URL_ + "\""])], explain: "hasOwnProperty." },
+    { id: "t4", name: "The Home page's server call answers with text", kind: "local", dataset: "sample", run: "getNextSession", client: true, expect: [{ type: "return", value: NEXT }], explain: "google.script.run." },
+    { id: "t5", name: "The visitor's email appears when available", kind: "local", dataset: "sample", run: "doGet", user: "dana@example.com", expect: [{ type: "html", kind: "webapp", includes: "Signed in as dana@example.com" }], explain: "Session.getActiveUser()." },
+    { id: "t6", name: "Larger data: blanks, a text date and spaces", kind: "local", dataset: "larger", run: "getSessions", client: true, expect: [{ type: "returnIncludes", text: ["Coffee with new starters", "Quarterly review"] }, { type: "returnIncludes", text: ["Retrospective", "\"session\":\"\""], not: true }], explain: "Only real, named, upcoming sessions." },
+    { id: "t7", name: "Larger data: same day sorts by time", kind: "local", dataset: "larger", run: "doGet", query: "page=schedule", expect: [{ type: "html", kind: "webapp", includes: ["<p id=\"count\">6 upcoming sessions</p>", "<td>Tue 17 Mar</td><td>09:00</td><td>Coffee with new starters</td>"] }], explain: "Date, then time." },
+    { id: "t8", name: "A missing sheet gives a clear error on the Schedule page", kind: "local", dataset: "invalid", run: "doGet", query: "page=schedule", expect: [{ type: "throws", message: "Missing sheet Schedule. Run setupSchedule() first." }], explain: "Apps Script shows the error page." },
+    { id: "t9", name: "Tests.gs passes in the simulator", kind: "local", dataset: "sample", run: "runAllTests", expect: [{ type: "testsPass", min: 7 }], explain: "Unit tests." },
+    { id: "t10", name: "Setup creates the schedule once", kind: "local", dataset: "empty", runs: ["setupSchedule", "setupSchedule"], expect: [{ type: "rowCount", sheet: "Schedule", rows: 5 }], explain: "Idempotent setup." },
+    { id: "t11", name: "Real deployment: /dev and /exec", kind: "manual", manual: "Install the files, run setupSchedule, then Deploy → Test deployments and open the /dev URL: try Home, Schedule, About, ?page=admin and What's next?. Then Deploy → New deployment (Web app, Execute as Me, Who has access: Only myself), open the /exec URL, change APP.title, save, and confirm /exec only changes after Manage deployments → New version.", explain: "Checked with a real deployment." },
+  ],
+  extension: {
+    title: "A JSON endpoint",
+    brief: "Make ?format=json return the upcoming sessions as JSON with ContentService instead of HTML, for other tools to read.",
+    requirements: ["Check e.parameter.format in doGet().", "ContentService.createTextOutput(JSON.stringify(…)).setMimeType(ContentService.MimeType.JSON).", "Keep the HTML pages unchanged."],
+    acceptance: ["?format=json returns 4 sessions.", "?page=schedule still returns HTML.", "All existing tests pass."],
+    hints: ["Return early from doGet().", "Reuse getSessions().", "Remember the access setting applies to JSON too."],
+  },
+  reflection: ["Which information in your sheets do people ask you for again and again?", "Who should be able to open it, and should they see the spreadsheet?", "What should happen when the address is wrong?", "How will you test changes before publishing a new version?", "Which server functions would you not want visitors to call?"],
+  reliability: {
+    runTwice: "Opening the page again only reads the sheet; nothing is written.",
+    missingData: "Rows without a real date or a name are skipped; an empty room shows To be confirmed; a missing sheet shows Apps Script's error page for the Schedule page and an error message for What's next?.",
+    serviceFails: "Errors in getNextSession() reach the failure handler and are shown in red.",
+    permissions: "The current spreadsheet and your email address (userinfo.email, for Session.getActiveUser()). The web app runs as you; visitors never get access to the spreadsheet.",
+    resources: "Reads the Schedule sheet only. Never writes.",
+    recovery: "Archive the deployment in Deploy → Manage deployments to take the app offline; the URL then stops working.",
+  },
+  install: webInstall({
+    files: ["Code.gs", "Page.html", "Styles.html", "Script.html", "Setup.gs", "Tests.gs (optional)", "appsscript.json (optional: Project Settings → Show \"appsscript.json\")"],
+    data: "Run setupSchedule() once: it creates a Schedule sheet with four sessions in the coming days.",
+    run: "Deploy → Test deployments → Web app → open the URL ending in /dev. Running doGet in the editor only checks it for errors; it does not show the page.",
+    verify: "The Team Hub Home page opens; the Schedule link lists the practice sessions; What's next? names the soonest one.",
+    troubleshoot: [
+      { problem: "Script function not found: doGet", fix: "Save the project and make sure the function is called exactly doGet." },
+      { problem: "The /exec page shows old content", fix: "Deploy → Manage deployments → edit → Version: New version → Deploy." },
+      { problem: "Sorry, unable to open the file at this time", fix: "You are signed in to several Google accounts; open the URL in a window signed in to only the right account." },
+    ],
+    reset: "Archive the deployment (Deploy → Manage deployments), then delete the Schedule sheet if no longer needed.",
+    webApp: { executeAs: "me", access: "Only myself while testing; then Anyone within your organization for a team page.", notes: "getNextSession() and getSessions() only read the schedule, so they are safe for visitors to call." },
+    ui: false,
+    email: true,
+  }),
+  recording: {
+    hook: "In this lesson we'll build and deploy a first Apps Script web app with doGet(), page routing and a template.",
+    objectives: ["Write doGet(e)", "Route with e.parameter", "Build a layout with include()", "Deploy, test and update"],
+    quick: [
+      { title: "Introduce the problem", show: "Overview tab.", click: "Overview tab", type: "", highlight: "", explain: "Information stuck in a sheet.", expected: "The preview paragraph.", action: { tab: "overview" } },
+      { title: "The schedule", show: "Data tab.", click: "Data tab → Schedule", type: "", highlight: "", explain: "Five sessions.", expected: "The sheet.", action: { tab: "data" } },
+      { title: "doGet", show: "Card 1.", click: "Code tab → card 1", type: "", highlight: "h1", explain: "Every visit runs doGet.", expected: "doGet highlighted.", action: { tab: "code", highlight: "h1" } },
+      { title: "Open the app", show: "Run tab.", click: "Run Application", type: "", highlight: "h1", explain: "The simulated web app with an address bar.", expected: "Welcome to Team Hub.", action: { tab: "run", run: "doGet", sheet: "Schedule" } },
+      { title: "Routing", show: "Card 2.", click: "Code tab → card 2", type: "", highlight: "h2", explain: "e.parameter.page.", expected: "pageFrom highlighted.", action: { tab: "code", highlight: "h2" } },
+      { title: "The data", show: "Card 3.", click: "Code tab → card 3", type: "", highlight: "h3", explain: "Upcoming sessions as text.", expected: "getSessions highlighted.", action: { tab: "code", highlight: "h3" } },
+      { title: "The layout", show: "Card 4.", click: "Code tab → card 4", type: "", highlight: "h4", explain: "Links from getUrl().", expected: "The nav loop highlighted.", action: { tab: "code", highlight: "h4" } },
+      { title: "Browser to server", show: "Card 5, then the Run tab.", click: "What's next?", type: "", highlight: "h5", explain: "google.script.run inside a web app.", expected: "The next session.", action: { tab: "run", run: "doGet", sheet: "Schedule" } },
+      { title: "Deploy", show: "Install tab: Deploy as a web app.", click: "Install tab", type: "", highlight: "", explain: "Execute as, access, /dev and /exec, new versions.", expected: "The deployment steps.", action: { tab: "install" } },
+      { title: "Extend with AI", show: "AI Prompts tab, prompt 3.", click: "AI Prompts → Grow the web app", type: "", highlight: "", explain: "More pages.", expected: "The prompt with your code.", action: { tab: "prompts", prompt: "modify" } },
+    ],
+    closing: "We've built and deployed a web app skeleton. Next, we'll turn it into a contact manager.",
+    optional: "Show the larger dataset and type ?page=schedule into the simulated address bar.",
+    real: ["Create a Google Sheet.", "Open Extensions → Apps Script.", "Paste Code.gs, Setup.gs and Tests.gs; add Page, Styles and Script as HTML files.", "Run setupSchedule.", "Deploy → Test deployments → open the /dev URL.", "Click the links and What's next?.", "Deploy → New deployment → Web app (Execute as Me, Only myself).", "Change the title, save, and publish a new version."],
+  },
+  publication: {
+    title: "Google Apps Script Tutorial — Build and Deploy Your First Web App with doGet()",
+    alt: "Apps Script Web Apps: Routing, Templates and Deployment",
+    thumbnail: "A browser showing Team Hub with a Schedule table and the address …/exec?page=schedule, text \"doGet(e)\".",
+    chapters: ["Information stuck in a sheet", "doGet and the event object", "Routing pages", "A layout template", "Includes for CSS and JavaScript", "google.script.run in a web app", "Deploying: Execute as and access", "Test deployments and versions", "Extend with AI"],
+  },
+  officialReferences: [
+    { label: "Web Apps (Apps Script guide)", url: "https://developers.google.com/apps-script/guides/web" },
+    { label: "HTML Service: best practices (separating HTML, CSS and JavaScript)", url: "https://developers.google.com/apps-script/guides/html/best-practices" },
+    { label: "Create and manage deployments", url: "https://developers.google.com/apps-script/concepts/deployments" },
+    { label: "Class Service (ScriptApp.getService())", url: "https://developers.google.com/apps-script/reference/script/service" },
+  ],
+  glossary: [
+    ["Web app", "An Apps Script project deployed so that people can open it with a URL; doGet() answers each visit."],
+    ["Event object (e)", "The request details passed to doGet(), including e.parameter."],
+    ["Deployment", "A published version of a project with its own settings and URL."],
+    ["/dev URL", "The test deployment URL: latest saved code, editors only."],
+    ["/exec URL", "The deployed URL: a fixed version that changes only when you publish a new one."],
+    ["Execute as", "Whose permissions the web app uses: yours or each visitor's."],
+    ["Who has access", "Which people can open the web app."],
+  ],
+};

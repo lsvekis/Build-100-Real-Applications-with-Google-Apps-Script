@@ -1,0 +1,12 @@
+{
+  "label": "New tracker spreadsheet with no Requests sheet",
+  "hidden": true,
+  "sheets": {
+    "Sheet1": []
+  },
+  "props": {
+    "script": {
+      "TRACKER_SHEET_ID": "virtual-spreadsheet-001"
+    }
+  }
+}

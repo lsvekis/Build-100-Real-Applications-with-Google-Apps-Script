@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font: 13px Arial, sans-serif; margin: 12px; color: #202124; }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      textarea { width: 100%; box-sizing: border-box; }
+      #answer { white-space: pre-wrap; border-left: 3px solid #1a73e8; padding: 6px 8px; margin: 8px 0; }
+      #answer.Check { border-color: #f9ab00; }
+      #answer.Not { border-color: #9aa0a6; }
+      ul { padding-left: 18px; }
+      .meta { color: #5f6368; font-size: 12px; }
+      #status.error { color: #d93025; }
+    </style>
+  </head>
+  <body>
+    <h2><?= title ?></h2>
+    <p class="meta">Answers come only from the approved document collections. Check the cited passages before you rely on an answer.</p>
+    <label for="question">Your question</label>
+    <textarea id="question" rows="3"></textarea>
+    <button id="ask" type="button">Ask</button>
+    <p id="status" class="meta" role="status"></p>
+    <div id="answer" hidden></div>
+    <ul id="sources"></ul>
+
+    <script>
+      // Browser-side JavaScript: sends the question, shows the answer and its sources as text.
+      var statusEl = document.getElementById("status");
+      var answer = document.getElementById("answer");
+      var sources = document.getElementById("sources");
+
+      document.getElementById("ask").onclick = function () {
+        statusEl.className = "meta"; statusEl.textContent = "Looking in the approved documents…";
+        answer.hidden = true; sources.innerHTML = "";
+        google.script.run
+          .withSuccessHandler(show)
+          .withFailureHandler(function (err) { statusEl.className = "error"; statusEl.textContent = err.message; })
+          .ask(document.getElementById("question").value);
+      };
+
+      function show(r) {
+        statusEl.className = "meta";
+        statusEl.textContent = r.status === "Answered" ? "Answered from " + r.sources.length + " passage(s)." : r.status;
+        answer.textContent = r.answer;
+        answer.className = r.status.split(" ")[0];
+        answer.hidden = false;
+        r.sources.forEach(function (s) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = s.document + " › " + s.section;
+          var id = document.createElement("span");
+          id.className = "meta"; id.textContent = " [" + s.id + "]";
+          li.appendChild(a); li.appendChild(id);
+          sources.appendChild(li);
+        });
+      }
+    </script>
+  </body>
+</html>

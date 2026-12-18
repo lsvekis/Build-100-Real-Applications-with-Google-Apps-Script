@@ -1,0 +1,446 @@
+{
+  "project": "p069",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sample sync is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncNow",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Todos",
+          "values": [
+            [
+              "id",
+              "userId",
+              "title",
+              "completed",
+              "Status",
+              "Last changed"
+            ],
+            [
+              1,
+              1,
+              "Order printer paper",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              2,
+              1,
+              "Book the training room",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              3,
+              2,
+              "Send the March invoice",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              4,
+              2,
+              "Update the price list",
+              true,
+              "Active",
+              "'2026-03-16 09:00"
+            ],
+            [
+              5,
+              3,
+              "Review the lab safety sheet",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              6,
+              3,
+              "Archive last year's reports",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              7,
+              4,
+              "Plan the team lunch",
+              false,
+              "Removed",
+              "'2026-03-16 09:00"
+            ],
+            [
+              8,
+              5,
+              "Check the stock count",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              9,
+              5,
+              "Order new badges",
+              false,
+              "Active",
+              "'2026-03-16 09:00"
+            ],
+            [
+              10,
+              1,
+              "Renew the domain name",
+              false,
+              "Active",
+              "'2026-03-16 09:00"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Sync: 2 new, 1 updated, 6 unchanged, 1 removed (attempts: 1)."
+        }
+      ],
+      "explain": "Insert, update, remove, leave alone."
+    },
+    {
+      "id": "t2",
+      "name": "A second sync changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "syncNow",
+        "syncNow"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Todos",
+          "values": [
+            [
+              "id",
+              "userId",
+              "title",
+              "completed",
+              "Status",
+              "Last changed"
+            ],
+            [
+              1,
+              1,
+              "Order printer paper",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              2,
+              1,
+              "Book the training room",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              3,
+              2,
+              "Send the March invoice",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              4,
+              2,
+              "Update the price list",
+              true,
+              "Active",
+              "'2026-03-16 09:00"
+            ],
+            [
+              5,
+              3,
+              "Review the lab safety sheet",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              6,
+              3,
+              "Archive last year's reports",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              7,
+              4,
+              "Plan the team lunch",
+              false,
+              "Removed",
+              "'2026-03-16 09:00"
+            ],
+            [
+              8,
+              5,
+              "Check the stock count",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              9,
+              5,
+              "Order new badges",
+              false,
+              "Active",
+              "'2026-03-16 09:00"
+            ],
+            [
+              10,
+              1,
+              "Renew the domain name",
+              false,
+              "Active",
+              "'2026-03-16 09:00"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Sync: 0 new, 0 updated, 9 unchanged, 0 removed (attempts: 1)."
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t3",
+      "name": "The run is logged and remembered",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "syncNow",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Sync Log",
+          "range": "B1:F2",
+          "values": [
+            [
+              "New",
+              "Updated",
+              "Unchanged",
+              "Removed",
+              "Attempts"
+            ],
+            [
+              2,
+              1,
+              6,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "prop",
+          "key": "lastSync",
+          "value": "2026-03-16 09:00"
+        }
+      ],
+      "explain": "Observability."
+    },
+    {
+      "id": "t4",
+      "name": "Duplicate ids change nothing",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "syncNow",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "sent id 3 twice"
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Todos",
+          "values": [
+            [
+              "id",
+              "userId",
+              "title",
+              "completed",
+              "Status",
+              "Last changed"
+            ],
+            [
+              1,
+              1,
+              "Order printer paper",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              2,
+              1,
+              "Book the training room",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              3,
+              2,
+              "Send the March invoice",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              4,
+              2,
+              "Update the price list",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              5,
+              3,
+              "Review the lab safety sheet",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              6,
+              3,
+              "Archive last year's reports",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              7,
+              4,
+              "Plan the team lunch",
+              false,
+              "Active",
+              "'2026-03-15 09:00"
+            ],
+            [
+              8,
+              5,
+              "Check the stock count",
+              true,
+              "Active",
+              "'2026-03-15 09:00"
+            ]
+          ]
+        }
+      ],
+      "explain": "Validate first."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: first sync after one 503",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "syncNow",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Todos",
+          "rows": 10
+        },
+        {
+          "type": "requestCount",
+          "count": 2
+        },
+        {
+          "type": "log",
+          "includes": "(attempts: 2)"
+        }
+      ],
+      "explain": "Retry-After respected."
+    },
+    {
+      "id": "t6",
+      "name": "One trigger, removed again",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "installHourlySync",
+        "installHourlySync",
+        "removeSyncTriggers"
+      ],
+      "expect": [
+        {
+          "type": "triggerCount",
+          "count": 0
+        },
+        {
+          "type": "log",
+          "equals": "Removed 1 trigger(s)."
+        }
+      ],
+      "explain": "Install once, remove cleanly."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSync",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Sync",
+          "items": [
+            "Sync now→syncNow",
+            "Install hourly sync→installHourlySync",
+            "Remove hourly sync→removeSyncTriggers"
+          ]
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Todos",
+          "not": true
+        }
+      ],
+      "explain": "Setup changes nothing."
+    },
+    {
+      "id": "t9",
+      "name": "Real API and a real trigger",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run syncNow twice and allow access: Todos has 200 rows and the second run says 0 new. Run installHourlySync, check Triggers (the clock icon) shows one hourly trigger and, after an hour, a second Sync Log row. Remove the trigger when you are done.",
+      "explain": "Checked with the real API and trigger."
+    }
+  ]
+}

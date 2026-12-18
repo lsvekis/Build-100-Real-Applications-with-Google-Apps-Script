@@ -1,0 +1,5 @@
+{"title": "Project 79 — AI Knowledge Base Question Answering", "stubs": {
+"chunkParagraphs_": "  // Step 2: go through paras; a HEADING1–3 paragraph ends the current chunk and becomes the section; other text is added to the current chunk, starting a new one when it would pass KB.chunkChars. Each chunk is { id: key-N, title, section, text, flag } with flag set when INSTRUCTION_LIKE matches.\n  return [];",
+"topChunks_": "  // Step 3: split the question into lower-case words (3+ letters, not in KB.stop, no repeats); score each unflagged chunk by how many words it contains; keep scores above 0, highest first (ties keep chunk order); return the first KB.topK chunks.\n  return [];",
+"reviewAnswer": "  // Step 4: found false → Not in the knowledge base / Not found; no citations → Check: no source cited; a number in the answer that is not in the cited chunks → Check: N is not in the cited sources; otherwise Answered.\n  return { count: \"answered\", answer: data.answer, status: \"Answered\" };"
+}}

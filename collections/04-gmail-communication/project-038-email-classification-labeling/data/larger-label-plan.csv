@@ -1,0 +1,10 @@
+Apply?,Thread ID,Date,From,Subject,Rule,Label,Archive,Status
+Yes,th-build,2026-03-12,noreply@github.example,[shop-site] Build failed on main,2,Dev/Alerts,Yes,Proposed
+Yes,th-invoice,2026-03-12,billing@northwind.example,Invoice INV-3302,3,Finance,No,Proposed
+Yes,th-deals,2026-03-13,news@shop.example,Weekly deals,4,Newsletters,Yes,Proposed
+,th-lunch,2026-03-13,ana.silva@example.com,Lunch Thursday?,,,,No rule
+,th-benefits,2026-03-14,hr@northwind.example,Benefits enrolment closes Friday,5,HR,No,Proposed
+,th-lk,2026-03-14,billing@lakeside.example,Invoice LK-77,3,Finance,No,No change
+,th-contract,2026-03-15,ben@lakeside.example,Re: Contract signature,,,,No rule
+,th-signin,2026-03-15,alerts@bank.example,Unusual sign-in to your account,6,Security,No,Proposed
+,th-statement,2026-03-16,statements@bank.example,Your March statement,,,,No rule

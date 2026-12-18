@@ -1,0 +1,111 @@
+[
+  {
+    "label": "Northwind Traders proposal (Standard, 10% discount, simulated Google Doc)",
+    "function": "buildProposals",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Proposal P-101 - Northwind Traders",
+      "mimeType": "application/vnd.google-apps.document",
+      "folder": "My Drive / Proposals",
+      "text": "Proposal for Northwind Traders\nPrepared for Ana Silva · Proposal P-101 · March 16, 2026\nOur understanding\nNorthwind Traders wants to reach more customers online and measure the results.\nServices\nWebsite redesign\nA responsive five-page website with your branding, contact form and analytics.\nSearch optimization\nKeyword research and on-page improvements for up to 20 pages.\nInvestment\nService\tPrice\nWebsite redesign\t$4,800.00\nSearch optimization\t$1,250.00\nSubtotal\t$6,050.00\nDiscount (10%)\t-$605.00\nTotal\t$5,445.00\nTotal investment: $5,445.00. This proposal is valid until April 15, 2026."
+    }
+  },
+  {
+    "label": "Blue Harbor Clinic proposal (Enterprise, no discount)",
+    "function": "buildProposals",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Proposal P-102 - Blue Harbor Clinic",
+      "mimeType": "application/vnd.google-apps.document",
+      "folder": "My Drive / Proposals",
+      "text": "Proposal for Blue Harbor Clinic\nPrepared for Ben Okafor · Proposal P-102 · March 16, 2026\nOur understanding\nBlue Harbor Clinic wants to reach more customers online and measure the results.\nServices\nWebsite redesign\nA responsive five-page website with your branding, contact form and analytics.\nSearch optimization\nKeyword research and on-page improvements for up to 20 pages.\nAd campaign setup\nOne search campaign with three ad groups, conversion tracking and a launch report.\nService levels\nA dedicated account manager and a 4-hour response time on business days.\nInvestment\nService\tPrice\nWebsite redesign\t$4,800.00\nSearch optimization\t$1,250.00\nAd campaign setup\t$900.00\nSubtotal\t$6,950.00\nTotal\t$6,950.00\nTotal investment: $6,950.00. This proposal is valid until April 15, 2026."
+    }
+  },
+  {
+    "label": "Proposals after the run",
+    "function": "buildProposals",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1"
+    ],
+    "sheet": "Proposals",
+    "values": [
+      [
+        "Proposal ID",
+        "Client",
+        "Contact",
+        "Template",
+        "Services",
+        "Discount",
+        "Status",
+        "Proposal URL"
+      ],
+      [
+        "P-101",
+        "Northwind Traders",
+        "Ana Silva",
+        "Standard",
+        "WEB; SEO",
+        0.1,
+        "Draft $5,445.00",
+        "virtual://docs/virtual-doc-0001"
+      ],
+      [
+        "P-102",
+        "Blue Harbor Clinic",
+        "Ben Okafor",
+        "Enterprise",
+        "web, seo, ads",
+        "",
+        "Draft $6,950.00",
+        "virtual://docs/virtual-doc-0002"
+      ],
+      [
+        "P-103",
+        "Lakeside Bakery",
+        "Cara Nguyen",
+        "Standard",
+        "SEO; SOCIAL",
+        0,
+        "Skipped: unknown service SOCIAL",
+        ""
+      ],
+      [
+        "P-100",
+        "Summit Legal",
+        "Dev Patel",
+        "Standard",
+        "SEO",
+        0,
+        "Draft $1,250.00",
+        "virtual://docs/earlier-summit"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "buildProposals",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 2, skipped 1, already created 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,9 @@
+ID,Message ID,From,Subject,Summary,Priority,Status,Added by,Added
+R-1,msg-1001,Omar Haddad <omar.haddad@riverside.example>,Wi-Fi drops in meeting room A,Wi-Fi drops in room A,Normal,Done,desk@riverside.example,2026-03-09 10:00:00
+R-2,msg-1002,Keiko Sato <keiko.sato@riverside.example>,Laptop will not charge,Keiko's laptop will not charge,High,Open,desk@riverside.example,2026-03-11 11:00:00
+R-3,msg-1003,Ben Okafor <ben.okafor@riverside.example>,Access to the finance folder,Finance folder access for Ben,Normal,Open,desk@riverside.example,2026-03-12 12:00:00
+R-4,msg-1004,Maya Chen <maya.chen@riverside.example>,New monitor cable,HDMI cable for Maya,Low,Open,desk@riverside.example,2026-03-13 09:00:00
+R-5,msg-1005,Luis Ortega <luis.ortega@riverside.example>,Printer jam on floor 2,"Printer jam, floor 2",Normal,Done,desk@riverside.example,2026-03-13 13:00:00
+R-6,msg-2001,Ana Silva <ana.silva@riverside.example>,Projector in room B is broken,Room B projector,High,Open,desk@riverside.example,2026-03-16 08:20:00
+R-7,msg-1007,Sam Lee <sam.lee@riverside.example>,Badge does not open door 3,Badge for door 3,Normal,Open,desk@riverside.example,2026-03-14 05:00:00
+R-8,msg-1008,Priya Nair <priya.nair@riverside.example>,Second screen request,Second screen for Priya,Low,Done,desk@riverside.example,2026-03-10 06:00:00

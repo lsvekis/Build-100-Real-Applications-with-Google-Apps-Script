@@ -1,0 +1,172 @@
+[
+  {
+    "label": "Tickets after importTickets",
+    "function": "importTickets",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Imported 4 ticket(s) with 4 acknowledgement draft(s); ignored 1 automatic message(s). Nothing was sent."
+    ],
+    "sheet": "Tickets",
+    "values": [
+      [
+        "ID",
+        "Thread ID",
+        "Received",
+        "From",
+        "Subject",
+        "Category",
+        "Priority",
+        "Agent",
+        "Status",
+        "Due",
+        "Resolved",
+        "Resolution",
+        "Note"
+      ],
+      [
+        "T-1001",
+        "th-1001",
+        "2026-03-13T14:00:00.000Z",
+        "Farah Haddad <farah@cedar.example>",
+        "Refund for order 881",
+        "Billing",
+        "Normal",
+        "Maya Chen",
+        "In progress",
+        "2026-03-14T14:00:00.000Z",
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1002",
+        "th-1002",
+        "2026-03-15T18:00:00.000Z",
+        "George Li <george@lilogistics.example>",
+        "App error after update",
+        "Technical",
+        "Normal",
+        "Omar Haddad",
+        "Open",
+        "2026-03-16T18:00:00.000Z",
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1003",
+        "th-1003",
+        "2026-03-12T15:00:00.000Z",
+        "Ivy Chan <ivy@chan.example>",
+        "Password reset link expired",
+        "Account",
+        "Normal",
+        "Omar Haddad",
+        "Resolved",
+        "2026-03-13T15:00:00.000Z",
+        "2026-03-12T17:00:00.000Z",
+        "Sent a new reset link from the admin page.",
+        ""
+      ],
+      [
+        "T-1004",
+        "th-1004",
+        "2026-03-16T07:30:00.000Z",
+        "Nora Diaz <nora@diaz.example>",
+        "Booking site down for EU customers",
+        "Technical",
+        "High",
+        "Lena Park",
+        "Open",
+        "2026-03-16T11:30:00.000Z",
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1005",
+        "th-a",
+        "2026-03-16T12:10:00.000Z",
+        "Ana Silva <ana@birch.example>",
+        "Invoice 4410 charged twice",
+        "Billing",
+        "Normal",
+        "Maya Chen",
+        "Open",
+        "2026-03-17T12:10:00.000Z",
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1006",
+        "th-b",
+        "2026-03-16T11:45:00.000Z",
+        "Ben Okafor <ben@lakeside.example>",
+        "URGENT: checkout is down",
+        "Technical",
+        "High",
+        "Omar Haddad",
+        "Open",
+        "2026-03-16T15:45:00.000Z",
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1007",
+        "th-c",
+        "2026-03-15T21:00:00.000Z",
+        "Keiko Sato <keiko@sato.example>",
+        "Cannot change my password",
+        "Account",
+        "Normal",
+        "Omar Haddad",
+        "Open",
+        "2026-03-16T21:00:00.000Z",
+        "",
+        "",
+        ""
+      ],
+      [
+        "T-1008",
+        "th-d",
+        "2026-03-14T16:20:00.000Z",
+        "Luis Ortega <luis@ortega.example>",
+        "Do you ship to Iceland?",
+        "General",
+        "Low",
+        "Lena Park",
+        "Open",
+        "2026-03-17T16:20:00.000Z",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of importTickets",
+    "function": "importTickets",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Imported 4 ticket(s) with 4 acknowledgement draft(s); ignored 1 automatic message(s). Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "The desk (simulated sidebar)",
+    "function": "showDesk",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

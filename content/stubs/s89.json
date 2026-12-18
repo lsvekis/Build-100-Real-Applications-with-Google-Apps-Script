@@ -1,0 +1,5 @@
+{"title": "Project 89 — Scheduled Multi-Service Automation System", "stubs": {
+"withRetry_": "  // Step 2: call fn; on an error whose message matches TRANSIENT, wait baseWaitMs × 2^(attempt-1) with Utilities.sleep and try again, up to JOB.attempts. Return { value, attempts }; rethrow anything else with e.attempts set.\n  return { value: fn(), attempts: 1 };",
+"digest_": "  // Step 3: after digestHour, once per day (Script Property digest:<day>), prepare one draft to the manager with yesterday's orders and total. Never retried.\n  return { detail: \"the digest is not built yet\" };",
+"installTrigger": "  // Step 4: keep exactly one runJob trigger: delete extra copies, or create one every JOB.everyHours hours.\n  console.log(\"Installing the trigger is not built yet.\");\n  return 0;"
+}}

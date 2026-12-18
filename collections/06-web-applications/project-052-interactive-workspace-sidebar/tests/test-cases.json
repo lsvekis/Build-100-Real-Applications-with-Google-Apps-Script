@@ -1,0 +1,268 @@
+{
+  "project": "p052",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The sidebar opens from the template",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "showSidebar",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "sidebar",
+          "title": "Meeting actions",
+          "includes": [
+            "<h2>Meeting actions</h2>",
+            "maxlength=\"80\"",
+            "li.overdue span",
+            "google.script.run"
+          ]
+        }
+      ],
+      "explain": "Template, evaluate, show."
+    },
+    {
+      "id": "t2",
+      "name": "The sidebar receives plain items, oldest first",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getOpenActions",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "items": [
+              {
+                "id": "A-2",
+                "action": "Send invitations",
+                "owner": "Ben",
+                "due": "Fri 13 Mar",
+                "overdue": true
+              },
+              {
+                "id": "A-1",
+                "action": "Book venue",
+                "owner": "Ana",
+                "due": "Wed 18 Mar",
+                "overdue": false
+              },
+              {
+                "id": "A-3",
+                "action": "Order catering",
+                "owner": "Keiko",
+                "due": "Fri 20 Mar",
+                "overdue": false
+              },
+              {
+                "id": "A-5",
+                "action": "Confirm speakers",
+                "owner": "Ben",
+                "due": "",
+                "overdue": false
+              }
+            ],
+            "owners": [
+              "Ana",
+              "Ben",
+              "Keiko"
+            ],
+            "count": 4
+          }
+        }
+      ],
+      "explain": "Text dates."
+    },
+    {
+      "id": "t3",
+      "name": "A good form is added with the next ID",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "addAction",
+      "args": [
+        {
+          "action": "  Send   minutes ",
+          "owner": "Ana",
+          "due": "2026-03-20"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Actions",
+          "a1": "A7",
+          "value": "A-6"
+        },
+        {
+          "type": "cell",
+          "sheet": "Actions",
+          "a1": "B7",
+          "value": "Send minutes"
+        },
+        {
+          "type": "cell",
+          "sheet": "Actions",
+          "a1": "E7",
+          "value": "Open"
+        }
+      ],
+      "explain": "Tidied and appended."
+    },
+    {
+      "id": "t4",
+      "name": "Bad forms are refused on the server",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "addAction",
+      "args": [
+        {
+          "action": "x",
+          "owner": "Ana",
+          "due": "2026-03-01"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Due cannot be in the past."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Actions",
+          "rows": 6
+        }
+      ],
+      "explain": "Never trust the browser."
+    },
+    {
+      "id": "t5",
+      "name": "Finished and unknown actions are refused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "completeAction",
+      "args": [
+        "A-99"
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Action A-99 was not found. Reload the sidebar."
+        }
+      ],
+      "explain": "Clear errors."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: messy owners and statuses",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "getOpenActions",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"count\":6",
+            "\"owners\":[\"Ana\",\"Ben\",\"Keiko\"]",
+            "A-9"
+          ]
+        },
+        {
+          "type": "returnIncludes",
+          "text": "Pay deposit",
+          "not": true
+        }
+      ],
+      "explain": "Trimmed; DONE is done."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: the next ID follows the highest",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "addAction",
+      "args": [
+        {
+          "action": "  Send   minutes ",
+          "owner": "Ana",
+          "due": "2026-03-20"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "A-10"
+        }
+      ],
+      "explain": "IDs out of order."
+    },
+    {
+      "id": "t8",
+      "name": "A missing sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "getOpenActions",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Actions. Run setupActions() first."
+        }
+      ],
+      "explain": "The failure handler shows it."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and the menu work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupActions",
+        "setupActions",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Actions",
+          "items": [
+            "Open the sidebar→showSidebar"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Actions",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Sheets: the sidebar talks to the server",
+      "kind": "manual",
+      "manual": "Install the script with the three HTML files, run setupActions, reload, choose Actions → Open the sidebar. Add an action, filter by owner, click Done, and submit an empty form to see the server's message. Open the browser console (F12) to see that the sidebar runs in an iframe.",
+      "explain": "Checked in a real spreadsheet."
+    }
+  ]
+}

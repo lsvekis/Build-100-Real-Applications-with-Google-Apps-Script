@@ -1,0 +1,159 @@
+[
+  {
+    "label": "Participants after syncRegistrations (Name, Status, Waitlist #)",
+    "function": "syncRegistrations",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "6 new registration(s). Morning workshop: 3 of 3 seats, 0 waitlisted. Afternoon workshop: 2 of 2 seats, 1 waitlisted. Registration stays open."
+    ],
+    "sheet": "Participants",
+    "values": [
+      [
+        "Response ID",
+        "Registered At",
+        "Name",
+        "Email",
+        "Session",
+        "Dietary Needs",
+        "Status",
+        "Waitlist #",
+        "Confirmation Draft",
+        "Waitlist Draft"
+      ],
+      [
+        "resp-0001",
+        "2026-03-09T14:00:00.000Z",
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Morning workshop",
+        "",
+        "Confirmed",
+        "",
+        "Draft r-0011",
+        ""
+      ],
+      [
+        "resp-0002",
+        "2026-03-09T15:20:00.000Z",
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "Afternoon workshop",
+        "Vegetarian",
+        "Confirmed",
+        "",
+        "Draft r-0012",
+        ""
+      ],
+      [
+        "resp-0003",
+        "2026-03-10T13:15:00.000Z",
+        "Farah Haddad",
+        "farah@cedar.example",
+        "Morning workshop",
+        "",
+        "Cancelled",
+        "",
+        "Draft r-0013",
+        ""
+      ],
+      [
+        "resp-0004",
+        "2026-03-10T18:00:00.000Z",
+        "George Li",
+        "george.li@example.com",
+        "Afternoon workshop",
+        "",
+        "Confirmed",
+        "",
+        "Draft r-0014",
+        ""
+      ],
+      [
+        "resp-0005",
+        "2026-03-11T12:30:00.000Z",
+        "Keiko Sato",
+        "keiko@sato.example",
+        "Morning workshop",
+        "No nuts",
+        "Confirmed",
+        "",
+        "",
+        ""
+      ],
+      [
+        "resp-0006",
+        "2026-03-11T20:45:00.000Z",
+        "Luis Ortega",
+        "luis.ortega(at)example.org",
+        "Afternoon workshop",
+        "",
+        "Invalid email",
+        "",
+        "",
+        ""
+      ],
+      [
+        "resp-0007",
+        "2026-03-12T16:00:00.000Z",
+        "Maya Chen",
+        "maya.chen@example.com",
+        "Morning workshop",
+        "",
+        "Confirmed",
+        "",
+        "",
+        ""
+      ],
+      [
+        "resp-0008",
+        "2026-03-13T13:00:00.000Z",
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Morning workshop",
+        "",
+        "Duplicate",
+        "",
+        "",
+        ""
+      ],
+      [
+        "resp-0009",
+        "2026-03-14T14:30:00.000Z",
+        "Priya Nair",
+        "priya.nair@example.com",
+        "Afternoon workshop",
+        "",
+        "Waitlisted",
+        1,
+        "",
+        ""
+      ],
+      [
+        "resp-0010",
+        "2026-03-15T22:00:00.000Z",
+        "Omar Haddad",
+        "omar@cedar.example",
+        "Afternoon workshop",
+        "",
+        "Full",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of syncRegistrations",
+    "function": "syncRegistrations",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "6 new registration(s). Morning workshop: 3 of 3 seats, 0 waitlisted. Afternoon workshop: 2 of 2 seats, 1 waitlisted. Registration stays open."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

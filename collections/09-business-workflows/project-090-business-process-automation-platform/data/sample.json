@@ -1,0 +1,253 @@
+{
+  "label": "Sample (eight requests in three workflows)",
+  "sheets": {
+    "Requests": [
+      [
+        "ID",
+        "Workflow",
+        "Requester",
+        "Title",
+        "Amount",
+        "Details",
+        "Status",
+        "Step",
+        "Approver",
+        "Decision",
+        "Note"
+      ],
+      [
+        "R-1",
+        "Purchase",
+        "ana@northwind.example",
+        "Laptop stand",
+        80,
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-2",
+        "Purchase",
+        "ben@northwind.example",
+        "Design software licence",
+        1500,
+        "",
+        "Pending",
+        "Manager",
+        "maya@northwind.example",
+        "Approved",
+        "Waiting for Manager"
+      ],
+      [
+        "R-3",
+        "Purchase",
+        "keiko@northwind.example",
+        "Meeting room chairs",
+        900,
+        "",
+        "Pending",
+        "Manager",
+        "maya@northwind.example",
+        "Approved",
+        "Waiting for Manager"
+      ],
+      [
+        "R-4",
+        "Leave",
+        "luis@northwind.example",
+        "Holiday",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-5",
+        "Travel",
+        "farah@northwind.example",
+        "Client visit Montreal",
+        6200,
+        "Train and two nights",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R-6",
+        "Travel",
+        "george@northwind.example",
+        "Conference in Berlin",
+        2400,
+        "Flights and hotel",
+        "Pending",
+        "Director",
+        "director@northwind.example",
+        "Rejected",
+        "Waiting for Director"
+      ],
+      [
+        "R-7",
+        "Leave",
+        "omar@northwind.example",
+        "Day off",
+        "",
+        "20 March",
+        "Approved",
+        "",
+        "",
+        "",
+        "Approved"
+      ],
+      [
+        "R-8",
+        "Purchase",
+        "lena@northwind.example",
+        "Second monitor",
+        300,
+        "",
+        "Pending",
+        "Manager",
+        "maya@northwind.example",
+        "",
+        "Waiting for Manager"
+      ]
+    ],
+    "Rules": [
+      [
+        "Workflow",
+        "Field",
+        "Rule"
+      ],
+      [
+        "Purchase",
+        "Title",
+        "required"
+      ],
+      [
+        "Purchase",
+        "Amount",
+        "number>0"
+      ],
+      [
+        "Leave",
+        "Details",
+        "required"
+      ],
+      [
+        "Travel",
+        "Amount",
+        "number>0"
+      ],
+      [
+        "Travel",
+        "Amount",
+        "max:5000"
+      ]
+    ],
+    "Steps": [
+      [
+        "Workflow",
+        "Role",
+        "Condition"
+      ],
+      [
+        "Purchase",
+        "Manager",
+        "always"
+      ],
+      [
+        "Purchase",
+        "Finance",
+        "amount>1000"
+      ],
+      [
+        "Leave",
+        "Manager",
+        "always"
+      ],
+      [
+        "Travel",
+        "Manager",
+        "always"
+      ],
+      [
+        "Travel",
+        "Director",
+        "amount>2000"
+      ]
+    ],
+    "Roles": [
+      [
+        "Role",
+        "Email"
+      ],
+      [
+        "Manager",
+        "maya@northwind.example"
+      ],
+      [
+        "Finance",
+        "finance@northwind.example"
+      ],
+      [
+        "Director",
+        "director@northwind.example"
+      ]
+    ],
+    "Templates": [
+      [
+        "Key",
+        "Subject",
+        "Body"
+      ],
+      [
+        "approval",
+        "Approval needed: {{ID}} {{Title}}",
+        "Hi,\n\n{{Requester}} asks for approval of {{Workflow}} request {{ID}}: {{Title}} ({{Amount}}).\n\nWrite Approved or Rejected in the Decision column.\n\nOperations"
+      ],
+      [
+        "approved",
+        "Approved: {{ID}} {{Title}}",
+        "Hi,\n\nYour {{Workflow}} request {{ID}} ({{Title}}) is approved.\n\nOperations"
+      ],
+      [
+        "rejected",
+        "Not approved: {{ID}} {{Title}}",
+        "Hi,\n\nYour {{Workflow}} request {{ID}} ({{Title}}) was not approved.\n\nOperations"
+      ],
+      [
+        "changes",
+        "Changes needed: {{ID}} {{Title}}",
+        "Hi,\n\nPlease fix your {{Workflow}} request {{ID}}: {{Note}}.\n\nOperations"
+      ]
+    ],
+    "History": [
+      [
+        "Time",
+        "ID",
+        "Event",
+        "Detail"
+      ],
+      [
+        {
+          "__date": "2026-03-13T15:00:00.000Z"
+        },
+        "R-7",
+        "approved by Manager",
+        "Pending → Approved; final"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": []
+  }
+}

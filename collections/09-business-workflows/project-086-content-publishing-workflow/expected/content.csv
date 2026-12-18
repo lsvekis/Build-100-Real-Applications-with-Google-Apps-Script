@@ -1,0 +1,9 @@
+ID,Title,Author,Author Email,Stage,Ready,Doc ID,Decision,Comments,Published URL,Note
+C-201,Spring product guide,Ana Silva,ana@northwind.example,Idea,,,,,,
+C-202,Five ways to cut shipping costs,Ben Okafor,ben@northwind.example,Drafting,,virtual-doc-0001,,,,"Write the draft, then set Ready to Yes"
+C-203,Customer story: Cedar Co,Keiko Sato,keiko@northwind.example,In review,Yes,doc-203,,,,Waiting for the reviewer
+C-204,How we test our software,Luis Ortega,luis@northwind.example,Drafting,Yes,doc-204,,,,Check: 24 words; at least 50 needed
+C-205,Office move update,Farah Haddad,farah@northwind.example,Drafting,,doc-205,,Add the new address and the opening date.,,Changes requested
+C-206,March newsletter,George Li,george@northwind.example,Approved,Yes,doc-206,Approved,,,"Publish it, then paste the Published URL"
+C-207,Holiday opening hours,Maya Chen,maya@northwind.example,Published,Yes,doc-207,Approved,,https://www.northwind.example/blog/holiday-hours,Announcement draft ready to review
+C-208,Pricing update,Omar Haddad,omar@northwind.example,Published,Yes,doc-208,Approved,,https://www.northwind.example/blog/pricing-2026,Announcement draft ready to review

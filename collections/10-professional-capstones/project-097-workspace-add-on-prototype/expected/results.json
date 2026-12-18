@@ -1,0 +1,12 @@
+[
+  {
+    "label": "The homepage card (simulated card, shown as data)",
+    "function": "onHomepage",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

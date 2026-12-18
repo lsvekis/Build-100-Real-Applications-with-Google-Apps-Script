@@ -1,0 +1,6 @@
+Action,Approved,Note
+require,Yes,Checks a field is filled in
+check,Yes,Checks a field against a rule
+set,Yes,Writes a value into a field
+copyTo,Yes,Copies the item to another sheet once
+stamp,No,Writes the time into a field; waiting for review

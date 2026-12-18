@@ -1,0 +1,251 @@
+{
+  "label": "Sample (two invoices, a contract, a photo and one approved row)",
+  "sheets": {
+    "Types": [
+      [
+        "Type",
+        "Field",
+        "Kind",
+        "Required"
+      ],
+      [
+        "Invoice",
+        "Vendor",
+        "text",
+        true
+      ],
+      [
+        "Invoice",
+        "Invoice number",
+        "text",
+        true
+      ],
+      [
+        "Invoice",
+        "Total",
+        "number",
+        true
+      ],
+      [
+        "Invoice",
+        "Due date",
+        "date",
+        true
+      ],
+      [
+        "Contract",
+        "Party",
+        "text",
+        true
+      ],
+      [
+        "Contract",
+        "Start date",
+        "date",
+        true
+      ],
+      [
+        "Contract",
+        "End date",
+        "date",
+        false
+      ],
+      [
+        "Contract",
+        "Value",
+        "number",
+        false
+      ]
+    ],
+    "Queue": [
+      [
+        "File ID",
+        "File name",
+        "Last updated",
+        "Type",
+        "Data",
+        "Confidence",
+        "Status",
+        "Decision"
+      ],
+      [
+        "virtual-doc-adatum",
+        "INV-2026-027 Adatum",
+        {
+          "__date": "2026-03-09T16:00:00Z"
+        },
+        "Invoice",
+        "{\"Vendor\":\"Adatum IT\",\"Invoice number\":\"INV-2026-027\",\"Total\":320,\"Due date\":\"2026-03-30\"}",
+        "High",
+        "Ready for review",
+        "Approve"
+      ]
+    ],
+    "Register": [
+      [
+        "Recorded",
+        "File ID",
+        "File name",
+        "Type",
+        "Data",
+        "Recorded by"
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "File ID",
+        "Event",
+        "Detail"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1a3giku",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"type\":\"Invoice\",\"fields\":{\"Vendor\":\"Northwind Office Supplies\",\"Invoice number\":\"INV-2026-031\",\"Total\":1240.5,\"Due date\":\"2026-04-15\"},\"confidence\":\"High\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 360,
+          "total_output_tokens": 40,
+          "total_tokens": 400
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "From: Northwind Office Supplies"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1gfevlx",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"type\":\"Contract\",\"fields\":{\"Party\":\"Contoso Cleaning Ltd.\",\"Start date\":\"2026-04-01\",\"End date\":\"2027-03-31\",\"Value\":18000},\"confidence\":\"High\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 360,
+          "total_output_tokens": 37,
+          "total_tokens": 397
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Between Riverside Events and Contoso Cleaning Ltd."
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1q7y52r",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"type\":\"Invoice\",\"fields\":{\"Vendor\":\"Fabrikam Catering\",\"Invoice number\":\"F-5521\",\"Total\":960},\"confidence\":\"Medium\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 360,
+          "total_output_tokens": 30,
+          "total_tokens": 390
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Invoice no. F-5521"
+      ]
+    }
+  ],
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-inbox",
+        "name": "Inbox"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-northwind",
+        "name": "INV-2026-031 Northwind",
+        "parent": "virtual-folder-inbox",
+        "updated": "2026-03-13T14:00:00Z",
+        "doc": "Invoice INV-2026-031\nFrom: Northwind Office Supplies\nBill to: Riverside Events\nPrinter paper and toner: 1,240.50 dollars\nTotal due: 1,240.50 dollars\nDue date: 2026-04-15"
+      },
+      {
+        "id": "virtual-doc-cleaning",
+        "name": "Cleaning contract",
+        "parent": "virtual-folder-inbox",
+        "updated": "2026-03-12T10:30:00Z",
+        "doc": "Service agreement\nBetween Riverside Events and Contoso Cleaning Ltd.\nContoso Cleaning Ltd. cleans the office twice a week.\nStarts on 2026-04-01 and ends on 2027-03-31.\nTotal value: 18,000 dollars."
+      },
+      {
+        "id": "virtual-file-fabrikam",
+        "name": "Fabrikam invoice.txt",
+        "parent": "virtual-folder-inbox",
+        "updated": "2026-03-14T09:00:00Z",
+        "text": "INVOICE\nFabrikam Catering\nInvoice no. F-5521\nSpring workshop lunch, 40 people\nAmount: 960 dollars\nPayment terms: on receipt"
+      },
+      {
+        "id": "virtual-doc-adatum",
+        "name": "INV-2026-027 Adatum",
+        "parent": "virtual-folder-inbox",
+        "updated": "2026-03-09T16:00:00Z",
+        "doc": "Invoice INV-2026-027\nFrom: Adatum IT\nLaptop repair: 320 dollars\nTotal due: 320 dollars\nDue date: 2026-03-30"
+      },
+      {
+        "id": "virtual-file-receipt",
+        "name": "Receipt photo.jpg",
+        "parent": "virtual-folder-inbox",
+        "updated": "2026-03-15T18:00:00Z",
+        "mimeType": "image/jpeg",
+        "text": "(image)"
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "INBOX_FOLDER_ID": "virtual-folder-inbox",
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

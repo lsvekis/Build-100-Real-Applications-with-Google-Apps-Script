@@ -1,0 +1,270 @@
+{
+  "project": "p098",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The run",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflows",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Items: 2 done, 2 stopped, 1 waiting for validation, 1 already finished or stopped."
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G2",
+          "value": "Done"
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "F2",
+          "value": "Team budget"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 3
+        }
+      ],
+      "explain": "I-1 finishes and is copied."
+    },
+    {
+      "id": "t2",
+      "name": "Stops name the step and reason",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflows",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G3",
+          "value": "Stopped: step 4: Amount 1800 is above 1000"
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "H3",
+          "value": 3
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G5",
+          "value": "Stopped: step 2: Email is not an email address"
+        }
+      ],
+      "explain": "Done steps shows how far it got."
+    },
+    {
+      "id": "t3",
+      "name": "A resumed item is not copied twice",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflows",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G7",
+          "value": "Done"
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "H7",
+          "value": 6
+        },
+        {
+          "type": "js",
+          "expr": "vals('Orders').filter(function (r) { return r[0] === 'I-6'; }).length === 1",
+          "label": "I-6 is in Orders once"
+        }
+      ],
+      "explain": "Resume from step 6."
+    },
+    {
+      "id": "t4",
+      "name": "A second run changes nothing",
+      "kind": "local",
+      "runs": [
+        "runWorkflows",
+        "runWorkflows"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Items: 0 done, 0 stopped, 1 waiting for validation, 5 already finished or stopped."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 3
+        }
+      ],
+      "explain": "Done and Stopped items are skipped."
+    },
+    {
+      "id": "t5",
+      "name": "Validation lists every problem",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "validateWorkflows",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Workflows: 1 valid, 2 with problems (4 problem(s)). See the Validation sheet."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Validation",
+          "rows": 5
+        },
+        {
+          "type": "cell",
+          "sheet": "Validation",
+          "a1": "C4",
+          "value": "unknown action sendEmail (the registry has require, check, set, copyTo, stamp)"
+        },
+        {
+          "type": "prop",
+          "key": "WF_purchase",
+          "value": "F665cab8"
+        }
+      ],
+      "explain": "Invalid workflows get no fingerprint."
+    },
+    {
+      "id": "t6",
+      "name": "An unvalidated change waits",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runWorkflows",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Workflows",
+          "a1": "E5",
+          "value": "max:2000"
+        }
+      ],
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G3",
+          "value": "Waiting: validate the workflow purchase"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 2
+        }
+      ],
+      "explain": "Nothing runs on an unchecked definition."
+    },
+    {
+      "id": "t7",
+      "name": "Larger items",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "runWorkflows",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Items: 3 done, 3 stopped, 3 waiting for validation, 1 already finished or stopped."
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G9",
+          "value": "Stopped: step 3: Amount must be a number above 0"
+        },
+        {
+          "type": "cell",
+          "sheet": "Items",
+          "a1": "G10",
+          "value": "Waiting: validate the workflow (none)"
+        }
+      ],
+      "explain": "n/a and a missing workflow are handled."
+    },
+    {
+      "id": "t8",
+      "name": "One hourly trigger",
+      "kind": "local",
+      "runs": [
+        "installHourlyTrigger",
+        "installHourlyTrigger"
+      ],
+      "dataset": "sample",
+      "expect": [
+        {
+          "type": "triggerCount",
+          "fn": "runWorkflows",
+          "count": 1
+        }
+      ],
+      "explain": "Old triggers are removed first."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 10
+        }
+      ],
+      "explain": "Rules and validation tested without sheets."
+    },
+    {
+      "id": "t10",
+      "name": "Setup and menu work on a new spreadsheet",
+      "kind": "local",
+      "runs": [
+        "setupWorkflows",
+        "onOpen"
+      ],
+      "dataset": "empty",
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Workflows",
+          "items": [
+            "Validate workflows→validateWorkflows",
+            "Run workflows→runWorkflows",
+            "Install the hourly trigger→installHourlyTrigger"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Workflows",
+          "a1": "C2",
+          "value": "require"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Orders"
+        }
+      ],
+      "explain": "Only require and check approved."
+    },
+    {
+      "id": "t11",
+      "name": "The real builder",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupWorkflows, then Validate workflows and Run workflows. Approve set, add a step that sets Route, run again (it waits), validate and run. Change an amount above the limit on a new item and run. Install the hourly trigger and check Triggers shows one.",
+      "explain": "Checked in real Sheets."
+    }
+  ]
+}

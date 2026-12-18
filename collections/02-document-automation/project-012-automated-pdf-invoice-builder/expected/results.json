@@ -1,0 +1,139 @@
+[
+  {
+    "label": "PDF for INV-1001 (simulated export)",
+    "function": "buildInvoices",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PDFs created 3, skipped 1, already done 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Invoice INV-1001 - Acme Co.pdf",
+      "mimeType": "application/pdf",
+      "folder": "My Drive / Invoices",
+      "text": "INVOICE\nNorthwind Studio\nInvoice number: INV-1001\nBilled to: Acme Co\nIssue date: March 2, 2026\nDue date: April 1, 2026\nDescription\tQty\tUnit price\tAmount\nWebsite design\t1\t$1,200.00\t$1,200.00\nHosting (months)\t12\t$15.00\t$180.00\nSubtotal: $1,380.00\nHST (13%): $179.40\nTotal due: $1,559.40\nThank you for your business."
+    }
+  },
+  {
+    "label": "Invoices after the run",
+    "function": "buildInvoices",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PDFs created 3, skipped 1, already done 1"
+    ],
+    "sheet": "Invoices",
+    "values": [
+      [
+        "Invoice #",
+        "Client",
+        "Issue Date",
+        "Due Days",
+        "Total",
+        "Status",
+        "PDF URL"
+      ],
+      [
+        "INV-1001",
+        "Acme Co",
+        "2026-03-02T05:00:00.000Z",
+        30,
+        1559.4,
+        "PDF created",
+        "virtual://drive/virtual-pdf-0002"
+      ],
+      [
+        "INV-1002",
+        "Birch Ltd",
+        "2026-03-09T04:00:00.000Z",
+        14,
+        644.07,
+        "PDF created",
+        "virtual://drive/virtual-pdf-0004"
+      ],
+      [
+        "INV-1003",
+        "Cedar Inc",
+        "2026-03-10T04:00:00.000Z",
+        30,
+        "",
+        "Skipped: no line items",
+        ""
+      ],
+      [
+        "INV-1004",
+        "Delta LLC",
+        "2026-03-12T04:00:00.000Z",
+        30,
+        1412.5,
+        "PDF created",
+        "virtual://drive/earlier-inv-1004"
+      ],
+      [
+        "INV-1005",
+        "Echo Arts",
+        "2026-03-16T04:00:00.000Z",
+        7,
+        1001.75,
+        "PDF created",
+        "virtual://drive/virtual-pdf-0006"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Export Log",
+    "function": "buildInvoices",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PDFs created 3, skipped 1, already done 1"
+    ],
+    "sheet": "Export Log",
+    "values": [
+      [
+        "Exported",
+        "Invoice #",
+        "Client",
+        "Total",
+        "PDF"
+      ],
+      [
+        "2026-03-16 09:00",
+        "INV-1001",
+        "Acme Co",
+        1559.4,
+        "Invoice INV-1001 - Acme Co.pdf"
+      ],
+      [
+        "2026-03-16 09:00",
+        "INV-1002",
+        "Birch Ltd",
+        644.07,
+        "Invoice INV-1002 - Birch Ltd.pdf"
+      ],
+      [
+        "2026-03-16 09:00",
+        "INV-1005",
+        "Echo Arts",
+        1001.75,
+        "Invoice INV-1005 - Echo Arts.pdf"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "buildInvoices",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PDFs created 3, skipped 1, already done 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

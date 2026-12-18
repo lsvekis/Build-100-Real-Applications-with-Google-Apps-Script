@@ -1,0 +1,4 @@
+{"title": "Project 56 — Interactive Inventory Management Web Application", "stubs": {
+"searchItems": "  // Step 2: items (toItem) matching every word of the search in SKU, name, category or location,\n  // optionally only low stock, sorted by SKU, plus shown, total and low counts.\n  return { items: [], shown: 0, total: 0, low: 0 };",
+"validateAdjustment": "  // Step 3: SKU required (upper case), reason from INV.reasons, a whole number other than 0 and at most INV.maxChange.\n  // Sold and Damaged always remove stock; Received always adds; Count correction keeps the sign.\n  return { errors: [], value: { sku: \"\", change: 0, reason: \"\" } };",
+"applyChange": "  // Step 4: return qty + change, but throw \"Only <qty> in stock: cannot remove <n>.\" when it would go below zero.\n  return qty + change;"}}

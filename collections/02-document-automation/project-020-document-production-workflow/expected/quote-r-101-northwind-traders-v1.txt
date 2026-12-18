@@ -1,0 +1,4 @@
+Quote R-101 for Northwind Traders
+Version 1
+Total: $5,445.00
+This quote is valid until March 31, 2026.

@@ -1,0 +1,320 @@
+{
+  "project": "p057",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The dashboard opens",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Sales dashboard",
+          "includes": [
+            "<h1>Sales dashboard</h1>",
+            "id=\"kpi-revenue\"",
+            "id=\"by-region\"",
+            "google.script.run"
+          ]
+        }
+      ],
+      "explain": "doGet and the template."
+    },
+    {
+      "id": "t2",
+      "name": "The page receives everything it draws",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getDashboardData",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "kpis": {
+              "revenue": "$3,580",
+              "units": 90,
+              "orders": 10,
+              "average": "$358"
+            },
+            "byRegion": [
+              {
+                "key": "North",
+                "label": "North",
+                "value": 1450,
+                "text": "$1,450",
+                "pct": 100
+              },
+              {
+                "key": "West",
+                "label": "West",
+                "value": 870,
+                "text": "$870",
+                "pct": 60
+              },
+              {
+                "key": "South",
+                "label": "South",
+                "value": 760,
+                "text": "$760",
+                "pct": 52
+              },
+              {
+                "key": "East",
+                "label": "East",
+                "value": 500,
+                "text": "$500",
+                "pct": 34
+              }
+            ],
+            "byMonth": [
+              {
+                "key": "2026-01",
+                "label": "Jan 2026",
+                "value": 1160,
+                "text": "$1,160",
+                "pct": 70
+              },
+              {
+                "key": "2026-02",
+                "label": "Feb 2026",
+                "value": 1650,
+                "text": "$1,650",
+                "pct": 100
+              },
+              {
+                "key": "2026-03",
+                "label": "Mar 2026",
+                "value": 770,
+                "text": "$770",
+                "pct": 47
+              }
+            ],
+            "byProduct": [
+              {
+                "key": "Widgets",
+                "label": "Widgets",
+                "value": 2150,
+                "text": "$2,150",
+                "pct": 100
+              },
+              {
+                "key": "Gadgets",
+                "label": "Gadgets",
+                "value": 1080,
+                "text": "$1,080",
+                "pct": 50
+              },
+              {
+                "key": "Cables",
+                "label": "Cables",
+                "value": 350,
+                "text": "$350",
+                "pct": 16
+              }
+            ],
+            "regions": [
+              "East",
+              "North",
+              "South",
+              "West"
+            ],
+            "months": [
+              {
+                "key": "2026-01",
+                "label": "Jan 2026"
+              },
+              {
+                "key": "2026-02",
+                "label": "Feb 2026"
+              },
+              {
+                "key": "2026-03",
+                "label": "Mar 2026"
+              }
+            ],
+            "skipped": 0,
+            "asOf": "16 Mar 2026 09:00"
+          }
+        }
+      ],
+      "explain": "Plain values."
+    },
+    {
+      "id": "t3",
+      "name": "The region filter ignores capitals",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getDashboardData",
+      "args": [
+        {
+          "region": "NORTH"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"kpis\":{\"revenue\":\"$1,450\",\"units\":37,\"orders\":4,\"average\":\"$363\"}",
+            "\"byRegion\":[{\"key\":\"North\",\"label\":\"North\",\"value\":1450,\"text\":\"$1,450\",\"pct\":100}]"
+          ]
+        }
+      ],
+      "explain": "Server-side filter."
+    },
+    {
+      "id": "t4",
+      "name": "The month filter",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getDashboardData",
+      "args": [
+        {
+          "month": "2026-02"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "\"kpis\":{\"revenue\":\"$1,650\",\"units\":45,\"orders\":4,\"average\":\"$413\"}"
+        }
+      ],
+      "explain": "yyyy-MM keys."
+    },
+    {
+      "id": "t5",
+      "name": "No matches gives zeros and empty charts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getDashboardData",
+      "args": [
+        {
+          "region": "Mars"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "\"kpis\":{\"revenue\":\"$0\",\"units\":0,\"orders\":0,\"average\":\"$0\"},\"byRegion\":[],\"byMonth\":[],\"byProduct\":[]"
+        }
+      ],
+      "explain": "No NaN."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: bad rows are skipped and counted",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "getDashboardData",
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": [
+            "\"revenue\":\"$3,720\"",
+            "\"orders\":12",
+            "\"skipped\":2",
+            "\"(none)\""
+          ]
+        }
+      ],
+      "explain": "Graceful."
+    },
+    {
+      "id": "t7",
+      "name": "Larger data: trimmed region names merge",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "getDashboardData",
+      "args": [
+        {
+          "region": "north"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "returnIncludes",
+          "text": "\"orders\":5,"
+        }
+      ],
+      "explain": "\"North \" counts as North."
+    },
+    {
+      "id": "t8",
+      "name": "?region= is passed to the page",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "query": "region=North",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "includes": "data-initial=\"North\""
+        }
+      ],
+      "explain": "e.parameter."
+    },
+    {
+      "id": "t9",
+      "name": "A missing sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "getDashboardData",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Sales. Run setupSales() first."
+        }
+      ],
+      "explain": "The page shows it."
+    },
+    {
+      "id": "t10",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t11",
+      "name": "Setup creates the sales once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupSales",
+        "setupSales"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Sales",
+          "rows": 9
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t12",
+      "name": "Real deployment: phone and desktop",
+      "kind": "manual",
+      "manual": "Install the files, run setupSales, open Deploy → Test deployments → /dev on a computer and on a phone. Check the tiles stack on the phone, use both filters, and add a row to the sheet, then click Refresh.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

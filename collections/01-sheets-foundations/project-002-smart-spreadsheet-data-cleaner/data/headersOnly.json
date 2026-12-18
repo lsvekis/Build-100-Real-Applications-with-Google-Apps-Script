@@ -1,0 +1,14 @@
+{
+  "label": "Headers only",
+  "hidden": true,
+  "sheets": {
+    "Raw Data": [
+      [
+        "Name",
+        "Email",
+        "City",
+        "Phone"
+      ]
+    ]
+  }
+}

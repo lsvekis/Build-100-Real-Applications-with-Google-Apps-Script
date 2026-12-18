@@ -1,0 +1,5 @@
+{"title": "Project 78 — AI Personal Study Assistant", "stubs": {
+"readSections_": "  // Step 2: go through body.getParagraphs(); a HEADING1 or HEADING2 paragraph starts a new topic; other non-empty paragraphs are added to the current topic. Return [{ topic, text }] with the lines joined by new lines, leaving out topics without text.\n  return [];",
+"checkQuestion": "  // Step 3: return a reason when the 4 choices repeat (ignoring case), when sourceQuote is not in the notes (compare with norm_), or when the question was already asked; otherwise return \"\".\n  return \"\";",
+"scoreQuiz": "  // Step 4: for each row with My answer: Correct, Wrong: the answer is X, or Use A, B, C or D; count answered and correct per topic and write Topic | Answered | Correct | Score % to the Score sheet.\n  console.log(\"Marking is not built yet.\");\n  return [];"
+}}

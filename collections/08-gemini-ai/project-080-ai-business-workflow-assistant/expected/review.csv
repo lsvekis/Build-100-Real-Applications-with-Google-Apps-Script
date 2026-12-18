@@ -1,0 +1,26 @@
+Action ID,Request ID,To,Reply subject,Reply body,Decision,Draft ID,Notes
+A-REQ-0,REQ-0,chris.wu@example.com,Re: Opening hours,"Hi,
+
+Thank you for asking. Yes, we are open on Easter Monday.
+
+The Support Team",Approved,,
+A-REQ-1,REQ-1,alex.martin@example.com,Re: Order 4821 not delivered,"Hi,
+
+Thank you for letting us know. We are checking where order 4821 is and will update you as soon as we hear from the carrier.
+
+The Support Team",Pending,,
+A-REQ-2,REQ-2,jamie.lee@example.com,Re: Site down,"Hi,
+
+Thank you for telling us. Our team is looking into the booking site now and we will update you as soon as it is working again.
+
+The Support Team",Pending,,Needs a person: Outage affects customers
+A-REQ-3,REQ-3,sam.ortiz@example.com,Re: Invoice question,"Hi,
+
+Thank you for your message. We are checking your March payments and will get back to you shortly.
+
+The Support Team",Pending,,Needs a person: rule: mentions refund
+A-REQ-4,REQ-4,pat.kim@example.com,Re: Thanks!,"Hi,
+
+Thank you for the kind words about the new dashboard!
+
+[Your name]",Pending,,Check: placeholder [Your name]

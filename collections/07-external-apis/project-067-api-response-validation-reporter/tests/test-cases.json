@@ -1,0 +1,276 @@
+{
+  "project": "p067",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The report is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "checkEndpoints",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Validation Report",
+          "values": [
+            [
+              "Endpoint",
+              "Result",
+              "HTTP",
+              "Records",
+              "Problems",
+              "Details"
+            ],
+            [
+              "Users",
+              "Passed",
+              200,
+              5,
+              0,
+              ""
+            ],
+            [
+              "Todos",
+              "Passed",
+              200,
+              8,
+              0,
+              ""
+            ],
+            [
+              "Orders",
+              "Failed",
+              200,
+              3,
+              2,
+              "Record 2: total is missing; Record 3: total should be number but is text"
+            ],
+            [
+              "Inventory",
+              "Failed",
+              500,
+              "",
+              1,
+              "HTTP 500"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Checked 4 endpoint(s): 2 passed, 2 failed (3 problem(s))."
+        }
+      ],
+      "explain": "Two pass, two fail."
+    },
+    {
+      "id": "t2",
+      "name": "Four requests asking for JSON",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "checkEndpoints",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 4
+        },
+        {
+          "type": "request",
+          "urlIncludes": "/v1/orders",
+          "header": "Accept"
+        }
+      ],
+      "explain": "One fetchAll."
+    },
+    {
+      "id": "t3",
+      "name": "Problems are logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "checkEndpoints",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Error Log",
+          "range": "B1:D4",
+          "values": [
+            [
+              "Endpoint",
+              "URL",
+              "Problem"
+            ],
+            [
+              "Orders",
+              "https://api.example.com/v1/orders",
+              "Record 2: total is missing"
+            ],
+            [
+              "Orders",
+              "https://api.example.com/v1/orders",
+              "Record 3: total should be number but is text"
+            ],
+            [
+              "Inventory",
+              "https://api.example.com/v1/inventory",
+              "HTTP 500"
+            ]
+          ]
+        }
+      ],
+      "explain": "One row per problem."
+    },
+    {
+      "id": "t4",
+      "name": "A bad rule stops before any request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "checkEndpoints",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "unknown type integer"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: HTML, an empty list and an object",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "checkEndpoints",
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Validation Report",
+          "a1": "F6",
+          "value": "Not JSON (text/html)"
+        },
+        {
+          "type": "cell",
+          "sheet": "Validation Report",
+          "a1": "B7",
+          "value": "Passed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Validation Report",
+          "a1": "F7",
+          "value": "No records"
+        },
+        {
+          "type": "cell",
+          "sheet": "Validation Report",
+          "a1": "B8",
+          "value": "Passed"
+        },
+        {
+          "type": "cell",
+          "sheet": "Validation Report",
+          "a1": "D8",
+          "value": 1
+        },
+        {
+          "type": "log",
+          "equals": "Checked 7 endpoint(s): 4 passed, 3 failed (4 problem(s))."
+        }
+      ],
+      "explain": "Every layer."
+    },
+    {
+      "id": "t6",
+      "name": "A healthy run logs nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Endpoints",
+          "a1": "A4",
+          "value": ""
+        },
+        {
+          "op": "setCell",
+          "sheet": "Endpoints",
+          "a1": "B4",
+          "value": ""
+        },
+        {
+          "op": "setCell",
+          "sheet": "Endpoints",
+          "a1": "A5",
+          "value": ""
+        },
+        {
+          "op": "setCell",
+          "sheet": "Endpoints",
+          "a1": "B5",
+          "value": ""
+        }
+      ],
+      "run": "checkEndpoints",
+      "expect": [
+        {
+          "type": "sheetExists",
+          "sheet": "Error Log",
+          "not": true
+        },
+        {
+          "type": "log",
+          "equals": "Checked 2 endpoint(s): 2 passed, 0 failed (0 problem(s))."
+        }
+      ],
+      "explain": "No noise."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupEndpoints",
+        "setupEndpoints",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "API Checks",
+          "items": [
+            "Check endpoints→checkEndpoints"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Endpoints",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real API: JSONPlaceholder",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupEndpoints and checkEndpoints, and allow access. All three practice endpoints pass. Change one rule to a wrong type and check again: the report and the Error Log show the problem.",
+      "explain": "Checked against the real API."
+    }
+  ]
+}

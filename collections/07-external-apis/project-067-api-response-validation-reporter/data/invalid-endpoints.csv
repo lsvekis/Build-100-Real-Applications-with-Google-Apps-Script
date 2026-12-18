@@ -1,0 +1,2 @@
+Name,URL,Shape,Fields
+Users,https://jsonplaceholder.typicode.com/users,list,"id:integer, name:text"

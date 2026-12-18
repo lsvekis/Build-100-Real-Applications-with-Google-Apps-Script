@@ -1,0 +1,357 @@
+{
+  "project": "p060",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Staff see the dashboard without Settings",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "doGet",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Dashboard · Northwind Studio",
+          "includes": [
+            "<strong>Northwind Studio</strong>",
+            "id=\"k-revenue\"",
+            "learner@example.com · staff",
+            "https://script.google.com/macros/s/VIRTUAL-DEPLOYMENT/exec?page=orders"
+          ],
+          "notIncludes": "?page=settings"
+        }
+      ],
+      "explain": "Links by role."
+    },
+    {
+      "id": "t2",
+      "name": "The dashboard report",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getReport",
+      "client": true,
+      "expect": [
+        {
+          "type": "return",
+          "value": {
+            "business": "Northwind Studio",
+            "orders": 3,
+            "revenue": "$1,254.30",
+            "byStatus": [
+              {
+                "label": "Draft",
+                "count": 1,
+                "total": "$339.00"
+              },
+              {
+                "label": "Invoiced",
+                "count": 1,
+                "total": "$406.80"
+              },
+              {
+                "label": "Paid",
+                "count": 1,
+                "total": "$508.50"
+              }
+            ],
+            "byProduct": [
+              {
+                "label": "Logo design",
+                "total": "$508.50"
+              },
+              {
+                "label": "Social media pack",
+                "total": "$406.80"
+              },
+              {
+                "label": "Website audit",
+                "total": "$339.00"
+              }
+            ]
+          }
+        }
+      ],
+      "explain": "Reporting."
+    },
+    {
+      "id": "t3",
+      "name": "Orders are priced on the server",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createOrder",
+      "args": [
+        {
+          "price": "1",
+          "customer": "Harbour Books",
+          "product": "P-200",
+          "qty": "2"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Orders",
+          "a1": "A5",
+          "value": "O-1004"
+        },
+        {
+          "type": "cell",
+          "sheet": "Orders",
+          "a1": "F5",
+          "value": 300
+        },
+        {
+          "type": "cell",
+          "sheet": "Orders",
+          "a1": "H5",
+          "value": 78
+        },
+        {
+          "type": "cell",
+          "sheet": "Orders",
+          "a1": "I5",
+          "value": 678
+        },
+        {
+          "type": "cell",
+          "sheet": "Orders",
+          "a1": "K5",
+          "value": "learner@example.com"
+        }
+      ],
+      "explain": "A forged price is ignored."
+    },
+    {
+      "id": "t4",
+      "name": "Viewers are refused by the server",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createOrder",
+      "args": [
+        {
+          "customer": "Harbour Books",
+          "product": "P-200",
+          "qty": "2"
+        }
+      ],
+      "user": "ben@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Your role (viewer) cannot use orders."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 4
+        }
+      ],
+      "explain": "The guard."
+    },
+    {
+      "id": "t5",
+      "name": "Unknown people get no access anywhere",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "getReport",
+      "user": "dana@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "You do not have access to this application. Ask an administrator to add you to Users."
+        }
+      ],
+      "explain": "Unknown = nothing."
+    },
+    {
+      "id": "t6",
+      "name": "Admins save validated settings",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "saveSettings",
+      "args": [
+        {
+          "businessName": " Northwind   Design ",
+          "taxRate": "0.15"
+        }
+      ],
+      "user": "ana@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "cell",
+          "sheet": "Settings",
+          "a1": "B2",
+          "value": "Northwind Design"
+        },
+        {
+          "type": "cell",
+          "sheet": "Settings",
+          "a1": "B3",
+          "value": 0.15
+        },
+        {
+          "type": "return",
+          "value": "Settings saved: Northwind Design, tax 15%."
+        }
+      ],
+      "explain": "Configuration."
+    },
+    {
+      "id": "t7",
+      "name": "Bad settings and non-admins are refused",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "saveSettings",
+      "args": [
+        {
+          "businessName": "X",
+          "taxRate": "13"
+        }
+      ],
+      "user": "ana@example.com",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Tax rate must be between 0 and 0.25."
+        },
+        {
+          "type": "cell",
+          "sheet": "Settings",
+          "a1": "B3",
+          "value": 0.13
+        }
+      ],
+      "explain": "Range check."
+    },
+    {
+      "id": "t8",
+      "name": "Staff cannot save settings",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "saveSettings",
+      "args": [
+        {
+          "businessName": "X",
+          "taxRate": "0.1"
+        }
+      ],
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Your role (staff) cannot use settings."
+        }
+      ],
+      "explain": "Admins only."
+    },
+    {
+      "id": "t9",
+      "name": "Larger data: tidy roles and products, unknown roles ignored",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "doGet",
+      "query": "page=orders",
+      "user": "keiko@example.com",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Orders · Northwind Studio",
+          "includes": [
+            "<option value=\"P-400\">Brand workshop (900)</option>",
+            "?page=settings"
+          ],
+          "notIncludes": "Free consultation"
+        }
+      ],
+      "explain": "Normalized users and active, priced products."
+    },
+    {
+      "id": "t10",
+      "name": "Larger data: an unknown role gets no access",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "doGet",
+      "user": "dana@example.com",
+      "expect": [
+        {
+          "type": "html",
+          "kind": "webapp",
+          "title": "Not available · Northwind Studio",
+          "includes": "<h1>No access</h1>"
+        }
+      ],
+      "explain": "owner is not a role."
+    },
+    {
+      "id": "t11",
+      "name": "A missing Users sheet gives a clear error",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "getReport",
+      "client": true,
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing sheet Users. Run setupBusiness() first."
+        }
+      ],
+      "explain": "Clear error."
+    },
+    {
+      "id": "t12",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t13",
+      "name": "Setup creates the four sheets once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupBusiness",
+        "setupBusiness"
+      ],
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Users",
+          "rows": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Products",
+          "rows": 4
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Orders",
+          "rows": 1
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t14",
+      "name": "Real deployment: three roles",
+      "kind": "manual",
+      "manual": "Install the files, run setupBusiness (you become admin), add two colleagues to Users as staff and viewer, and deploy as me for Anyone within your organization. Each of you opens the /exec URL: check the links, create an order as staff, change the tax rate as admin, and ask the viewer to try createOrder from the browser console (it must be refused). Then change code, test with /dev, and publish a new version.",
+      "explain": "Checked with a real deployment."
+    }
+  ]
+}

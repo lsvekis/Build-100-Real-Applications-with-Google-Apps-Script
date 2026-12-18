@@ -1,0 +1,5 @@
+{"title": "Project 51 — Interactive Google Sheets Custom Menu", "stubs": {
+"isOverdue": "  // Step 2: true when the Due cell is a Date before today and Status is not done (any capitals, spaces trimmed).\n  return false;",
+"compareDue": "  // Step 3: rows with a Date first, earliest first; rows without a date after them, in their original order.\n  return 0;",
+"summarize": "  // Step 4: count open, overdue and done tasks, and open tasks per owner (blank owner = \"(nobody)\"). Skip rows without a task.\n  return { open: 0, overdue: 0, done: 0, byOwner: {} };",
+"onOpen": "  // Step 5: build the Task Tools menu: four items, a separator and a Settings submenu.\n  SpreadsheetApp.getUi().createMenu(MENU.name).addToUi();"}}

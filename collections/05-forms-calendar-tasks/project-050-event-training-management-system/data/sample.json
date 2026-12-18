@@ -1,0 +1,333 @@
+{
+  "label": "Sample (5 sessions, 9 form responses, 2 already imported)",
+  "sheets": {
+    "System Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Programme",
+        "Spring Training Programme"
+      ],
+      [
+        "Organizer",
+        "Sam Rivera"
+      ],
+      [
+        "Form ID",
+        "form-training-signup"
+      ],
+      [
+        "Calendar ID",
+        "learner@example.com"
+      ],
+      [
+        "Training Folder ID",
+        "virtual-folder-training"
+      ],
+      [
+        "Brief Template ID",
+        "virtual-template-brief"
+      ]
+    ],
+    "Sessions": [
+      [
+        "Session ID",
+        "Title",
+        "Date",
+        "Start",
+        "End",
+        "Location",
+        "Capacity",
+        "Status",
+        "Calendar Event ID",
+        "Folder URL",
+        "Brief URL",
+        "Notes"
+      ],
+      [
+        "S-201",
+        "Sheets Basics",
+        "2026-03-18",
+        "'09:00",
+        "'11:00",
+        "Room A",
+        3,
+        "Approved",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "S-202",
+        "Apps Script Intro",
+        "2026-03-19",
+        "'13:00",
+        "'16:00",
+        "Room B",
+        2,
+        "Approved",
+        "ev-s202@virtual.calendar",
+        "",
+        "",
+        ""
+      ],
+      [
+        "S-203",
+        "Forms Deep Dive",
+        "2026-03-20",
+        "'10:00",
+        "'12:00",
+        "Online",
+        4,
+        "Proposed",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "S-204",
+        "Calendar Tips",
+        "2026-03-17",
+        "'14:00",
+        "'15:00",
+        "Room A",
+        5,
+        "Cancelled",
+        "ev-s204@virtual.calendar",
+        "",
+        "",
+        ""
+      ],
+      [
+        "S-205",
+        "Docs Workshop",
+        "2026-03-24",
+        "'10:00",
+        "'09:00",
+        "Room B",
+        3,
+        "Approved",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Registrations": [
+      [
+        "Response ID",
+        "Registered At",
+        "Name",
+        "Email",
+        "Session ID",
+        "Status",
+        "Draft"
+      ],
+      [
+        "resp-0001",
+        {
+          "__date": "2026-03-09T14:00:00Z"
+        },
+        "Ana Silva",
+        "ana.silva@example.com",
+        "S-201",
+        "Confirmed",
+        "Draft r-0011"
+      ],
+      [
+        "resp-0002",
+        {
+          "__date": "2026-03-10T15:20:00Z"
+        },
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "S-202",
+        "Confirmed",
+        "Draft r-0012"
+      ]
+    ],
+    "Audit Log": [
+      [
+        "Time",
+        "Step",
+        "Detail"
+      ]
+    ]
+  },
+  "forms": [
+    {
+      "id": "form-training-signup",
+      "title": "Spring Training sign-up",
+      "accepting": true,
+      "items": [
+        {
+          "type": "TEXT",
+          "title": "Full name",
+          "required": true
+        },
+        {
+          "type": "TEXT",
+          "title": "Email",
+          "required": true
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Session",
+          "choices": [
+            "S-201 · Sheets Basics",
+            "S-202 · Apps Script Intro",
+            "S-203 · Forms Deep Dive"
+          ],
+          "required": true
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp-0001",
+          "timestamp": "2026-03-09T14:00:00Z",
+          "answers": {
+            "Full name": "Ana Silva",
+            "Email": "ana.silva@example.com",
+            "Session": "S-201 · Sheets Basics"
+          }
+        },
+        {
+          "id": "resp-0002",
+          "timestamp": "2026-03-10T15:20:00Z",
+          "answers": {
+            "Full name": "Ben Okafor",
+            "Email": "ben@lakeside.example",
+            "Session": "S-202 · Apps Script Intro"
+          }
+        },
+        {
+          "id": "resp-0003",
+          "timestamp": "2026-03-11T13:15:00Z",
+          "answers": {
+            "Full name": "Keiko Sato",
+            "Email": "keiko@sato.example",
+            "Session": "S-201 · Sheets Basics"
+          }
+        },
+        {
+          "id": "resp-0004",
+          "timestamp": "2026-03-11T18:00:00Z",
+          "answers": {
+            "Full name": "Luis Ortega",
+            "Email": "luis.ortega(at)example.org",
+            "Session": "S-202 · Apps Script Intro"
+          }
+        },
+        {
+          "id": "resp-0005",
+          "timestamp": "2026-03-12T12:30:00Z",
+          "answers": {
+            "Full name": "Maya Chen",
+            "Email": "maya.chen@example.com",
+            "Session": "S-201 · Sheets Basics"
+          }
+        },
+        {
+          "id": "resp-0006",
+          "timestamp": "2026-03-12T20:45:00Z",
+          "answers": {
+            "Full name": "Priya Nair",
+            "Email": "priya.nair@example.com",
+            "Session": "S-201 · Sheets Basics"
+          }
+        },
+        {
+          "id": "resp-0007",
+          "timestamp": "2026-03-13T14:00:00Z",
+          "answers": {
+            "Full name": "Omar Haddad",
+            "Email": "omar@cedar.example",
+            "Session": "S-203 · Forms Deep Dive"
+          }
+        },
+        {
+          "id": "resp-0008",
+          "timestamp": "2026-03-13T16:00:00Z",
+          "answers": {
+            "Full name": "Ana Silva",
+            "Email": "ana.silva@example.com",
+            "Session": "S-201 · Sheets Basics"
+          }
+        },
+        {
+          "id": "resp-0009",
+          "timestamp": "2026-03-14T13:30:00Z",
+          "answers": {
+            "Full name": "Dev Patel",
+            "Email": "dev.patel@example.com",
+            "Session": "S-202 · Apps Script Intro"
+          }
+        }
+      ]
+    }
+  ],
+  "calendar": {
+    "calendars": [
+      {
+        "id": "learner@example.com",
+        "name": "Learner",
+        "owned": true,
+        "events": [
+          {
+            "title": "Team stand-up",
+            "start": "2026-03-17 09:00",
+            "end": "2026-03-17 10:00"
+          },
+          {
+            "id": "ev-s202@virtual.calendar",
+            "title": "Apps Script Intro",
+            "start": "2026-03-19 13:00",
+            "end": "2026-03-19 16:00",
+            "location": "Room C",
+            "tags": {
+              "sessionId": "S-202"
+            }
+          },
+          {
+            "id": "ev-s204@virtual.calendar",
+            "title": "Calendar Tips",
+            "start": "2026-03-17 14:00",
+            "end": "2026-03-17 15:00",
+            "location": "Room A",
+            "tags": {
+              "sessionId": "S-204"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-training",
+        "name": "Training Packs"
+      },
+      {
+        "id": "virtual-folder-s202",
+        "name": "S-202 Apps Script Intro",
+        "parent": "virtual-folder-training"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-brief",
+        "name": "Session Brief Template",
+        "doc": "! Session brief: {{Title}}\nProgramme: {{Programme}}\nSession: {{Session ID}}\nWhen: {{When}}\nWhere: {{Location}}\nSeats taken: {{Seats}}\n## Participants"
+      }
+    ]
+  },
+  "gmail": {
+    "labels": [],
+    "threads": []
+  }
+}

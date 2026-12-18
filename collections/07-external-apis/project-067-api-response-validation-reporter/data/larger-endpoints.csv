@@ -1,0 +1,8 @@
+Name,URL,Shape,Fields
+Users,https://jsonplaceholder.typicode.com/users,list,"id:number, name:text, email:text, address.city:text"
+Todos,https://jsonplaceholder.typicode.com/todos,list,"id:number, title:text, completed:boolean"
+Orders,https://api.example.com/v1/orders,list,"id:number, customer:text, total:number, paid:boolean"
+Inventory,https://api.example.com/v1/inventory,list,"sku:text, quantity:number"
+Status page,https://status.example.com/api,object,status:text
+Archived orders,https://api.example.com/v1/orders?archived=true,list,"id:number, customer:text, total:number, paid:boolean"
+First post,https://jsonplaceholder.typicode.com/posts/1,object,"id:number, title:text, body:text"

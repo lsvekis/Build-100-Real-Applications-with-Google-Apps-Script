@@ -1,0 +1,45 @@
+<script>
+  // Browser-side JavaScript: shows only what the server decided this person may see.
+  var q = document.getElementById("q");
+  var type = document.getElementById("type");
+  var results = document.getElementById("results");
+  var initialType = type.getAttribute("data-initial");
+  var timer = null;
+
+  function load() {
+    google.script.run
+      .withSuccessHandler(render)
+      .withFailureHandler(function (err) { var c = document.getElementById("count"); c.textContent = err.message; c.className = "error"; })
+      .searchResources(q.value, type.value || initialType);
+  }
+
+  function render(data) {
+    var current = type.value || initialType;
+    initialType = "";
+    type.length = 1;
+    data.types.forEach(function (t) {
+      var opt = document.createElement("option"); opt.value = t; opt.textContent = t; opt.selected = t.toLowerCase() === current.toLowerCase();
+      type.appendChild(opt);
+    });
+    document.getElementById("role").textContent = data.role === "manager" ? "Manager" : "Staff";
+    document.getElementById("count").textContent = data.shown + " of " + data.total + " resources";
+    results.innerHTML = "";
+    data.items.forEach(function (it) {
+      var li = document.createElement("li");
+      var head = document.createElement(it.url ? "a" : "span");
+      head.className = "title"; head.textContent = it.title;
+      if (it.url) { head.href = it.url; head.target = "_blank"; head.rel = "noopener"; }
+      var meta = document.createElement("span");
+      meta.className = "meta";
+      meta.textContent = it.type + " · " + it.topic + (it.updated ? " · updated " + it.updated : "") + (it.url ? "" : " · Link pending review");
+      var summary = document.createElement("p"); summary.textContent = it.summary;
+      li.appendChild(head); li.appendChild(meta); li.appendChild(summary);
+      results.appendChild(li);
+    });
+  }
+
+  document.getElementById("search").addEventListener("submit", function (e) { e.preventDefault(); load(); });
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(load, 250); });
+  type.addEventListener("change", load);
+  load();
+</script>

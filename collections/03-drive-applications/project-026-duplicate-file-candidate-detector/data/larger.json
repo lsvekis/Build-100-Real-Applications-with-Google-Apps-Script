@@ -1,0 +1,185 @@
+{
+  "label": "Larger (Copy of Copy of, an upper-case PDF, two empty files)",
+  "sheets": {
+    "Duplicate Candidates": [
+      [
+        "Group",
+        "Name",
+        "Folder",
+        "Size (KB)",
+        "Created",
+        "Modified",
+        "Match",
+        "Suggestion",
+        "Move to Review",
+        "Status",
+        "File ID"
+      ]
+    ]
+  },
+  "props": {
+    "DUPLICATE_FOLDER_ID": "virtual-folder-team"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-team",
+        "name": "Team Share",
+        "created": "2025-06-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-reports",
+        "name": "Reports",
+        "parent": "virtual-folder-team",
+        "created": "2025-06-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-old",
+        "name": "Old",
+        "parent": "virtual-folder-team",
+        "created": "2025-06-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-arch",
+        "name": "Archive",
+        "parent": "virtual-folder-old",
+        "created": "2025-06-01T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-b1",
+        "name": "Budget 2026.xlsx",
+        "parent": "virtual-folder-reports",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-01-05T15:00:00Z",
+        "updated": "2026-01-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b2",
+        "name": "Copy of Budget 2026.xlsx",
+        "parent": "virtual-folder-old",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-02-01T15:00:00Z",
+        "updated": "2026-02-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b3",
+        "name": "Budget 2026 (1).xlsx",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-02-10T15:00:00Z",
+        "updated": "2026-02-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-l1",
+        "name": "Logo.png",
+        "parent": "virtual-folder-reports",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2025-07-01T15:00:00Z",
+        "updated": "2025-07-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-l2",
+        "name": "logo.PNG",
+        "parent": "virtual-folder-old",
+        "mimeType": "image/png",
+        "size": 15360,
+        "created": "2025-09-12T15:00:00Z",
+        "updated": "2026-03-14T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-p1",
+        "name": "Proposal.docx",
+        "parent": "virtual-folder-reports",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 45210,
+        "created": "2025-11-03T15:00:00Z",
+        "updated": "2025-11-03T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-p2",
+        "name": "Proposal (1).docx",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 46002,
+        "created": "2025-11-20T15:00:00Z",
+        "updated": "2025-11-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-m1",
+        "name": "Meeting notes",
+        "parent": "virtual-folder-reports",
+        "doc": "! Notes\nAgenda",
+        "created": "2026-01-12T15:00:00Z",
+        "updated": "2026-03-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-m2",
+        "name": "Copy of Meeting notes",
+        "parent": "virtual-folder-old",
+        "doc": "! Notes\nAgenda",
+        "created": "2026-02-03T15:00:00Z",
+        "updated": "2026-02-03T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-inv",
+        "name": "Invoice 2026-03-02.pdf",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/pdf",
+        "size": 84275,
+        "created": "2026-03-02T15:00:00Z",
+        "updated": "2026-03-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-pr",
+        "name": "Proposal.pdf",
+        "parent": "virtual-folder-team",
+        "mimeType": "application/pdf",
+        "size": 51200,
+        "created": "2025-11-04T15:00:00Z",
+        "updated": "2025-11-04T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b4",
+        "name": "Copy of Copy of Budget 2026.xlsx",
+        "parent": "virtual-folder-arch",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 20480,
+        "created": "2026-02-20T15:00:00Z",
+        "updated": "2026-02-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-i2",
+        "name": "invoice 2026-03-02.PDF",
+        "parent": "virtual-folder-arch",
+        "mimeType": "application/pdf",
+        "size": 84275,
+        "created": "2026-03-03T15:00:00Z",
+        "updated": "2026-03-03T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-e1",
+        "name": "Empty.txt",
+        "parent": "virtual-folder-reports",
+        "mimeType": "text/plain",
+        "size": 0,
+        "created": "2026-01-01T15:00:00Z",
+        "updated": "2026-01-01T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-e2",
+        "name": "Empty (2).txt",
+        "parent": "virtual-folder-old",
+        "mimeType": "text/plain",
+        "size": 0,
+        "created": "2026-01-02T15:00:00Z",
+        "updated": "2026-01-02T15:00:00Z"
+      }
+    ]
+  }
+}

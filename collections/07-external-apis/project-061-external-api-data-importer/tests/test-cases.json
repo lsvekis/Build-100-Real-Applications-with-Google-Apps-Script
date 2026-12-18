@@ -1,0 +1,296 @@
+{
+  "project": "p061",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Users is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "importData",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Users",
+          "values": [
+            [
+              "id",
+              "name",
+              "email",
+              "address.city",
+              "company.name"
+            ],
+            [
+              1,
+              "Ana Silva",
+              "ana@example.com",
+              "Toronto",
+              "Northwind Studio"
+            ],
+            [
+              2,
+              "Ben Okafor",
+              "ben@example.org",
+              "Ottawa",
+              "Contoso Supplies"
+            ],
+            [
+              3,
+              "Keiko Tanaka",
+              "keiko@example.net",
+              "Montreal",
+              "Fabrikam Labs"
+            ],
+            [
+              4,
+              "Dana Roy",
+              "dana@example.com",
+              "Halifax",
+              "Northwind Studio"
+            ],
+            [
+              5,
+              "Omar Haddad",
+              "omar@example.org",
+              "Calgary",
+              "Tailspin Toys"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Imported 5 record(s) from https://jsonplaceholder.typicode.com/users into Users (5 columns)."
+        }
+      ],
+      "explain": "Five records, five columns."
+    },
+    {
+      "id": "t2",
+      "name": "One GET request with Accept: application/json",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "importData",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 1
+        },
+        {
+          "type": "request",
+          "method": "GET",
+          "urlIncludes": "/users",
+          "header": "Accept"
+        }
+      ],
+      "explain": "No extra calls."
+    },
+    {
+      "id": "t3",
+      "name": "The Import Log records the import",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "importData",
+        "importData"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Import Log",
+          "range": "B1:D3",
+          "values": [
+            [
+              "Source URL",
+              "Target Sheet",
+              "Records"
+            ],
+            [
+              "https://jsonplaceholder.typicode.com/users",
+              "Users",
+              5
+            ],
+            [
+              "https://jsonplaceholder.typicode.com/users",
+              "Users",
+              5
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Users",
+          "values": [
+            [
+              "id",
+              "name",
+              "email",
+              "address.city",
+              "company.name"
+            ],
+            [
+              1,
+              "Ana Silva",
+              "ana@example.com",
+              "Toronto",
+              "Northwind Studio"
+            ],
+            [
+              2,
+              "Ben Okafor",
+              "ben@example.org",
+              "Ottawa",
+              "Contoso Supplies"
+            ],
+            [
+              3,
+              "Keiko Tanaka",
+              "keiko@example.net",
+              "Montreal",
+              "Fabrikam Labs"
+            ],
+            [
+              4,
+              "Dana Roy",
+              "dana@example.com",
+              "Halifax",
+              "Northwind Studio"
+            ],
+            [
+              5,
+              "Omar Haddad",
+              "omar@example.org",
+              "Calgary",
+              "Tailspin Toys"
+            ]
+          ]
+        }
+      ],
+      "explain": "Rerunning replaces the data and adds a log row."
+    },
+    {
+      "id": "t4",
+      "name": "A 404 stops the import",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "importData",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "The API answered 404"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Users",
+          "not": true
+        }
+      ],
+      "explain": "Nothing written."
+    },
+    {
+      "id": "t5",
+      "name": "Larger data: a null company and an object column",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "importData",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Users",
+          "rows": 9
+        },
+        {
+          "type": "cell",
+          "sheet": "Users",
+          "a1": "E9",
+          "value": ""
+        },
+        {
+          "type": "cell",
+          "sheet": "Users",
+          "a1": "F9",
+          "value": ""
+        },
+        {
+          "type": "cell",
+          "sheet": "Users",
+          "a1": "G2",
+          "value": "{\"lat\":\"43.6532\",\"lng\":\"-79.3832\"}"
+        }
+      ],
+      "explain": "Gaps and nested objects."
+    },
+    {
+      "id": "t6",
+      "name": "Bad settings stop before any request",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Import Settings",
+          "a1": "B4",
+          "value": " , "
+        }
+      ],
+      "run": "importData",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "list at least one column"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupImport",
+        "setupImport",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Import",
+          "items": [
+            "Import data now→importData"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Import Settings",
+          "rows": 5
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real API: JSONPlaceholder /users",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupImport and importData, and allow the external request permission. Users fills with 10 fictional people from JSONPlaceholder (the real values differ from the lesson's). Change Columns and import again.",
+      "explain": "Checked against the real API."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"title": "Project 64 — Currency Exchange Data Tracker", "stubs": {
+"ratesToRows": "  // Step 2: one row [date, base, currency, rate] per symbol, in the order of Symbols; refuse a missing rate.\n  return [];",
+"appendNew_": "  // Step 3: skip rows whose rowKey() is already in Rate History (or earlier in this batch); return { added, skipped }.\n  const sh = historySheet_(ss);\n  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, 4).setValues(rows);\n  return { added: rows.length, skipped: 0 };",
+"changePercent": "  // Step 4: (latest - previous) / previous as a percentage, rounded to two decimals.\n  return 0;",
+"installDailyTrigger": "  // Step 4: if no trigger runs recordRates yet, create one: timeBased().everyDays(1).atHour(FX.triggerHour).\n  return 0;"
+}}

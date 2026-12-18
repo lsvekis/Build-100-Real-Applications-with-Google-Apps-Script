@@ -1,0 +1,350 @@
+{
+  "label": "Larger (Places enabled, eight users, and the Todos API answers 503)",
+  "sheets": {
+    "Sources": [
+      [
+        "Name",
+        "Enabled",
+        "URL",
+        "Records Path",
+        "Key Field",
+        "Rules",
+        "Mapping",
+        "Target Sheet",
+        "Cache Minutes",
+        "Auth"
+      ],
+      [
+        "Users",
+        true,
+        "https://jsonplaceholder.typicode.com/users",
+        "",
+        "id",
+        "id:number, name:text, email:text",
+        "ID=id; Name=name; City=address.city",
+        "Users",
+        60,
+        "none"
+      ],
+      [
+        "Todos",
+        true,
+        "https://jsonplaceholder.typicode.com/todos",
+        "",
+        "id",
+        "id:number, title:text, completed:boolean",
+        "ID=id; Task=title; Done=completed",
+        "Todos",
+        30,
+        "none"
+      ],
+      [
+        "Places",
+        true,
+        "https://geocoding-api.open-meteo.com/v1/search?name=Toronto&count=3",
+        "results",
+        "id",
+        "id:number, name:text, latitude:number, longitude:number",
+        "ID=id; Place=name; Lat=latitude; Lng=longitude; Country=country",
+        "Places",
+        360,
+        "none"
+      ],
+      [
+        "Orders",
+        true,
+        "https://api.example.com/v1/orders",
+        "data",
+        "id",
+        "id:number, customer.name:text, total:number",
+        "Order=id; Customer=customer.name; Total=total",
+        "Orders",
+        0,
+        "header:X-Api-Key"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "body": [
+        {
+          "id": 1,
+          "name": "Ana Silva",
+          "username": "anasilva",
+          "email": "ana@example.com",
+          "address": {
+            "street": "11 Harbour Street",
+            "suite": "Suite 101",
+            "city": "Toronto",
+            "zipcode": "M5V 1A1",
+            "geo": {
+              "lat": "43.6532",
+              "lng": "-79.3832"
+            }
+          },
+          "phone": "416-555-0101",
+          "website": "northwind.example",
+          "company": {
+            "name": "Northwind Studio",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 2,
+          "name": "Ben Okafor",
+          "username": "benok",
+          "email": "ben@example.org",
+          "address": {
+            "street": "22 Harbour Street",
+            "suite": "Suite 102",
+            "city": "Ottawa",
+            "zipcode": "M5V 2A2",
+            "geo": {
+              "lat": "45.4215",
+              "lng": "-75.6972"
+            }
+          },
+          "phone": "613-555-0102",
+          "website": "contoso.example",
+          "company": {
+            "name": "Contoso Supplies",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 3,
+          "name": "Keiko Tanaka",
+          "username": "keikot",
+          "email": "keiko@example.net",
+          "address": {
+            "street": "33 Harbour Street",
+            "suite": "Suite 103",
+            "city": "Montreal",
+            "zipcode": "M5V 3A3",
+            "geo": {
+              "lat": "45.5019",
+              "lng": "-73.5674"
+            }
+          },
+          "phone": "514-555-0103",
+          "website": "fabrikam.example",
+          "company": {
+            "name": "Fabrikam Labs",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Dana Roy",
+          "username": "danaroy",
+          "email": "dana@example.com",
+          "address": {
+            "street": "44 Harbour Street",
+            "suite": "Suite 104",
+            "city": "Halifax",
+            "zipcode": "M5V 4A4",
+            "geo": {
+              "lat": "44.6488",
+              "lng": "-63.5752"
+            }
+          },
+          "phone": "902-555-0104",
+          "website": "northwind.example",
+          "company": {
+            "name": "Northwind Studio",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 5,
+          "name": "Omar Haddad",
+          "username": "omarh",
+          "email": "omar@example.org",
+          "address": {
+            "street": "55 Harbour Street",
+            "suite": "Suite 105",
+            "city": "Calgary",
+            "zipcode": "M5V 5A5",
+            "geo": {
+              "lat": "51.0447",
+              "lng": "-114.0719"
+            }
+          },
+          "phone": "403-555-0105",
+          "website": "tailspin.example",
+          "company": {
+            "name": "Tailspin Toys",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 6,
+          "name": "Priya Nair",
+          "username": "priyan",
+          "email": "priya@example.com",
+          "address": {
+            "street": "66 Harbour Street",
+            "suite": "Suite 106",
+            "city": "Winnipeg",
+            "zipcode": "M5V 6A6",
+            "geo": {
+              "lat": "49.8951",
+              "lng": "-97.1384"
+            }
+          },
+          "phone": "204-555-0106",
+          "website": "fabrikam.example",
+          "company": {
+            "name": "Fabrikam Labs",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 7,
+          "name": "Sam Rivera",
+          "username": "samr",
+          "email": "sam@example.net",
+          "address": {
+            "street": "77 Harbour Street",
+            "suite": "Suite 107",
+            "city": "Vancouver",
+            "zipcode": "M5V 7A7",
+            "geo": {
+              "lat": "49.2827",
+              "lng": "-123.1207"
+            }
+          },
+          "phone": "604-555-0107",
+          "website": "contoso.example",
+          "company": {
+            "name": "Contoso Supplies",
+            "catchPhrase": "Practical tools for teams",
+            "bs": "sample data"
+          }
+        },
+        {
+          "id": 8,
+          "name": "Lee Chen",
+          "username": "leec",
+          "email": "lee@example.com",
+          "address": {
+            "street": "88 Harbour Street",
+            "suite": "Suite 108",
+            "city": "Regina",
+            "zipcode": "M5V 8A8",
+            "geo": {
+              "lat": "50.4452",
+              "lng": "-104.6189"
+            }
+          },
+          "phone": "306-555-0108",
+          "website": null,
+          "company": null
+        }
+      ],
+      "note": "JSONPlaceholder /users (sample values)"
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/todos",
+      "body": "Service Unavailable",
+      "note": "JSONPlaceholder /todos: unavailable (prepared failure)",
+      "status": 503,
+      "contentType": "text/plain"
+    },
+    {
+      "url": "https://geocoding-api.open-meteo.com/v1/search",
+      "query": {
+        "name": "Toronto",
+        "count": "3"
+      },
+      "body": {
+        "results": [
+          {
+            "id": 5001,
+            "name": "Toronto",
+            "latitude": 43.70011,
+            "longitude": -79.4163,
+            "elevation": 100,
+            "feature_code": "PPL",
+            "country_code": "CA",
+            "timezone": "America/Toronto",
+            "country": "Canada",
+            "admin1": "Ontario"
+          },
+          {
+            "id": 5002,
+            "name": "Toronto",
+            "latitude": 40.46423,
+            "longitude": -80.60091,
+            "elevation": 100,
+            "feature_code": "PPL",
+            "country_code": "US",
+            "timezone": "America/Toronto",
+            "country": "United States",
+            "admin1": "Ohio"
+          },
+          {
+            "id": 5003,
+            "name": "Toronto",
+            "latitude": 37.79893,
+            "longitude": -95.94916,
+            "elevation": 100,
+            "feature_code": "PPL",
+            "country_code": "US",
+            "timezone": "America/Toronto",
+            "country": "United States",
+            "admin1": "Kansas"
+          }
+        ],
+        "generationtime_ms": 0.4
+      },
+      "note": "Open-Meteo geocoding (sample values)"
+    },
+    {
+      "url": "https://api.example.com/v1/orders",
+      "body": {
+        "data": [
+          {
+            "id": 101,
+            "customer": {
+              "name": "Ana Silva"
+            },
+            "total": 42.5,
+            "status": "paid"
+          },
+          {
+            "id": 102,
+            "customer": {
+              "name": "Ben Okafor"
+            },
+            "total": 18,
+            "status": "paid"
+          },
+          {
+            "id": 103,
+            "customer": {
+              "name": "Keiko Tanaka"
+            },
+            "total": "12.50",
+            "status": "pending"
+          }
+        ],
+        "page": 1,
+        "pages": 1
+      },
+      "note": "FICTIONAL orders API on api.example.com (invented for the lesson)"
+    }
+  ],
+  "props": {
+    "script": {
+      "API_KEY_ORDERS": "practice-key-not-real"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "The search sidebar (simulated)",
+    "function": "showSearch",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Tests.gs in the simulator",
+    "function": "runAllTests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PASS words are cleaned and short or common words dropped",
+      "PASS duplicates count once and at most five words are kept",
+      "PASS a query without a usable word is refused",
+      "PASS only Yes rows are allowed",
+      "PASS an unknown kind stops the search",
+      "PASS a word in the title counts 3",
+      "PASS every mention in the text counts 1",
+      "PASS the evidence is the line with the most words",
+      "8 passed, 0 failed"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

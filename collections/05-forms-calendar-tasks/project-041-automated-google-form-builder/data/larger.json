@@ -1,0 +1,104 @@
+{
+  "label": "Larger (a blank row, extra spaces, capitals, choices on separate lines, a date and a 0–10 scale)",
+  "sheets": {
+    "Form Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Title",
+        "Customer Feedback Survey"
+      ],
+      [
+        "Description",
+        "Tell us how we're doing. It takes about two minutes."
+      ],
+      [
+        "Confirmation Message",
+        "Thank you! Your answers help us improve."
+      ],
+      [
+        "Collect Email",
+        "No"
+      ],
+      [
+        "Form ID",
+        ""
+      ],
+      [
+        "Edit URL",
+        ""
+      ],
+      [
+        "Published URL",
+        ""
+      ]
+    ],
+    "Questions": [
+      [
+        "Question",
+        "Type",
+        "Choices",
+        "Required",
+        "Help Text"
+      ],
+      [
+        "  About you ",
+        "section",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Your name",
+        "short answer",
+        "",
+        "x",
+        ""
+      ],
+      [
+        "How did you hear about us?",
+        "MULTIPLE CHOICE",
+        "Search\nFriend\nSocial media\nEvent",
+        "yes",
+        ""
+      ],
+      [
+        "When did you become a customer?",
+        "Date",
+        "",
+        "No",
+        ""
+      ],
+      [
+        "Which products do you use?",
+        "Checkboxes",
+        "Billing;Scheduling; Reports;",
+        "",
+        ""
+      ],
+      [
+        "How likely are you to recommend us?",
+        "Linear scale",
+        "0-10",
+        "Yes",
+        "0 = not likely, 10 = very likely"
+      ],
+      [
+        "Anything else?",
+        "Paragraph",
+        "",
+        "",
+        ""
+      ]
+    ]
+  }
+}

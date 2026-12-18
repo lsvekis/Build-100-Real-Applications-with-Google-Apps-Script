@@ -1,0 +1,310 @@
+{
+  "project": "p039",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview explains every participant",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewEventDrafts",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Event Preview",
+          "range": "C1:C9",
+          "values": [
+            [
+              "Next Message"
+            ],
+            [
+              "Reminder"
+            ],
+            [
+              "Confirmation"
+            ],
+            [
+              "Invitation"
+            ],
+            [
+              "—"
+            ],
+            [
+              "—"
+            ],
+            [
+              "—"
+            ],
+            [
+              "—"
+            ],
+            [
+              "Invitation"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Event Preview",
+          "range": "E1:E9",
+          "values": [
+            [
+              "Reason"
+            ],
+            [
+              "Event in 2 days"
+            ],
+            [
+              "Confirmed; the reminder is included"
+            ],
+            [
+              "Not invited yet"
+            ],
+            [
+              "Waiting for a reply"
+            ],
+            [
+              "Declined"
+            ],
+            [
+              "Invalid email"
+            ],
+            [
+              "All messages prepared"
+            ],
+            [
+              "Not invited yet"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "4 draft(s): 2 invitation, 1 confirmation, 1 reminder · 1 skipped (invalid email) would be prepared. Nothing was created."
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t2",
+      "name": "Drafts are prepared and recorded",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "prepareEventDrafts",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Participants",
+          "range": "D1:F9",
+          "values": [
+            [
+              "Invitation Draft",
+              "Confirmation Draft",
+              "Reminder Draft"
+            ],
+            [
+              "Draft r-0012",
+              "Draft r-0031",
+              "Draft r-0101"
+            ],
+            [
+              "Draft r-0013",
+              "Draft r-0102",
+              "In confirmation"
+            ],
+            [
+              "Draft r-0103",
+              "",
+              ""
+            ],
+            [
+              "Draft r-0014",
+              "",
+              ""
+            ],
+            [
+              "Draft r-0015",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "Draft r-0016",
+              "Draft r-0040",
+              "Draft r-0050"
+            ],
+            [
+              "Draft r-0104",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "draft",
+          "to": "ana.silva@example.com",
+          "subject": "Reminder: Spring Product Workshop in 2 days"
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Each message type."
+    },
+    {
+      "id": "t3",
+      "name": "Running again prepares nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "prepareEventDrafts",
+        "prepareEventDrafts"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 4
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "G7",
+          "value": "Invalid email: check the address"
+        }
+      ],
+      "explain": "Idempotent, and the note is not repeated."
+    },
+    {
+      "id": "t4",
+      "name": "A past event stops the run",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Event",
+          "a1": "B3",
+          "value": "2026-03-13"
+        }
+      ],
+      "run": "prepareEventDrafts",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "The event on 2026-03-13 has passed"
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "No reminders for last week's event."
+    },
+    {
+      "id": "t5",
+      "name": "An unknown placeholder stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "prepareEventDrafts",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Reminder uses {{Room}}"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: blank rows, spaces, capitals, unknown status",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "prepareEventDrafts",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "dana.kim@example.com",
+          "includes": "Hi Dana,"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Participants",
+          "rows": 12
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "E12",
+          "value": ""
+        },
+        {
+          "type": "cell",
+          "sheet": "Participants",
+          "a1": "E11",
+          "value": "Draft r-0105"
+        }
+      ],
+      "explain": "Rows stay in place; messy values still work."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupEvent",
+        "setupEvent",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Event",
+          "items": [
+            "Preview messages→previewEventDrafts",
+            "Prepare drafts→prepareEventDrafts"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Participants",
+          "rows": 2
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Event Templates",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: an invitation draft for yourself",
+      "kind": "manual",
+      "manual": "Install the script, run setupEvent (it adds you as the only participant), run previewEventDrafts, then prepareEventDrafts, and open Gmail Drafts. Set your Status to Confirmed and prepare again to see the confirmation. Delete the practice drafts.",
+      "explain": "Drafts are checked in real Gmail."
+    }
+  ]
+}

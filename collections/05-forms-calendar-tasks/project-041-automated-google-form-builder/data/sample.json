@@ -1,0 +1,97 @@
+{
+  "label": "Sample (customer feedback survey: a section and 6 questions)",
+  "sheets": {
+    "Form Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Title",
+        "Customer Feedback Survey"
+      ],
+      [
+        "Description",
+        "Tell us how we're doing. It takes about two minutes."
+      ],
+      [
+        "Confirmation Message",
+        "Thank you! Your answers help us improve."
+      ],
+      [
+        "Collect Email",
+        "No"
+      ],
+      [
+        "Form ID",
+        ""
+      ],
+      [
+        "Edit URL",
+        ""
+      ],
+      [
+        "Published URL",
+        ""
+      ]
+    ],
+    "Questions": [
+      [
+        "Question",
+        "Type",
+        "Choices",
+        "Required",
+        "Help Text"
+      ],
+      [
+        "About you",
+        "Section",
+        "",
+        "",
+        "A few quick questions first."
+      ],
+      [
+        "Your name",
+        "Short answer",
+        "",
+        "Yes",
+        ""
+      ],
+      [
+        "How did you hear about us?",
+        "Multiple choice",
+        "Search; Friend; Social media; Event",
+        "Yes",
+        ""
+      ],
+      [
+        "Which products do you use?",
+        "Checkboxes",
+        "Billing; Scheduling; Reports",
+        "No",
+        "Choose all that apply."
+      ],
+      [
+        "How satisfied are you overall?",
+        "Linear scale",
+        "1-5",
+        "Yes",
+        "1 = not at all, 5 = very"
+      ],
+      [
+        "Best day to contact you",
+        "Dropdown",
+        "Monday; Tuesday; Wednesday; Thursday; Friday",
+        "No",
+        ""
+      ],
+      [
+        "Anything else?",
+        "Paragraph",
+        "",
+        "No",
+        ""
+      ]
+    ]
+  }
+}

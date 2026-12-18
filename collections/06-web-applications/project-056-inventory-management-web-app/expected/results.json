@@ -1,0 +1,22 @@
+[
+  {
+    "label": "The app (simulated web app)",
+    "function": "doGet",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "What the page receives from searchItems()",
+    "function": "searchItems",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

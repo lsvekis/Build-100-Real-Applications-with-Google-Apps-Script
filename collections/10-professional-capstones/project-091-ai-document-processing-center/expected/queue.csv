@@ -1,0 +1,6 @@
+File ID,File name,Last updated,Type,Data,Confidence,Status,Decision
+virtual-doc-adatum,INV-2026-027 Adatum,2026-03-09 12:00:00,Invoice,"{""Vendor"":""Adatum IT"",""Invoice number"":""INV-2026-027"",""Total"":320,""Due date"":""2026-03-30""}",High,Ready for review,Approve
+virtual-doc-cleaning,Cleaning contract,2026-03-12 06:30:00,Contract,"{""Party"":""Contoso Cleaning Ltd."",""Start date"":""2026-04-01"",""End date"":""2027-03-31"",""Value"":18000}",High,Ready for review,
+virtual-file-fabrikam,Fabrikam invoice.txt,2026-03-14 05:00:00,Invoice,"{""Vendor"":""Fabrikam Catering"",""Invoice number"":""F-5521"",""Total"":960}",Medium,Needs review: Due date is missing; confidence Medium,
+virtual-doc-northwind,INV-2026-031 Northwind,2026-03-13 10:00:00,Invoice,"{""Vendor"":""Northwind Office Supplies"",""Invoice number"":""INV-2026-031"",""Total"":1240.5,""Due date"":""2026-04-15""}",High,Ready for review,
+virtual-file-receipt,Receipt photo.jpg,2026-03-15 14:00:00,,,,Unsupported: image/jpeg is not read (save it as a Google Doc first),

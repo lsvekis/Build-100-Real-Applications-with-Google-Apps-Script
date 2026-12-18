@@ -1,0 +1,282 @@
+{
+  "project": "p040",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview checks every contact and campaign",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewCampaigns",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Campaign Preview",
+          "range": "E1:E9",
+          "values": [
+            [
+              "Check"
+            ],
+            [
+              "Ready"
+            ],
+            [
+              "Ready"
+            ],
+            [
+              "Skipped: opted out"
+            ],
+            [
+              "Ready"
+            ],
+            [
+              "Skipped: invalid email"
+            ],
+            [
+              "Skipped: already prepared"
+            ],
+            [
+              "Skipped: missing First Name"
+            ],
+            [
+              "Blocked: template T-PARTNER is not approved"
+            ]
+          ]
+        },
+        {
+          "type": "sheetValues",
+          "sheet": "Campaign Preview",
+          "range": "D1:D9",
+          "values": [
+            [
+              "Subject"
+            ],
+            [
+              "Spring update for Lakeside Foods"
+            ],
+            [
+              "Spring update for Cedar Studio"
+            ],
+            [
+              ""
+            ],
+            [
+              "Spring update for Sato Design"
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "SPRING-26: 3 ready, 4 skipped · PARTNER-Q2: template T-PARTNER is not approved. Nothing was created."
+        },
+        {
+          "type": "draftCount",
+          "count": 1
+        }
+      ],
+      "explain": "Approvals, consent, data."
+    },
+    {
+      "id": "t2",
+      "name": "Preparing creates and records drafts",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "prepareCampaignDrafts",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "keiko@sato.example",
+          "subject": "Spring update for Sato Design"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Outbox",
+          "rows": 8
+        },
+        {
+          "type": "cell",
+          "sheet": "Outbox",
+          "a1": "E8",
+          "value": "r-0103"
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Drafts and Outbox."
+    },
+    {
+      "id": "t3",
+      "name": "Running again prepares nothing twice",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "prepareCampaignDrafts",
+        "prepareCampaignDrafts"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 4
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Outbox",
+          "rows": 8
+        },
+        {
+          "type": "log",
+          "equals": "Prepared 0 draft(s): PARTNER-Q2 blocked (template T-PARTNER is not approved). Nothing was sent."
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t4",
+      "name": "Tracking is read-only and audited",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "trackOutbox",
+        "trackOutbox"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Outbox",
+          "range": "F1:F5",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Replied"
+            ],
+            [
+              "Sent"
+            ],
+            [
+              "Draft missing"
+            ],
+            [
+              "Prepared"
+            ]
+          ]
+        },
+        {
+          "type": "gmailUnchanged"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 4
+        }
+      ],
+      "explain": "Gmail is only read."
+    },
+    {
+      "id": "t5",
+      "name": "Wrong headers stop the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewCampaigns",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Contacts headers must start with"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: duplicates, accents, missing company",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "prepareCampaignDrafts",
+      "expect": [
+        {
+          "type": "log",
+          "includes": "SPRING-26 4"
+        },
+        {
+          "type": "draft",
+          "to": "tomas@example.org",
+          "subject": "Spring update for Café Ruiz & Hijos",
+          "includes": "Hi Tomás,"
+        },
+        {
+          "type": "draftCount",
+          "count": 5
+        }
+      ],
+      "explain": "Duplicates and gaps are caught."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupWorkflow",
+        "setupWorkflow",
+        "onOpen",
+        "previewCampaigns"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Communication",
+          "items": [
+            "Preview campaigns→previewCampaigns",
+            "Prepare approved drafts→prepareCampaignDrafts",
+            "Track outbox→trackOutbox"
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "No approved campaigns. Nothing was created."
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Audit Log",
+          "rows": 2
+        }
+      ],
+      "explain": "Setup creates nothing that can send; the practice campaign still needs approval."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: a full cycle with yourself",
+      "kind": "manual",
+      "manual": "Install the script, run setupWorkflow, approve T-HELLO (Approved = Yes) and PRACTICE-1 (Status Approved, Approved By your name), run previewCampaigns and prepareCampaignDrafts, open the draft in Gmail and send it to yourself, then run trackOutbox: the row becomes Sent. Reply to it and track again: Replied.",
+      "explain": "Drafts, sending by a person and tracking are checked in real Gmail."
+    }
+  ]
+}

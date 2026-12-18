@@ -1,0 +1,16 @@
+{
+  "name": "google-apps-script-100-applications",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Google Apps Script — 100 Applications Project Academy: lessons, runnable projects and the virtual Workspace simulator.",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build-site.mjs",
+    "serve": "cd dist && python3 -m http.server 8765",
+    "test:smoke": "node tests/browser/smoke.cjs",
+    "test:functional": "node tests/browser/functional.cjs",
+    "docs": "node scripts/repo-docs.mjs",
+    "check": "node scripts/validate.mjs && node scripts/build-site.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

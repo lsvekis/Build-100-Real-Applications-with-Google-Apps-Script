@@ -1,0 +1,389 @@
+{
+  "label": "Invalid Categories (Type is Spreadsheet)",
+  "sheets": {
+    "Categories": [
+      [
+        "Category",
+        "Type",
+        "Name Contains",
+        "Target Folder"
+      ],
+      [
+        "Invoices",
+        "PDF",
+        "invoice",
+        "Library / Finance / Invoices"
+      ],
+      [
+        "Contracts",
+        "PDF",
+        "contract",
+        "Library / Legal / Contracts"
+      ],
+      [
+        "Reports",
+        "Google Docs",
+        "report",
+        "Library / Reports"
+      ],
+      [
+        "Images",
+        "Image",
+        "",
+        "Library / Images"
+      ],
+      [
+        "Spreadsheets",
+        "Spreadsheet",
+        "",
+        "Library / Finance"
+      ]
+    ],
+    "Manager Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Search Text",
+        "northwind"
+      ],
+      [
+        "Category",
+        ""
+      ]
+    ],
+    "Inventory": [
+      [
+        "Name",
+        "Type",
+        "Folder",
+        "Modified",
+        "Size (KB)",
+        "Category",
+        "Target Folder",
+        "In Place",
+        "ID"
+      ],
+      [
+        "Readme",
+        "Google Docs",
+        "Shared Workspace",
+        {
+          "__date": "2025-01-10T15:00:00Z"
+        },
+        0,
+        "Uncategorized",
+        "",
+        "",
+        "virtual-file-readme"
+      ],
+      [
+        "Budget 2026",
+        "Google Sheets",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2026-03-09T15:00:00Z"
+        },
+        0,
+        "Spreadsheets",
+        "Library / Finance",
+        "No",
+        "virtual-file-b26"
+      ],
+      [
+        "invoice lakeside feb.pdf",
+        "PDF",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2026-02-15T15:00:00Z"
+        },
+        77.2,
+        "Invoices",
+        "Library / Finance / Invoices",
+        "No",
+        "virtual-file-inv2"
+      ],
+      [
+        "Invoice Northwind 2026-03-02.pdf",
+        "PDF",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2026-03-02T15:00:00Z"
+        },
+        82.3,
+        "Invoices",
+        "Library / Finance / Invoices",
+        "No",
+        "virtual-file-inv1"
+      ],
+      [
+        "Meeting notes",
+        "Google Docs",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2026-03-10T15:00:00Z"
+        },
+        0,
+        "Uncategorized",
+        "",
+        "",
+        "virtual-file-notes"
+      ],
+      [
+        "Northwind contract.pdf",
+        "PDF",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2026-03-01T15:00:00Z"
+        },
+        305.2,
+        "Contracts",
+        "Library / Legal / Contracts",
+        "No",
+        "virtual-file-con"
+      ],
+      [
+        "Q1 report",
+        "Google Docs",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2026-03-11T15:00:00Z"
+        },
+        0,
+        "Reports",
+        "Library / Reports",
+        "No",
+        "virtual-file-q1"
+      ],
+      [
+        "Team photo.jpg",
+        "Image",
+        "Shared Workspace / Inbox",
+        {
+          "__date": "2025-09-20T15:00:00Z"
+        },
+        1024,
+        "Images",
+        "Library / Images",
+        "No",
+        "virtual-file-photo"
+      ],
+      [
+        "Budget 2025",
+        "Google Sheets",
+        "Shared Workspace / Library / Finance",
+        {
+          "__date": "2025-12-20T15:00:00Z"
+        },
+        0,
+        "Spreadsheets",
+        "Library / Finance",
+        "Yes",
+        "virtual-file-b25"
+      ]
+    ],
+    "Organization Plan": [
+      [
+        "File",
+        "From",
+        "To",
+        "Category",
+        "Approve",
+        "Status",
+        "File ID",
+        "Modified"
+      ],
+      [
+        "Budget 2026",
+        "Inbox",
+        "Library / Finance",
+        "Spreadsheets",
+        "Yes",
+        "Proposed",
+        "virtual-file-b26",
+        {
+          "__date": "2026-03-09T15:00:00Z"
+        }
+      ],
+      [
+        "invoice lakeside feb.pdf",
+        "Inbox",
+        "Library / Finance / Invoices",
+        "Invoices",
+        "Yes",
+        "Proposed",
+        "virtual-file-inv2",
+        {
+          "__date": "2026-02-15T15:00:00Z"
+        }
+      ],
+      [
+        "Invoice Northwind 2026-03-02.pdf",
+        "Inbox",
+        "Library / Finance / Invoices",
+        "Invoices",
+        "Yes",
+        "Proposed",
+        "virtual-file-inv1",
+        {
+          "__date": "2026-03-02T15:00:00Z"
+        }
+      ],
+      [
+        "Northwind contract.pdf",
+        "Inbox",
+        "Library / Legal / Contracts",
+        "Contracts",
+        "Yes",
+        "Proposed",
+        "virtual-file-con",
+        {
+          "__date": "2026-03-01T15:00:00Z"
+        }
+      ],
+      [
+        "Q1 report",
+        "Inbox",
+        "Library / Reports",
+        "Reports",
+        "",
+        "Proposed",
+        "virtual-file-q1",
+        {
+          "__date": "2026-03-11T15:00:00Z"
+        }
+      ],
+      [
+        "Team photo.jpg",
+        "Inbox",
+        "Library / Images",
+        "Images",
+        "",
+        "Proposed",
+        "virtual-file-photo",
+        {
+          "__date": "2025-09-20T15:00:00Z"
+        }
+      ]
+    ]
+  },
+  "props": {
+    "MANAGER_ROOT_ID": "virtual-folder-workspace"
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-workspace",
+        "name": "Shared Workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-inbox",
+        "name": "Inbox",
+        "parent": "virtual-folder-workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-library",
+        "name": "Library",
+        "parent": "virtual-folder-workspace",
+        "created": "2025-01-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-folder-finance",
+        "name": "Finance",
+        "parent": "virtual-folder-library",
+        "created": "2025-01-10T15:00:00Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-file-inv1",
+        "name": "Invoice Northwind 2026-03-02.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 84275,
+        "created": "2026-03-02T15:00:00Z",
+        "updated": "2026-03-02T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-inv2",
+        "name": "invoice lakeside feb.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 79012,
+        "created": "2026-02-15T15:00:00Z",
+        "updated": "2026-02-15T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-con",
+        "name": "Northwind contract.pdf",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "application/pdf",
+        "size": 312480,
+        "created": "2026-01-12T15:00:00Z",
+        "updated": "2026-03-12T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-q1",
+        "name": "Q1 report",
+        "parent": "virtual-folder-inbox",
+        "doc": "! Q1 report",
+        "created": "2026-03-05T15:00:00Z",
+        "updated": "2026-03-11T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-photo",
+        "name": "Team photo.jpg",
+        "parent": "virtual-folder-inbox",
+        "mimeType": "image/jpeg",
+        "size": 1048576,
+        "created": "2025-09-20T15:00:00Z",
+        "updated": "2025-09-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b26",
+        "name": "Budget 2026",
+        "parent": "virtual-folder-inbox",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ]
+        ],
+        "created": "2025-12-01T15:00:00Z",
+        "updated": "2026-03-09T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-b25",
+        "name": "Budget 2025",
+        "parent": "virtual-folder-finance",
+        "table": [
+          [
+            "Month",
+            "Amount"
+          ]
+        ],
+        "created": "2024-12-01T15:00:00Z",
+        "updated": "2025-12-20T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-notes",
+        "name": "Meeting notes",
+        "parent": "virtual-folder-inbox",
+        "doc": "! Notes",
+        "created": "2026-03-10T15:00:00Z",
+        "updated": "2026-03-10T15:00:00Z"
+      },
+      {
+        "id": "virtual-file-readme",
+        "name": "Readme",
+        "parent": "virtual-folder-workspace",
+        "doc": "! How this folder works",
+        "created": "2025-01-10T15:00:00Z",
+        "updated": "2025-01-10T15:00:00Z"
+      }
+    ]
+  }
+}

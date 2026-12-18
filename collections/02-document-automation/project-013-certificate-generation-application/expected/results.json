@@ -1,0 +1,121 @@
+[
+  {
+    "label": "Certificate for Ana Silva (simulated PDF)",
+    "function": "issueCertificates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Issued 3, not eligible 1, skipped 1, already issued 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": {
+      "name": "Certificate - Ana Silva - Apps Script Basics.pdf",
+      "mimeType": "application/pdf",
+      "folder": "My Drive / Certificates / Apps Script Basics",
+      "text": "Certificate of Completion\nThis certifies that\nAna Silva\nhas successfully completed\nApps Script Basics\n(6 hours) on March 13, 2026\nInstructor: Maya Chen\nCertificate ID: ASB-20260313-X2RYY"
+    }
+  },
+  {
+    "label": "Participants after the run",
+    "function": "issueCertificates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Issued 3, not eligible 1, skipped 1, already issued 1"
+    ],
+    "sheet": "Participants",
+    "values": [
+      [
+        "Name",
+        "Email",
+        "Course",
+        "Completed On",
+        "Attendance",
+        "Score",
+        "Certificate ID",
+        "Status",
+        "PDF URL"
+      ],
+      [
+        "Ana Silva",
+        "ana@example.com",
+        "Apps Script Basics",
+        "2026-03-13T04:00:00.000Z",
+        0.95,
+        88,
+        "ASB-20260313-X2RYY",
+        "Issued",
+        "virtual://drive/virtual-pdf-0003"
+      ],
+      [
+        "Ben Okafor",
+        "ben@example.com",
+        "Apps Script Basics",
+        "2026-03-13T04:00:00.000Z",
+        0.75,
+        91,
+        "",
+        "Not eligible: attendance 75% < 80%",
+        ""
+      ],
+      [
+        "Cara Nguyen",
+        "cara@example.com",
+        "Sheets for Teams",
+        "2026-03-12T04:00:00.000Z",
+        100,
+        72,
+        "SFT-20260312-ICLPW",
+        "Issued",
+        "virtual://drive/virtual-pdf-0005"
+      ],
+      [
+        "Dev Patel",
+        "dev@example.com",
+        "Sheets for Teams",
+        "2026-03-12T04:00:00.000Z",
+        0.9,
+        84,
+        "SFT-20260312-EARLY",
+        "Issued",
+        "virtual://drive/earlier-dev-patel"
+      ],
+      [
+        "Eve Martin",
+        "eve@example.com",
+        "Docs Automation",
+        "2026-03-14T04:00:00.000Z",
+        0.9,
+        80,
+        "",
+        "Skipped: unknown course",
+        ""
+      ],
+      [
+        "Fay Ortiz",
+        "fay@example.com",
+        "Apps Script Basics",
+        "2026-03-13T04:00:00.000Z",
+        0.85,
+        70,
+        "ASB-20260313-AFDVI",
+        "Issued",
+        "virtual://drive/virtual-pdf-0007"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "issueCertificates",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Issued 3, not eligible 1, skipped 1, already issued 1"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

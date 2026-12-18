@@ -1,0 +1,5 @@
+Metric,Column,Aggregation,Format
+Orders,Orders,sum,number
+Revenue,Revenue,sum,money
+Support tickets,Tickets,sum,number
+Satisfaction,Satisfaction,average,decimal

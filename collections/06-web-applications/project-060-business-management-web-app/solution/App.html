@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("AppCss") ?></style>
+  </head>
+  <body data-page="<?= page ?>">
+    <header>
+      <strong><?= business ?></strong>
+      <nav>
+        <? links.forEach(function (l) { ?><a href="<?= l.href ?>" class="<?= l.current ? 'current' : '' ?>"><?= l.label ?></a><? }); ?>
+      </nav>
+      <span id="who"><?= email || "Not signed in" ?><?= role !== "none" ? " · " + role : "" ?></span>
+    </header>
+    <main>
+      <? if (page === "dashboard") { ?>
+      <h1>Dashboard</h1>
+      <section class="tiles">
+        <div class="tile"><span>Orders</span><strong id="k-orders">–</strong></div>
+        <div class="tile"><span>Revenue</span><strong id="k-revenue">–</strong></div>
+      </section>
+      <div class="cols">
+        <div><h2>By status</h2><ul id="by-status"></ul></div>
+        <div><h2>By product</h2><ul id="by-product"></ul></div>
+      </div>
+      <? } else if (page === "orders") { ?>
+      <h1>Orders</h1>
+      <form id="order-form" novalidate>
+        <label for="customer">Customer</label>
+        <input id="customer" name="customer" autocomplete="off">
+        <label for="product">Product</label>
+        <select id="product" name="product">
+          <option value="">Choose…</option>
+          <? products.forEach(function (p) { ?><option value="<?= p.code ?>"><?= p.name ?> (<?= p.price ?>)</option><? }); ?>
+        </select>
+        <label for="qty">Quantity</label>
+        <input id="qty" name="qty" inputmode="numeric" value="1">
+        <button id="save-btn" type="submit" class="primary">Create order</button>
+      </form>
+      <table>
+        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+      <? } else if (page === "settings") { ?>
+      <h1>Settings</h1>
+      <form id="settings-form" novalidate>
+        <label for="businessName">Business name</label>
+        <input id="businessName" name="businessName" value="<?= settings.businessName ?>">
+        <label for="taxRate">Tax rate (0.13 = 13%)</label>
+        <input id="taxRate" name="taxRate" inputmode="decimal" value="<?= settings.taxRate ?>">
+        <button id="save-settings" type="submit" class="primary">Save settings</button>
+      </form>
+      <? } else if (page === "denied") { ?>
+      <h1>Not available</h1>
+      <p>Your role (<?= role ?>) cannot use this page.</p>
+      <? } else { ?>
+      <h1>No access</h1>
+      <p>You do not have access to this application. Ask an administrator to add you to Users.</p>
+      <? } ?>
+      <p id="msg" role="status"></p>
+    </main>
+    <?!= include("AppJs") ?>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+[
+  {
+    "label": "Label Plan after previewLabels (columns F–I)",
+    "function": "previewLabels",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed 5 label change(s) for 9 threads (3 without a rule, 1 already done). Nothing was changed in Gmail."
+    ],
+    "sheet": "Label Plan",
+    "values": [
+      [
+        "Apply?",
+        "Thread ID",
+        "Date",
+        "From",
+        "Subject",
+        "Rule",
+        "Label",
+        "Archive",
+        "Status"
+      ],
+      [
+        "Yes",
+        "th-build",
+        "2026-03-12T08:00:00.000Z",
+        "noreply@github.example",
+        "[shop-site] Build failed on main",
+        2,
+        "Dev/Alerts",
+        "Yes",
+        "Proposed"
+      ],
+      [
+        "Yes",
+        "th-invoice",
+        "2026-03-12T15:00:00.000Z",
+        "billing@northwind.example",
+        "Invoice INV-3302",
+        3,
+        "Finance",
+        "No",
+        "Proposed"
+      ],
+      [
+        "Yes",
+        "th-deals",
+        "2026-03-13T11:00:00.000Z",
+        "news@shop.example",
+        "Weekly deals",
+        4,
+        "Newsletters",
+        "Yes",
+        "Proposed"
+      ],
+      [
+        "",
+        "th-lunch",
+        "2026-03-13T16:00:00.000Z",
+        "ana.silva@example.com",
+        "Lunch Thursday?",
+        "",
+        "",
+        "",
+        "No rule"
+      ],
+      [
+        "",
+        "th-benefits",
+        "2026-03-14T13:00:00.000Z",
+        "hr@northwind.example",
+        "Benefits enrolment closes Friday",
+        5,
+        "HR",
+        "No",
+        "Proposed"
+      ],
+      [
+        "",
+        "th-lk",
+        "2026-03-14T15:00:00.000Z",
+        "billing@lakeside.example",
+        "Invoice LK-77",
+        3,
+        "Finance",
+        "No",
+        "No change"
+      ],
+      [
+        "",
+        "th-contract",
+        "2026-03-15T10:00:00.000Z",
+        "ben@lakeside.example",
+        "Re: Contract signature",
+        "",
+        "",
+        "",
+        "No rule"
+      ],
+      [
+        "",
+        "th-signin",
+        "2026-03-15T19:00:00.000Z",
+        "alerts@bank.example",
+        "Unusual sign-in to your account",
+        6,
+        "Security",
+        "No",
+        "Proposed"
+      ],
+      [
+        "",
+        "th-statement",
+        "2026-03-16T06:00:00.000Z",
+        "statements@bank.example",
+        "Your March statement",
+        "",
+        "",
+        "",
+        "No rule"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of applyApprovedLabels",
+    "function": "applyApprovedLabels",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Applied 3 change(s): 3 labelled, 2 archived, 1 new label(s); 2 waiting for approval. Nothing was deleted or sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

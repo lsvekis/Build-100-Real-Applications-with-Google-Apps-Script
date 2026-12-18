@@ -1,0 +1,215 @@
+{
+  "label": "Sample (a Doc, a text file, a quote with a wrong vendor and a PDF)",
+  "sheets": {
+    "Fields": [
+      [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      [
+        "Vendor",
+        "text",
+        true,
+        "Company that provides the service, as written in the file"
+      ],
+      [
+        "Contract value",
+        "number",
+        true,
+        "Total value in dollars, digits only"
+      ],
+      [
+        "Start date",
+        "date",
+        true,
+        "Date the service starts, yyyy-mm-dd"
+      ],
+      [
+        "End date",
+        "date",
+        false,
+        "Date the service ends, yyyy-mm-dd; leave out if there is none"
+      ],
+      [
+        "Notice period (days)",
+        "number",
+        false,
+        "Days of notice needed to cancel"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1kbkr3t",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"Vendor\":\"Northwind Cleaning Ltd.\",\"Contract value\":18000,\"Start date\":\"2026-04-01\",\"End date\":\"2027-03-31\",\"Notice period (days)\":60}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 330,
+          "total_output_tokens": 34,
+          "total_tokens": 364
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Northwind Cleaning Ltd. will clean"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1lz4rjh",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"Vendor\":\"Contoso IT Services\",\"Contract value\":42500,\"Start date\":\"2026-05-01\",\"Notice period (days)\":30}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 310,
+          "total_output_tokens": 27,
+          "total_tokens": 337
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Supplier: Contoso IT Services"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1eslk2r",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"Vendor\":\"Fabrikam Foods Inc.\",\"Contract value\":9600,\"Start date\":\"2026-04-15\",\"End date\":\"2026-06-30\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 300,
+          "total_output_tokens": 26,
+          "total_tokens": 326
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "From: Fabrikam Catering"
+      ]
+    },
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_13s408y",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"Vendor\":\"Adatum Office Equipment\",\"Contract value\":3420,\"Start date\":\"2026-02-30\"}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 290,
+          "total_output_tokens": 21,
+          "total_tokens": 311
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "Lessor: Adatum Office Equipment"
+      ]
+    }
+  ],
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-contracts",
+        "name": "Contracts"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-doc-northwind",
+        "name": "Northwind cleaning contract",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-10T15:00:00Z",
+        "doc": "Service agreement\nThis agreement is between Riverside Events and Northwind Cleaning Ltd.\nNorthwind Cleaning Ltd. will clean the main office twice a week.\nTotal contract value: 18,000 dollars, invoiced monthly.\nThe agreement starts on 2026-04-01 and ends on 2027-03-31.\nEither party may end the agreement with 60 days of written notice."
+      },
+      {
+        "id": "virtual-file-contoso",
+        "name": "Contoso IT support.txt",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-11T16:30:00Z",
+        "text": "IT support order form\nSupplier: Contoso IT Services\nCustomer: Riverside Events\nAnnual fee: 42,500 dollars\nStart date: 2026-05-01\nThe service renews every year until cancelled. Cancellation needs 30 days of notice."
+      },
+      {
+        "id": "virtual-doc-fabrikam",
+        "name": "Fabrikam catering quote",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-12T09:15:00Z",
+        "doc": "Catering quote\nFrom: Fabrikam Catering\nSpring conference lunch for 120 people: 9,600 dollars including staff.\nValid for events between 2026-04-15 and 2026-06-30.\nPlease confirm by 2026-03-31."
+      },
+      {
+        "id": "virtual-file-lease",
+        "name": "Scanned lease.pdf",
+        "parent": "virtual-folder-contracts",
+        "updated": "2026-03-09T12:00:00Z",
+        "mimeType": "application/pdf",
+        "text": "(scanned pages)"
+      }
+    ]
+  },
+  "props": {
+    "script": {
+      "EXTRACT_FOLDER_ID": "virtual-folder-contracts",
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

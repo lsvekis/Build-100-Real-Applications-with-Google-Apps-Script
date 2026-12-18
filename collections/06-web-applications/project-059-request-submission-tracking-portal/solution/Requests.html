@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("RequestsCss") ?></style>
+  </head>
+  <body>
+    <header><h1><?= title ?></h1><span id="who"></span></header>
+    <main>
+      <section>
+        <h2>New request</h2>
+        <form id="req-form" novalidate>
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="<?= maxTitle ?>" autocomplete="off">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Choose…</option>
+            <? categories.forEach(function (c) { ?><option><?= c ?></option><? }); ?>
+          </select>
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority">
+            <? priorities.forEach(function (p) { ?><option<?= p === "Normal" ? " selected" : "" ?>><?= p ?></option><? }); ?>
+          </select>
+          <label for="details">Details (required for High priority)</label>
+          <textarea id="details" name="details" rows="4"></textarea>
+          <button id="submit-btn" type="submit" class="primary">Submit request</button>
+        </form>
+        <p id="msg" role="status"></p>
+      </section>
+      <section>
+        <h2>My requests</h2>
+        <p id="summary" class="muted">Loading…</p>
+        <ul id="mine"></ul>
+        <div id="detail" hidden></div>
+      </section>
+    </main>
+    <?!= include("RequestsJs") ?>
+  </body>
+</html>

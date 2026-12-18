@@ -1,0 +1,263 @@
+{
+  "project": "p046",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview is right and changes nothing",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewEvents",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Event Requests",
+          "range": "J1:J7",
+          "values": [
+            [
+              "Status"
+            ],
+            [
+              "Ready to update: end time"
+            ],
+            [
+              "Ready to create"
+            ],
+            [
+              "Conflict with Client review"
+            ],
+            [
+              "Ready to create"
+            ],
+            [
+              "Error: End is not after Start"
+            ],
+            [
+              "Ready to mark cancelled"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Preview: 2 to create, 1 to update, 1 to mark cancelled, 1 conflict(s), 1 error(s), 0 unchanged. Nothing was changed in Calendar."
+        },
+        {
+          "type": "calendarUnchanged"
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t2",
+      "name": "Apply creates, updates and marks cancelled",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedEvents",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Event Requests",
+          "range": "J1:L7",
+          "values": [
+            [
+              "Status",
+              "Calendar Event ID",
+              "Last Synced"
+            ],
+            [
+              "Updated: end time",
+              "ev-e101@virtual.calendar",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "Created",
+              "ev0008@virtual.calendar",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ],
+            [
+              "Conflict with Client review",
+              "",
+              ""
+            ],
+            [
+              "Waiting for approval",
+              "",
+              ""
+            ],
+            [
+              "Error: End is not after Start",
+              "",
+              ""
+            ],
+            [
+              "Marked cancelled",
+              "ev-e106@virtual.calendar",
+              {
+                "__date": "2026-03-16T13:00:00.000Z"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Applied: 1 created, 1 updated, 1 marked cancelled, 3 skipped. No invitations were sent and nothing was deleted."
+        },
+        {
+          "type": "event",
+          "title": "Onboarding: Week 1",
+          "end": "2026-03-17 16:30"
+        },
+        {
+          "type": "event",
+          "title": "Apps Script clinic",
+          "guests": [
+            "ana.silva@example.com",
+            "ben@lakeside.example"
+          ]
+        }
+      ],
+      "explain": "Approved rows only."
+    },
+    {
+      "id": "t3",
+      "name": "No invitations, nothing deleted, repeat runs are safe",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "applyApprovedEvents",
+        "applyApprovedEvents"
+      ],
+      "expect": [
+        {
+          "type": "noInvites"
+        },
+        {
+          "type": "eventCount",
+          "count": 10
+        },
+        {
+          "type": "log",
+          "equals": "Applied: 0 created, 0 updated, 0 marked cancelled, 3 skipped. No invitations were sent and nothing was deleted."
+        }
+      ],
+      "explain": "Safe to run again."
+    },
+    {
+      "id": "t4",
+      "name": "A wrong Calendar ID stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "previewEvents",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Calendar not found: team-calendar@group.calendar.example"
+        },
+        {
+          "type": "calendarUnchanged"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t5",
+      "name": "Unapproved and conflicting rows are skipped",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "applyApprovedEvents",
+      "expect": [
+        {
+          "type": "eventCount",
+          "title": "Team retro",
+          "count": 0
+        },
+        {
+          "type": "eventCount",
+          "title": "Budget follow-up",
+          "count": 0
+        }
+      ],
+      "explain": "The gate holds."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: messy guests and a bad guest",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "applyApprovedEvents",
+      "expect": [
+        {
+          "type": "event",
+          "title": "Mentoring",
+          "start": "2026-03-20 09:00",
+          "guests": [
+            "maya.chen@example.com",
+            "keiko@sato.example"
+          ]
+        },
+        {
+          "type": "cell",
+          "sheet": "Event Requests",
+          "a1": "J9",
+          "value": "Error: Invalid guest hr(at)example.com"
+        }
+      ],
+      "explain": "Trimmed, lower-cased, explained."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests with a fake calendar."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupEventSheets",
+        "setupEventSheets",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Events",
+          "items": [
+            "Preview changes→previewEvents",
+            "Apply approved rows→applyApprovedEvents"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Event Requests",
+          "rows": 2
+        },
+        {
+          "type": "calendarUnchanged"
+        }
+      ],
+      "explain": "Setup adds no events."
+    },
+    {
+      "id": "t9",
+      "name": "Real Google Calendar: one practice event",
+      "kind": "manual",
+      "manual": "Install the script, run setupEventSheets and previewEvents. Type Yes in Approved and run applyApprovedEvents: one event appears tomorrow at 16:00. Change End to 16:45, preview and apply again: the event is updated, not duplicated. Type Cancelled and apply: it is renamed. Delete the practice event yourself in Calendar.",
+      "explain": "Checked with a real calendar."
+    }
+  ]
+}

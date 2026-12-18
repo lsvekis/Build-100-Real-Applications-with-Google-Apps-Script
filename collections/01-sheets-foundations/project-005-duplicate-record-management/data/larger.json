@@ -1,0 +1,77 @@
+{
+  "label": "Larger dataset (13 rows, 4 groups)",
+  "sheets": {
+    "Contacts": [
+      [
+        "Name",
+        "Email",
+        "City"
+      ],
+      [
+        "Ada Lovelace",
+        "ada@example.com",
+        "London"
+      ],
+      [
+        "Grace Hopper",
+        "grace@example.com",
+        "New York"
+      ],
+      [
+        "ada lovelace",
+        " ADA@example.com ",
+        "London"
+      ],
+      [
+        "Linus Torvalds",
+        "",
+        "Helsinki"
+      ],
+      [
+        "Margaret Hamilton",
+        "margaret@example.com",
+        "Boston"
+      ],
+      [
+        "linus  torvalds",
+        "",
+        "helsinki"
+      ],
+      [
+        "A. Lovelace",
+        "ada@example.com",
+        "Paris"
+      ],
+      [
+        "Alan Turing",
+        "alan@example.com",
+        "Manchester"
+      ],
+      [
+        "",
+        "",
+        ""
+      ],
+      [
+        "Grace Hopper",
+        "GRACE@example.com",
+        "NYC"
+      ],
+      [
+        "Alan Turing",
+        "",
+        "Manchester"
+      ],
+      [
+        "Katherine Johnson",
+        "katherine@example.com",
+        "Hampton"
+      ],
+      [
+        "katherine johnson",
+        "KATHERINE@EXAMPLE.COM",
+        "Hampton"
+      ]
+    ]
+  }
+}

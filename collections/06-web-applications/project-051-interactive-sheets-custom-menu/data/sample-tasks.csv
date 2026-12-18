@@ -1,0 +1,8 @@
+Task #,Task,Owner,Due,Status
+T-1,Send agenda,Ana,2026-03-13,Open
+T-2,Book room,Ben,2026-03-19,Open
+T-3,Order coffee,Ana,2026-03-15,Open
+T-4,Print badges,Ben,2026-03-12,Done
+T-5,Write thank-you note,,,Open
+T-6,Confirm speakers,Keiko,2026-03-16,Open
+T-7,Update website,Keiko,2026-03-10,open

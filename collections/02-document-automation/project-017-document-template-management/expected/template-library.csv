@@ -1,0 +1,7 @@
+Name,Category,Document ID,Status,Placeholders,Issues,Last Checked
+Welcome Letter,Letters,virtual-template-welcome,Active,"Name, Date, Manager",OK,2026-03-16
+Invoice,Invoices,virtual-template-invoice,Active,"Invoice Number, Client, ITEMS",missing {{Total}},2026-03-16
+Proposal - Standard,Proposals,virtual-template-proposal,Active,"SERVICES, PRICING",missing {{Client}}; unbalanced braces,2026-03-16
+Old Letter 2024,Letters,virtual-template-old,Retired,Name,OK,2025-11-03
+Certificate,Certificates,virtual-template-deleted,Active,,document not found,2026-03-16
+Meeting Notes Template,,virtual-template-notes,Needs review,"Meeting, Date",not registered,2026-03-16

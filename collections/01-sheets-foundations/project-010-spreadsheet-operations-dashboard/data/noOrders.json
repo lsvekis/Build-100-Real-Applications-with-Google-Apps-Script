@@ -1,0 +1,50 @@
+{
+  "label": "Missing Orders sheet",
+  "hidden": true,
+  "sheets": {
+    "Tickets": [
+      [
+        "Ticket ID",
+        "Opened",
+        "Customer",
+        "Priority",
+        "Status"
+      ],
+      [
+        "T-501",
+        "2026-03-03",
+        "Acme Co",
+        "High",
+        "Open"
+      ],
+      [
+        "T-502",
+        "2026-03-08",
+        "Birch Ltd",
+        "Low",
+        "Closed"
+      ],
+      [
+        "T-503",
+        "2026-03-10",
+        "Delta LLC",
+        "Medium",
+        "Open"
+      ],
+      [
+        "T-504",
+        "2026-03-12",
+        "Echo Group",
+        "High",
+        "In progress"
+      ],
+      [
+        "T-505",
+        "2026-03-15",
+        "Cobalt Inc",
+        "Urgent",
+        "Open"
+      ]
+    ]
+  }
+}

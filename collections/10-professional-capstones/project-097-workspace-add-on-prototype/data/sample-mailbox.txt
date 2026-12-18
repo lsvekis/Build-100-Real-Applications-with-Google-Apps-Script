@@ -1,0 +1,32 @@
+=== Thread thr-2001 · labels: INBOX
+From: Ana Silva <ana.silva@riverside.example>
+To: desk@riverside.example
+Date: 2026-03-16 12:10 UTC
+Subject: Projector in room B is broken
+
+Hi, the projector in room B shows no picture since this morning. Can someone look? Ana
+
+=== Thread thr-2002 · labels: INBOX
+From: Dev Patel <dev.patel@riverside.example>
+To: desk@riverside.example
+Date: 2026-03-16 12:30 UTC
+Subject: Hi
+
+Quick one: can I get a second keyboard? Dev
+
+=== Thread thr-1002 · labels: INBOX
+From: Keiko Sato <keiko.sato@riverside.example>
+To: desk@riverside.example
+Date: 2026-03-11 14:55 UTC
+Subject: Laptop will not charge
+
+My laptop stopped charging yesterday.
+
+=== Thread thr-1001 · labels: INBOX
+From: Omar Haddad <omar.haddad@riverside.example>
+To: desk@riverside.example
+Date: 2026-03-09 13:50 UTC
+Subject: Wi-Fi drops in meeting room A
+
+The Wi-Fi keeps dropping in room A.
+

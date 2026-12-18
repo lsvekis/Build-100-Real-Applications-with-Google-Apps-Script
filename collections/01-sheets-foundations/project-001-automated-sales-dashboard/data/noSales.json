@@ -1,0 +1,18 @@
+{
+  "label": "Missing Sales sheet",
+  "hidden": true,
+  "sheets": {
+    "Orders": [
+      [
+        "Product",
+        "Region",
+        "Sales"
+      ],
+      [
+        "Laptop",
+        "East",
+        1200
+      ]
+    ]
+  }
+}

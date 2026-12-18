@@ -1,0 +1,685 @@
+{
+  "name": "Google-Apps-Script-100-Applications",
+  "title": "Google Apps Script — 100 Applications Project Academy",
+  "version": "1.0.0",
+  "generated": "2026-12-18",
+  "site": "https://discoveryvip.com/apps-script-100-projects/",
+  "collections": [
+    {
+      "n": 1,
+      "title": "Google Sheets Foundations",
+      "status": "available"
+    },
+    {
+      "n": 2,
+      "title": "Google Docs and Document Automation",
+      "status": "available"
+    },
+    {
+      "n": 3,
+      "title": "Google Drive Applications",
+      "status": "available"
+    },
+    {
+      "n": 4,
+      "title": "Gmail and Communication Automation",
+      "status": "available"
+    },
+    {
+      "n": 5,
+      "title": "Google Forms, Calendar and Tasks",
+      "status": "available"
+    },
+    {
+      "n": 6,
+      "title": "User Interfaces and Web Applications",
+      "status": "available"
+    },
+    {
+      "n": 7,
+      "title": "External APIs and Data Integration",
+      "status": "available"
+    },
+    {
+      "n": 8,
+      "title": "Gemini and AI-Powered Applications",
+      "status": "available"
+    },
+    {
+      "n": 9,
+      "title": "Professional Automation and Business Workflows",
+      "status": "available"
+    },
+    {
+      "n": 10,
+      "title": "Professional Capstone Applications",
+      "status": "available"
+    }
+  ],
+  "projects": [
+    {
+      "number": 1,
+      "title": "Automated Sales Dashboard",
+      "path": "collections/01-sheets-foundations/project-001-automated-sales-dashboard",
+      "status": "available"
+    },
+    {
+      "number": 2,
+      "title": "Smart Spreadsheet Data Cleaner",
+      "path": "collections/01-sheets-foundations/project-002-smart-spreadsheet-data-cleaner",
+      "status": "available"
+    },
+    {
+      "number": 3,
+      "title": "Custom Spreadsheet Function Toolkit",
+      "path": "collections/01-sheets-foundations/project-003-custom-spreadsheet-function-toolkit",
+      "status": "available"
+    },
+    {
+      "number": 4,
+      "title": "Spreadsheet Data Validation System",
+      "path": "collections/01-sheets-foundations/project-004-spreadsheet-data-validation-system",
+      "status": "available"
+    },
+    {
+      "number": 5,
+      "title": "Duplicate Record Management Application",
+      "path": "collections/01-sheets-foundations/project-005-duplicate-record-management",
+      "status": "available"
+    },
+    {
+      "number": 6,
+      "title": "Automated Inventory Monitor",
+      "path": "collections/01-sheets-foundations/project-006-automated-inventory-monitor",
+      "status": "available"
+    },
+    {
+      "number": 7,
+      "title": "Student Grade and Performance Calculator",
+      "path": "collections/01-sheets-foundations/project-007-student-grade-performance-calculator",
+      "status": "available"
+    },
+    {
+      "number": 8,
+      "title": "Personal Expense and Budget Tracker",
+      "path": "collections/01-sheets-foundations/project-008-personal-expense-budget-tracker",
+      "status": "available"
+    },
+    {
+      "number": 9,
+      "title": "Dynamic Spreadsheet Report Generator",
+      "path": "collections/01-sheets-foundations/project-009-dynamic-spreadsheet-report-generator",
+      "status": "available"
+    },
+    {
+      "number": 10,
+      "title": "Spreadsheet Operations Management Dashboard",
+      "path": "collections/01-sheets-foundations/project-010-spreadsheet-operations-dashboard",
+      "status": "available"
+    },
+    {
+      "number": 11,
+      "title": "Personalized Document Generator",
+      "path": "collections/02-document-automation/project-011-personalized-document-generator",
+      "status": "available"
+    },
+    {
+      "number": 12,
+      "title": "Automated PDF Invoice Builder",
+      "path": "collections/02-document-automation/project-012-automated-pdf-invoice-builder",
+      "status": "available"
+    },
+    {
+      "number": 13,
+      "title": "Certificate Generation Application",
+      "path": "collections/02-document-automation/project-013-certificate-generation-application",
+      "status": "available"
+    },
+    {
+      "number": 14,
+      "title": "Employee Onboarding Document Generator",
+      "path": "collections/02-document-automation/project-014-employee-onboarding-document-generator",
+      "status": "available"
+    },
+    {
+      "number": 15,
+      "title": "Meeting Minutes Generator",
+      "path": "collections/02-document-automation/project-015-meeting-minutes-generator",
+      "status": "available"
+    },
+    {
+      "number": 16,
+      "title": "Automated Business Proposal Builder",
+      "path": "collections/02-document-automation/project-016-business-proposal-builder",
+      "status": "available"
+    },
+    {
+      "number": 17,
+      "title": "Document Template Management System",
+      "path": "collections/02-document-automation/project-017-document-template-management",
+      "status": "available"
+    },
+    {
+      "number": 18,
+      "title": "Document Content Extraction Application",
+      "path": "collections/02-document-automation/project-018-document-content-extraction",
+      "status": "available"
+    },
+    {
+      "number": 19,
+      "title": "Automated Weekly Report Generator",
+      "path": "collections/02-document-automation/project-019-automated-weekly-report-generator",
+      "status": "available"
+    },
+    {
+      "number": 20,
+      "title": "Complete Document Production Workflow",
+      "path": "collections/02-document-automation/project-020-document-production-workflow",
+      "status": "available"
+    },
+    {
+      "number": 21,
+      "title": "Google Drive File Explorer",
+      "path": "collections/03-drive-applications/project-021-google-drive-file-explorer",
+      "status": "available"
+    },
+    {
+      "number": 22,
+      "title": "Intelligent File Organizer",
+      "path": "collections/03-drive-applications/project-022-intelligent-file-organizer",
+      "status": "available"
+    },
+    {
+      "number": 23,
+      "title": "Automated Project Folder Creator",
+      "path": "collections/03-drive-applications/project-023-automated-project-folder-creator",
+      "status": "available"
+    },
+    {
+      "number": 24,
+      "title": "File Naming Standardization Tool",
+      "path": "collections/03-drive-applications/project-024-file-naming-standardization-tool",
+      "status": "available"
+    },
+    {
+      "number": 25,
+      "title": "Google Drive Inventory Reporter",
+      "path": "collections/03-drive-applications/project-025-drive-inventory-reporter",
+      "status": "available"
+    },
+    {
+      "number": 26,
+      "title": "Duplicate File Candidate Detector",
+      "path": "collections/03-drive-applications/project-026-duplicate-file-candidate-detector",
+      "status": "available"
+    },
+    {
+      "number": 27,
+      "title": "Document Archive Management Application",
+      "path": "collections/03-drive-applications/project-027-document-archive-management",
+      "status": "available"
+    },
+    {
+      "number": 28,
+      "title": "Batch Document Conversion Utility",
+      "path": "collections/03-drive-applications/project-028-batch-document-conversion-utility",
+      "status": "available"
+    },
+    {
+      "number": 29,
+      "title": "Shared File and Permission Audit Reporter",
+      "path": "collections/03-drive-applications/project-029-shared-file-permission-audit",
+      "status": "available"
+    },
+    {
+      "number": 30,
+      "title": "Complete Drive Resource Management System",
+      "path": "collections/03-drive-applications/project-030-drive-resource-management-system",
+      "status": "available"
+    },
+    {
+      "number": 31,
+      "title": "Personalized Gmail Draft Builder",
+      "path": "collections/04-gmail-communication/project-031-personalized-gmail-draft-builder",
+      "status": "available"
+    },
+    {
+      "number": 32,
+      "title": "Email Template Management Application",
+      "path": "collections/04-gmail-communication/project-032-email-template-management",
+      "status": "available"
+    },
+    {
+      "number": 33,
+      "title": "Gmail Email Analytics Dashboard",
+      "path": "collections/04-gmail-communication/project-033-gmail-email-analytics-dashboard",
+      "status": "available"
+    },
+    {
+      "number": 34,
+      "title": "Email Follow-Up Tracking System",
+      "path": "collections/04-gmail-communication/project-034-email-follow-up-tracking",
+      "status": "available"
+    },
+    {
+      "number": 35,
+      "title": "Customer Inquiry Management Application",
+      "path": "collections/04-gmail-communication/project-035-customer-inquiry-management",
+      "status": "available"
+    },
+    {
+      "number": 36,
+      "title": "Email Attachment Processing Workflow",
+      "path": "collections/04-gmail-communication/project-036-email-attachment-processing",
+      "status": "available"
+    },
+    {
+      "number": 37,
+      "title": "Automated Weekly Email Report Builder",
+      "path": "collections/04-gmail-communication/project-037-weekly-email-report-builder",
+      "status": "available"
+    },
+    {
+      "number": 38,
+      "title": "Email Classification and Labeling Assistant",
+      "path": "collections/04-gmail-communication/project-038-email-classification-labeling",
+      "status": "available"
+    },
+    {
+      "number": 39,
+      "title": "Event Communication Management Application",
+      "path": "collections/04-gmail-communication/project-039-event-communication-management",
+      "status": "available"
+    },
+    {
+      "number": 40,
+      "title": "Complete Communication Workflow System",
+      "path": "collections/04-gmail-communication/project-040-communication-workflow-system",
+      "status": "available"
+    },
+    {
+      "number": 41,
+      "title": "Automated Google Form Builder",
+      "path": "collections/05-forms-calendar-tasks/project-041-automated-google-form-builder",
+      "status": "available"
+    },
+    {
+      "number": 42,
+      "title": "Form Response Processing Application",
+      "path": "collections/05-forms-calendar-tasks/project-042-form-response-processing",
+      "status": "available"
+    },
+    {
+      "number": 43,
+      "title": "Event Registration Management System",
+      "path": "collections/05-forms-calendar-tasks/project-043-event-registration-management",
+      "status": "available"
+    },
+    {
+      "number": 44,
+      "title": "Survey Results Analysis Dashboard",
+      "path": "collections/05-forms-calendar-tasks/project-044-survey-results-analysis-dashboard",
+      "status": "available"
+    },
+    {
+      "number": 45,
+      "title": "Appointment Scheduling Assistant",
+      "path": "collections/05-forms-calendar-tasks/project-045-appointment-scheduling-assistant",
+      "status": "available"
+    },
+    {
+      "number": 46,
+      "title": "Google Calendar Event Management Tool",
+      "path": "collections/05-forms-calendar-tasks/project-046-calendar-event-management-tool",
+      "status": "available"
+    },
+    {
+      "number": 47,
+      "title": "Automated Task Management System",
+      "path": "collections/05-forms-calendar-tasks/project-047-automated-task-management-system",
+      "status": "available"
+    },
+    {
+      "number": 48,
+      "title": "Training Attendance and Completion Tracker",
+      "path": "collections/05-forms-calendar-tasks/project-048-training-attendance-tracker",
+      "status": "available"
+    },
+    {
+      "number": 49,
+      "title": "Reminder and Deadline Management Application",
+      "path": "collections/05-forms-calendar-tasks/project-049-reminder-deadline-management",
+      "status": "available"
+    },
+    {
+      "number": 50,
+      "title": "Complete Event and Training Management System",
+      "path": "collections/05-forms-calendar-tasks/project-050-event-training-management-system",
+      "status": "available"
+    },
+    {
+      "number": 51,
+      "title": "Interactive Google Sheets Custom Menu",
+      "path": "collections/06-web-applications/project-051-interactive-sheets-custom-menu",
+      "status": "available"
+    },
+    {
+      "number": 52,
+      "title": "Interactive Google Workspace Sidebar",
+      "path": "collections/06-web-applications/project-052-interactive-workspace-sidebar",
+      "status": "available"
+    },
+    {
+      "number": 53,
+      "title": "Spreadsheet Data Entry Dialog",
+      "path": "collections/06-web-applications/project-053-spreadsheet-data-entry-dialog",
+      "status": "available"
+    },
+    {
+      "number": 54,
+      "title": "Apps Script Web Application Starter",
+      "path": "collections/06-web-applications/project-054-web-application-starter",
+      "status": "available"
+    },
+    {
+      "number": 55,
+      "title": "Spreadsheet-Powered Contact Management Application",
+      "path": "collections/06-web-applications/project-055-contact-management-web-app",
+      "status": "available"
+    },
+    {
+      "number": 56,
+      "title": "Interactive Inventory Management Web Application",
+      "path": "collections/06-web-applications/project-056-inventory-management-web-app",
+      "status": "available"
+    },
+    {
+      "number": 57,
+      "title": "Spreadsheet-Powered Data Dashboard",
+      "path": "collections/06-web-applications/project-057-spreadsheet-data-dashboard-web-app",
+      "status": "available"
+    },
+    {
+      "number": 58,
+      "title": "Searchable Document Resource Portal",
+      "path": "collections/06-web-applications/project-058-document-resource-portal",
+      "status": "available"
+    },
+    {
+      "number": 59,
+      "title": "Project Request Submission and Tracking Portal",
+      "path": "collections/06-web-applications/project-059-request-submission-tracking-portal",
+      "status": "available"
+    },
+    {
+      "number": 60,
+      "title": "Complete Business Management Web Application",
+      "path": "collections/06-web-applications/project-060-business-management-web-app",
+      "status": "available"
+    },
+    {
+      "number": 61,
+      "title": "External API Data Importer",
+      "path": "collections/07-external-apis/project-061-external-api-data-importer",
+      "status": "available"
+    },
+    {
+      "number": 62,
+      "title": "JSON Data Exploration and Transformation Tool",
+      "path": "collections/07-external-apis/project-062-json-data-transformation-tool",
+      "status": "available"
+    },
+    {
+      "number": 63,
+      "title": "Public Weather Data Dashboard",
+      "path": "collections/07-external-apis/project-063-public-weather-data-dashboard",
+      "status": "available"
+    },
+    {
+      "number": 64,
+      "title": "Currency Exchange Data Tracker",
+      "path": "collections/07-external-apis/project-064-currency-exchange-data-tracker",
+      "status": "available"
+    },
+    {
+      "number": 65,
+      "title": "Public Website Metadata Inspector",
+      "path": "collections/07-external-apis/project-065-website-metadata-inspector",
+      "status": "available"
+    },
+    {
+      "number": 66,
+      "title": "Multi-API Data Integration Application",
+      "path": "collections/07-external-apis/project-066-multi-api-data-integration",
+      "status": "available"
+    },
+    {
+      "number": 67,
+      "title": "API Response Validation and Error Reporter",
+      "path": "collections/07-external-apis/project-067-api-response-validation-reporter",
+      "status": "available"
+    },
+    {
+      "number": 68,
+      "title": "Cached External Data Application",
+      "path": "collections/07-external-apis/project-068-cached-external-data-application",
+      "status": "available"
+    },
+    {
+      "number": 69,
+      "title": "Scheduled Data Synchronization Application",
+      "path": "collections/07-external-apis/project-069-scheduled-data-synchronization",
+      "status": "available"
+    },
+    {
+      "number": 70,
+      "title": "Complete External Data Integration Platform",
+      "path": "collections/07-external-apis/project-070-external-data-integration-platform",
+      "status": "available"
+    },
+    {
+      "number": 71,
+      "title": "Gemini-Powered Data Classifier",
+      "path": "collections/08-gemini-ai/project-071-gemini-powered-data-classifier",
+      "status": "available"
+    },
+    {
+      "number": 72,
+      "title": "AI Spreadsheet Insights Generator",
+      "path": "collections/08-gemini-ai/project-072-ai-spreadsheet-insights-generator",
+      "status": "available"
+    },
+    {
+      "number": 73,
+      "title": "AI Document Summarizer",
+      "path": "collections/08-gemini-ai/project-073-ai-document-summarizer",
+      "status": "available"
+    },
+    {
+      "number": 74,
+      "title": "AI Email Writing Assistant",
+      "path": "collections/08-gemini-ai/project-074-ai-email-writing-assistant",
+      "status": "available"
+    },
+    {
+      "number": 75,
+      "title": "AI File Information Extractor",
+      "path": "collections/08-gemini-ai/project-075-ai-file-information-extractor",
+      "status": "available"
+    },
+    {
+      "number": 76,
+      "title": "AI Customer Feedback Analyzer",
+      "path": "collections/08-gemini-ai/project-076-ai-customer-feedback-analyzer",
+      "status": "available"
+    },
+    {
+      "number": 77,
+      "title": "AI Receipt and Expense Extractor",
+      "path": "collections/08-gemini-ai/project-077-ai-receipt-expense-extractor",
+      "status": "available"
+    },
+    {
+      "number": 78,
+      "title": "AI Personal Study Assistant",
+      "path": "collections/08-gemini-ai/project-078-ai-personal-study-assistant",
+      "status": "available"
+    },
+    {
+      "number": 79,
+      "title": "AI Knowledge Base Question Answering Application",
+      "path": "collections/08-gemini-ai/project-079-ai-knowledge-base-question-answering",
+      "status": "available"
+    },
+    {
+      "number": 80,
+      "title": "Complete AI Business Workflow Assistant",
+      "path": "collections/08-gemini-ai/project-080-ai-business-workflow-assistant",
+      "status": "available"
+    },
+    {
+      "number": 81,
+      "title": "Employee Onboarding Automation System",
+      "path": "collections/09-business-workflows/project-081-employee-onboarding-automation",
+      "status": "available"
+    },
+    {
+      "number": 82,
+      "title": "Purchase Request Approval Workflow",
+      "path": "collections/09-business-workflows/project-082-purchase-request-approval-workflow",
+      "status": "available"
+    },
+    {
+      "number": 83,
+      "title": "Expense Reimbursement Management System",
+      "path": "collections/09-business-workflows/project-083-expense-reimbursement-management",
+      "status": "available"
+    },
+    {
+      "number": 84,
+      "title": "Customer Relationship Management System",
+      "path": "collections/09-business-workflows/project-084-customer-relationship-management",
+      "status": "available"
+    },
+    {
+      "number": 85,
+      "title": "Project Management and Status Reporting System",
+      "path": "collections/09-business-workflows/project-085-project-status-reporting-system",
+      "status": "available"
+    },
+    {
+      "number": 86,
+      "title": "Content Publishing Workflow",
+      "path": "collections/09-business-workflows/project-086-content-publishing-workflow",
+      "status": "available"
+    },
+    {
+      "number": 87,
+      "title": "Support Ticket Management Application",
+      "path": "collections/09-business-workflows/project-087-support-ticket-management",
+      "status": "available"
+    },
+    {
+      "number": 88,
+      "title": "Business Operations Audit Dashboard",
+      "path": "collections/09-business-workflows/project-088-business-operations-audit-dashboard",
+      "status": "available"
+    },
+    {
+      "number": 89,
+      "title": "Scheduled Multi-Service Automation System",
+      "path": "collections/09-business-workflows/project-089-scheduled-multi-service-automation",
+      "status": "available"
+    },
+    {
+      "number": 90,
+      "title": "Complete Business Process Automation Platform",
+      "path": "collections/09-business-workflows/project-090-business-process-automation-platform",
+      "status": "available"
+    },
+    {
+      "number": 91,
+      "title": "AI-Powered Document Processing Center",
+      "path": "collections/10-professional-capstones/project-091-ai-document-processing-center",
+      "status": "available"
+    },
+    {
+      "number": 92,
+      "title": "Intelligent Google Workspace Search Application",
+      "path": "collections/10-professional-capstones/project-092-workspace-search-application",
+      "status": "available"
+    },
+    {
+      "number": 93,
+      "title": "AI-Powered Workspace Knowledge Assistant",
+      "path": "collections/10-professional-capstones/project-093-ai-workspace-knowledge-assistant",
+      "status": "available"
+    },
+    {
+      "number": 94,
+      "title": "Automated Corporate Training Management Platform",
+      "path": "collections/10-professional-capstones/project-094-corporate-training-management-platform",
+      "status": "available"
+    },
+    {
+      "number": 95,
+      "title": "AI-Assisted Learning Content Generator",
+      "path": "collections/10-professional-capstones/project-095-ai-learning-content-generator",
+      "status": "available"
+    },
+    {
+      "number": 96,
+      "title": "Intelligent Business Reporting Platform",
+      "path": "collections/10-professional-capstones/project-096-intelligent-business-reporting-platform",
+      "status": "available"
+    },
+    {
+      "number": 97,
+      "title": "Professional Google Workspace Add-on Prototype",
+      "path": "collections/10-professional-capstones/project-097-workspace-add-on-prototype",
+      "status": "available"
+    },
+    {
+      "number": 98,
+      "title": "Configurable Automation Workflow Builder",
+      "path": "collections/10-professional-capstones/project-098-automation-workflow-builder",
+      "status": "available"
+    },
+    {
+      "number": 99,
+      "title": "Complete AI-Powered Google Workspace Application",
+      "path": "collections/10-professional-capstones/project-099-ai-powered-workspace-application",
+      "status": "available"
+    },
+    {
+      "number": 100,
+      "title": "Build Your Own Professional Apps Script Application",
+      "path": "collections/10-professional-capstones/project-100-build-your-own-application",
+      "status": "available"
+    }
+  ],
+  "workshops": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "assessments": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

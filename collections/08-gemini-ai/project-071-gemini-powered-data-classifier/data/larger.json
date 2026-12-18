@@ -1,0 +1,163 @@
+{
+  "label": "Larger (3 already classified, 5 new, 1 without text)",
+  "sheets": {
+    "Categories": [
+      [
+        "Category",
+        "Description"
+      ],
+      [
+        "Billing",
+        "Invoices, payments, prices and refunds"
+      ],
+      [
+        "Technical",
+        "Errors, sign-in problems and bugs"
+      ],
+      [
+        "Account",
+        "Profile, address and plan changes"
+      ],
+      [
+        "Praise",
+        "Thanks and positive feedback"
+      ],
+      [
+        "Other",
+        "Anything else"
+      ]
+    ],
+    "Messages": [
+      [
+        "ID",
+        "Received",
+        "Message",
+        "Category",
+        "Confidence",
+        "Reason",
+        "Status"
+      ],
+      [
+        "M-101",
+        "2026-03-12 09:00",
+        "I was charged twice for my March invoice. Can you refund one of them?",
+        "Billing",
+        0.95,
+        "Charged twice for the March invoice and asks for a refund.",
+        "Ready"
+      ],
+      [
+        "M-102",
+        "2026-03-12 09:00",
+        "The app logs me out every time I open the reports page.",
+        "Technical",
+        0.92,
+        "Logged out every time the reports page opens.",
+        "Ready"
+      ],
+      [
+        "M-103",
+        "2026-03-13 09:00",
+        "Please update my delivery address to 14 King Street West.",
+        "Account",
+        0.9,
+        "Asks to update the delivery address.",
+        "Ready"
+      ],
+      [
+        "M-107",
+        "2026-03-16 09:00",
+        "Where can I download last year's receipts?",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-108",
+        "2026-03-16 09:00",
+        "Error 500 when I upload a CSV file larger than 2 MB.",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-109",
+        "2026-03-16 09:00",
+        "Please close my account at the end of the month.",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-110",
+        "2026-03-16 09:00",
+        "Great webinar yesterday, very clear.",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-111",
+        "2026-03-16 09:00",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M-112",
+        "2026-03-16 09:00",
+        "Can I pay by bank transfer instead of card?",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "method": "POST",
+      "body": {
+        "id": "v1_lesson_1eogiwc",
+        "object": "interaction",
+        "model": "gemini-3.8-flash",
+        "status": "completed",
+        "created": "2026-03-16T13:00:00Z",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"results\":[{\"id\":\"M-107\",\"category\":\"Billing\",\"confidence\":0.81,\"reason\":\"Wants to download last year's receipts.\"},{\"id\":\"M-108\",\"category\":\"Technical\",\"confidence\":0.96,\"reason\":\"Error 500 when uploading a large CSV file.\"},{\"id\":\"M-109\",\"category\":\"Account\",\"confidence\":0.93,\"reason\":\"Asks to close the account.\"},{\"id\":\"M-110\",\"category\":\"Praise\",\"confidence\":0.94,\"reason\":\"Says the webinar was very clear.\"},{\"id\":\"M-112\",\"category\":\"Billing\",\"confidence\":0.9,\"reason\":\"Asks to pay by bank transfer.\"}]}"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "total_input_tokens": 560,
+          "total_output_tokens": 128,
+          "total_tokens": 688
+        }
+      },
+      "note": "Prepared Gemini answer (written for the lesson; no model ran)",
+      "payloadIncludes": [
+        "M-107",
+        "M-112"
+      ]
+    }
+  ],
+  "props": {
+    "script": {
+      "GEMINI_API_KEY": "practice-gemini-key-not-real",
+      "GEMINI_MODEL": "gemini-3.8-flash"
+    }
+  }
+}

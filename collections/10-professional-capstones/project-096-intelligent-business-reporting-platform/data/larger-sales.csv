@@ -1,0 +1,22 @@
+Date,Region,Product,Units,Revenue
+2026-03-02,North,Laptops,18,16200
+2026-03-03,South,Laptops,12,10800
+2026-03-04,North,Monitors,30,6000
+2026-03-05,South,Keyboards,40,2000
+2026-03-06,North,Keyboards,50,2500
+2026-03-07,South,Monitors,20,4000
+2026-03-09,North,Laptops,20,18000
+2026-03-10,South,Laptops,15,13500
+2026-03-11,North,Monitors,40,8000
+2026-03-11,North,Laptops,3,n/a
+2026-03-12,South,Monitors,25,5000
+2026-03-12,North,Keyboards,60,3000
+2026-03-13,South,Keyboards,50,2500
+next week,South,Monitors,5,1000
+2026-03-14,North,Laptops,5,4500
+2026-03-15,South,Monitors,10,2000
+2026-02-23,North,Laptops,14,12600
+2026-02-24,South,Monitors,18,3600
+2026-02-25,East,Keyboards,30,1500
+2026-02-26,North,Monitors,22,4400
+2026-02-27,South,Laptops,9,8100

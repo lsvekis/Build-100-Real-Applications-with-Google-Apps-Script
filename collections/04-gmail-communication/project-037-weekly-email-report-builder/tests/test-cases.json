@@ -1,0 +1,248 @@
+{
+  "project": "p037",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The preview has the right text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "previewWeeklyReport",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Report Preview",
+          "range": "A1:A16",
+          "values": [
+            [
+              "Subject: Weekly sales — week of 2026-03-09"
+            ],
+            [
+              "Hi team,"
+            ],
+            [
+              ""
+            ],
+            [
+              "Here is the sales summary for Monday 9 March to Sunday 15 March 2026."
+            ],
+            [
+              ""
+            ],
+            [
+              "Total sales: $4,450.50 from 6 orders (+48.4% vs the previous week)."
+            ],
+            [
+              "Cancelled orders not counted: 1."
+            ],
+            [
+              ""
+            ],
+            [
+              "By region:"
+            ],
+            [
+              "- East: $2,200.00 (2 orders)"
+            ],
+            [
+              "- West: $1,550.00 (2 orders)"
+            ],
+            [
+              "- North: $700.50 (2 orders)"
+            ],
+            [
+              ""
+            ],
+            [
+              "Top rep: Ben ($1,550.00)."
+            ],
+            [
+              ""
+            ],
+            [
+              "This draft was prepared by Apps Script from the Sales sheet. Please check it before sending."
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Preview for the week of 2026-03-09: 6 orders, $4,450.50. No draft was created."
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "Read-only preview."
+    },
+    {
+      "id": "t2",
+      "name": "The draft has both bodies and is logged",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "createWeeklyReportDraft",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "team@northwind.example, manager@northwind.example",
+          "subject": "Weekly sales — week of 2026-03-09",
+          "includes": [
+            "Total sales: $4,450.50 from 6 orders (+48.4% vs the previous week).",
+            "<table",
+            "<td>North</td><td align=\"right\">$700.50</td>"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Log",
+          "rows": 3
+        },
+        {
+          "type": "noSend"
+        }
+      ],
+      "explain": "Draft-first, logged."
+    },
+    {
+      "id": "t3",
+      "name": "One draft per week",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "createWeeklyReportDraft",
+        "createWeeklyReportDraft"
+      ],
+      "expect": [
+        {
+          "type": "draftCount",
+          "count": 1
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Log",
+          "rows": 3
+        }
+      ],
+      "explain": "Idempotent."
+    },
+    {
+      "id": "t4",
+      "name": "A bad recipient stops the run",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setCell",
+          "sheet": "Report Settings",
+          "a1": "B2",
+          "value": "team@northwind.example; manager"
+        }
+      ],
+      "run": "createWeeklyReportDraft",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "is not an email address"
+        },
+        {
+          "type": "draftCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail before creating anything."
+    },
+    {
+      "id": "t5",
+      "name": "Week Of must be a Monday",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "createWeeklyReportDraft",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Week Of must be a Monday (2026-03-11 is a Wednesday)"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Larger data: big numbers, refunds, messy status, notes, HTML characters",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "createWeeklyReportDraft",
+      "expect": [
+        {
+          "type": "draft",
+          "to": "team@northwind.example, manager@northwind.example",
+          "includes": [
+            "Total sales: $1,238,818.39 from 8 orders",
+            "Cancelled orders not counted: 2.",
+            "South &amp; Islands",
+            "Eli &lt;Lead&gt;"
+          ],
+          "notIncludes": [
+            "<td>South & Islands</td>",
+            "NaN",
+            "undefined"
+          ]
+        }
+      ],
+      "explain": "Real sheets are messy."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupWeeklyReport",
+        "setupWeeklyReport",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Weekly Report",
+          "items": [
+            "Preview last week's report→previewWeeklyReport",
+            "Create report draft→createWeeklyReportDraft"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Report Settings",
+          "rows": 6
+        },
+        {
+          "type": "cell",
+          "sheet": "Report Settings",
+          "a1": "B2",
+          "value": "learner@example.com"
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real Gmail: the draft and the Monday trigger",
+      "kind": "manual",
+      "manual": "Install the script with your own address in Recipients, add two weeks of rows, run createWeeklyReportDraft and open Gmail Drafts to check the table. Then run installWeeklyTrigger, check Triggers in the Apps Script editor, and run removeWeeklyTrigger when you have finished practising.",
+      "explain": "HTML display and triggers are checked in real Gmail and Apps Script."
+    }
+  ]
+}

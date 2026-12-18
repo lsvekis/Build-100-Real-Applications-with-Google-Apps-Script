@@ -1,0 +1,7 @@
+Request ID,Type,Client,Email,Amount,Due Date,Status,Reviewer,Version,Document URL,PDF URL,Notes
+R-101,Quote,Northwind Traders,ana@example.com,5445,2026-03-31,In review,,1,virtual://docs/virtual-doc-0001,,
+R-102,Letter,Blue Harbor Clinic,ben.example.com,800,2026-03-27,Invalid,,,,,email address is not valid
+R-103,Quote,Lakeside Bakery,cara@example.com,1950,2026-03-27,Exported,Maya Chen,1,virtual://docs/virtual-draft-lakeside,virtual://drive/virtual-pdf-0002,Approved by Maya Chen
+R-104,Quote,Summit Legal,dev@example.com,1250,2026-03-20,In review,,1,virtual://docs/virtual-draft-summit,,Approval needs a reviewer name
+R-105,Letter,Granite Gym,gus@example.com,300,2026-03-25,In review,Omar Haddad,2,virtual://docs/virtual-doc-0003,,Version 2 created after changes were requested
+R-100,Quote,Maple Dental,fay@example.com,2200,2026-03-13,Exported,Maya Chen,1,virtual://docs/earlier-maple,virtual://drive/earlier-maple-pdf,Approved by Maya Chen

@@ -1,0 +1,33 @@
+[
+  {
+    "label": "The desk (simulated web app)",
+    "function": "doGet",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of runAllTests",
+    "function": "runAllTests",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "PASS a polite reply has no problems",
+      "PASS a banned phrase is found in any case",
+      "PASS a banned phrase is found at the start of a longer word",
+      "PASS two banned phrases give two problems",
+      "PASS an email address is refused",
+      "PASS a phone number is refused",
+      "PASS reviewers are matched without case",
+      "PASS other people are not reviewers",
+      "PASS categories are limited by the schema",
+      "9 passed, 0 failed"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

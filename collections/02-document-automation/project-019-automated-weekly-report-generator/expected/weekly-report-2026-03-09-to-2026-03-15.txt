@@ -1,0 +1,19 @@
+Weekly Report
+March 9 – March 15, 2026 · compared with March 2 – March 8
+Summary
+Metric	This week	Last week	Change
+Orders	375	359	+4.5% ▲
+Revenue	$18,632	$17,836	+4.5% ▲
+Support tickets	96	95	+1.1% ▲
+Satisfaction	4.3	4.3	-0.5% ▼
+By team
+Team	Orders	Revenue	Support tickets	Satisfaction
+North	217	$10,416	54	4.4
+South	158	$8,216	42	4.2
+Highlights
+Revenue improved (+4.5%)
+Orders improved (+4.5%)
+Support tickets got worse (+1.1%)
+Satisfaction got worse (-0.5%)
+Data notes
+All rows were used.

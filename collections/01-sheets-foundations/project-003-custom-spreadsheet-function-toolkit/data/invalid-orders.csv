@@ -1,0 +1,5 @@
+Item,Qty,Unit Price,Discount %,Customer,Line Total,,All totals
+Laptop,two,1200,10,x,"=LINE_TOTAL(B2, C2, D2)",,"=LINE_TOTAL(B2:B5, C2:C5, D2:D5)"
+Monitor,3,450,150,y,"=LINE_TOTAL(B3, C3, D3)",,
+Keyboard,5,,20,z,"=LINE_TOTAL(B4, C4, D4)",,
+Headset,1,199.99,5,w,"=LINE_TOTAL(B5, C5, D5)",,

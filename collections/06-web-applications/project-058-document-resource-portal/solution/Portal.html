@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style><?!= include("PortalCss") ?></style>
+  </head>
+  <body>
+    <header>
+      <h1><?= title ?></h1>
+      <span id="role" class="badge"></span>
+    </header>
+    <main>
+      <form id="search" role="search">
+        <input id="q" type="search" value="<?= q ?>" placeholder="Search titles, topics and summaries" aria-label="Search" autocomplete="off">
+        <select id="type" aria-label="Type" data-initial="<?= type ?>"><option value="">All types</option></select>
+      </form>
+      <p id="count" class="muted" role="status">Loading…</p>
+      <ul id="results"></ul>
+    </main>
+    <?!= include("PortalJs") ?>
+  </body>
+</html>

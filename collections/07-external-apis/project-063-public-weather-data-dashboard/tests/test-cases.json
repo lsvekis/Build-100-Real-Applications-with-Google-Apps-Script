@@ -1,0 +1,377 @@
+{
+  "project": "p063",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "The dashboard is right",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "refreshWeather",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Weather Dashboard",
+          "values": [
+            [
+              "Location",
+              "Date",
+              "High °C",
+              "Low °C",
+              "Rain mm",
+              "Conditions",
+              "Alert"
+            ],
+            [
+              "Toronto",
+              "'2026-03-16",
+              4.1,
+              -2.5,
+              0,
+              "Overcast",
+              ""
+            ],
+            [
+              "Toronto",
+              "'2026-03-17",
+              6.3,
+              0.4,
+              12.4,
+              "Rain",
+              "Heavy rain"
+            ],
+            [
+              "Toronto",
+              "'2026-03-18",
+              2,
+              -3.1,
+              1.2,
+              "Light snow",
+              ""
+            ],
+            [
+              "Halifax",
+              "'2026-03-16",
+              2.2,
+              -4,
+              0,
+              "Mainly clear",
+              ""
+            ],
+            [
+              "Halifax",
+              "'2026-03-17",
+              3,
+              -1.2,
+              0.6,
+              "Light drizzle",
+              ""
+            ],
+            [
+              "Halifax",
+              "'2026-03-18",
+              5.5,
+              0.3,
+              15.8,
+              "Heavy rain",
+              "Heavy rain"
+            ],
+            [
+              "Calgary",
+              "'2026-03-16",
+              8.4,
+              -6.3,
+              0,
+              "Clear sky",
+              ""
+            ],
+            [
+              "Calgary",
+              "'2026-03-17",
+              10.2,
+              -2,
+              0,
+              "Partly cloudy",
+              ""
+            ],
+            [
+              "Calgary",
+              "'2026-03-18",
+              -1.5,
+              -8.4,
+              4,
+              "Snow",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Weather for 3 location(s), 3 day(s) each: 9 row(s), 2 alert(s)."
+        }
+      ],
+      "explain": "Nine rows, two alerts."
+    },
+    {
+      "id": "t2",
+      "name": "Three documented requests",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "refreshWeather",
+      "expect": [
+        {
+          "type": "requestCount",
+          "count": 3
+        },
+        {
+          "type": "request",
+          "method": "GET",
+          "urlIncludes": [
+            "latitude=51.0447",
+            "longitude=-114.0719",
+            "forecast_days=3"
+          ]
+        }
+      ],
+      "explain": "One per place."
+    },
+    {
+      "id": "t3",
+      "name": "Swapped coordinates stop before any request",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "refreshWeather",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Locations row 3: Latitude"
+        },
+        {
+          "type": "requestCount",
+          "count": 0
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t4",
+      "name": "Refreshing twice gives the same dashboard",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "refreshWeather",
+        "refreshWeather"
+      ],
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Weather Dashboard",
+          "values": [
+            [
+              "Location",
+              "Date",
+              "High °C",
+              "Low °C",
+              "Rain mm",
+              "Conditions",
+              "Alert"
+            ],
+            [
+              "Toronto",
+              "'2026-03-16",
+              4.1,
+              -2.5,
+              0,
+              "Overcast",
+              ""
+            ],
+            [
+              "Toronto",
+              "'2026-03-17",
+              6.3,
+              0.4,
+              12.4,
+              "Rain",
+              "Heavy rain"
+            ],
+            [
+              "Toronto",
+              "'2026-03-18",
+              2,
+              -3.1,
+              1.2,
+              "Light snow",
+              ""
+            ],
+            [
+              "Halifax",
+              "'2026-03-16",
+              2.2,
+              -4,
+              0,
+              "Mainly clear",
+              ""
+            ],
+            [
+              "Halifax",
+              "'2026-03-17",
+              3,
+              -1.2,
+              0.6,
+              "Light drizzle",
+              ""
+            ],
+            [
+              "Halifax",
+              "'2026-03-18",
+              5.5,
+              0.3,
+              15.8,
+              "Heavy rain",
+              "Heavy rain"
+            ],
+            [
+              "Calgary",
+              "'2026-03-16",
+              8.4,
+              -6.3,
+              0,
+              "Clear sky",
+              ""
+            ],
+            [
+              "Calgary",
+              "'2026-03-17",
+              10.2,
+              -2,
+              0,
+              "Partly cloudy",
+              ""
+            ],
+            [
+              "Calgary",
+              "'2026-03-18",
+              -1.5,
+              -8.4,
+              4,
+              "Snow",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "requestCount",
+          "count": 6
+        }
+      ],
+      "explain": "Rebuilt, not appended."
+    },
+    {
+      "id": "t5",
+      "name": "Larger: five places, three alerts",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "refreshWeather",
+      "expect": [
+        {
+          "type": "rowCount",
+          "sheet": "Weather Dashboard",
+          "rows": 16
+        },
+        {
+          "type": "cell",
+          "sheet": "Weather Dashboard",
+          "a1": "G11",
+          "value": "Heavy rain"
+        },
+        {
+          "type": "log",
+          "includes": "15 row(s), 3 alert(s)"
+        }
+      ],
+      "explain": "Vancouver's wet day."
+    },
+    {
+      "id": "t6",
+      "name": "Rate limit stops the refresh",
+      "kind": "local",
+      "dataset": "sample",
+      "ops": [
+        {
+          "op": "setFixture",
+          "url": "https://api.open-meteo.com/v1/forecast",
+          "query": {
+            "latitude": "44.6488"
+          },
+          "set": {
+            "status": 429,
+            "body": {
+              "error": true,
+              "reason": "Too many requests"
+            }
+          }
+        }
+      ],
+      "run": "refreshWeather",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "answered 429 for Halifax"
+        },
+        {
+          "type": "sheetExists",
+          "sheet": "Weather Dashboard",
+          "not": true
+        }
+      ],
+      "explain": "All or nothing."
+    },
+    {
+      "id": "t7",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests without requests."
+    },
+    {
+      "id": "t8",
+      "name": "The menu and setup work",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupLocations",
+        "setupLocations",
+        "onOpen"
+      ],
+      "expect": [
+        {
+          "type": "menu",
+          "name": "Weather",
+          "items": [
+            "Refresh forecast→refreshWeather"
+          ]
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Locations",
+          "rows": 4
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t9",
+      "name": "Real API: Open-Meteo forecast",
+      "kind": "manual",
+      "manual": "In a test spreadsheet run setupLocations and refreshWeather, and allow the external request permission. The dashboard fills with today's real forecast for the three cities. Use it only within Open-Meteo's terms.",
+      "explain": "Checked against the real API."
+    }
+  ]
+}

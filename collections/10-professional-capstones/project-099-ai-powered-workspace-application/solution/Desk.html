@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font: 14px Arial, sans-serif; margin: 16px; color: #202124; max-width: 720px; }
+      h1 { font-size: 20px; margin: 0 0 6px; }
+      .meta { color: #5f6368; font-size: 12px; }
+      select, textarea { width: 100%; box-sizing: border-box; margin: 4px 0 8px; }
+      dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 8px; }
+      dt { color: #5f6368; }
+      #status.error { color: #d93025; }
+      #status.check { color: #b06000; }
+    </style>
+  </head>
+  <body>
+    <h1><?= title ?></h1>
+    <p class="meta">AI suggestions are checked against the reply policy. Nothing is sent: a person copies approved replies into their own email.</p>
+    <label for="item">Feedback</label>
+    <select id="item"></select>
+    <button id="analyze" type="button">Analyze</button>
+    <p id="status" class="meta" role="status"></p>
+    <dl id="result" hidden>
+      <dt>Category</dt><dd id="category"></dd>
+      <dt>Sentiment</dt><dd id="sentiment"></dd>
+      <dt>Urgency</dt><dd id="urgency"></dd>
+      <dt>Summary</dt><dd id="summary"></dd>
+    </dl>
+    <label for="reply">Reply (AI draft, edit before approving)</label>
+    <textarea id="reply" rows="6"></textarea>
+    <button id="approve" type="button">Approve reply</button>
+
+    <script>
+      // Browser-side JavaScript: lists items, asks the server to analyze or approve, shows results as text.
+      var statusEl = document.getElementById("status");
+      var item = document.getElementById("item");
+
+      function fail(err) { statusEl.className = "error"; statusEl.textContent = err.message; }
+
+      google.script.run.withSuccessHandler(function (list) {
+        list.forEach(function (x) {
+          var o = document.createElement("option");
+          o.value = x.id; o.textContent = x.label;
+          item.appendChild(o);
+        });
+        statusEl.textContent = list.length + " item(s) to work on.";
+      }).withFailureHandler(fail).listFeedback();
+
+      document.getElementById("analyze").onclick = function () {
+        statusEl.className = "meta"; statusEl.textContent = "Analyzing…";
+        google.script.run.withSuccessHandler(show).withFailureHandler(fail).analyze(item.value);
+      };
+
+      document.getElementById("approve").onclick = function () {
+        statusEl.className = "meta"; statusEl.textContent = "Checking the reply…";
+        google.script.run.withSuccessHandler(show).withFailureHandler(fail).approve(item.value, document.getElementById("reply").value);
+      };
+
+      function show(r) {
+        statusEl.className = r.status.indexOf("Check") === 0 || r.status.indexOf("Failed") === 0 ? "check" : "meta";
+        statusEl.textContent = r.id + ": " + r.status + (r.approvedBy ? " by " + r.approvedBy : "");
+        ["category", "sentiment", "urgency", "summary"].forEach(function (k) { document.getElementById(k).textContent = r[k]; });
+        document.getElementById("result").hidden = !r.category;
+        document.getElementById("reply").value = r.reply;
+      }
+    </script>
+  </body>
+</html>

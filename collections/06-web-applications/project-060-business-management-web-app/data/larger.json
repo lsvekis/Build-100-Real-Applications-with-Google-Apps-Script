@@ -1,0 +1,177 @@
+{
+  "label": "Larger (a capitalized admin, an unknown role, a blank email, a lower-case product, a free product, an order without status)",
+  "sheets": {
+    "Users": [
+      [
+        "Email",
+        "Role"
+      ],
+      [
+        "learner@example.com",
+        "staff"
+      ],
+      [
+        "ana@example.com",
+        "admin"
+      ],
+      [
+        "ben@example.com",
+        "viewer"
+      ],
+      [
+        " Keiko@Example.com ",
+        " Admin "
+      ],
+      [
+        "dana@example.com",
+        "owner"
+      ],
+      [
+        "",
+        "staff"
+      ]
+    ],
+    "Settings": [
+      [
+        "Key",
+        "Value"
+      ],
+      [
+        "businessName",
+        "Northwind Studio"
+      ],
+      [
+        "taxRate",
+        0.13
+      ],
+      [
+        "currency",
+        "$"
+      ]
+    ],
+    "Products": [
+      [
+        "Code",
+        "Name",
+        "Price",
+        "Active"
+      ],
+      [
+        "P-100",
+        "Logo design",
+        450,
+        "Yes"
+      ],
+      [
+        "P-200",
+        "Website audit",
+        300,
+        "Yes"
+      ],
+      [
+        "P-300",
+        "Social media pack",
+        120,
+        "Yes"
+      ],
+      [
+        "P-900",
+        "Print flyers",
+        80,
+        "No"
+      ],
+      [
+        " p-400 ",
+        "Brand workshop",
+        900,
+        " yes "
+      ],
+      [
+        "P-500",
+        "Free consultation",
+        0,
+        "Yes"
+      ]
+    ],
+    "Orders": [
+      [
+        "Order",
+        "Date",
+        "Customer",
+        "Product",
+        "Qty",
+        "Unit price",
+        "Subtotal",
+        "Tax",
+        "Total",
+        "Status",
+        "By"
+      ],
+      [
+        "O-1001",
+        "2026-03-02",
+        "Lakeside Café",
+        "P-100",
+        1,
+        450,
+        450,
+        58.5,
+        508.5,
+        "Paid",
+        "ana@example.com"
+      ],
+      [
+        "O-1002",
+        "2026-03-05",
+        "Riverside Gym",
+        "P-300",
+        3,
+        120,
+        360,
+        46.8,
+        406.8,
+        "Invoiced",
+        "learner@example.com"
+      ],
+      [
+        "O-1003",
+        "2026-03-10",
+        "Lakeside Café",
+        "P-200",
+        1,
+        300,
+        300,
+        39,
+        339,
+        "Draft",
+        "learner@example.com"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "O-1007",
+        "2026-03-12",
+        "Harbour Books",
+        "P-400",
+        1,
+        900,
+        900,
+        117,
+        1017,
+        "",
+        "keiko@example.com"
+      ]
+    ]
+  }
+}

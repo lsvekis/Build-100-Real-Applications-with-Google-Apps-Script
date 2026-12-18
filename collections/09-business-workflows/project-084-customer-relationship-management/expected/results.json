@@ -1,0 +1,173 @@
+[
+  {
+    "label": "Interactions after logEmails",
+    "function": "logEmails",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Logged 4 new email(s) for 3 contact(s). Gmail was only read."
+    ],
+    "sheet": "Interactions",
+    "values": [
+      [
+        "Message ID",
+        "Date",
+        "Contact ID",
+        "Direction",
+        "Subject"
+      ],
+      [
+        "msg-a1",
+        "2026-03-02T16:00:00.000Z",
+        "C-101",
+        "In",
+        "Proposal questions"
+      ],
+      [
+        "msg-b1",
+        "2026-03-09T16:00:00.000Z",
+        "C-102",
+        "In",
+        "Pricing for 20 seats"
+      ],
+      [
+        "msg-a2",
+        "2026-03-03T15:00:00.000Z",
+        "C-101",
+        "Out",
+        "Re: Proposal questions"
+      ],
+      [
+        "msg-b2",
+        "2026-03-13T14:00:00.000Z",
+        "C-102",
+        "Out",
+        "Re: Pricing for 20 seats"
+      ],
+      [
+        "msg-b3",
+        "2026-03-14T15:30:00.000Z",
+        "C-102",
+        "In",
+        "Re: Pricing for 20 seats"
+      ],
+      [
+        "msg-f1",
+        "2026-03-11T18:00:00.000Z",
+        "C-105",
+        "In",
+        "Contract draft"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Contacts after scheduleFollowUps",
+    "function": "scheduleFollowUps",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Follow-ups: 3 task(s) created, 1 completed and rescheduled, 1 date(s) set, 0 error(s). Nothing was sent."
+    ],
+    "sheet": "Contacts",
+    "values": [
+      [
+        "ID",
+        "Name",
+        "Company",
+        "Email",
+        "Stage",
+        "Owner",
+        "Last Contact",
+        "Next Follow-up",
+        "Task ID",
+        "Follow-up Status"
+      ],
+      [
+        "C-101",
+        "Ana Silva",
+        "Birch Ltd",
+        "ana.silva@example.com",
+        "Proposal",
+        "Maya Chen",
+        "2026-03-02T16:00:00.000Z",
+        "2026-03-16T16:00:00.000Z",
+        "virtual-task-0001",
+        "Task due 2026-03-16"
+      ],
+      [
+        "C-102",
+        "Ben Okafor",
+        "Lakeside Studio",
+        "ben@lakeside.example",
+        "Qualified",
+        "Maya Chen",
+        "2026-03-09T16:00:00.000Z",
+        "2026-03-16T16:00:00.000Z",
+        "virtual-task-0002",
+        "Task due 2026-03-16"
+      ],
+      [
+        "C-103",
+        "Keiko Sato",
+        "Sato Design",
+        "keiko@sato.example",
+        "Lead",
+        "Omar Haddad",
+        "",
+        "2026-03-30T16:00:00.000Z",
+        "",
+        "Scheduled 2026-03-30"
+      ],
+      [
+        "C-104",
+        "Luis Ortega",
+        "Ortega Build",
+        "luis@ortega.example",
+        "Won",
+        "Omar Haddad",
+        "2026-02-20T16:00:00.000Z",
+        "",
+        "",
+        "Closed (Won)"
+      ],
+      [
+        "C-105",
+        "Farah Haddad",
+        "Cedar Co",
+        "farah@cedar.example",
+        "Proposal",
+        "Maya Chen",
+        "2026-03-05T16:00:00.000Z",
+        "2026-03-19T15:00:00.000Z",
+        "virtual-task-0003",
+        "Task due 2026-03-19"
+      ],
+      [
+        "C-106",
+        "George Li",
+        "Li Logistics",
+        "george.li@lilogistics.example",
+        "Lead",
+        "Omar Haddad",
+        "2026-03-12T16:00:00.000Z",
+        "2026-03-18T16:00:00.000Z",
+        "task-c106",
+        "Task due 2026-03-18"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of scheduleFollowUps",
+    "function": "scheduleFollowUps",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Follow-ups: 3 task(s) created, 1 completed and rescheduled, 1 date(s) set, 0 error(s). Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

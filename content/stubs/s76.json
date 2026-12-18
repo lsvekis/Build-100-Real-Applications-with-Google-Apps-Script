@@ -1,0 +1,5 @@
+{"title": "Project 76 — AI Customer Feedback Analyzer", "stubs": {
+"applyResults": "  // Step 2: index data.results by id (first one wins); for each comment of the batch return [sentiment, themes joined with \", \", issue, summary, review, \"Analyzed\"], or a Failed status when its result is missing. review is a Check: text when INSTRUCTION_LIKE matches the comment.\n  return batch.map(() => [\"\", \"\", \"\", \"\", \"\", \"Failed: not built yet\"]);",
+"redact_": "  // Step 3: replace email addresses with [email] and phone numbers with [phone].\n  return String(text);",
+"writeThemeSummary_": "  // Step 4: count, for each theme, the Analyzed rows that list it and how many of those are negative; sort by mentions, then name; write Theme | Mentions | Negative to the Theme Summary sheet.\n  return [];"
+}}

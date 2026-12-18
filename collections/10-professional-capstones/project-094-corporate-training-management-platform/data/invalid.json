@@ -1,0 +1,499 @@
+{
+  "label": "Invalid (the SEC pass mark is typed as 80%)",
+  "sheets": {
+    "Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Calendar ID",
+        "training@riverside.example"
+      ],
+      [
+        "Assessment Form ID",
+        "form-assessment"
+      ],
+      [
+        "Certificate Template ID",
+        "virtual-template-cert"
+      ],
+      [
+        "Certificates Folder ID",
+        "virtual-folder-certs"
+      ]
+    ],
+    "Courses": [
+      [
+        "Course ID",
+        "Title",
+        "Sessions required",
+        "Pass mark (%)"
+      ],
+      [
+        "SEC",
+        "Security basics",
+        2,
+        "80%"
+      ],
+      [
+        "SHE",
+        "Sheets for analysts",
+        1,
+        70
+      ]
+    ],
+    "Sessions": [
+      [
+        "Session ID",
+        "Course ID",
+        "Title",
+        "Start",
+        "End",
+        "Room",
+        "Event ID"
+      ],
+      [
+        "S-1",
+        "SEC",
+        "Security basics, part 1",
+        {
+          "__date": "2026-03-10T14:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-10T16:00:00.000Z"
+        },
+        "Room A",
+        "ev-s1@virtual.calendar"
+      ],
+      [
+        "S-2",
+        "SEC",
+        "Security basics, part 2",
+        {
+          "__date": "2026-03-12T14:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-12T16:00:00.000Z"
+        },
+        "Room A",
+        "ev-s2@virtual.calendar"
+      ],
+      [
+        "S-3",
+        "SHE",
+        "Sheets for analysts",
+        {
+          "__date": "2026-03-09T13:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-09T16:00:00.000Z"
+        },
+        "Online",
+        "ev-s3@virtual.calendar"
+      ],
+      [
+        "S-4",
+        "SHE",
+        "Sheets for analysts (repeat)",
+        {
+          "__date": "2026-03-18T13:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-18T16:00:00.000Z"
+        },
+        "Online",
+        ""
+      ],
+      [
+        "S-5",
+        "SEC",
+        "Security basics, part 1 (repeat)",
+        {
+          "__date": "2026-03-25T16:00:00.000Z"
+        },
+        {
+          "__date": "2026-03-25T14:00:00.000Z"
+        },
+        "Room B",
+        ""
+      ]
+    ],
+    "Attendance": [
+      [
+        "Session ID",
+        "Email",
+        "Present"
+      ],
+      [
+        "S-1",
+        "ana.silva@riverside.example",
+        true
+      ],
+      [
+        "S-1",
+        "ben.okafor@riverside.example",
+        true
+      ],
+      [
+        "S-1",
+        "keiko.sato@riverside.example",
+        true
+      ],
+      [
+        "S-2",
+        "ana.silva@riverside.example",
+        true
+      ],
+      [
+        "S-2",
+        "ben.okafor@riverside.example",
+        false
+      ],
+      [
+        "S-2",
+        "keiko.sato@riverside.example",
+        true
+      ],
+      [
+        "S-3",
+        "luis.ortega@riverside.example",
+        true
+      ],
+      [
+        "S-3",
+        "maya.chen@riverside.example",
+        true
+      ]
+    ],
+    "Enrolments": [
+      [
+        "Course ID",
+        "Name",
+        "Email",
+        "Sessions attended",
+        "Best score",
+        "Status",
+        "Certificate ID"
+      ],
+      [
+        "SEC",
+        "Ana Silva",
+        "ana.silva@riverside.example",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SEC",
+        "Ben Okafor",
+        "ben.okafor@riverside.example",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SEC",
+        "Keiko Sato",
+        "keiko.sato@riverside.example",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SEC",
+        "Dev Patel",
+        "dev.patel@riverside.example",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SHE",
+        "Luis Ortega",
+        "luis.ortega@riverside.example",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SHE",
+        "Maya Chen",
+        "maya.chen@riverside.example",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "Answer Key": [
+      [
+        "Course ID",
+        "Question",
+        "Correct answer"
+      ],
+      [
+        "SEC",
+        "What should you do with a suspicious email?",
+        "Report it"
+      ],
+      [
+        "SEC",
+        "How long must a password be?",
+        "At least 12 characters"
+      ],
+      [
+        "SEC",
+        "When do you lock your screen?",
+        "Every time I leave my desk"
+      ],
+      [
+        "SEC",
+        "Who may know your password?",
+        "Nobody"
+      ],
+      [
+        "SHE",
+        "Which function adds up a range?",
+        "SUM"
+      ],
+      [
+        "SHE",
+        "Where do you freeze the header row?",
+        "View, Freeze"
+      ],
+      [
+        "SHE",
+        "Does a filter view change what others see?",
+        "No"
+      ]
+    ],
+    "Scores": [
+      [
+        "Response ID",
+        "Submitted",
+        "Email",
+        "Course ID",
+        "Score",
+        "Result"
+      ],
+      [
+        "resp-0001",
+        {
+          "__date": "2026-03-12T17:00:00.000Z"
+        },
+        "keiko.sato@riverside.example",
+        "SEC",
+        50,
+        "Fail"
+      ]
+    ]
+  },
+  "forms": [
+    {
+      "id": "form-assessment",
+      "title": "Training assessment",
+      "accepting": true,
+      "items": [
+        {
+          "type": "TEXT",
+          "title": "Email",
+          "required": true
+        },
+        {
+          "type": "TEXT",
+          "title": "Course ID",
+          "required": true
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "What should you do with a suspicious email?",
+          "choices": [
+            "Report it",
+            "Delete it",
+            "Reply to ask"
+          ]
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "How long must a password be?",
+          "choices": [
+            "At least 8 characters",
+            "At least 12 characters"
+          ]
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "When do you lock your screen?",
+          "choices": [
+            "Every time I leave my desk",
+            "At the end of the day"
+          ]
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Who may know your password?",
+          "choices": [
+            "Nobody",
+            "My manager",
+            "IT"
+          ]
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Which function adds up a range?",
+          "choices": [
+            "SUM",
+            "COUNT",
+            "ADD"
+          ]
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Where do you freeze the header row?",
+          "choices": [
+            "View, Freeze",
+            "Format, Freeze"
+          ]
+        },
+        {
+          "type": "MULTIPLE_CHOICE",
+          "title": "Does a filter view change what others see?",
+          "choices": [
+            "No",
+            "Yes"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp-0001",
+          "timestamp": "2026-03-12T17:00:00Z",
+          "answers": {
+            "Email": "keiko.sato@riverside.example",
+            "Course ID": "SEC",
+            "What should you do with a suspicious email?": "Report it",
+            "How long must a password be?": "At least 8 characters",
+            "When do you lock your screen?": "Every time I leave my desk",
+            "Who may know your password?": "My manager"
+          }
+        },
+        {
+          "id": "resp-0002",
+          "timestamp": "2026-03-13T15:00:00Z",
+          "answers": {
+            "Email": "Ana.Silva@riverside.example",
+            "Course ID": "SEC",
+            "What should you do with a suspicious email?": "Report it",
+            "How long must a password be?": "At least 12 characters",
+            "When do you lock your screen?": "Every time I leave my desk",
+            "Who may know your password?": "Nobody"
+          }
+        },
+        {
+          "id": "resp-0003",
+          "timestamp": "2026-03-14T10:00:00Z",
+          "answers": {
+            "Email": "keiko.sato@riverside.example",
+            "Course ID": "SEC",
+            "What should you do with a suspicious email?": "Report it",
+            "How long must a password be?": "At least 8 characters",
+            "When do you lock your screen?": "Every time I leave my desk",
+            "Who may know your password?": "Nobody"
+          }
+        },
+        {
+          "id": "resp-0004",
+          "timestamp": "2026-03-14T11:00:00Z",
+          "answers": {
+            "Email": "luis.ortega@riverside.example",
+            "Course ID": "SHE",
+            "Which function adds up a range?": "SUM",
+            "Where do you freeze the header row?": "Format, Freeze",
+            "Does a filter view change what others see?": "No"
+          }
+        },
+        {
+          "id": "resp-0005",
+          "timestamp": "2026-03-15T09:00:00Z",
+          "answers": {
+            "Email": "maya.chen@riverside.example",
+            "Course ID": "SHE",
+            "Which function adds up a range?": "SUM",
+            "Where do you freeze the header row?": "View, Freeze",
+            "Does a filter view change what others see?": "No"
+          }
+        },
+        {
+          "id": "resp-0006",
+          "timestamp": "2026-03-15T12:00:00Z",
+          "answers": {
+            "Email": "dev.patel@riverside.example",
+            "Course ID": "SECURITY",
+            "What should you do with a suspicious email?": "Report it",
+            "How long must a password be?": "At least 12 characters",
+            "When do you lock your screen?": "Every time I leave my desk",
+            "Who may know your password?": "Nobody"
+          }
+        }
+      ]
+    }
+  ],
+  "calendar": {
+    "calendars": [
+      {
+        "id": "training@riverside.example",
+        "name": "Training",
+        "owned": true,
+        "events": [
+          {
+            "id": "ev-s1@virtual.calendar",
+            "title": "Security basics, part 1 (SEC)",
+            "start": "2026-03-10 10:00",
+            "end": "2026-03-10 12:00",
+            "location": "Room A"
+          },
+          {
+            "id": "ev-s2@virtual.calendar",
+            "title": "Security basics, part 2 (SEC)",
+            "start": "2026-03-12 10:00",
+            "end": "2026-03-12 12:00",
+            "location": "Room A"
+          },
+          {
+            "id": "ev-s3@virtual.calendar",
+            "title": "Sheets for analysts (SHE)",
+            "start": "2026-03-09 09:00",
+            "end": "2026-03-09 12:00",
+            "location": "Online"
+          }
+        ]
+      }
+    ]
+  },
+  "drive": {
+    "folders": [
+      {
+        "id": "virtual-folder-certs",
+        "name": "Certificates"
+      },
+      {
+        "id": "virtual-folder-templates",
+        "name": "Templates"
+      }
+    ],
+    "files": [
+      {
+        "id": "virtual-template-cert",
+        "name": "Certificate template",
+        "parent": "virtual-folder-templates",
+        "doc": "! Certificate of completion\n{{Name}}\nhas completed {{Course}}\nwith a score of {{Score}}%\n{{Date}}"
+      }
+    ]
+  }
+}

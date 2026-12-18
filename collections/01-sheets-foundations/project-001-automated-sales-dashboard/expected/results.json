@@ -1,0 +1,43 @@
+[
+  {
+    "label": "Dashboard sheet from the sample data",
+    "function": "buildSalesDashboard",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"processed\":4,\"grandTotal\":2000}"
+    ],
+    "sheet": "Dashboard",
+    "values": [
+      [
+        "Region",
+        "Total Sales"
+      ],
+      [
+        "East",
+        1350
+      ],
+      [
+        "West",
+        650
+      ],
+      [
+        "Grand Total",
+        2000
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log",
+    "function": "buildSalesDashboard",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "{\"processed\":4,\"grandTotal\":2000}"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

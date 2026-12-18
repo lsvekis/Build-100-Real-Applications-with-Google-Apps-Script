@@ -1,0 +1,39 @@
+=== Thread th-cover · labels: clients
+From: Sam Rivera <sam@riverside.example>
+To: team@riverside.example
+Date: 2026-03-12 14:00 UTC
+Subject: Contoso account cover during parental leave
+
+While I am on parental leave from April, Priya covers the Contoso account.
+
+From: Priya Nair <priya@riverside.example>
+To: team@riverside.example
+Date: 2026-03-12 15:00 UTC
+Subject: Re: Contoso account cover during parental leave
+
+Thanks Sam, I have the handover notes.
+
+=== Thread th-invoice · labels: clients
+From: Ana Silva <ana@birch.example>
+To: team@riverside.example
+Date: 2026-03-13 10:00 UTC
+Subject: Invoice 4821 question
+
+Can you resend invoice 4821?
+
+=== Thread th-personal · labels: personal
+From: Me <me@riverside.example>
+To: team@riverside.example
+Date: 2026-03-11 09:00 UTC
+Subject: Leave plans
+
+My parental leave starts in April.
+
+=== Thread th-hand · labels: clients
+From: Priya Nair <priya@riverside.example>
+To: team@riverside.example
+Date: 2026-03-14 09:00 UTC
+Subject: Handover checklist
+
+Checklist for leave handovers: open deals, renewals, contacts.
+

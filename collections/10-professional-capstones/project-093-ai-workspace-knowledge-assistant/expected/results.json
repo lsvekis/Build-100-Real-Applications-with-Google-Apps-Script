@@ -1,0 +1,24 @@
+[
+  {
+    "label": "The assistant (simulated sidebar)",
+    "function": "showAssistant",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of rebuildIndex",
+    "function": "rebuildIndex",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Indexed 2 approved collection(s): 2 document(s), 5 passage(s), 1 flagged; 1 collection(s) not approved, 1 file(s) skipped (not a Google Doc). No AI was used."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

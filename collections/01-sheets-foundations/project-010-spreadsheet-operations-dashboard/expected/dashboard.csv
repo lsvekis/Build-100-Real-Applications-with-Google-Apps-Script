@@ -1,0 +1,13 @@
+Operations Dashboard,Refreshed 2026-03-16 09:00,,,,
+,,,,,
+Metric,Value,Status,,Region,Revenue
+Revenue this month,8250,Behind,,East,3900
+Target,10000,,,North,3100
+% of target,82.5,,,West,1250
+Orders this month,4,,,,
+Average order value,2062.5,,,,
+Orders processing,1,,,,
+Open tickets,3,,,,
+High priority open,2,Attention,,,
+Oldest open ticket (days),13,Overdue,,,
+Data issues,3,Review,,,

@@ -1,0 +1,5 @@
+Metric ID,Label,Column,Aggregate,Target
+M1,Revenue,Revenue,sum,50000
+M2,Units sold,Units,sum,250
+M3,Average order,Revenue,median,
+M4,Orders,Revenue,count,

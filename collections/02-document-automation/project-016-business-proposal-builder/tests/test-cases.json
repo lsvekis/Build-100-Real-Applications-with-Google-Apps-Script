@@ -1,0 +1,278 @@
+{
+  "project": "p016",
+  "note": "Declarative test cases run by the academy's virtual Workspace engine (scripts/test-projects.mjs). kind: local = locally verified in the simulator; manual = requires verification in real Apps Script.",
+  "tests": [
+    {
+      "id": "t1",
+      "name": "Northwind draft has the exact expected text",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Proposal P-101 - Northwind Traders",
+          "equals": "Proposal for Northwind Traders\nPrepared for Ana Silva · Proposal P-101 · March 16, 2026\nOur understanding\nNorthwind Traders wants to reach more customers online and measure the results.\nServices\nWebsite redesign\nA responsive five-page website with your branding, contact form and analytics.\nSearch optimization\nKeyword research and on-page improvements for up to 20 pages.\nInvestment\nService\tPrice\nWebsite redesign\t$4,800.00\nSearch optimization\t$1,250.00\nSubtotal\t$6,050.00\nDiscount (10%)\t-$605.00\nTotal\t$5,445.00\nTotal investment: $5,445.00. This proposal is valid until April 15, 2026."
+        }
+      ],
+      "explain": "Fields, sections, table and dates."
+    },
+    {
+      "id": "t2",
+      "name": "Blue Harbor uses the Enterprise template and normalized codes",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "docText",
+          "doc": "Proposal P-102 - Blue Harbor Clinic",
+          "equals": "Proposal for Blue Harbor Clinic\nPrepared for Ben Okafor · Proposal P-102 · March 16, 2026\nOur understanding\nBlue Harbor Clinic wants to reach more customers online and measure the results.\nServices\nWebsite redesign\nA responsive five-page website with your branding, contact form and analytics.\nSearch optimization\nKeyword research and on-page improvements for up to 20 pages.\nAd campaign setup\nOne search campaign with three ad groups, conversion tracking and a launch report.\nService levels\nA dedicated account manager and a 4-hour response time on business days.\nInvestment\nService\tPrice\nWebsite redesign\t$4,800.00\nSearch optimization\t$1,250.00\nAd campaign setup\t$900.00\nSubtotal\t$6,950.00\nTotal\t$6,950.00\nTotal investment: $6,950.00. This proposal is valid until April 15, 2026."
+        }
+      ],
+      "explain": "Template choice and no discount row."
+    },
+    {
+      "id": "t3",
+      "name": "Pricing table rows and no leftover placeholders",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "docTable",
+          "doc": "Proposal P-101 - Northwind Traders",
+          "index": 0,
+          "values": [
+            [
+              "Service",
+              "Price"
+            ],
+            [
+              "Website redesign",
+              "$4,800.00"
+            ],
+            [
+              "Search optimization",
+              "$1,250.00"
+            ],
+            [
+              "Subtotal",
+              "$6,050.00"
+            ],
+            [
+              "Discount (10%)",
+              "-$605.00"
+            ],
+            [
+              "Total",
+              "$5,445.00"
+            ]
+          ]
+        },
+        {
+          "type": "docText",
+          "doc": "Proposal P-101 - Northwind Traders",
+          "notIncludes": "{{"
+        },
+        {
+          "type": "js",
+          "expr": "(() => { const d = state.drive.items.filter(i => i.name === \"Proposal P-101 - Northwind Traders\").pop(); if (!d) return false; const h2 = d.doc.body.filter(e => e.t === \"p\" && e.heading === \"HEADING2\").map(e => e.text); return h2.join(\"|\") === \"Website redesign|Search optimization\"; })()",
+          "label": "Service names are HEADING2"
+        }
+      ],
+      "explain": "Insert and remove at the right positions."
+    },
+    {
+      "id": "t4",
+      "name": "Status shows the draft value",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "sheetValues",
+          "sheet": "Proposals",
+          "range": "G1:H5",
+          "values": [
+            [
+              "Status",
+              "Proposal URL"
+            ],
+            [
+              "Draft $5,445.00",
+              "virtual://docs/virtual-doc-0001"
+            ],
+            [
+              "Draft $6,950.00",
+              "virtual://docs/virtual-doc-0002"
+            ],
+            [
+              "Skipped: unknown service SOCIAL",
+              ""
+            ],
+            [
+              "Draft $1,250.00",
+              "virtual://docs/earlier-summit"
+            ]
+          ]
+        },
+        {
+          "type": "log",
+          "equals": "Created 2, skipped 1, already created 1"
+        }
+      ],
+      "explain": "Created, skipped and already created."
+    },
+    {
+      "id": "t5",
+      "name": "A missing column stops the run",
+      "kind": "local",
+      "dataset": "invalid",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "throws",
+          "message": "Missing column in Services: Price"
+        }
+      ],
+      "explain": "Fail fast."
+    },
+    {
+      "id": "t6",
+      "name": "Running twice creates nothing new",
+      "kind": "local",
+      "dataset": "sample",
+      "runs": [
+        "buildProposals",
+        "buildProposals"
+      ],
+      "expect": [
+        {
+          "type": "fileCount",
+          "folder": "Proposals",
+          "count": 2
+        },
+        {
+          "type": "log",
+          "equals": "Created 0, skipped 1, already created 3"
+        }
+      ],
+      "explain": "Idempotency."
+    },
+    {
+      "id": "t7",
+      "name": "Templates are never modified",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "docUnchanged",
+          "doc": "Proposal Template - Standard"
+        },
+        {
+          "type": "docUnchanged",
+          "doc": "Proposal Template - Enterprise"
+        }
+      ],
+      "explain": "Copy then fill."
+    },
+    {
+      "id": "t8",
+      "name": "Larger data: every validation rule and duplicates",
+      "kind": "local",
+      "dataset": "larger",
+      "run": "buildProposals",
+      "expect": [
+        {
+          "type": "log",
+          "equals": "Created 3, skipped 5, already created 1"
+        },
+        {
+          "type": "cell",
+          "sheet": "Proposals",
+          "a1": "G7",
+          "value": "Skipped: unknown template Premium"
+        },
+        {
+          "type": "cell",
+          "sheet": "Proposals",
+          "a1": "G8",
+          "value": "Skipped: discount must be between 0% and 30%"
+        },
+        {
+          "type": "cell",
+          "sheet": "Proposals",
+          "a1": "G9",
+          "value": "Skipped: no services"
+        },
+        {
+          "type": "cell",
+          "sheet": "Proposals",
+          "a1": "G10",
+          "value": "Draft $2,042.50"
+        },
+        {
+          "type": "cell",
+          "sheet": "Proposals",
+          "a1": "G11",
+          "value": "Skipped: missing proposal ID or client"
+        }
+      ],
+      "explain": "Validation order and de-duplication."
+    },
+    {
+      "id": "t9",
+      "name": "Tests.gs passes in the simulator",
+      "kind": "local",
+      "dataset": "sample",
+      "run": "runAllTests",
+      "expect": [
+        {
+          "type": "testsPass",
+          "min": 7
+        }
+      ],
+      "explain": "Unit tests."
+    },
+    {
+      "id": "t10",
+      "name": "Setup creates everything once",
+      "kind": "local",
+      "dataset": "empty",
+      "runs": [
+        "setupProposals",
+        "setupProposals"
+      ],
+      "expect": [
+        {
+          "type": "return",
+          "value": "skipped"
+        },
+        {
+          "type": "rowCount",
+          "sheet": "Templates",
+          "rows": 3
+        },
+        {
+          "type": "docText",
+          "doc": "Proposal Template - Enterprise",
+          "includes": [
+            "{{SERVICES}}",
+            "{{PRICING}}",
+            "Service levels"
+          ]
+        }
+      ],
+      "explain": "Idempotent setup."
+    },
+    {
+      "id": "t11",
+      "name": "Real Docs: headings and table",
+      "kind": "manual",
+      "manual": "Install the script, run setupProposals and buildProposals, then open both drafts from the Proposal URL column. Confirm each service has a heading and description in order, the pricing table adds up and no {{placeholder}} is left.",
+      "explain": "Layout can only be checked in real Google Docs."
+    }
+  ]
+}

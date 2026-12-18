@@ -1,0 +1,3 @@
+Customer story: Cedar Co
+By Keiko Sato
+Cedar Co ships furniture to more than forty cities. Last spring their team spent hours every week copying orders between systems. In this story Farah Haddad explains how they connected their order sheet to a shared workflow, which steps they automated first, what went wrong in the first month and how the team now spends that time talking to customers instead.

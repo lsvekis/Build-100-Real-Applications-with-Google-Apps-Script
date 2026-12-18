@@ -1,0 +1,9 @@
+Welcome to Northwind Learning
+Date: {{Today}}
+Dear {{Name}},
+Thank you for choosing the {{Plan}} plan for {{Company}}. Your access starts on {{Start Date}}.
+Your next steps
+Sign in with {{Email}}
+Book your onboarding call
+Kind regards,
+The Northwind team

@@ -1,0 +1,331 @@
+{
+  "label": "Sample (9 inbox threads, 5 rules, yesterday's plan with 3 approvals)",
+  "sheets": {
+    "Label Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Search",
+        "in:inbox"
+      ],
+      [
+        "Max Threads",
+        100
+      ]
+    ],
+    "Label Rules": [
+      [
+        "Label",
+        "From Contains",
+        "Subject Contains",
+        "Body Contains",
+        "Archive?"
+      ],
+      [
+        "Dev/Alerts",
+        "github",
+        "",
+        "",
+        "Yes"
+      ],
+      [
+        "Finance",
+        "",
+        "invoice",
+        "",
+        "No"
+      ],
+      [
+        "Newsletters",
+        "",
+        "",
+        "unsubscribe",
+        "Yes"
+      ],
+      [
+        "HR",
+        "hr@",
+        "",
+        "",
+        "No"
+      ],
+      [
+        "Security",
+        "bank.example",
+        "sign-in",
+        "",
+        "No"
+      ]
+    ],
+    "Label Log": [
+      [
+        "Time",
+        "Thread ID",
+        "Subject",
+        "Label",
+        "Action"
+      ]
+    ],
+    "Label Plan": [
+      [
+        "Apply?",
+        "Thread ID",
+        "Date",
+        "From",
+        "Subject",
+        "Rule",
+        "Label",
+        "Archive",
+        "Status"
+      ],
+      [
+        "Yes",
+        "th-build",
+        "2026-03-12",
+        "noreply@github.example",
+        "[shop-site] Build failed on main",
+        2,
+        "Dev/Alerts",
+        "Yes",
+        "Proposed"
+      ],
+      [
+        "Yes",
+        "th-invoice",
+        "2026-03-12",
+        "billing@northwind.example",
+        "Invoice INV-3302",
+        3,
+        "Finance",
+        "No",
+        "Proposed"
+      ],
+      [
+        "Yes",
+        "th-deals",
+        "2026-03-13",
+        "news@shop.example",
+        "Weekly deals",
+        4,
+        "Newsletters",
+        "Yes",
+        "Proposed"
+      ],
+      [
+        "",
+        "th-lunch",
+        "2026-03-13",
+        "ana.silva@example.com",
+        "Lunch Thursday?",
+        "",
+        "",
+        "",
+        "No rule"
+      ],
+      [
+        "",
+        "th-benefits",
+        "2026-03-14",
+        "hr@northwind.example",
+        "Benefits enrolment closes Friday",
+        5,
+        "HR",
+        "No",
+        "Proposed"
+      ],
+      [
+        "",
+        "th-lk",
+        "2026-03-14",
+        "billing@lakeside.example",
+        "Invoice LK-77",
+        3,
+        "Finance",
+        "No",
+        "No change"
+      ],
+      [
+        "",
+        "th-contract",
+        "2026-03-15",
+        "ben@lakeside.example",
+        "Re: Contract signature",
+        "",
+        "",
+        "",
+        "No rule"
+      ],
+      [
+        "",
+        "th-signin",
+        "2026-03-15",
+        "alerts@bank.example",
+        "Unusual sign-in to your account",
+        6,
+        "Security",
+        "No",
+        "Proposed"
+      ],
+      [
+        "",
+        "th-statement",
+        "2026-03-16",
+        "statements@bank.example",
+        "Your March statement",
+        "",
+        "",
+        "",
+        "No rule"
+      ]
+    ]
+  },
+  "gmail": {
+    "labels": [
+      "Finance",
+      "Newsletters",
+      "HR"
+    ],
+    "threads": [
+      {
+        "id": "th-build",
+        "labels": [],
+        "messages": [
+          {
+            "from": "GitHub <noreply@github.example>",
+            "to": "learner@example.com",
+            "subject": "[shop-site] Build failed on main",
+            "date": "2026-03-12T08:00:00Z",
+            "body": "The build for commit 4f2a failed.",
+            "unread": true
+          }
+        ]
+      },
+      {
+        "id": "th-invoice",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Northwind Billing <billing@northwind.example>",
+            "to": "learner@example.com",
+            "subject": "Invoice INV-3302",
+            "date": "2026-03-12T15:00:00Z",
+            "body": "Your invoice is attached. To unsubscribe from billing emails, contact us."
+          }
+        ]
+      },
+      {
+        "id": "th-deals",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Shop Deals <news@shop.example>",
+            "to": "learner@example.com",
+            "subject": "Weekly deals",
+            "date": "2026-03-13T11:00:00Z",
+            "body": "Tents 20% off. Click here to unsubscribe.",
+            "unread": true
+          }
+        ]
+      },
+      {
+        "id": "th-lunch",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Ana Silva <ana.silva@example.com>",
+            "to": "learner@example.com",
+            "subject": "Lunch Thursday?",
+            "date": "2026-03-13T16:00:00Z",
+            "body": "Are you free for lunch on Thursday?"
+          }
+        ]
+      },
+      {
+        "id": "th-benefits",
+        "labels": [],
+        "messages": [
+          {
+            "from": "People Team <hr@northwind.example>",
+            "to": "learner@example.com",
+            "subject": "Benefits enrolment closes Friday",
+            "date": "2026-03-14T13:00:00Z",
+            "body": "Please choose your plan by Friday."
+          }
+        ]
+      },
+      {
+        "id": "th-lk",
+        "labels": [
+          "Finance"
+        ],
+        "messages": [
+          {
+            "from": "billing@lakeside.example",
+            "to": "learner@example.com",
+            "subject": "Invoice LK-77",
+            "date": "2026-03-14T15:00:00Z",
+            "body": "Invoice attached."
+          }
+        ]
+      },
+      {
+        "id": "th-contract",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Ben Okafor <ben@lakeside.example>",
+            "to": "learner@example.com",
+            "subject": "Re: Contract signature",
+            "date": "2026-03-15T10:00:00Z",
+            "body": "Signed copy attached."
+          }
+        ]
+      },
+      {
+        "id": "th-signin",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Bank Alerts <alerts@bank.example>",
+            "to": "learner@example.com",
+            "subject": "Unusual sign-in to your account",
+            "date": "2026-03-15T19:00:00Z",
+            "body": "We noticed a new sign-in.",
+            "unread": true
+          }
+        ]
+      },
+      {
+        "id": "th-statement",
+        "labels": [],
+        "messages": [
+          {
+            "from": "Bank <statements@bank.example>",
+            "to": "learner@example.com",
+            "subject": "Your March statement",
+            "date": "2026-03-16T06:00:00Z",
+            "body": "Your statement is ready. Sign-in to view it."
+          }
+        ]
+      },
+      {
+        "id": "th-old",
+        "labels": [
+          "Newsletters"
+        ],
+        "archived": true,
+        "messages": [
+          {
+            "from": "news@travel.example",
+            "to": "learner@example.com",
+            "subject": "Winter offers",
+            "date": "2026-02-10T09:00:00Z",
+            "body": "Unsubscribe here."
+          }
+        ]
+      }
+    ]
+  }
+}

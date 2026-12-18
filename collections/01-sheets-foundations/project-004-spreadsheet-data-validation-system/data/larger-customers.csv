@@ -1,0 +1,13 @@
+ID,Name,Email,Amount,Category
+C001,Ada Lovelace,ada@example.com,1200,Retail
+C002,Grace Hopper,grace@example,450,wholesale
+C003,,linus@example.com,n/a,Online
+C001,Margaret Hamilton,margaret@example.com,-50,Retail
+C005,Alan Turing,alan@example.com,300,Partner
+C006,Katherine Johnson,katherine@example.com,880,Online
+C007,Tim Berners-Lee,tim@example .com,95,Retail
+C008,Barbara Liskov,barbara@example.com,,
+C009,Ken Thompson,ken@example.com,410, Online 
+C006,Dennis Ritchie,dennis@example.com,150,ONLINE
+C011,Frances Allen,,720,Wholesale
+C012,John Backus,john@example.com,60,Retail

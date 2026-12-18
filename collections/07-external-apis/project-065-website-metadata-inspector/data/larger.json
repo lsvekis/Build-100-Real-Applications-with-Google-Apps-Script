@@ -1,0 +1,92 @@
+{
+  "label": "Larger (8 addresses: an allowed press page, a long description, a 404 and a PDF)",
+  "sheets": {
+    "Pages": [
+      [
+        "URL"
+      ],
+      [
+        "https://www.example.com/"
+      ],
+      [
+        "https://www.example.com/about"
+      ],
+      [
+        "https://www.example.com/private/report"
+      ],
+      [
+        "https://shop.example.org/products"
+      ],
+      [
+        "https://www.example.com/private/press/kit"
+      ],
+      [
+        "https://www.example.com/blog"
+      ],
+      [
+        "https://shop.example.org/missing"
+      ],
+      [
+        "https://www.example.com/brochure.pdf"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "url": "https://www.example.com/robots.txt",
+      "body": "# robots.txt for www.example.com (sample)\nUser-agent: *\nDisallow: /private/\nAllow: /private/press/\n\nUser-agent: BadBot\nDisallow: /\n",
+      "contentType": "text/plain",
+      "note": "robots.txt (sample)"
+    },
+    {
+      "url": "https://www.example.com/",
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Northwind Studio &amp; Friends</title>\n<meta name=\"description\" content=\"Northwind Studio designs simple tools, forms and dashboards for small teams in Toronto and beyond.\">\n<link rel=\"canonical\" href=\"https://www.example.com/\">\n</head>\n<body>\n<h1>Design for small teams</h1>\n<p>Sample page for the lesson.</p>\n</body>\n</html>\n",
+      "contentType": "text/html; charset=utf-8",
+      "note": "home page (sample)"
+    },
+    {
+      "url": "https://www.example.com/about",
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>About Northwind Studio</title>\n<link rel=\"canonical\" href=\"https://www.example.com/about\">\n</head>\n<body>\n<h1>About us</h1>\n<p>Founded in 2019.</p>\n<h1>Our team</h1>\n</body>\n</html>\n",
+      "contentType": "text/html; charset=utf-8",
+      "note": "about page (sample)"
+    },
+    {
+      "url": "https://shop.example.org/robots.txt",
+      "status": 404,
+      "body": "Not Found",
+      "contentType": "text/html",
+      "note": "no robots.txt on this site"
+    },
+    {
+      "url": "https://shop.example.org/products",
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop all products - Tailspin Toys outlet store - free shipping on orders over $50</title>\n<meta content=\"Toys, games and puzzles for every age, with free shipping on orders over $50.\" name=\"description\">\n</head>\n<body>\n<div class=\"hero\">Spring sale</div>\n<p>Sample page for the lesson.</p>\n</body>\n</html>\n",
+      "contentType": "text/html; charset=utf-8",
+      "note": "shop page (sample)"
+    },
+    {
+      "url": "https://www.example.com/private/press/kit",
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Press kit - Northwind Studio</title>\n<meta name=\"description\" content=\"Logos, photos and facts about Northwind Studio for journalists.\">\n</head>\n<body>\n<h1>Press kit</h1>\n</body>\n</html>\n",
+      "contentType": "text/html; charset=utf-8",
+      "note": "press kit (sample)"
+    },
+    {
+      "url": "https://www.example.com/blog",
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Blog - Northwind Studio</title>\n<meta name=\"description\" content=\"Notes from Northwind Studio about forms, spreadsheets, dashboards, automation, accessibility, plain language and the small decisions that make everyday tools easier for busy teams to use.\">\n</head>\n<body>\n<h1>Blog</h1>\n</body>\n</html>\n",
+      "contentType": "text/html; charset=utf-8",
+      "note": "blog (sample)"
+    },
+    {
+      "url": "https://shop.example.org/missing",
+      "status": 404,
+      "body": "<h1>Not found</h1>",
+      "contentType": "text/html",
+      "note": "a removed page"
+    },
+    {
+      "url": "https://www.example.com/brochure.pdf",
+      "body": "%PDF-1.7 (sample bytes)",
+      "contentType": "application/pdf",
+      "note": "a PDF, not a web page"
+    }
+  ]
+}

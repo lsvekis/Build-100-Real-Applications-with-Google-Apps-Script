@@ -1,0 +1,11 @@
+Keyword,Category,Priority
+refund,Returns & refunds,High
+exchange,Returns & refunds,Normal
+damaged,Returns & refunds,High
+charged,Billing,High
+invoice,Billing,Normal
+arrived,Shipping,Normal
+delivery,Shipping,Normal
+quote,Sales,High
+bulk,Sales,High
+size,Product question,Normal

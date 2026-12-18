@@ -1,0 +1,102 @@
+[
+  {
+    "label": "Recipients after createDrafts",
+    "function": "createDrafts",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 3 drafts, skipped 3 (1 already drafted). Nothing was sent."
+    ],
+    "sheet": "Recipients",
+    "values": [
+      [
+        "Name",
+        "Email",
+        "Company",
+        "Plan",
+        "Renewal Date",
+        "Draft Status",
+        "Draft ID"
+      ],
+      [
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Northwind Traders",
+        "Pro",
+        "2026-04-01T04:00:00.000Z",
+        "Draft created 2026-03-16 09:00",
+        "r-0101"
+      ],
+      [
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "Lakeside Clinic",
+        "Basic",
+        "2026-04-15T04:00:00.000Z",
+        "Draft created 2026-03-16 09:00",
+        "r-0102"
+      ],
+      [
+        "Chloé Martin",
+        "chloe.martin@example",
+        "Bright Studio",
+        "Pro",
+        "2026-03-30T04:00:00.000Z",
+        "Skipped: invalid email address",
+        ""
+      ],
+      [
+        "Dev Patel",
+        "dev.patel@example.org",
+        "Patel & Co",
+        "Team",
+        "2026-05-02T04:00:00.000Z",
+        "Draft created 2026-03-10 14:00",
+        "r-0099"
+      ],
+      [
+        "",
+        "grace@example.com",
+        "Grace Bakery",
+        "Basic",
+        "2026-04-20T04:00:00.000Z",
+        "Skipped: Name is empty",
+        ""
+      ],
+      [
+        "Emma Wong",
+        "emma.wong@example.com",
+        "Harbor Foods",
+        "Basic",
+        "2026-04-20T04:00:00.000Z",
+        "Draft created 2026-03-16 09:00",
+        "r-0103"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of createDrafts",
+    "function": "createDrafts",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Created 3 drafts, skipped 3 (1 already drafted). Nothing was sent."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "Execution log of previewDrafts",
+    "function": "previewDrafts",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Preview: 6 messages, 2 with a problem. No drafts were created."
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

@@ -1,0 +1,64 @@
+<script>
+  // Browser-side JavaScript: runs in the visitor's browser.
+  var q = document.getElementById("q");
+  var list = document.getElementById("list");
+  var count = document.getElementById("count");
+  var form = document.getElementById("contact-form");
+  var msg = document.getElementById("msg");
+  var contacts = {};
+  var timer = null;
+
+  function say(text, isError) { msg.textContent = text; msg.className = isError ? "error" : "ok"; }
+
+  function load() {
+    google.script.run
+      .withSuccessHandler(render)
+      .withFailureHandler(function (err) { say(err.message, true); })
+      .listContacts(q.value);
+  }
+
+  function render(data) {
+    count.textContent = "Showing " + data.shown + " of " + data.total + " contacts";
+    list.innerHTML = "";
+    contacts = {};
+    data.items.forEach(function (c) {
+      contacts[c.id] = c;
+      var li = document.createElement("li");
+      var text = document.createElement("span");
+      text.textContent = c.name + " · " + c.email + (c.company ? " · " + c.company : "");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = "Edit"; btn.setAttribute("data-id", c.id);
+      btn.onclick = function () { edit(c.id); };
+      li.appendChild(text); li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function edit(id) {
+    var c = contacts[id];
+    ["id", "name", "email", "phone", "company", "tags"].forEach(function (k) { form.elements[k].value = c[k]; });
+    document.getElementById("form-title").textContent = "Edit " + c.id;
+    say("");
+  }
+
+  function clearForm() {
+    form.reset();
+    form.elements.id.value = "";
+    document.getElementById("form-title").textContent = "New contact";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var button = document.getElementById("save-btn");
+    button.disabled = true;
+    say("Saving…");
+    google.script.run
+      .withSuccessHandler(function (res) { button.disabled = false; clearForm(); say(res.message); load(); })
+      .withFailureHandler(function (err) { button.disabled = false; say(err.message, true); })
+      .saveContact(form);
+  });
+
+  document.getElementById("new-btn").addEventListener("click", function () { clearForm(); say(""); });
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(load, 250); });
+  load();
+</script>

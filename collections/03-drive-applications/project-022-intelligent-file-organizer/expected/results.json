@@ -1,0 +1,198 @@
+[
+  {
+    "label": "Plan rebuilt (approvals kept)",
+    "function": "planOrganization",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Proposed 4 moves, 1 new folder(s), 1 without a rule. Drive was not changed."
+    ],
+    "sheet": "Organization Plan",
+    "values": [
+      [
+        "File",
+        "Type",
+        "Proposed Folder",
+        "Rule",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "Invoice March - Northwind.pdf",
+        "PDF",
+        "Invoices",
+        "keyword \"invoice\", type PDF",
+        "Yes",
+        "Proposed",
+        "virtual-file-inv-nw"
+      ],
+      [
+        "Meeting notes 2026-03-10",
+        "Google Docs",
+        "Meeting Notes",
+        "keyword \"notes\", type Google Docs",
+        "",
+        "Proposed · new folder",
+        "virtual-file-notes"
+      ],
+      [
+        "Q1 Budget.xlsx",
+        "Excel",
+        "Finance",
+        "keyword \"budget\"",
+        "",
+        "Proposed",
+        "virtual-file-budget"
+      ],
+      [
+        "random.txt",
+        "Text",
+        "",
+        "",
+        "",
+        "No match",
+        "virtual-file-random"
+      ],
+      [
+        "Team photo.jpg",
+        "JPEG image",
+        "Images",
+        "type JPEG image",
+        "Yes",
+        "Proposed",
+        "virtual-file-photo"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Status after applying the approved moves",
+    "function": "applyApprovedMoves",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Moved 2, skipped 1, waiting for approval 2"
+    ],
+    "sheet": "Organization Plan",
+    "values": [
+      [
+        "File",
+        "Type",
+        "Proposed Folder",
+        "Rule",
+        "Approve",
+        "Status",
+        "File ID"
+      ],
+      [
+        "Invoice Feb - Lakeside.pdf",
+        "PDF",
+        "Invoices",
+        "keyword \"invoice\", type PDF",
+        "Yes",
+        "Skipped: no longer in Inbox",
+        "virtual-file-inv-lk"
+      ],
+      [
+        "Invoice March - Northwind.pdf",
+        "PDF",
+        "Invoices",
+        "keyword \"invoice\", type PDF",
+        "Yes",
+        "Moved 2026-03-16 09:00",
+        "virtual-file-inv-nw"
+      ],
+      [
+        "Meeting notes 2026-03-10",
+        "Google Docs",
+        "Meeting Notes",
+        "keyword \"notes\", type Google Docs",
+        "",
+        "Proposed · new folder",
+        "virtual-file-notes"
+      ],
+      [
+        "Q1 Budget.xlsx",
+        "Excel",
+        "Finance",
+        "keyword \"budget\"",
+        "",
+        "Proposed",
+        "virtual-file-budget"
+      ],
+      [
+        "random.txt",
+        "Text",
+        "",
+        "",
+        "",
+        "No match",
+        "virtual-file-random"
+      ],
+      [
+        "Team photo.jpg",
+        "JPEG image",
+        "Images",
+        "type JPEG image",
+        "Yes",
+        "Moved 2026-03-16 09:00",
+        "virtual-file-photo"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Organizer Log",
+    "function": "applyApprovedMoves",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Moved 2, skipped 1, waiting for approval 2"
+    ],
+    "sheet": "Organizer Log",
+    "values": [
+      [
+        "Time",
+        "File",
+        "From",
+        "To",
+        "Result"
+      ],
+      [
+        "2026-03-16 09:00",
+        "Invoice Feb - Lakeside.pdf",
+        "",
+        "Invoices",
+        "skipped: no longer in Inbox"
+      ],
+      [
+        "2026-03-16 09:00",
+        "Invoice March - Northwind.pdf",
+        "Inbox",
+        "Invoices",
+        "moved"
+      ],
+      [
+        "2026-03-16 09:00",
+        "Team photo.jpg",
+        "Inbox",
+        "Images",
+        "moved"
+      ]
+    ],
+    "document": null
+  },
+  {
+    "label": "Execution log of applyApprovedMoves",
+    "function": "applyApprovedMoves",
+    "dataset": "sample",
+    "completed": true,
+    "log": [
+      "Moved 2, skipped 1, waiting for approval 2"
+    ],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]

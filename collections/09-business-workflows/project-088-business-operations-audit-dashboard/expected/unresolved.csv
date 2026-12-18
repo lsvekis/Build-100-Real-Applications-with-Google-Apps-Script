@@ -1,0 +1,5 @@
+Workflow,Record,Failures,First failure,Last failure,Last message,Age (h)
+Expenses,X-2,1,2026-03-10 11:00:00,2026-03-10 11:00:00,Receipt not found: 77a,142
+Expenses,X-3,1,2026-03-10 11:01:00,2026-03-10 11:01:00,Receipt not found: 91b,141
+Onboarding,E-3,1,2026-03-16 08:01:00,2026-03-16 08:01:00,Template not found: 9XyZ,0
+Purchasing,PR-9,1,2026-03-16 08:31:00,2026-03-16 08:31:00,Budget center missing: OPS,0

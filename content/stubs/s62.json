@@ -1,0 +1,5 @@
+{"title": "Project 62 — JSON Data Exploration and Transformation Tool", "stubs": {
+"collectPaths": "  // Step 2: walk each record; nested objects add \".key\" to the path; every other value is a leaf { path, type: typeOf(value), example: exampleOf(value) }, listed once.\n  return [];",
+"transformRecord": "  // Step 3: one value per mapping row: applyTransform(getPath(rec, m.path), m.transform).\n  return [];",
+"applyTransform": "  // Step 4: number, upper, lower, domain and yesno; missing values stay empty; everything else becomes text.\n  return value === null || value === undefined ? \"\" : value;"
+}}

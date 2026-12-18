@@ -1,0 +1,7 @@
+Session brief: {{Title}}
+Programme: {{Programme}}
+Session: {{Session ID}}
+When: {{When}}
+Where: {{Location}}
+Seats taken: {{Seats}}
+Participants

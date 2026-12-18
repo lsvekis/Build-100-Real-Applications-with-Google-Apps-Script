@@ -1,0 +1,186 @@
+{
+  "label": "Larger (9 templates: a Draft status, spaces inside braces, a repeated variable)",
+  "sheets": {
+    "Templates": [
+      [
+        "Template",
+        "Category",
+        "Subject",
+        "Body",
+        "Status",
+        "Owner"
+      ],
+      [
+        "Welcome",
+        "Onboarding",
+        "Welcome to Northwind Support, {{first_name}}",
+        "Hi {{first_name}},\n\nThanks for choosing the {{plan}} plan for {{company}}. Reply to this message any time you need help.\n\n{{agent}}, Customer Success",
+        "Active",
+        "Maya"
+      ],
+      [
+        "Renewal reminder",
+        "Billing",
+        "Your {{plan}} plan renews on {{renewal_date}}",
+        "Hi {{first_name}},\n\nYour {{plan}} plan for {{company}} renews on {{renewal_date}}. Reply if you would like to change plans first.\n\n{{agent}}, Customer Success",
+        "Active",
+        "Maya"
+      ],
+      [
+        "Late payment",
+        "Billing",
+        "Payment reminder for {{company}}",
+        "Hi {{first_name}},\n\nWe have not received {{amount_due}} for your {{plan}} plan yet.\n\n{{agent}}",
+        "Active",
+        "Omar"
+      ],
+      [
+        "Spring promo",
+        "Marketing",
+        "Spring offer for {{first_name}",
+        "Hi {{first_name}}, our spring offer ends Friday.",
+        "Retired",
+        "Lena"
+      ],
+      [
+        "Feedback request",
+        "Support",
+        "",
+        "Hi {{first_name}},\n\nHow did we do? Reply with a number from 1 to 5.\n\n{{agent}}",
+        "Active",
+        "Omar"
+      ],
+      [
+        "welcome",
+        "Onboarding",
+        "Welcome aboard",
+        "Hi {{first_name}}, welcome!",
+        "Active",
+        "Lena"
+      ],
+      [
+        "Upgrade offer",
+        "Sales",
+        "{{first_name}}, more for {{company}}",
+        "Hi {{first_name}},\n\nTeams on {{plan}} often move up. Want a call?\n\n{{agent}}",
+        "Draft",
+        "Lena"
+      ],
+      [
+        "Password reset help",
+        "Support",
+        "Help with your account",
+        "Hi {{ first_name }},\n\nFollow the link on the sign-in page.\n\n{{agent}}",
+        "Active",
+        "Omar"
+      ],
+      [
+        "Holiday hours",
+        "Support",
+        "Our holiday hours",
+        "Hi {{first_name}},\n\nWe close on {{holiday_date}} and {{holiday_date}}.\n\n{{agent}}",
+        "Active",
+        "Omar"
+      ]
+    ],
+    "Variables": [
+      [
+        "Variable",
+        "Source Column",
+        "Default",
+        "Format"
+      ],
+      [
+        "first_name",
+        "Name",
+        "there",
+        "first word"
+      ],
+      [
+        "company",
+        "Company",
+        "your team",
+        "text"
+      ],
+      [
+        "plan",
+        "Plan",
+        "",
+        "text"
+      ],
+      [
+        "renewal_date",
+        "Renewal Date",
+        "soon",
+        "date"
+      ],
+      [
+        "agent",
+        "",
+        "Maya",
+        "text"
+      ]
+    ],
+    "Contacts": [
+      [
+        "Name",
+        "Email",
+        "Company",
+        "Plan",
+        "Renewal Date"
+      ],
+      [
+        "Ana Silva",
+        "ana.silva@example.com",
+        "Northwind Traders",
+        "Pro",
+        "2026-04-01"
+      ],
+      [
+        "Ben Okafor",
+        "ben@lakeside.example",
+        "",
+        "Basic",
+        "2026-04-15"
+      ],
+      [
+        "Emma Wong",
+        "emma.wong@example.com",
+        "Harbor Foods",
+        "Basic",
+        ""
+      ],
+      [
+        "Farah Haddad",
+        "farah@cedar.example",
+        "Cedar Dental",
+        "Team",
+        "2026-04-03"
+      ],
+      [
+        "George Li",
+        "george.li@example.com",
+        "Li Logistics",
+        "",
+        "2026-04-07"
+      ]
+    ],
+    "Template Settings": [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Template",
+        "Renewal reminder"
+      ],
+      [
+        "Contact Email",
+        "ben@lakeside.example"
+      ]
+    ]
+  },
+  "gmail": {
+    "threads": []
+  }
+}

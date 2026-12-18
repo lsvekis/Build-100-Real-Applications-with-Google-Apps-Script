@@ -1,0 +1,22 @@
+[
+  {
+    "label": "The dialog (simulated)",
+    "function": "showEntryDialog",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  },
+  {
+    "label": "The categories the template receives",
+    "function": "getCategories",
+    "dataset": "sample",
+    "completed": true,
+    "log": [],
+    "sheet": null,
+    "values": null,
+    "document": null
+  }
+]
